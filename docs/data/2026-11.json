@@ -4,7 +4,7 @@
  "end_date": "2026-11-27",
  "complete": false,
  "min_mcap_cr": 500.0,
- "generated_at": "2026-11-28T14:44:58Z",
+ "generated_at": "2026-11-28T14:58:25Z",
  "stocks": [
   {
    "rank": 1,
@@ -142,17 +142,25 @@
      "close": 41.52
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "7ebe0905e69bea60",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Robust Q2 profit growth and board approval for expansion and higher credit limits drove a massive rally",
+   "what": "The stock initially gained 13.5% on November 4 following strong September 2026 quarter earnings, with revenue rising 29% year-on-year. A much larger rally began on November 19 after investor meetings, followed by back-to-back surges of 15.6% on November 20 and 18.0% on November 23 on unusually heavy turnover of over Rs 370 crore and Rs 474 crore. This late-month run was fueled by a November 20 board decision to expand its SBI working capital limits to Rs 749 crore and set up a renewable energy subsidiary, alongside poultry diversification plans. The stock reached a high of Rs 46.13 on November 26 before pulling back 10.0% on November 27.",
+   "numbers": "Q2 FY27 (quarter ended Sep 2026): Sales up 29% to Rs 2,779 crore vs Rs 2,155 crore in Sep 2025; Net profit up 16.7% to Rs 105 crore vs Rs 90 crore; Operating profit of Rs 119 crore vs Rs 95 crore.",
+   "caveat": "Trading volumes spiked to extreme levels during the late-month rally, and the stock closed the period hitting a 10% lower circuit on November 27, signaling high short-term volatility.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/HMAAGRO/consolidated/"
+     "label": "Exchange filing, 2026-11-20: Board Meeting Outcome for Outcome Of The Board Meeting Held On Friday, November 20, 2026",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c81860e6-12e0-4ed8-b1eb-a3dcea70f07b.pdf"
+    },
+    {
+     "label": "scanx.trade: HMA Agro Q2FY27 Results: Net profit up 16% YoY to ₹104.6 crore - scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMlBlWFBzTmZ6WGZXLUR1MFZCUDJzWXJLZHg0aWZnbnA4U0NRZkF1Z0NLVFJGVW93dXIwSE90UmhtMXBCR09KUTR6d1BxWVl3MlZjNVpPdDMxRDVqRzhkSGVDMlJycDB5ZjczbHhLWnVxZkdReFlNdWwyMi1ZeXZmdk1iQVB4X1A1cjlIeTExM3dvdVF0bWJ6dDc1QXA4OUk1MmhEWXdR?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-16: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2ba399c8-c9dd-4abe-9c4d-4801e654fc22.pdf"
     }
    ]
   },
@@ -292,17 +300,25 @@
      "close": 322.69
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "870a934954debe98",
+   "trigger_type": "Growth plan",
+   "confidence": "Medium",
+   "headline": "EV market share gains and business expansion plans sparked a strong November rally",
+   "what": "Greaves Cotton rallied over 61% during November, driven by heavy trading across two distinct momentum waves. The first surge saw the stock rise 9.5% on November 18 with traded value of Rs 954.0 crore, followed on November 20 by an update that EV brand Ampere reached a 6% market share with registrations jumping 70% month-on-month. Momentum accelerated again on November 25, when the stock jumped 15.0% on Rs 1,249.2 crore of traded value, followed by an announcement on November 26 of a rural partnership for Ampere. The company also announced the global expansion of its marine business and secured a favorable arbitration award of Rs 21.66 crore.",
+   "numbers": "Ampere registrations reached 7,956 units in Nov 1–18, 2026 (up 70% month-on-month); Q2 sales rose 44% to Rs 1,176 crore from Rs 815 crore a year earlier, with operating profit at Rs 73 crore versus Rs 52 crore.",
+   "caveat": "The stock began surging on heavy volumes on November 17–18 before the operational update on Ampere was published, and the largest single-day jump of 15% on November 25 occurred without a dedicated corporate filing that day.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/GREAVESCOT/consolidated/"
+     "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=54cce14a-22c4-4932-9ee0-af27c19cf3b6.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-26: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8bef2fd2-6e37-449a-b0a1-de77fbdb0c57.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-21: Disclosures Under Regulation 30 Of The SEBI (LODR) Regulations, 2015 - Outcome Of Arbitrat",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a26ed6c8-477c-4d9d-a808-ba820e76f9f1.pdf"
     }
    ]
   },
@@ -442,17 +458,25 @@
      "close": 127.51
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "b75d0b9191e24ca3",
+   "trigger_type": "Fundraise or stake change",
+   "confidence": "Medium",
+   "headline": "Fairbridge Capital raised stake via open market purchases amid composite demerger scheme progress",
+   "what": "Thomas Cook shares advanced steadily through November before rallying sharply on November 23 (+12.8% on Rs 515.6 crore turnover) and November 25 (+15.6% on Rs 1,815.2 crore turnover). Disclosures on November 27 revealed that promoter Fairbridge Capital bought 1.26 crore shares via open market transactions, lifting its holding to 66.51%. Simultaneously, the company issued notices for NCLT-convened shareholder and creditor meetings on December 21, 2026, to approve a composite scheme of arrangement involving its resorts business demerger. The stock saw profit-taking over the subsequent two sessions, dropping 10.0% on November 26 and 5.3% on November 27.",
+   "numbers": "In Q2 Sep 2026, revenue fell to Rs 1,944 crore from Rs 2,074 crore in Sep 2025, while net profit dropped to Rs 54 crore from Rs 71 crore. Fairbridge Capital acquired 1.26 crore shares, raising its holding to 66.51%.",
+   "caveat": "The stock retreated by over 14% across the final two trading sessions of the period, and the price surge came despite weak Q2 earnings where net profit dropped 24% year-on-year.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/THOMASCOOK/consolidated/"
+     "label": "Exchange filing, 2026-11-27: Disclosures under Reg. 29(2) of SEBI (SAST) Regulations, 2011",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=C3ECC4ED_C5CE_431F_B0EF_2E735762BF4E_173114.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-27: Intimation Under Regulation 30 Of The SEBI (LODR) Regulations, 2015.",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=46bc1dc0-7f7c-4312-ad5e-dd501e4e6b5b.pdf"
+    },
+    {
+     "label": "BusinessLine: Thomas Cook India targets October 2027 for resorts business demerger; eyes acquisitions - ",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONW9IUEItOGlmUF90M1Uza2xkV3RuUTJWaFZkVGxfS1VabjJxZWNac09GWVd3b1RUZ0pWOG1nS1Y0bGlCZncxY2ZyQmdjRDN4eTMteERmVWtkNlYzelBnRmt4blRzd3VocHdpZzJxb0Z5a3VGWnd2dlV1UGhwZS1rbVhueTRfOERNd1RZOEVvQVdrQ0pNNkkwMjdrUTVORl9XM1JzOGxRMFRaUEYxQWMwQ0xvb1d5c3JYbjRNaXpETGdJS0ZqZkFPd0xDM1JzcFNMQWg2R0lsTzBCaXU3STJGZm9ZM3pCSDBR0gHvAUFVX3lxTFBmYXJLTzY5d01SN3AwbkdYSW13NjlneGc2QU9kV2xraDRQR1RJQWtLWVBjblFvcWRuSFFtaEREMFVlU0IxWjZPS0pxZ09uR0ZLQXc4V1B6TUNSbG1zeTFoSFRtNjI3bzhZMVFoR2Zhalh0WHA2QVF1d1ZPcHJVTTEtVFRuc0RGNVl6S2pZUVJvTlFwM0o2eXAzTU5fVW9mUFU0bW53bHZZVkdoRUlUUUVVbkczSEZUZlBjNnpTVHFXUVNNVHJNUV9zazZieGdFMTUtblo4SGRNd2ttVXU1SE9WQ1FyTkpfUi1vc2V3b1Uw?oc=5"
     }
    ]
   },
@@ -592,17 +616,25 @@
      "close": 94.93
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "3194d7cb50396cfe",
+   "trigger_type": "Earnings",
+   "confidence": "Medium",
+   "headline": "Stock rebounds sharply after Q2 earnings call highlights festive demand recovery",
+   "what": "After touching a 52-week low in late October, Sai Silks surged between November 4 and November 6, climbing from Rs 67.55 to Rs 89.05 as daily traded value jumped to Rs 155.5 crore. The rally followed the company's Q2 FY27 earnings concall, where management indicated resilient operations and improving festive season demand. The stock experienced another major leg up on November 25, jumping 10.4% to Rs 98.65 on heavy volume of Rs 146.7 crore before ending the period at Rs 94.93.",
+   "numbers": "For Q2 FY27 (quarter ended September 2026), sales stood at Rs 434 crore compared to Rs 444 crore in Q2 FY26. Operating profit dropped to Rs 62 crore from Rs 72 crore, while net profit fell to Rs 31 crore from Rs 40 crore a year earlier.",
+   "caveat": "The company's reported Q2 FY27 financial performance actually deteriorated year-on-year across revenue and profits. Furthermore, the sharp single-day volume and price spike on November 25 had no clear specific news trigger beyond scheduled investor meetings.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/KALAMANDIR/consolidated/"
+     "label": "Investing.com: Earnings call transcript: Sai Silks posts resilient Q2 2027 as festive demand improves - I",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxONE5HeWNHSXhJWVRxeDJzZm1IaTZsY3VxQndTUFhLODY1YVBUR2pjYVh6RUVzWnZLNE8yVDZVcFB1STUyMDFiNS16UldLaTV2UFhEd1NDd2dOcURJMjIyMjh0d2Ric09wQlRRQ3NNaVpHSDVDcmJSUWQ5eDV0NlJzd2VKUWM2aXZKVVdlWTZvT3kwdkJ4X0xESC1TY1h3T0VDLUV3RjN1QUZIZmF1bXJPSURUUnRrSlNGMlZlZDdEQnlLaFhrSmtWUEZjcXZYVXdzVDZkbXVUU0k?oc=5"
+    },
+    {
+     "label": "Multibagg AI: Sai Silks (Kalamandir) Ltd Q2 Turnover Falls 2.25% to ₹434 Crore - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONVpCWFZjU1V6SDdZTENNNVRvT0xuLVZISkV1Q1N1VHdLdklJdjhHNFM2Yy1ueTFpSDRBblM4NzhGZDNuSlpRdG1ZclVJQzEwbEk1bVJkY3pPRGVuYzh6ZkR4RUgwR1lILXF0aVdNU240OGFQWVliVGk5SVd2UzlDTXZTeUFmNzBrVFpSckJhcFNJMFJSLWNoRzBoNGZjOXdINmc?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-23: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=18b1d584-0275-48f3-9ea4-2aa1cd093f04.pdf"
     }
    ]
   },
@@ -742,17 +774,25 @@
      "close": 511.7
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "9ffb1db34503e6ff",
+   "trigger_type": "Growth plan",
+   "confidence": "Medium",
+   "headline": "Shares surge as retailer unveils aggressive FY29 roadmap targeting 600 stores and Rs 5,600 crore revenue",
+   "what": "Baazar Style Retail's stock saw steady buying through the first half of November before accelerating on strong trading volumes. On November 14, the company announced long-term expansion plans targeting 600 stores and Rs 5,600 crore in turnover by FY29, along with a proposed 325 MW solar project. On the next trading day, November 16, the stock surged 9.2% to Rs 511.70 as traded turnover jumped to Rs 394.3 crore. The stock touched a high of Rs 539.45 on November 18 before consolidating towards the end of the month.",
+   "numbers": "For Sep 2026, sales fell to Rs 478 crore from Rs 532 crore in Sep 2025, while net profit dropped to a loss of Rs 32 crore compared to a profit of Rs 51 crore a year ago.",
+   "caveat": "The stock had already gained over 30% in the two weeks prior to the roadmap announcement, and the underlying quarterly earnings for Sep 2026 showed a sharp drop in operating profit and a net loss.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/STYLEBAAZA/consolidated/"
+     "label": "Exchange filing, 2026-11-14: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8ba967ec-9131-4322-ab9d-bd41639fc835.pdf"
+    },
+    {
+     "label": "Dalal Street Investment Journal: Baazar Style Retail Targets Rs 5,600 Crore Turnover, 600 Stores by FY29; Plans 325 MW Sola",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOaWl6bzg4YUhKSlY1TTBfT21oVGlhM0xMY0Q3R2NtemFPVGU2TnpHZ3FkeG45c21kWmVtckUxU1BkM0xmZ01yVDZIdHBZQklWSzc3QTltTWV4TGVmT2ZaWmVpTlZBb0ROYkpsT1YydUltb2NJV3JUS2dGSDRXWTJjY3p0SjFMam1wNWNQVXZVbmlURFA4LVMwb0E2NHd0NTQ0U0RfY2MzTXdZUmM3MlhUU2Y1TnhUSTZRN25fMTNNeWV0M2tIdHZjVDQ5bG14WmMwbmxXTzBlUzZ3bzd6NHc?oc=5"
+    },
+    {
+     "label": "First India: Baazar Style Retail Charts Ambitious Growth Roadmap; Targets Rs 5,600 Cr Turnover and 600 ",
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPemg4REZ4T3V1c3VDVjB1dmdualBrb1RoY3Y3VDhXV01NTUhvcUtLQmc5VS1GX3AyWFl5ZE9UUzhvQk12LWNKbjRZR2VLcjd4LWJORk5zZExaR1k4STUzb3JGS2xyd0FWQkZJLTBZLWtXQ0MxeDh6YkgxbHpkS0pUZDVxLWgxQjZJalZ5RVQxNmJXdFI5bGJIUkQzTmVDQngzVFNPVjNvYm0wRE9Va1FrOUJPOXhPSVVUMnhvX1M2ajVRb1JQb3RWQXIwb0UzZlBfQkg4MEdOa2hKZ1hIYXh2VFE0Wi1uZ2trQm9hTUFVQQ?oc=5"
     }
    ]
   },
@@ -892,17 +932,25 @@
      "close": 218.15
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "5a4d6f586693ecdb",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Stock surges on strong Q2 profit rebound, ambitious production targets, and eased oil contract rules",
+   "what": "HOEC shares rallied sharply between November 11 and November 18, rising from Rs 155.71 to Rs 227.84 with trading turnover peaking at Rs 419.8 crore on November 16. The initial move followed Q2 FY27 results and an earnings call where management targeted output of 10,000 BOE/d by June and 32,000 BOEPD by FY29. Momentum accelerated further around mid-November on news that the Indian government eased contract extension norms for oil and gas fields. The stock witnessed profit-taking on November 19 (-5.9%) before consolidating to close the period at Rs 218.15.",
+   "numbers": "For Sep 2026, Net Profit jumped to Rs 19 crore compared to Rs 3 crore in Sep 2025, and Operating Profit rose to Rs 32 crore from Rs 23 crore, even as Sales dropped to Rs 124 crore from Rs 315 crore.",
+   "caveat": "Despite the strong profit rebound, quarterly revenue fell significantly year-on-year, and long-term production milestones remain dependent on successful field execution.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/HINDOILEXP/consolidated/"
+     "label": "Exchange filing, 2026-11-13: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Outcome",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=0430aa2f-3bca-408b-b354-4ec4a7e66836.pdf"
+    },
+    {
+     "label": "Moneycontrol.com: Hindustan Oil Exploration shares rally 9% as government relaxes oil, gas contract extensio",
+     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQV1Vkb3ZrZHc0NzZzdzF0SS0yRE9pWVNtbGRPWlU0QUZQcXluV2JyU1Fra2JVZ0ZfY2U5OEdJU3VZS0p5cnpoLS02SXJ0OXZob0swSV8yeGtIUlJucC1oYmhFTnN3WXVGR2paOHZoWW9EU3UtQXZmT2x5dXpRaDhhUElaOTM5bjBYSFR1OUxORF9qYUN1VWJvb0NuQlc3Q080alpDbkN6WEpNSlF4OWptWWhObmxxUFBxUUtHR3ktNl9pOGV1eUJBdkJCV09PREZGb1RSa0pIcmtxUFk4a2hGREJNYXc0NFhjaEVsTWJ3R0MyWmo1UHYtbUt3NWtsQkFZdFRya0o1UXg?oc=5"
+    },
+    {
+     "label": "Sahi: Hindustan Oil Exploration Aims For 10,000 BPD Production By June 2027 And 32,000 BOEPD By ",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVTBPOGpVZXd2ODdlZS12cVB0NUFqNW9YYUM5eFlObDdvRzc5ZUdGOFZHMHV5aTRDVkFmY25rMVFvd3VUUlZvZ1h4QWZyYVRTa0lRcEcyYjdKanhsRGhqaHVrRzIzTE5CRVF1NE40Zkw5dG92Vy1LMDdtcmEwcWp1UkQxencxdUJaRkZGTkZBWFVjQ3BlZkt4YzJxWWxlNU41S254MmVEbmJ3X2JkTnhyeThQUENsU05NeUI3UA?oc=5"
     }
    ]
   },
@@ -1042,17 +1090,25 @@
      "close": 166.39
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "feec8ca75b858707",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "No clear trigger in available evidence for sharp late-November rally and heavy trading volume",
+   "what": "Jammu and Kashmir Bank shares rose 42.0% over the period, climbing from Rs 117.19 on October 30 to Rs 166.39 on November 27, 2026. The stock experienced its largest gains and highest turnover late in the month, rising 5.9% on November 25 with Rs 130.8 crore traded, followed by a 4.8% jump on November 26 with Rs 272.9 crore traded. However, exchange filings and news coverage during those days show no material company-specific developments to explain the surge. Announcements during the month were limited to routine administrative matters, such as a rotational director appointment and postal ballot notices.",
+   "numbers": "Sep 2026 quarter: revenue of Rs 3,729 crore (vs Rs 3,293 crore in Sep 2025) and net profit of Rs 553 crore (vs Rs 495 crore in Sep 2025).",
+   "caveat": "While an October 29 circular relieved banks from an Rs 8,330 crore GST demand overhang on fund transfer pricing, that development preceded this period and cannot explain the late-November volume breakout. Investors should be cautious as the sharpest price moves occurred without any accompanying disclosures.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/J&KBANK/consolidated/"
+     "label": "Exchange filing, 2026-10-29: CLARIFICATION REGARDING GST TREATMENT OF FUND TRANSFER PRICING (FTP) MECHANISM IN BANKS",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=d65dc457-ef69-487e-b271-06a38e6aa266.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-13: Announcement under Regulation 30 (LODR)-Change in Management",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=ed1f770e-76a0-4cf8-9050-cda188da9052.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-17: Shareholder Meeting / Postal Ballot-Notice of Postal Ballot 17 Nov",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=b192d175-f85a-471d-947d-2e97e032376e.pdf"
     }
    ]
   },
@@ -1192,17 +1248,25 @@
      "close": 102.97
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "db8b9670f74ca14e",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Hindustan Media Ventures surges on strong Q2 profit growth and Rs 88.4 crore investment plans",
+   "what": "On 4 November 2026, the company reported its September 2026 quarterly results and announced board approval for investments totaling up to Rs 88.4 crore across three companies. The stock responded immediately, gaining roughly 5% each session between 4 November and 9 November, with daily traded value peaking at Rs 2.6 crore on 9 November. Following a brief mid-month consolidation, buying interest revived late in the month to take the share price to Rs 102.97 by 27 November.",
+   "numbers": "For the quarter ended September 2026, net profit rose to Rs 52 crore from Rs 10 crore in September 2025, heavily lifted by other income of Rs 48 crore compared to Rs 3 crore a year earlier. Sales grew to Rs 197 crore from Rs 176 crore, while operating profit increased to Rs 22 crore from Rs 18 crore.",
+   "caveat": "A major portion of the reported net profit expansion came from other income rather than core print operations. Traded value was also quite low on most trading days, suggesting limited overall liquidity during the rally.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/HMVL/consolidated/"
+     "label": "Exchange filing, 2026-11-04: Board Meeting Outcome for Outcome Of Board Meeting Held On 4Th November, 2026",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4eaeb7bb-4f39-442d-a968-84dab735c40f.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-04: Un-Audited Financial Results For 30Th September, 2026",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8e06b33d-5ddb-4bd3-bf87-e813851f566f.pdf"
+    },
+    {
+     "label": "Adgully: HMVL approves ₹88.4 cr tech investments, Q2 PAT rises 63% to ₹55.5 cr - Adgully",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSU93aXJqRkdJYlFWYnhyZUF4SVNEa0FpSXVlTXpJUDM0clNGZFJVYXVRV2pUbDVFbFZ6MzlGY1JoeXNON1htLXpNeU1NY3lHZFNzVDRyZWFrN2I4dGxNejRSSTlnLXFhNzJGSU9uZDRXQlE5bW1yMEUxUE00dTA2OFpoN2JxNkxDSThXOXhScVRiSWJjTlFTbUo3amVETE1XdjFLM1B3WQ?oc=5"
     }
    ]
   },
@@ -1342,17 +1406,25 @@
      "close": 5.47
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "d51ea9abe331c294",
+   "trigger_type": "Earnings",
+   "confidence": "High",
+   "headline": "Stock surges after Q2 net profit jumps to Rs 791 crore, triggering heavy trading volumes",
+   "what": "On November 14, 2026, Salasar Techno Engineering reported its second-quarter financial results featuring an extraordinary jump in net profit. In the subsequent trading sessions, the stock climbed 5.9% on November 16 and surged 19.9% on November 17, with daily traded value jumping to Rs 21.1 crore. The rally extended into November 18 to touch a high of Rs 6.12 on turnover of Rs 33.5 crore, before paring some gains later in the month to finish at Rs 5.47.",
+   "numbers": "Q2 FY2027 (quarter ended September 2026): Net profit jumped to Rs 791 crore from Rs 16 crore in September 2025, and EPS rose to Rs 4.53 from Rs 0.09. Sales were virtually flat at Rs 429 crore versus Rs 427 crore, while operating profit softened to Rs 40 crore from Rs 42 crore.",
+   "caveat": "Core operating profit was essentially flat, indicating the profit spike was non-operational, and the company disclosed that the Enforcement Directorate provisionally attached assets worth Rs 98.31 crore. Additionally, Infomerics downgraded the firm's credit rating late in the month with facilities placed on negative watch.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/SALASAR/consolidated/"
+     "label": "Exchange filing, 2026-11-14: Board Meeting Outcome for Consideration And Approval Of Unaudited Financial Results (Stand",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3039ffb1-ac5b-456e-bf8a-5c2a702673ad.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-17: Announcement under Regulation 30 (LODR)-Newspaper Publication",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=d84f69e9-fae4-4319-bf2c-cf89706b25b7.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-27: Announcement under Regulation 30 (LODR)-Credit Rating",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=7006f016-1661-4403-b4a2-e5485059b100.pdf"
     }
    ]
   },
@@ -1492,17 +1564,25 @@
      "close": 219.12
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "d4f5fa2dcacc2f86",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Sharp early-November rally lacked substantive catalysts beyond routine board meeting notice",
+   "what": "Gyftr shares rallied sharply in early November, jumping 15.7% on November 5 alone as traded value surged to Rs 108.3 crore. Media reports linked the sudden move to the company notifying exchanges of its upcoming board meeting date to review quarterly earnings, alongside promotional profile articles. The stock hovered between Rs 217 and Rs 228 through the rest of November, with traded volumes drying up significantly. Actual quarterly earnings were released on November 13, but trading activity remained subdued afterwards.",
+   "numbers": "For the quarter ended September 2026, sales were Rs 124.82 crore compared to negative Rs 9.75 crore in September 2025, while net profit fell to Rs 2.48 crore from Rs 5.03 crore.",
+   "caveat": "Scheduling an earnings board meeting is routine regulatory compliance rather than an operational catalyst. Additionally, actual quarterly profits declined year-on-year, suggesting the early price surge was speculative.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/GYFTR/consolidated/"
+     "label": "Livemint: Digital gift cards brand Gyftr shares zoom 14.5% after announcement of Q2 Results 2026 dat",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOaXVsUW5xWjFnZTFfMGlPRnpxb3FhNWhhdDY1MXF3QWJMZGhzNjcxQTM1LWVyUTFBbUwwLUdUMDh0b3pPUFhDbVhjRHJuZExHWDNjRXhRWm93bnFvR0ZGM21Sb0x4SGcyTnJUSWhSVEQtR1dXaFNhYTBGOWlDcFp4ektQcExhTXFYbTRna1ByNS1nYWMxRzh4VmZGbEZsbUJ0NWNBM1VXcUdiWlE0dW1lemRkX3p2bUQ4QXNvZjMxUklod0FJSHVzM3B1aWJ6eEtNcmpQTzM5czRwWmZPaGdHLVZvVExvTkFXenNUblFFeGVJbHI3LXVEVEtHdG1wejZI0gGGAkFVX3lxTFBJUnJ2WGdxR0tkN3J4OUwySGxSRC1XZFZnUXlyUHdqcVl1RFlJUUdQb1g0OE9TSWFKUmRpaVpkYUFTSTJwR0ZPOTA1NXJUZGtWSHVRYmh6RjFSOEpKWHlmb2FKc1c5TjI3c3JWUGNyOTZ0cy1VT0VmV1A1a2NEeEZnbVU0VDduY2IzeG9iT2JheDctQzUzTG9aci1jclJjTjlPbHRoWFo1djREYjJrVnJocjRtR1FoVUI2Yi1mYk9YVVZUNFVZZDQ4VG1NVGlUN09GWWp0Tk1ZWVJFQVk2RjlLaEZTUF9EdnpHTXZNVTNpT21OcG5CbmRsc2NXOC1rQ3VaSXUwR1E?oc=5"
+    },
+    {
+     "label": "First India: GYFTR: India's Gift Card King Is Just Getting Started - First India",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWGxoYnJhNXdvclRjWWgyLUQxa1dlNVB1aVFoTzFkTWp0MXdTaTJ4TWE0ajgwdTZxM1Ywb2I5N1QwMlNBTi10czhpNVlpaVZzbkhQNkRza29GUGNtdzJxS2Y3dnZvck1uRUEwd1RXNU0wWUNNVmRJVkdDV1ZyVV9DcnNoUkZrRm5rWDdCd280SzZsaExkOEsydzk5cnU?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-13: Financials Results For Quarter And Half Year Ended On September 30, 2026",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f324701c-13eb-47b4-8809-d25a082fa172.pdf"
     }
    ]
   },
@@ -1642,17 +1722,25 @@
      "close": 529.95
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "198b7bc13c4509c2",
+   "trigger_type": "Earnings",
+   "confidence": "Medium",
+   "headline": "Q2 FY27 revenue surges multifold to Rs 38 crore, driving post-earnings trading rally",
+   "what": "Sunshine Pictures gained 38.7% over the month, with the strongest momentum following its second-quarter earnings release on 12 November 2026. After management discussed quarterly performance and future film and OTT pipelines on 13 November, trading activity accelerated. On 16 November, the stock climbed 7.5% as traded value jumped to Rs 55.1 crore, followed by another 5.2% rise on 18 November with Rs 57.6 crore traded. The stock continued to trade at elevated volumes through late November, touching a high of Rs 536.5 on 23 November.",
+   "numbers": "For Q2 FY27 (quarter ended September 2026), sales jumped to Rs 38.03 crore from Rs 3.00 crore in the year-ago quarter. Net profit stood at Rs 1.40 crore compared to Rs 1.46 crore a year earlier, while operating profit came in at Rs 1.49 crore versus Rs 2.16 crore.",
+   "caveat": "While revenue expanded sharply, operating profit and net profit were marginally lower year-on-year due to lower margins. Furthermore, the stock had already started rallying ahead of the earnings release without a specific disclosed trigger.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/SUNSHINE/consolidated/"
+     "label": "Exchange filing, 2026-11-12: Statement Of Deviation/Variation Under Regulation 32 Of The SEBI LODR Regulation, 2015",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=9611bc9b-d251-4d30-ad80-b88156aad578.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-16: Announcement under Regulation 30 (LODR)-Newspaper Publication",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=1d62db6b-eacd-49d5-ba25-02bcb166db31.pdf"
+    },
+    {
+     "label": "Facebook: Zee Business. . RESULTS BOARDROOM | Sunshine Pictures इस तिमाही में रेवेन्यू, मार्जिन और म",
+     "url": "https://news.google.com/rss/articles/CBMi7ARBVV95cUxPYng1S1ZTVmVuTW5veHBYNkc2d0xmRXo1UEhWYlNkUjdITjdfRE1pLUZRX18yaFprcmttZkcwVEI0UU9vMnFfRVBCZjhqbXpIVlFLMWdZb2ZWdkZQeTFWV2h5UjRnRmdtVEpmRFplRVBYYmFEMzNKaXRBSkhndVhRNGp4RjJQdWVpOXJoQ2Vza2REYXc5bE9ManpUeXZXUUVyclRIdlV5a2h0SFVueTdTc0R4QmlIVS1WakFYY1FsTkI3aE5xMEJNb2tLSlZXeWs1QjVBRzA4aV9WamxGazhxcmVhX0E2VVVJUFpmZlJad3Vkb2VSMzlTWWpFZ3pvWlZqazFnbkVISmVOb3dwcW5iNURwNERkZTRoSGNnQjg5Ylh0VkRsSUR6LUFyTGVZUFdjYXpYOXVVVEtST1dYN3VtbklyOHd6c3RtOUlwV0lrQmMwQm8wN2ktUkNleVAtUUIxdDlwMktlOVM1VHRmdVNQVl9EbmQtVnc2VGgzRlowNFRlcjdlQloxV3AyTjZLWTVBdzUtZUhaeTB3UjJBdmRiNXVOa3drNndMZmFKekYzM2N3M2RtZ05ScGNQaWVJRnNRb3dkd1Z1X3JUZ0dQVDB2S2NMMXozVF9YZk9IQlRxN3RUc2REaEFSWm5veVFJX28zWmVZUVh1Z2x0ZHZra3VzUExlOUZuWUwyMkg1cndYVUVkTElHVGZiaGpibmdxeFNHN2NDdnE2bkl4a3A4dHZnNDJkX1A3U2hYZEFIZF9sQXR5ZVpYd2FPTXFuVFdndkExRW5qdEV0akhmUDg1VGM2YngyS0hON3hKLWs4bg?oc=5"
     }
    ]
   },
@@ -1792,17 +1880,25 @@
      "close": 321.63
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "f77a7ed2fbc459e7",
+   "trigger_type": "Earnings",
+   "confidence": "High",
+   "headline": "Parag Milk Foods rallied after posting record Q2 revenue and a 39% jump in operating profit",
+   "what": "The stock surged on November 4 and 5 after the company announced its Q2 FY27 financial results. Shares jumped 17.0% on November 4 with traded value expanding sharply to Rs 433.2 crore, followed by another 10.9% gain on November 5 with Rs 695.7 crore traded. The rally was driven by record quarterly revenue and healthy operational growth. After touching a peak of Rs 344.14 on November 16, the stock largely consolidated its gains through the remainder of the month.",
+   "numbers": "For the quarter ended September 2026, revenue grew 23.1% year-on-year to Rs 1,241 crore from Rs 1,008 crore in September 2025. Operating profit rose 39.4% to Rs 99 crore from Rs 71 crore, with operating profit margin improving to 8% from 7%. Net profit was Rs 42 crore compared to Rs 46 crore a year earlier.",
+   "caveat": "Despite the strong top-line and operating profit growth, reported net profit slipped year-on-year, largely due to other income dropping to Rs 2 crore from Rs 18 crore in the prior-year quarter.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/PARAGMILK/consolidated/"
+     "label": "Business Standard: Parag Milk Foods shares surge 13% as firm posts highest-ever revenue in Q2 - Business Stan",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPQ0ZGWURKUDh3d3lZYzJNVWVra0I3b215RTF5WVNMTkk3czNhRldvZUlQQ2ZVR19PSzN1c2lZV25GNVF2TEZRcEFFcmUxLUF0WFVQVXFZbDB3WE5ZeXlpM0NmakV2cE1BTVJXS055aHpyZ3gyLTRnc1p0dDNHMnZ1VlktNVZtVW44QWQ1OHZKTk9GNW5DZm82RjNqWm5RdW9SUXF5NHZ2UWRCYUFnRU95RHp0MVY2SzBXU2o2SWd0SXM0VmxHVkJmdl9LbXp2ZWNUX01PNUQ5TdIB3AFBVV95cUxPQXZ6UXRHZ1hjV2t1X21wQnpyWkNMV1N6UG1QREpNRW96SVB4MjIyUk9kUld5TG8ySm1ZQTBUN1NRU2xydG1rcHNfLVRadUp3dnFtamxLMmIxZnRLZU5ENVJWZnhXU1dXQ19YSnNjQjB3RmtKY05xV0dxcEg0ckJsYWV4dkFYLXdmUVlYdF9RWFpPVFBSc3MwSE9oQ1pVcnRZV2VKN2lJcjdMdUJ0NHFhVnBiUUhCcGZ3RkVMbFJvVDd1UjVJeDkyWlZlOTA5SXR1eUVuaEE0N0lSLWN5?oc=5"
+    },
+    {
+     "label": "Kotak Neo: Parag Milk Foods Q2 Results: Revenue Rises 23% to Record ₹1,241 Crore - Kotak Neo",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE91blNIXzJxOWFtd0duREROdzBZXzFaMWV6clowTU1LeUlFTmdENlhPdFJ2MFNpYzNOSTJPRjZjWkRwa2I5RnJnY1dVbHVCQl83bXp2ZjdDLTBGWHBYcWNXdFNPT0VrcXRRVmUxb1ZacXdZWUVlaU1YbVB3?oc=5"
+    },
+    {
+     "label": "scanx.trade: Parag Milk Foods Q2 EBITDA up 39% YoY to ₹99.3 crore - scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdWRaRWY2MlBYMGs0Zkd6ZjNrV1RFaTVheENyakM1aEs4OTJraHlIUUZfNFlPV1NoeENjS1dZWDh5N3BFd01CSEZjanhrNUoxUnp3bEpDLXppcjEwbmFRN2lvSEFBdFpGX1AyZHZ6TC0xUDJmZFdlaHpFZ2ZPbnRKYXZBU3FLOHFNWnNHV0lZZlVPUEZvRUFiMlk1ZHBldlRsaTBXa0pBSWl2X005d0x2ZkNDTQ?oc=5"
     }
    ]
   },
@@ -1942,17 +2038,25 @@
      "close": 108.57
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "20cf46984ca35449",
+   "trigger_type": "Corporate action",
+   "confidence": "High",
+   "headline": "Shalimar Paints surged on plans to merge with Infra.Market and a Rs 400 crore QIP fundraise",
+   "what": "Shalimar Paints jumped 36.6% over the month, propelled by news and exchange filings regarding a proposed merger with Infra.Market and a Rs 400 crore Qualified Institutional Placement (QIP). The stock began advancing on November 13, gaining 12.6% on Rs 19.4 crore traded value. Trading volumes surged dramatically on November 23, with daily traded value leaping to Rs 98.1 crore as reports detailed a 3.14:1 merger swap ratio. High trading activity continued through November 27 as the company announced the completion of the Rs 400 crore QIP at Rs 77 per share and CARE placed its bank facilities on Rating Watch Positive.",
+   "numbers": "Sep 2026 sales dropped 13.4% year-on-year to Rs 116 crore (vs Rs 134 crore in Sep 2025), while net loss widened to Rs 33 crore (vs Rs 14 crore loss).",
+   "caveat": "The company's core operations continue to report widening quarterly losses, and the proposed merger remains subject to necessary approvals.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/SHALPAINTS/consolidated/"
+     "label": "Exchange filing, 2026-11-28: Announcement under Regulation 30 (LODR)-Investor Presentation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f841aa57-d07c-4557-b7c8-a6dd45f95cf4.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-27: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5d69db81-39e3-4a95-9c81-f9ad2b7edf51.pdf"
+    },
+    {
+     "label": "Dalal Street Investment Journal: Shalimar Paints to Transform into Rs 19,839 Crore Building Materials Company Through Infra",
+     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQU3lOOE1ET2sweHhRNzR3ZUkzN09QT3dUNE9ON1V0amtIS0pXZnQxcGFJdkV0ZlJNVTRQcFdzZ1l6Y250TWJHLVF0SmZJT09GdDBRcng0RGRranRHSlVTSkdmVGRwdUtlZmlRSDFLVUpqcHlkbjdjWG40b0MzWU52RWZ6MHo5Qk83U1U0aW5mckpXbVd2bi0tSVlPN2lTUnVBcVNLTDEtMlRqSXhWMWFucjZJcWFVNUhCeFFWcmNJQ2QwTU9kWDgzbEFBZHRMUUp2NHhralB2NnRubjJOb0xBczdPZzY3dw?oc=5"
     }
    ]
   },
@@ -2092,17 +2196,25 @@
      "close": 187.36
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "19ee5da0a5cbface",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Strong Q2 profit growth, insider share purchases, and merger approval drive 35% monthly rally",
+   "what": "Arisinfra Solutions rallied steadily through November following strong Q2 FY27 earnings reported early in the month. Momentum accelerated mid-month as regulatory filings showed substantial open-market share purchases on November 17 and November 19, lifting the stock past Rs 160. The biggest surge occurred on November 25, when the stock jumped 14.1% on a record turnover of Rs 295.7 crore after equity shareholders and secured creditors approved the amalgamation scheme with Arisunitern Re Solutions.",
+   "numbers": "For the quarter ended September 2026, net profit rose 53% year-on-year to Rs 23 crore from Rs 15 crore, while revenue increased 28% to Rs 308 crore compared to Rs 241 crore in September 2025.",
+   "caveat": "The amalgamation with Arisunitern Re Solutions remains subject to subsequent approvals and final NCLT sanction before completion.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/ARIS/consolidated/"
+     "label": "Exchange filing, 2026-11-26: Shareholder Meeting / Postal Ballot-Scrutinizer\"s Report",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4520a93e-a6dc-418c-ad10-a4608c7c45a5.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-28: Revised Disclosures under Reg. 29(2) of SEBI (SAST) Regulations, 2011",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8F92095D_009D_4A59_A32D_90C88A91F4F5_111136.pdf"
+    },
+    {
+     "label": "Inc42: ArisInfra Q2 Profit Rises 78% YoY To ₹22.8 Cr On The Back Of Strong Revenue Uptick - Inc42",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZlNEamlMZzBKY1VDX2VId296VHl4SUphVDlNcVdGZ0ZrbS1SdmFfZWY1c1dva0FGaGM2aVZFbG1mTmgtN0d4LVQ2bUNCUHdJRUpfdWFBcmg0bENxYXN0bnRKUkIzOTczbVVwdnZISVZXWnlmLVNHTWZyTHVHYkhrOXdOakEyU0tLUFdQb0xUTXVxLUtNRTF6bE1UeW51cmhVcVJhUl9CUXhQczR0OF95NWQwOA?oc=5"
     }
    ]
   },
@@ -2242,17 +2354,25 @@
      "close": 345.3
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
+   "evidence_hash": "28ccbf1031d9f8b3",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Shares surge over 34% amid massive trading volumes without a clear disclosed catalyst",
+   "what": "Jupiter Life Line Hospitals rose 34.3% over the period, with the gains concentrated in a series of heavy trading days late in the month. On 20 November, the stock climbed 12.9% as traded value surged to Rs 594.7 crore, up sharply from typical daily turnover of Rs 1 to Rs 4 crore. Trading activity spiked again on 25 November with Rs 465.9 crore traded (+3.5%) and on 27 November with a 15.9% jump on Rs 227.2 crore. Official filings during this surge were limited to routine investor conference notices and an address change, providing no clear operational explanation for the trading spike.",
    "numbers": "",
-   "caveat": "",
+   "caveat": "While hospital stocks saw broad sector gains on 20 November and the CEO addressed cancer drug price caps on 26 November, the available evidence does not explain the multi-hundred-crore volume surges.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/JLHL/consolidated/"
+     "label": "Business Standard: BSE Hospitals index soars 3%; Apollo, Max, Narayana Hrudayalaya surge 5% - Business Standa",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQUmdMZTI0Ykl3WF9pQnlOc1lXUndxMnI1eTdEVlVKeXUtZWhJellIeW1tLWg5bHpYVU9BalhvaGx0eEFmb0V3RmszZzd4TUJ6VThPY2VnQVFacEVIMEdwTzhtNnYwbDY2dmlfWjlIYklxRW9NS2I3T2J3WU5laEhkZElHbnBKRVJBR1hyR2dwWW41S202aENya2Rfa2NRWl9naXVWTXNRSFVPV1k1YldMQjhKZHB4V3VDWXJfQmt4eHZLWHdoWFYzcHAtYXRsTmfSAdQBQVVfeXFMT1JyUmJURW5za3VLM0I2Z3dkZDEtSjFVWlh2Rl9IZ1ZkOWkwMG5hTHZtOTVxcUFqaHJxRnZfbnVTanFaWWJSQXZDdmpXMGdmc0I5TDNMTE9USDlYQ2xzSFdyS1Zkdml6LVUwb1RkX1dpSkUtU1l4SmZzTXNla1N1bE5IQnZsMTBkUHlvM3dZcVdpMWZ5ZjlNcG1RZzlUTUpOT1NMR3c0aU1oTWZwVl9sOWJ2VGg3dnhwbGRqOFB3YUJRVEVRUHgwczB3cUtNLVNNcldadkI?oc=5"
+    },
+    {
+     "label": "CNBC TV18: Jupiter Life Line Hospitals sees limited impact from cancer drug price caps: CEO Ankit Tha",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPMG5tX3luVURnY0dnY3I3OGVNclhlajJkem8td2M4NnlDMVFTS2htRDFtT1BUZm0tZVhXZVpqOFNRRzVmeF9TS0ZhRnlmWTRSb0w2Zy1XMVg1UExYTU5GYUV3dGdvNFdKanR2WktyUTRLTTFlTk9BN0RYWUt4UjNsZXVucEY3R2ZTdjZrS1hPNS05dWFlNE5PcGZKRnpkbThBT3RlQmQyNDFyNDlTZWZ3UWN2MXo2QnJnVUFIR3FWdHRkT1d2eEhfeElHS2Y5WWc0cV9uUGNsRE0zWjRn0gHiAUFVX3lxTFB6NU9OUVFuQU43a1A1WVdxV3dBR3BGdm1sdk1OTDdoVXBtYmZvZjVBMzFFdERqa05pcWRvdjVFdFd4UkUtN1VSSmpCc0NwUUNQU2JrSlBlSlFHWmg2eHB3S3dRT1lNRjJHS3laQW93ZUtzQ3JGYjdkQl9Ya0Rmd1gzNkpoODdQSmt0ejN5c3FFeUhVaTA1QTBqMjVIdEpGVVFvOEQ2am9nR09vbXA3TUk4dHJwVFVhY1lWal92dmVLYXFJamJVLWVZRzZXUVVwVngtdkNEMC1CM1pCalAzTDRNcFE?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=d0bc8d2a-ec98-4dd7-a779-6af343999c47.pdf"
     }
    ]
   },
@@ -2392,17 +2512,25 @@
      "close": 271.93
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "a6a3c261707975e8",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "Medium",
+   "headline": "Promoter warrant allotment at Rs 283 and Q2 earnings drive strong monthly rally",
+   "what": "Commercial Syn Bags climbed 33.9% over the month, marked by key volume spikes and corporate actions. After an initial jump of 12.3% on November 4, the stock surged 7.8% on November 16 with heavy turnover of Rs 97.9 crore following its Q2 financial results and a 20 lakh warrant conversion. Momentum gathered again on November 23 with a 9.7% rise to Rs 282.51. On November 26, the company confirmed the allotment of 3.25 lakh preferential warrants to promoters at Rs 283 per warrant.",
+   "numbers": "For the quarter ended September 2026, sales rose to Rs 122.63 crore from Rs 98.45 crore a year earlier, while net profit grew modestly to Rs 8.76 crore from Rs 8.42 crore. Operating profit reached Rs 13.61 crore compared to Rs 13.00 crore in September 2025.",
+   "caveat": "The evidence does not offer a specific news trigger for the initial 12.3% price jump on November 4. Furthermore, operating profit margins declined to 11.10% from 13.20% year-on-year despite higher revenue.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/COMSYN/consolidated/"
+     "label": "Exchange filing, 2026-11-26: Board Meeting Outcome for Submission Of The Outcome Of 6/2026-27 Board Meeting Of The Comp",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6609d973-34aa-4e99-8410-0c6060cb83a9.pdf"
+    },
+    {
+     "label": "Kalkine India: Commercial Syn Bags COMSYN Q2 FY27 Financial Results - Kalkine India",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNmhNWmZzUk5DOU9rUkNCenY0Rm4xM2pGYTZsZFRlTWhta1kzak9IMWF2VEpOWkdrNGV0RWFtZ1ZHc295NXpGVXZOUjhnRVE2LUtqdVNac1NjTXJkNGp2YnFaT0Nvd19XNW9qTUU3bVZaVkxCeDNSMHB3Rl9wMDJsOVB4WE1PTXN2OUY0NFpURm5veXc1a2NOQVlINnUtd0hmZlRiRExZWnJUZlNl?oc=5"
+    },
+    {
+     "label": "Multibagg AI: Commercial Syn Bags completes 20 lakh warrant conversion - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSm9seHBodHJPQU0wWVRMcThidkV5Rmo3RWZSbGdXaTFETVU1YXR3T2oxR3RyRTU1QmhpMTlmSVJnMjF1cEFSeW13c2l1TTY4dlNVYk5FU1lhRDFQbnUyTXdwakt6dnlqREl3SU9IVURZVzZMZ2c0QWNhTDJpdG54S002Q1ExeXRrWW9ISGFMeUptQ2Z3VEhDX3FabEVVM1Rqc3hlVVdOcmZ2T1RsUXVZcDNJNXM4aG9LdnBMQVE3c2N5UQ?oc=5"
     }
    ]
   },
@@ -2542,17 +2670,25 @@
      "close": 591.6
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "06d125ea69a0234f",
+   "trigger_type": "Earnings",
+   "confidence": "High",
+   "headline": "Indo Count rallies 34% driven by strong Q2 results with net profit more than tripling",
+   "what": "Indo Count Industries gained 33.8% over the period, led by a 12.5% jump on November 4 with traded value spiking to Rs 545.3 crore after reporting strong Q2 FY27 earnings. The results showed sharp growth across revenue and profitability, sending the stock to fresh all-time highs. Upward momentum continued across the month, including a 7.6% jump on November 11 and a 4.8% rise on November 18 as textile stocks rallied together. The stock closed the period at Rs 591.6, up from Rs 442.1 at the start.",
+   "numbers": "Q2 FY27 (Sep 2026) vs Q2 FY26 (Sep 2025): Sales rose 57.5% to Rs 1,673 crore from Rs 1,062 crore; Operating profit rose 124% to Rs 233 crore from Rs 104 crore; Net profit rose 238% to Rs 132 crore from Rs 39 crore; EPS rose to Rs 6.66 from Rs 1.97.",
+   "caveat": "Later in November, the company saw senior management exits including the Chief Financial Officer and a senior HR executive, with a successor for the CFO still pending.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/ICIL/consolidated/"
+     "label": "CNBC TV18: Indo Count Industries shares surge nearly 15% to fresh all-time high post strong Q2 result",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOZjJuNzBYbjdQTFA5SFdHenZvMWs5TVFXOVhnYk5lYzc2RGlkUlZGeEZ1alFNVFdjRnFhT2Q0TlpvZGVKcXRPSHlPQXZlNjQ4UllJeW1YaGZmR1d1WnVJUldmSi1vX1psamdfVlNrTGFqWUFmMUhlT2FySGNfQ3ZZT1RBdjdPZVcwTHJCNmVLQ2JHOTM1blVwN1VRQTlHNzFiSUlEWTdVZVdGU0t4ejIwZDIzbjFLVVFpcC1FZnBJRDQ4NnpnNHlCdFZxT1lvWVFrVmFsMDI1bEhZaU1LdXMtOWF3NNIB6AFBVV95cUxPNEVTalg5V3JURDRUVHF6X21tcDcwUkp1WGl1WTd1M2tIdU95R3AyU05yX3lFVzRGcTd5ZVhUSUpzMEJWdlNDcHYwSGE3dWN4SnB4dTFad3hoRlYtOGJackxiUzZwRDdUMGlKdEFsT0xyRllqOVlkQ180a1ZXODZObE9FejYwa285ZzFvRGZOam9iZ1NkR2xQeDh0R3RMaGdPd2RMX1Z0QzV3Q1I3dEMyLV9DM0dzdXVYdFk3NjBKX2o2N3QwcmdYUWJEZjlTSFRYTmJXeFlVMHMzT25qci1pRDhMRlI0SnF2?oc=5"
+    },
+    {
+     "label": "Multibagg AI: Indo Count Industries Limited's Q2 profit triples to Rs 131.88 crore - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWF9rZ3ZEQlJkZmNKUlZGT1MtRE1HajhTWVd3eUhEZlJFemFzbWFqUGhPT0h6SXFvMmFRRXpWdDR4MVdJSG9zV0kyREFYQ2RuTXBXYjBIeF9DbnlJS1dETEI5MmFlek5IVm1GYXBfTnZUV2pxS1hNNnVKSV9RTkhTLThuczRJaVlzd0d3ZTFNekRDUGFlSG1GMHplaWpuTkl6TkVXcDItR0lsbklmdXBtT1paVnpzRmdkR056aTBB?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Resignation of Chief Financial Officer (CFO)",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3aa7ec9f-a1be-4c97-9aad-6969b743ed52.pdf"
     }
    ]
   },
@@ -2692,17 +2828,25 @@
      "close": 253.62
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "a6d235342f7c7e32",
+   "trigger_type": "Earnings",
+   "confidence": "High",
+   "headline": "Q2 FY27 operational turnaround and sharply narrowing net losses fueled an 11% single-day surge and rally",
+   "what": "Chemplast Sanmar reported its Q2 FY27 financial results on November 4, 2026, showing strong revenue growth and an operating profit rebound. The stock began edging up before surging 11.4% on November 9, accompanied by an unusually heavy traded value of Rs 384.4 crore. Gains held through the rest of the month, with the stock closing at Rs 253.62 on November 27 to register a 33.7% monthly gain.",
+   "numbers": "For Q2 FY27 (Sep 2026), sales rose 28.1% year-on-year to Rs 1,323.21 crore from Rs 1,033.20 crore. Operating profit jumped 157.2% to Rs 111.25 crore compared to Rs 43.25 crore in Sep 2025, while net loss significantly narrowed to Rs 5.45 crore from a loss of Rs 51.04 crore a year earlier.",
+   "caveat": "The company remained in a net loss position for the quarter, and post-results commentary noted some brokerages trimmed price targets or downgraded the stock.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/CHEMPLASTS/consolidated/"
+     "label": "Exchange filing, 2026-11-04: Unaudited Standalone And Consolidated Financial Results For The Quarter And Half Year Ende",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4c4eabaa-9155-4d6c-b504-9f6d3f75d9d9.pdf"
+    },
+    {
+     "label": "Multibagg AI: Chemplast Sanmar Ltd Q2 Revenue Rises 28%, EBITDA Up 158% - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVGEzZWJQQUNyWXpQRUczRDBOdDNiTGhZNDRfNFNPN2tYVXU2WmFoRmpNeHVzbWVEYWp4emRXZTJNNFdYVzlMNmhnQlQ5bTB4R3JxTGlGeUZsYlJMTElaQ0VSX0xpUEVSZ1FYNmI1WFZfQ2hLTWp1Y1ZmTXVjLXlZS3BiSXEyb1NlaFgzVHpXMzBfemJqMDBLczhVVkJQeFgxclVxQUtPUTV6MU0?oc=5"
+    },
+    {
+     "label": "Livemint: Chemplast Sanmar shares jump over 11% in biggest single-day gain in 10 months as Q2 rally ",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPSUk5TEhOODNhRnI3YXhsa1lRZTZqdFFIN2x6T09nS01rZjg0RWQ2Nzl5M0ZHVWNOWEstb1BnM2FhNGRESjlBd0RiMDFDeWVQT2V5YXRRZ25sUUVQRS05cVJJTVNNSnVsYWw4X204RTl0UEdfU3NvWWlreXJzQ1JCQTV3YWFFTmNuaGlqN093X3ZCY1dTMDhfVkZ0OUVfT204c0FRU2tpc0FVcDdWMzN1VjhOWFRBbGttUEw3cndfZ09HYWJmZkNoMkJqRjBLTktfbkd6MDNqbEMtdWo4aW5pRXFoS3FKZWFVRHhobTFpOW1NbVdieHc5WDUtRUdPMC1w0gGGAkFVX3lxTFBqLVRCSzdHMF82QnRUWHE2YTlxcHY2NFR1LTZtUkVuY0FTZW5uZl9FZUdyZU5nNmFBb1ZRS25falNYbktKV0EwdzNLbDNISHFiWHVid1dMdFl6RUFCbmZzUkN1RzIzczRJcC1SODZ5XzR5TnVVX05VRC0wMGplV1o1STVLS25hMGtPTXJJUE5wYkU0QVZEUHdLWmwxaTQ3aDNUajlhQjBkZTBrZWdCZHI4dEV1SFZnYjJrM3ZxQnN3a0JKRGtqcEhMQjRHVjV4RUFzampXYUNxbTJRZXZuWHduckpjMnIzUk1BSFJQZ2wwNEQ1NnAwYUhEa2cxRm1VT1JtbHZybWc?oc=5"
     }
    ]
   },
@@ -2842,17 +2986,25 @@
      "close": 1325.7
     }
    ],
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check that the GEMINI_API_KEY secret is set in the repository.",
-   "numbers": "",
-   "caveat": "",
+   "evidence_hash": "bacd5dc34d0ae95d",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Strong Q2 results and an Rs 11,000-crore Cabinet manufacturing scheme drove a 33% rally",
+   "what": "Action Construction Equipment rose steadily through early November before reporting strong Q2 FY27 financial results on November 12, which drove traded value to Rs 180.0 crore on November 13. The stock saw its largest move of the month on November 26, surging 8.8% to Rs 1,295.0 with trading turnover reaching Rs 414.6 crore. This sharp spike followed news that the Union Cabinet approved an Rs 11,000-crore scheme to support manufacturing in the sector. The stock gained another 2.4% on November 27 to end the period at Rs 1,325.70.",
+   "numbers": "Q2 FY27 (Sep 2026): Sales grew 19.1% YoY to Rs 886 crore compared to Rs 744 crore in Sep 2025; Net profit rose to Rs 164 crore compared to Rs 90 crore, aided by other income of Rs 96 crore versus Rs 29 crore a year earlier.",
+   "caveat": "A substantial portion of the net profit growth was driven by higher other income rather than core operating expansion. Furthermore, specific details and company-level benefits from the government's Rs 11,000-crore scheme are not specified in the reports.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/ACE/consolidated/"
+     "label": "Moneycontrol.com: Action Construction shares rise 8% as Cabinet approves Rs 11,000-cr scheme to boost CIE ma",
+     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOV1BoN3dwUExTUm1ad0NpcW9wbzlyRVdNd0M0S05kcjRxbzRwNWVBWXI5LUZRRnMxWXpYbkxPZ0lZY01POEVoWi1HWjI5c1BxUF9SQURoTXh5ejVCRVFFNXlrc0d4b3V4Z0JTcUMyVkdCS3NyU2MydDRlYU1acEdrSEpIR0dQaDdUZUY4d3JLSDVRWTNFcWhXRVVwYnRLY01XTXdMZ1B2S1BWYktHaG05Vmg3dlUySmZubHBJYnNtVDdRMENZS2Y4WS1ITWN6WlA2RGJPOVUzaXJBOGN6YTZpNmM4eHNXSE1EYmdyazcwdlJBc0F0STNYeUZrZ0VBUnBQM2t2NXJDS1hSaEVETnlVV1Jn0gGXAkFVX3lxTE5zeE5PUXNlVkx0Tmg2bjROTFVKcTRMZjhfOTN5YVZpUndoTXZLTUgzRVpYdWkwMWZ0elowMUtsSWhfUmVfT0FYYmFZWjI1WngtWTVUNHFlU20ya2pHalR3Qi1NOFBLUnRZNlB6MGprcmdja2FmWWloY0ZaX1VfeTlsd01LaUgzbkJKUjY2VDBBTkw1Q215RnNTOGlVQzBENno0cFM4ZkxwTUlnQXUtcUtGTXRrdnhxZkF1M1FGZnhXdGVGekhwWWs5V2ZXQ3hQc0hERFlHcEYyQ0p6N21GVFhpT1hRWjF0RVN3VGNCcWlfMDlpOTg0al80LTJYaWlqX29PY2VURWx4T3ZBUlFsTW9uc2NpSTFCUQ?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-12: Earning Presentation Of Q2/H1/FY2027  Is Attached Herewith",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=7cf1ecae-c5fe-4401-b260-7ab8ef56e4af.pdf"
+    },
+    {
+     "label": "Business Standard: Action Construction rallies 6%, nears 52-week high on healthy Q2 results - Business Standa",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaUNZNDQtMllueVctYU9XdFg4T216STdXT1l6ZGJwODJvWDhJQTZNMkU1b3JaMzV6dDEtOFNHMHVDRFhUOVk3MVZMMUJxRDZfM1g1UkxuZFVGTEZfcV9LWHFZUzE4eEFuMk5pd0d2UGRZRl9TYmlWRzZXdHcwUmhtZ3Rnd2NlOUVHazBCbERHQ0EyNHdzVXlrUkRiejBxMDRIT0ttQ09UNjdsNFJWdU1xd3NEeUtTQTc5WjVqcDNPenJNTGo4X3czSHo0Wk16SDFnV2s00gHYAUFVX3lxTE1TSC1yN3ZSVUZza1FWeU5TWC1PNDdIRlk5X3JrZ1ZManRBQ1E4aldhNXlXRWZGaWI0dE5OOHZaV3dDd2RHeU5ra1hCQ3Nqb1JNSmIxMUVQZEozSklHYkMzNWJSQm0zV1N6UWxYZWFVT0lVZnVyOHd4VWxFeWZwdkF2N0h1Tlg5cTJlLWdRSmVBQ0tydHhTX1h3N3g3cWd4dlFvaEhwYkJIbWJ6b1VIUmVXblF5WUUyaVB5NEstdkhpV0lsc0ZXN3dsbUJHUWxQeWhMWTUxZ0wxTw?oc=5"
     }
    ]
   },
