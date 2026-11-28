@@ -1,16 +1,4 @@
-"""Daily update for the Top 20 Monthly Gainers site.
-
-What it does, in order:
-1. Downloads NSE daily price files (bhavcopy) for the calendar month.
-2. Ranks every NSE stock by return from the last close of the previous month.
-3. Keeps the top 20 with market cap at or above MIN_MCAP_CR (market cap from Screener.in).
-4. Collects evidence for each stock: exchange announcements, quarterly numbers, news headlines.
-5. Asks Gemini to write the trigger explanation from that evidence.
-6. Writes docs/data/YYYY-MM.json and docs/data/index.json, which the website reads.
-
-Runs on GitHub Actions every weekday evening. Can also be run by hand:
-    python scripts/update.py
-"""
+"""Daily update for the Top 20 Monthly Gainers site."""
 import csv
 import datetime as dt
 import hashlib
