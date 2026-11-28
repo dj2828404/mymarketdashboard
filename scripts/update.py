@@ -311,4 +311,105 @@ def evidence_hash(stock):
     ev = stock["_ev"]
     key = json.dumps([[a["date"], a["title"]] for a in ev["announcements"]] + [n["title"] for n in ev["news"][:6]]
                      + [ev["quarters"].get("periods", [])[-1:], stock["big_day"]], sort_keys=True)
-    return hashlib.sha1(key.encode()).hexdigest
+    return hashlib.sha1(key.encode()).hexdigest()[:16]
+
+
+# ----------------------------- build one month -----------------------------
+def build_month(year, month, today, client):
+    tag = f"{year:04d}-{month:02d}"
+    log(f"Building {tag}")
+    start, month_dates, days = load_month_prices(year, month, today)
+    if not month_dates:
+        log(f"  no trading days yet in {tag}")
+        return None
+    ranked = rank_returns(start, month_dates, days)
+    log(f"  {len(month_dates)} trading days, {len(ranked)} stocks ranked; start {start}, end {month_dates[-1]}")
+    old_path = DATA_DIR / f"{tag}.json"
+    old = {s["symbol"]: s for s in json.loads(old_path.read_text(encoding="utf-8")).get("stocks", [])} if old_path.exists() else {}
+    stocks = []
+    for cand in ranked[:MAX_CANDIDATES]:
+        if len(stocks) >= TOP_N:
+            break
+        info = fetch_screener(cand["symbol"])
+        time.sleep(1.2)
+        if not info:
+            log(f"  {cand['symbol']}: no Screener page, skipped")
+            continue
+        if info["mcap_cr"] < MIN_MCAP_CR:
+            continue
+        moves = [p for p in cand["series"] if p["change_pct"] is not None]
+        big = max(moves, key=lambda p: p["change_pct"])
+        stock = {"rank": len(stocks) + 1, "symbol": cand["symbol"], "name": re.sub(r"\s+Ltd\.?$", "", info["name"]),
+                 "sector": info["sector"], "mcap_cr": info["mcap_cr"], "return_pct": round(cand["ret"], 1),
+                 "close_start": cand["close_start"], "close_end": cand["close_end"], "price_adjusted": cand["adjusted"],
+                 "big_day": big["date"], "big_day_pct": big["change_pct"], "big_day_turnover_cr": big["turnover_cr"],
+                 "median_turnover_cr": round(statistics.median(p["turnover_cr"] for p in cand["series"]), 1),
+                 "series": cand["series"]}
+        days_back = (today - start).days + 2
+        stock["_ev"] = {"quarters": info["quarters"], "announcements": info["announcements"], "news": fetch_news(info["name"], days_back)}
+        stock["evidence_hash"] = evidence_hash(stock)
+        prev = old.get(stock["symbol"])
+        fields = ("trigger_type", "confidence", "headline", "what", "numbers", "caveat", "sources")
+        if prev and prev.get("evidence_hash") == stock["evidence_hash"] and prev.get("what"):
+            stock.update({k: prev[k] for k in fields if k in prev})       # nothing new since the last run: keep the write-up
+        elif client:
+            try:
+                stock.update(research_trigger(client, stock, (start.isoformat(), month_dates[-1].isoformat())))
+                log(f"  {stock['rank']:>2}. {stock['symbol']}: {stock['trigger_type']} ({stock['confidence']})")
+            except Exception as e:
+                log(f"  {stock['symbol']}: trigger research failed: {e}")
+        if "what" not in stock and prev and prev.get("what"):
+            stock.update({k: prev[k] for k in fields if k in prev})       # keep the older write-up rather than lose it
+            stock["evidence_hash"] = prev.get("evidence_hash", "")
+        if "what" not in stock:
+            stock.update({"trigger_type": "Not researched yet", "confidence": "", "headline": "Trigger research has not run for this stock",
+                          "what": "The price data is current, but the trigger write-up could not be produced on this run. "
+                                  "Check that the GEMINI_API_KEY secret is set in the repository.",
+                          "numbers": "", "caveat": "", "sources": [], "evidence_hash": ""})
+        if not stock.get("sources"):
+            stock["sources"] = [{"label": "Screener.in company page", "url": info["url"]}]
+        del stock["_ev"]
+        stocks.append(stock)
+    if len(stocks) < min(TOP_N, 10):
+        raise RuntimeError(f"Only {len(stocks)} stocks passed the filters; refusing to publish a broken list.")
+    last_day = dt.date(year + (month == 12), month % 12 + 1, 1) - dt.timedelta(days=1)
+    result = {"month": tag, "start_date": start.isoformat(), "end_date": month_dates[-1].isoformat(),
+              "complete": today > last_day, "min_mcap_cr": MIN_MCAP_CR,
+              "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "stocks": stocks}
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    old_path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    return result
+
+
+def write_index():
+    months = []
+    for p in sorted(DATA_DIR.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json"), reverse=True):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        months.append({"month": d["month"], "start_date": d["start_date"], "end_date": d["end_date"], "complete": d.get("complete", False)})
+    (DATA_DIR / "index.json").write_text(json.dumps({"months": months}, indent=1), encoding="utf-8")
+
+
+def main():
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()   # India date
+    client = None
+    
+    # Initialize the free Gemini API Model
+    if os.environ.get("GEMINI_API_KEY"):
+        import google.generativeai as genai
+        genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+        system_instruction = SYSTEM.replace("TYPES", ", ".join(f'"{t}"' for t in TRIGGER_TYPES))
+        client = genai.GenerativeModel(MODEL, system_instruction=system_instruction)
+    else:
+        log("GEMINI_API_KEY is not set: prices will update, trigger write-ups will not.")
+        
+    prev_last = today.replace(day=1) - dt.timedelta(days=1)
+    prev_path = DATA_DIR / f"{prev_last.year:04d}-{prev_last.month:02d}.json"
+    if prev_path.exists() and not json.loads(prev_path.read_text(encoding="utf-8")).get("complete"):
+        build_month(prev_last.year, prev_last.month, today, client)      # close out last month once it has ended
+    build_month(today.year, today.month, today, client)
+    write_index()
+    log("Done.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
