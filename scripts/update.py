@@ -27,6 +27,7 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+from google import genai
 
 # ----------------------------- settings -----------------------------
 MIN_MCAP_CR = float(os.environ.get("MIN_MCAP_CR", "500"))   # market cap floor, Rs crore
@@ -279,9 +280,15 @@ def evidence_text(stock, period):
 def research_trigger(client, stock, period):
     ev = stock["_ev"]
     prompt = evidence_text(stock, period)
+    system_instruction = SYSTEM.replace("TYPES", ", ".join(f'"{t}"' for t in TRIGGER_TYPES))
     
-    # Send the prompt to Gemini
-    response = client.generate_content(prompt)
+    # Send the prompt to Gemini using the new SDK
+    response = client.models.generate_content(
+        model=MODEL,
+        contents=prompt,
+        config={"system_instruction": system_instruction}
+    )
+    
     text = response.text
     
     # Parse the JSON response
@@ -393,12 +400,9 @@ def main():
     today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()   # India date
     client = None
     
-    # Initialize the free Gemini API Model
+    # Initialize the free Gemini API Model using the new SDK
     if os.environ.get("GEMINI_API_KEY"):
-        import google.generativeai as genai
-        genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-        system_instruction = SYSTEM.replace("TYPES", ", ".join(f'"{t}"' for t in TRIGGER_TYPES))
-        client = genai.GenerativeModel(MODEL, system_instruction=system_instruction)
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     else:
         log("GEMINI_API_KEY is not set: prices will update, trigger write-ups will not.")
         
