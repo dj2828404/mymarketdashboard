@@ -260,7 +260,7 @@ def research_trigger(api_key, stock, period):
         "generationConfig": {"responseMimeType": "application/json"}
     }
     
-    r = requests.post(url, json=payload, timeout=60)
+    r = requests.post(url, json=payload, timeout=150)
     if r.status_code != 200:
         raise RuntimeError(f"API Error {r.status_code}: {r.text}")
         
