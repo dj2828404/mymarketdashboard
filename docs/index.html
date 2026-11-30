@@ -54,6 +54,11 @@ a{color:var(--accent)}
 details{color:var(--muted);font-size:13px}
 details p{margin:8px 0}
 .error{color:var(--warn)}
+/* TABS CSS */
+.tabs { display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px; }
+.tab { background:transparent; border:none; color:var(--muted); font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:6px 12px; border-radius:6px; transition:0.2s; }
+.tab:hover { background:var(--grid); }
+.tab.active { background:var(--panel); color:var(--fg); border:1px solid var(--line); box-shadow:0 1px 3px rgba(0,0,0,0.05); }
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -78,6 +83,11 @@ details p{margin:8px 0}
   <p class="note" id="period"></p>
   <p class="note error" id="error" hidden>The data could not be loaded. Please try again in a few minutes.</p>
 </header>
+
+<div class="tabs">
+  <button id="tab-main" class="tab active">Mainboard (NSE & BSE)</button>
+  <button id="tab-sme" class="tab">SME (Emerge & BSE SME)</button>
+</div>
 
 <section class="tiles">
   <div class="card"><div class="tile-label">Top gainer</div><div class="tile-num" id="t-top">&mdash;</div><div class="tile-sub" id="t-top-name"></div></div>
@@ -124,8 +134,8 @@ details p{margin:8px 0}
 
 <details>
   <summary>How this list is built and what the trigger labels mean</summary>
-  <p>Prices come from the NSE daily bhavcopy files (EQ and BE series). Return is measured from the last close of the previous month to the latest close of the month shown, adjusted for splits and bonuses. Stocks listed during the month, SME-platform stocks and BSE-only stocks are not included. Market cap is from Screener.in and is used only for the minimum market cap cut-off. There is no liquidity filter, so thinly traded names can appear.</p>
-  <p>For each stock, a script collects exchange announcements, quarterly numbers and news headlines, and an AI model (Gemini) writes the explanation from that evidence. "No clear trigger" means nothing public explains the move. A trigger is the most likely explanation, not proof of cause.</p>
+  <p>Prices come from the NSE and BSE daily bhavcopy files. Mainboard includes standard equity series (Rs 500Cr+). SME includes NSE Emerge and BSE SME series (Rs 50Cr+). Return is measured from the last close of the previous month to the latest close of the month shown, adjusted for splits and bonuses.</p>
+  <p>For each stock, a script collects exchange announcements, quarterly numbers and news headlines, and an AI model (Gemini) writes the explanation from that evidence. "No clear trigger" means nothing public explains the move.</p>
   <p>This page is research support and not investment advice. <span id="generated"></span></p>
 </details>
 </main>
@@ -142,22 +152,55 @@ details p{margin:8px 0}
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var SVG = 'http://www.w3.org/2000/svg';
   var svgEl = function (tag, attrs) { var e = document.createElementNS(SVG, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  var state = {data: null, sel: null};
+  var state = {data: null, sel: null, tab: 'main'};
+
+  function getActiveList() {
+    if (!state.data) return [];
+    return state.tab === 'sme' ? (state.data.sme_stocks || []) : (state.data.stocks || []);
+  }
 
   function getJSON(url) { return fetch(url, {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function fail() { $('error').hidden = false; }
 
   function loadMonth(m) {
-    getJSON('data/' + m + '.json').then(function (d) { state.data = d; state.sel = d.stocks.length ? d.stocks[0].symbol : null; $('error').hidden = true; render(); }).catch(fail);
+    getJSON('data/' + m + '.json').then(function (d) { 
+      state.data = d; 
+      var s = getActiveList();
+      state.sel = s.length ? s[0].symbol : null; 
+      $('error').hidden = true; 
+      render(); 
+    }).catch(fail);
   }
 
+  $('tab-main').onclick = function() {
+    state.tab = 'main';
+    var s = getActiveList();
+    state.sel = s.length ? s[0].symbol : null;
+    render();
+  };
+
+  $('tab-sme').onclick = function() {
+    state.tab = 'sme';
+    var s = getActiveList();
+    state.sel = s.length ? s[0].symbol : null;
+    render();
+  };
+
   function render() {
-    var d = state.data, s = d.stocks;
+    var d = state.data;
+    var s = getActiveList();
+    
+    $('tab-main').className = 'tab' + (state.tab === 'main' ? ' active' : '');
+    $('tab-sme').className = 'tab' + (state.tab === 'sme' ? ' active' : '');
+    
     var earn = s.filter(function (x) { return String(x.trigger_type).indexOf('Earnings') === 0; }).length;
     var unclear = s.filter(function (x) { return x.trigger_type === 'No clear trigger'; }).length;
     $('takeaway').textContent = earn + ' of the ' + s.length + ' biggest gainers moved on quarterly results, alone or with other news, and ' + unclear + (unclear === 1 ? ' has' : ' have') + ' no clear public trigger.';
-    $('period').textContent = 'NSE-listed stocks with a market cap of Rs ' + num(d.min_mcap_cr) + ' crore or more. Return is measured from the ' + day(d.start_date, true) + ' close to the ' + day(d.end_date, true) + ' close' + (d.complete ? ' (full month).' : ', so this is the month so far.');
+    
+    var mcapFloor = state.tab === 'sme' ? d.min_sme_mcap_cr : d.min_mcap_cr;
+    $('period').textContent = 'Listed stocks with a market cap of Rs ' + num(mcapFloor || 500) + ' crore or more. Return is measured from the ' + day(d.start_date, true) + ' close to the ' + day(d.end_date, true) + ' close' + (d.complete ? ' (full month).' : ', so this is the month so far.');
     $('generated').textContent = 'Last updated ' + String(d.generated_at).slice(0, 10) + '.';
+    
     var rets = s.map(function (x) { return x.return_pct; }).sort(function (a, b) { return b - a; });
     var mid = rets.length ? (rets.length % 2 ? rets[(rets.length - 1) / 2] : (rets[rets.length / 2 - 1] + rets[rets.length / 2]) / 2) : null;
     $('t-top').textContent = rets.length ? pct(rets[0]) : '—';
@@ -180,21 +223,29 @@ details p{margin:8px 0}
     }));
 
     $('pick').replaceChildren.apply($('pick'), s.map(function (x) { return new Option(x.rank + '. ' + x.name, x.symbol); }));
-    renderRows();
-    renderDetail();
+    renderRows(s);
+    renderDetail(s);
   }
 
   function pick(symbol, scroll) {
-    state.sel = symbol; renderRows(); renderDetail();
+    state.sel = symbol; 
+    renderRows(getActiveList()); 
+    renderDetail(getActiveList());
     if (scroll) $('detail').scrollIntoView({block: 'start'});
   }
 
-  function renderRows() {
-    $('rows').replaceChildren.apply($('rows'), state.data.stocks.map(function (x) {
+  function renderRows(s) {
+    $('rows').replaceChildren.apply($('rows'), s.map(function (x) {
       var tr = el('tr', x.symbol === state.sel ? 'on' : null);
       tr.tabIndex = 0;
       tr.appendChild(el('td', 'num', String(x.rank)));
-      var name = el('td', null, x.name); name.appendChild(el('span', 'sym', x.symbol)); tr.appendChild(name);
+      var name = el('td', null, x.name); 
+      var symSpan = el('span', 'sym', x.symbol);
+      if (!isNaN(x.symbol) && x.symbol.length === 6) { 
+        symSpan.textContent = "BSE: " + x.symbol; 
+      }
+      name.appendChild(symSpan); 
+      tr.appendChild(name);
       tr.appendChild(el('td', 'num', pct(x.return_pct)));
       tr.appendChild(el('td', null, x.sector));
       tr.appendChild(el('td', 'num', Number(x.mcap_cr).toLocaleString('en-IN', {maximumFractionDigits: 0})));
@@ -206,10 +257,10 @@ details p{margin:8px 0}
     }));
   }
 
-  function current() { var s = state.data.stocks; for (var i = 0; i < s.length; i++) if (s[i].symbol === state.sel) return s[i]; return s[0] || null; }
+  function current(s) { for (var i = 0; i < s.length; i++) if (s[i].symbol === state.sel) return s[i]; return s[0] || null; }
 
-  function renderDetail() {
-    var x = current(); if (!x) return;
+  function renderDetail(s) {
+    var x = current(s); if (!x) return;
     $('pick').value = x.symbol;
     $('s-headline').textContent = x.headline;
     $('s-type').textContent = x.trigger_type;
@@ -302,7 +353,7 @@ details p{margin:8px 0}
   $('pick').onchange = function () { pick($('pick').value, false); };
   $('month').onchange = function () { loadMonth($('month').value); };
   var resizeTimer = null;
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { if (state.data) drawChart(current()); }, 150); });
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { if (state.data) drawChart(current(getActiveList())); }, 150); });
 
   getJSON('data/index.json').then(function (ix) {
     var months = ix.months || [];
