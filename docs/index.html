@@ -109,6 +109,12 @@ details p{margin:8px 0}
   <div class="chart" id="chart"></div>
   <p class="meta">Biggest single day: <b id="s-bigday"></b>, <b id="s-bigpct"></b> on traded value of Rs <b id="s-bigturn"></b> crore. Its median day in the period traded Rs <b id="s-medturn"></b> crore.</p>
   <div>
+    <h4>Business summary & valuation</h4>
+    <ul class="src" style="margin-bottom:12px">
+      <li><b>What they do:</b> <span id="s-biz"></span></li>
+      <li><b>Market Cap:</b> Rs <span id="s-mcap"></span> crore</li>
+      <li><b>Current P/E:</b> <span id="s-pe"></span></li>
+    </ul>
     <h4>What happened</h4><p id="s-what"></p>
     <h4>Key numbers</h4><p id="s-numbers"></p>
     <h4>Caveats</h4><p id="s-caveat"></p>
@@ -119,7 +125,7 @@ details p{margin:8px 0}
 <details>
   <summary>How this list is built and what the trigger labels mean</summary>
   <p>Prices come from the NSE daily bhavcopy files (EQ and BE series). Return is measured from the last close of the previous month to the latest close of the month shown, adjusted for splits and bonuses. Stocks listed during the month, SME-platform stocks and BSE-only stocks are not included. Market cap is from Screener.in and is used only for the minimum market cap cut-off. There is no liquidity filter, so thinly traded names can appear.</p>
-  <p>For each stock, a script collects exchange announcements, quarterly numbers and news headlines, and an AI model (Claude) writes the explanation from that evidence. "No clear trigger" means nothing public explains the move. A trigger is the most likely explanation, not proof of cause.</p>
+  <p>For each stock, a script collects exchange announcements, quarterly numbers and news headlines, and an AI model (Gemini) writes the explanation from that evidence. "No clear trigger" means nothing public explains the move. A trigger is the most likely explanation, not proof of cause.</p>
   <p>This page is research support and not investment advice. <span id="generated"></span></p>
 </details>
 </main>
@@ -213,6 +219,11 @@ details p{margin:8px 0}
     $('s-bigpct').textContent = pct(x.big_day_pct);
     $('s-bigturn').textContent = num(x.big_day_turnover_cr);
     $('s-medturn').textContent = num(x.median_turnover_cr);
+    
+    $('s-biz').textContent = x.business_summary || 'No business summary generated yet.';
+    $('s-mcap').textContent = Number(x.mcap_cr).toLocaleString('en-IN', {maximumFractionDigits: 0});
+    $('s-pe').textContent = x.pe ? x.pe : 'N/A';
+    
     $('s-what').textContent = x.what;
     $('s-numbers').textContent = x.numbers || 'No reported figures in the evidence.';
     $('s-caveat').textContent = (x.caveat || 'None noted.') + (x.price_adjusted ? ' Prices on the chart are adjusted for a split, bonus or similar corporate action during the period.' : '');
