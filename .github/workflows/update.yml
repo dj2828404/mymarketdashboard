@@ -2,6 +2,9 @@ name: Update gainers
 
 on:
   workflow_dispatch:
+  schedule:
+    # 13:30 UTC is exactly 7:00 PM IST (runs Monday through Friday)
+    - cron: '30 13 * * 1-5'
 
 jobs:
   update:
