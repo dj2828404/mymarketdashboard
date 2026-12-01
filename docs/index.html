@@ -32,7 +32,7 @@ select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tbody tr{cursor:pointer}
 tbody tr:hover,tbody tr:focus,tbody tr.on{background:var(--panel);outline:none}
@@ -54,11 +54,11 @@ a{color:var(--accent)}
 details{color:var(--muted);font-size:13px}
 details p{margin:8px 0}
 .error{color:var(--warn)}
-/* TABS CSS */
 .tabs { display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px; }
 .tab { background:transparent; border:none; color:var(--muted); font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:6px 12px; border-radius:6px; transition:0.2s; }
 .tab:hover { background:var(--grid); }
 .tab.active { background:var(--panel); color:var(--fg); border:1px solid var(--line); box-shadow:0 1px 3px rgba(0,0,0,0.05); }
+.spark { padding: 4px 8px; }
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -105,7 +105,7 @@ details p{margin:8px 0}
   <p class="note" style="margin-bottom:8px">Select a row to read the full trigger write-up below. Confidence says how sure the link between the news and the price move is.</p>
   <div class="scroll">
     <table>
-      <thead><tr><th class="num">#</th><th>Company</th><th class="num">Return</th><th>Sector</th><th class="num">Market cap, Rs crore</th><th>Trigger</th><th>Confidence</th></tr></thead>
+      <thead><tr><th class="num">#</th><th>Company</th><th class="num">Return</th><th>Trend</th><th>Sector</th><th class="num">Market cap, Rs crore</th><th>Trigger</th><th>Confidence</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -234,6 +234,23 @@ details p{margin:8px 0}
     if (scroll) $('detail').scrollIntoView({block: 'start'});
   }
 
+  function createSparkline(series, ret) {
+    var w = 80, h = 24;
+    if (!series || series.length < 2) return svgEl('svg', {width: w, height: h});
+    var svg = svgEl('svg', {width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, style: 'display:block; margin:auto'});
+    var closes = series.map(function (r) { return r.close; });
+    var lo = Math.min.apply(null, closes), hi = Math.max.apply(null, closes), range = hi - lo || 1;
+    var step = w / (closes.length - 1);
+    var d = closes.map(function (c, i) {
+      var x = i * step;
+      var y = h - ((c - lo) / range) * (h - 4) - 2;
+      return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }).join(' ');
+    var color = ret >= 0 ? 'var(--ok)' : 'var(--warn)';
+    svg.appendChild(svgEl('path', {d: d, fill: 'none', stroke: color, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
+    return svg;
+  }
+
   function renderRows(s) {
     $('rows').replaceChildren.apply($('rows'), s.map(function (x) {
       var tr = el('tr', x.symbol === state.sel ? 'on' : null);
@@ -247,6 +264,11 @@ details p{margin:8px 0}
       name.appendChild(symSpan); 
       tr.appendChild(name);
       tr.appendChild(el('td', 'num', pct(x.return_pct)));
+      
+      var trendTd = el('td', 'spark');
+      trendTd.appendChild(createSparkline(x.series, x.return_pct));
+      tr.appendChild(trendTd);
+
       tr.appendChild(el('td', null, x.sector));
       tr.appendChild(el('td', 'num', Number(x.mcap_cr).toLocaleString('en-IN', {maximumFractionDigits: 0})));
       var t = el('td'); t.appendChild(el('span', 'pill' + (x.trigger_type === 'Earnings' ? ' ok' : x.trigger_type === 'No clear trigger' ? ' warn' : ''), x.trigger_type)); tr.appendChild(t);
