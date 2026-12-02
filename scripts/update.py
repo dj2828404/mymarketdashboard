@@ -148,9 +148,7 @@ def rank_returns(start, month_dates, days):
             row = days[d].get(sym)
             if not row or row["prev"] <= 0:
                 continue
-            
-            actual_prev = days[month_dates[month_dates.index(d)-1] if d != month_dates[0] else start][sym]["close"]
-            day_change = row["close"] / actual_prev - 1
+            day_change = row["close"] / row["prev"] - 1
             cum *= 1 + day_change
             series.append({"date": d.isoformat(), "cum": cum, "change_pct": round(day_change * 100, 1),
                            "turnover_cr": round(row["turnover_cr"], 1)})
