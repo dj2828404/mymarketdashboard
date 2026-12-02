@@ -126,8 +126,8 @@ def load_month_prices(year, month, today):
         bse = fetch_bse_bhavcopy(d)
         if nse is not None or bse is not None:
             combined = {}
-            if nse: combined.update(nse)
             if bse: combined.update(bse)
+            if nse: combined.update(nse)
             days[d] = combined
         d += dt.timedelta(days=1)
         time.sleep(0.4)
@@ -148,7 +148,9 @@ def rank_returns(start, month_dates, days):
             row = days[d].get(sym)
             if not row or row["prev"] <= 0:
                 continue
-            day_change = row["close"] / row["prev"] - 1
+            
+            actual_prev = days[month_dates[month_dates.index(d)-1] if d != month_dates[0] else start][sym]["close"]
+            day_change = row["close"] / actual_prev - 1
             cum *= 1 + day_change
             series.append({"date": d.isoformat(), "cum": cum, "change_pct": round(day_change * 100, 1),
                            "turnover_cr": round(row["turnover_cr"], 1)})
