@@ -1,27 +1,27 @@
 {
  "month": "2026-12",
  "start_date": "2026-11-30",
- "end_date": "2026-12-02",
+ "end_date": "2026-12-03",
  "complete": false,
  "min_mcap_cr": 500,
  "min_sme_mcap_cr": 50,
- "generated_at": "2026-12-02T15:00:25Z",
+ "generated_at": "2026-12-03T16:13:09Z",
  "stocks": [
   {
    "rank": 1,
    "symbol": "HEGAM",
    "name": "HEG Advanced Materials",
    "sector": "Electrodes & Refractories",
-   "mcap_cr": 12410.0,
-   "pe": 34.3,
-   "return_pct": 35.9,
+   "mcap_cr": 11852.0,
+   "pe": 32.8,
+   "return_pct": 29.7,
    "close_start": 277.37,
-   "close_end": 376.9,
+   "close_end": 359.65,
    "price_adjusted": false,
    "big_day": "2026-12-01",
    "big_day_pct": 19.6,
    "big_day_turnover_cr": 1407.8,
-   "median_turnover_cr": 1407.8,
+   "median_turnover_cr": 1026.8,
    "series": [
     {
      "date": "2026-11-30",
@@ -40,560 +40,48 @@
      "change_pct": 13.6,
      "turnover_cr": 2768.7,
      "close": 376.9
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -4.6,
+     "turnover_cr": 645.8,
+     "close": 359.65
     }
    ],
-   "evidence_hash": "da4bf1df163748dd",
+   "evidence_hash": "38b0360d0fb75f21",
    "trigger_type": "Order win or contract",
    "confidence": "High",
-   "headline": "Replus Engitech signs 3 GWh battery supply MoU with EKA Mobility for 9,000 electric vehicles",
-   "business_summary": "HEG Advanced Materials focuses on future-facing clean energy solutions, including battery materials and anodes, battery energy storage systems (BESS), and green power generation.",
-   "what": "On December 1, 2026, the company announced that its energy storage arm, Replus Engitech, signed a Memorandum of Understanding (MoU) with EKA Mobility to supply up to 3 GWh of batteries for approximately 9,000 electric buses and trucks in FY2027-28. The stock reacted sharply on the same day, jumping 19.6% to Rs 331.8 with traded value surging to Rs 1,407.8 crore. The buying momentum continued on December 2, 2026, with the shares climbing an additional 13.6% to Rs 376.9 on a massive traded value of Rs 2,768.7 crore.",
-   "numbers": "Revenue from continuing operations rose to Rs 430 crore in Q2 FY27 from Rs 176 crore in Q2 FY26, while net profit from continuing operations increased to Rs 209 crore compared to Rs 69 crore a year earlier.",
-   "caveat": "The deal with EKA Mobility is currently an MoU rather than a finalized, binding supply contract. Additionally, commercial execution and delivery timelines are slated for FY2027-28, leaving operational execution risks ahead.",
+   "headline": "Replus signs MoU with EKA Mobility for up to 3 GWh battery supply, sparking a two-day rally",
+   "business_summary": "HEG Advanced Materials operates in advanced carbon and battery anode materials, energy storage and EV battery solutions through RePlus Engitech, and renewable power generation.",
+   "what": "On December 1, 2026, the company announced that its subsidiary Replus Engitech signed a Memorandum of Understanding with EKA Mobility to supply up to 3 GWh of batteries for around 9,000 electric buses and trucks in FY2027-28. The stock surged 19.6% on December 1 as traded turnover jumped to Rs 1,407.8 crore. Strong buying continued on December 2 with a further 13.6% gain on heavy volume of Rs 2,768.7 crore, before witnessing a minor 4.6% retracement on December 3.",
+   "numbers": "Under the MoU, Replus will supply up to 3 GWh of batteries for ~9,000 electric buses and trucks in FY2027-28; Q2 FY27 revenue from continuing operations stood at Rs 430 crore versus Rs 176 crore in Q2 FY26.",
+   "caveat": "The arrangement is in the form of a Memorandum of Understanding rather than a finalized binding purchase order, so ultimate order conversion and financial realization depend on subsequent commercial execution.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-01: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2298d183-c767-47ba-b687-81d77451f4ca.pdf"
     },
     {
-     "label": "Upstox: HEG Advanced Materials shares hit 20% upper circuit after firm signs MoU to supply batteri",
-     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOeWlDcWlkOExOYjdGV3hSQmp0UzhheWMxVVkzMjFuOTExcmtDUFJRcW9SbWdfR0VUSUFLeVpORTNtMEtJYjJKekRzTEUzSHpqT2ZXVnB5YlVSMDFUQVFZT0RYbmJxMmczU2JLYllMZUU5bUNfNHJ2OEo0dVFuT1ZyeHBVTEtOWkpseURaTVlZZ2xEYnF2QndOUHhNNVFxaXZuZjNNS3d3cHRFYlBGTnVYSXJSbV9TM1l4QVV6N3pGT2dVTGdmeTdIVTNJbk5ReUc4YllGMG8wckNfdnJFRGRlaFpoSVhGdnNHcmlTNVc4UHpBekpDUElpYmpB?oc=5"
-    },
-    {
-     "label": "CNBC TV18: HEG Advanced Materials shares surge 19% as arm Replus signs battery supply MoU with EKA Mo",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTEw2Z2xDaUIyWnQ1YV9GdVJFeVRpLUpHSkJTR3M1eHdKRnBjNEc4SXhnM1V6LWM0YXRfOU5PalNpamswTklISlk3a3lmYWFFSF9QVk5rOURTWVpoT3h4YlQ1WnJFaGdESGp5YmpTOUZGX0lRT0dCbTNoSlNvbXQyd1lhM2k0VXpzbmlsY1hQaFBGZU1QemNBNW1NZEdHT0VWNHJua1BweHgzTXQxSVBZOUxHZWllWHo2SXdVWVZ0STE5VlJRNjZER1phVjl2Y1JVM2VyeGZSa9IB3AFBVV95cUxOby1BSDRVOFdvWDFlM1VvbmdRNFZuQTZ2WjJuY25nQmJESFh3SnZ4SmYwNGRRbVo5Yi02czRLNnk1M25PS2Zqd2VLMVlmZTZvWTBodGlSb2huaVNOZ3pYVEMydmozaFBBUDBidUZmdGdPWC1vanVQc2x5YTJCZl9kWjUzVjJwY2xHOXdWWUt6dEhTMlRFU2tKekdyTG52OW1sSWo1c0N6bVhkbHZHVzJOdXN3UHBhMGVJbFNCeExPWi1rTk5Ca1llVDIwOU94b094TmRicnNBY21HUHhJ?oc=5"
+     "label": "Exchange filing, 2026-11-30: Shareholder Meeting / Postal Ballot-Notice of Postal Ballot",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=864e6c9f-f6df-47d9-a59a-dbf88334aa70.pdf"
     }
    ]
   },
   {
    "rank": 2,
-   "symbol": "THOMASCOTT",
-   "name": "Thomas Scott India",
-   "sector": "Garments & Apparels",
-   "mcap_cr": 600.0,
-   "pe": 25.2,
-   "return_pct": 21.3,
-   "close_start": 332.55,
-   "close_end": 403.35,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 17.9,
-   "big_day_turnover_cr": 50.2,
-   "median_turnover_cr": 13.5,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 332.55,
-     "change_pct": null,
-     "turnover_cr": 13.5
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 2.9,
-     "turnover_cr": 2.7,
-     "close": 342.2
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 17.9,
-     "turnover_cr": 50.2,
-     "close": 403.35
-    }
-   ],
-   "evidence_hash": "c1f2f87c5c433c2b",
-   "trigger_type": "Fundraise or stake change",
-   "confidence": "High",
-   "headline": "Stock surges 18% on board meeting announcement to consider equity fundraising",
-   "business_summary": "Thomas Scott (India) Limited designs, manufactures, and retails garments and fashion apparel, distributing its own label alongside licensed international brands across digital platforms and retail stores.",
-   "what": "On December 2, 2026, the company notified the exchanges that its board of directors would meet on December 5, 2026, to consider fundraising through the issuance of equity shares or convertible securities. The stock reacted immediately, surging 17.9% on December 2 to close at Rs 403.35. Trading activity exploded alongside the price surge, with traded value jumping to Rs 50.2 crore from Rs 2.7 crore on the previous day. This single-day spike accounted for virtually the entire 21.3% gain seen over the period.",
-   "numbers": "For the quarter ended September 2026, sales rose 38.6% YoY to Rs 78.92 crore from Rs 56.93 crore, while net profit grew 33.3% YoY to Rs 6.29 crore compared to Rs 4.72 crore in the year-ago quarter.",
-   "caveat": "The notice is only an advance intimation of a board meeting to evaluate fundraising options. The actual structure, issue size, pricing, and equity dilution remain subject to board approval and shareholder consents.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-02: Board Meeting Intimation for Prior Intimation Under Regulation 29 Of The SEBI (LODR) Regul",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=844f26b5-e7e8-4d3c-955a-08635ce66218.pdf"
-    },
-    {
-     "label": "Sahi: Thomas Scott Explores Fundraising via Equity and Convertible Securities - Sahi",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMFZ5VFlHanJGUkVYSktPbnQ3ODQzRDVEdmV6OHloZ05rdWtxN1YzNjBPalVvRjBGV2RQQkNwYmZXd3hESWRWUWJHVzJub1I5c3BCT1cyTUR6UXdNR1hkWXVkeHVVZkdvdmNlRUh0N3NqSnkzOF9GUzVuV0U2Y0ZSMnFXM1N5SnJyU2xDYlR3Rzc1eWU0cTBLeTFrRC1oUQ?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 3,
-   "symbol": "MTARTECH",
-   "name": "MTAR Technologies",
-   "sector": "Other Electrical Equipment",
-   "mcap_cr": 21673.0,
-   "pe": 159.0,
-   "return_pct": 19.8,
-   "close_start": 5873.0,
-   "close_end": 7037.5,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 20.0,
-   "big_day_turnover_cr": 970.6,
-   "median_turnover_cr": 970.6,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 5873.0,
-     "change_pct": null,
-     "turnover_cr": 78.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 20.0,
-     "turnover_cr": 970.6,
-     "close": 7047.5
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": -0.1,
-     "turnover_cr": 1193.0,
-     "close": 7037.5
-    }
-   ],
-   "evidence_hash": "0769c16126137e12",
-   "trigger_type": "Sector or policy news",
-   "confidence": "High",
-   "headline": "Stock hits 20% upper circuit on market buzz linking client Bloom Energy to SpaceX",
-   "business_summary": "MTAR Technologies is a precision engineering company that manufactures critical components and equipment for the clean energy, civil nuclear, aerospace, and defense sectors.",
-   "what": "On 1 December 2026, MTAR Technologies surged 20.0% to lock at Rs 7,047.5, with trading turnover spiking sharply to Rs 970.6 crore from Rs 78.1 crore the prior day. The sharp jump was triggered by market reports focusing on MTAR's supplier relationship with Bloom Energy amid news of Bloom Energy's reported deal with SpaceX. Later that day, in response to an exchange query, MTAR clarified to the bourses that it was neither a party to the Bloom Energy-SpaceX deal nor involved in any related negotiations.",
-   "numbers": "",
-   "caveat": "The company formally denied direct involvement or negotiations regarding the Bloom Energy and SpaceX transaction, suggesting the price spike was driven primarily by speculative enthusiasm around supplier linkages.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-01: Rumour verification - Regulation 30(11)",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=dd0dfbe7-5aaa-477b-93a5-d845ab3d76ad.pdf"
-    },
-    {
-     "label": "Moneycontrol.com: MTAR Tech shares hit 20% upper circuit on SpaceX-Bloom Energy deal: Here's why - Moneycont",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQVTdkc0x3U1RHMDVfbGJwaXl3QnJkQXJoa05hUzhSV0Jxa01IaU1rcGxZZlhRZnJ4M0FzNVdRb0tCOHl3UkpPN2FIaWhjV1FlU004dlRIeS1iUHdZQW1GalQ4YnJDT0ZZZUprU0NLdmVValp0NnFUY0lzRTY2eFNzRUtwNUs4enJkTkJuZ0dDMVdmT1Npb1U2eEw4RlUyNVhDVElueXJsb0g5bWJnUGprblE3dERpcjJrSHJzVnhHMkNhek9lZGh4azdZNlQ3Y1BLSlRYR010Y1DSAd4BQVVfeXFMTlY0M25XVDdkQlBDVjJ5cHRDaDFCMVo4dXpxZFpUWWNyX2syNGt3dUpVaVlKdkFLWGxaM3NPeEZ1MjFhaUl0T3ZQV1RVcUJJbERhc0QxcEdUSUtzc3p3S0J4REwtWFJVbjVhLVoxcjhpNkNxdEVabk5YYzBSV2VCX0trWk96YWwtQmRXWHNVNjBKM0hOb1lZMVhhSGZCZm9yNDVHTjdKQ01oNFN2UFZrQ3VUZVNxYVdUSFdHZ3Q5TW0tVXFZOGgtbndMaGhQcmlKaHg3NUhkQjJCWEJ6dFpB?oc=5"
-    },
-    {
-     "label": "Kotak Neo: MTAR Technologies Shares Hit 20% Upper Circuit as SpaceX-Bloom Energy Plan Puts Supplier L",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTDBJYWFncDZwUGhDS1dBN2ZTRUViSjdrbEhVNFNERkoxSFRuOHhvMzFPLXA4emdiTUhERjlfellPaDVNVWNZZHBLSlRiM3piSGtpTlhmMndqTk13NEZiUTVMRFM3MExhb2tNY29rRjRuYm1sbHJsSUZxZGtnX1ZTeUdKU2xZTWpkeXEtcmJkanVsT2lMZFFNaG4tY01fTldzZHNRQzU0VTZ0RUZzOFpwOA?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 4,
-   "symbol": "GMMPFAUDLR",
-   "name": "GMM Pfaudler",
-   "sector": "Industrial Products",
-   "mcap_cr": 6804.0,
-   "pe": 57.8,
-   "return_pct": 18.6,
-   "close_start": 1275.4,
-   "close_end": 1513.2,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 11.7,
-   "big_day_turnover_cr": 299.6,
-   "median_turnover_cr": 237.8,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 1275.4,
-     "change_pct": null,
-     "turnover_cr": 25.4
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 11.7,
-     "turnover_cr": 299.6,
-     "close": 1424.0
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 6.3,
-     "turnover_cr": 237.8,
-     "close": 1513.2
-    }
-   ],
-   "evidence_hash": "7f2aa7e1f295a3d4",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock surges 18.6% following an investor meeting, but lacks a specific public material trigger",
-   "business_summary": "GMM Pfaudler manufactures corrosion-resistant glass-lined equipment, filtration systems, and engineered process solutions primarily for the chemical and pharmaceutical industries.",
-   "what": "GMM Pfaudler's stock rose 18.6% over two sessions, jumping 11.7% on December 1, 2026, and an additional 6.3% on December 2. Traded value spiked significantly from Rs 25.4 crore on November 30 to Rs 299.6 crore and Rs 237.8 crore over the next two days. The sharp increase followed an in-person investor group meeting held in Mumbai on November 30, but no new filings or material developments were published on the exchanges during the rally. Earlier in November, management had discussed European restructuring and a record order backlog of Rs 2,446 crore in its Q2 concall.",
-   "numbers": "Q2 FY27 (Sep 2026): Revenue at Rs 1,065 crore (up from Rs 902 crore in Sep 2025); Net profit at Rs 35 crore (vs Rs 38 crore in Sep 2025); Order backlog at Rs 2,446 crore",
-   "caveat": "The company did not file any material updates or disclosures regarding the discussions at the November 30 meeting. It is uncertain whether the rally was driven by institutional positioning post-meeting or general market trading.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-25: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=87b09743-6b5f-4055-9597-cd8765cb033e.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-13: Announcement under Regulation 30 (LODR)-Earnings Call Transcript",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=405cfdbd-600f-4dc1-8a3a-0cbc4fce9be1.pdf"
-    },
-    {
-     "label": "Investing.com India: InvestingPro’s Fair Value called GMM Pfaudler’s 64% surge By Investing.com - Investing.com",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQakxkT3B1bE81eklqTlFBOWttbXNJX1N0aldxZDJ0YldoUFJrbUlScVB5OFNRdVJtalVCY1pTOFNZaHJMSnkzQURLMmhCRVhna253b3hsQ3pHUXplTllRTmdhck9jQ3VXR2paUWdMVUlBUnZ0Y3JlZ2Z0SE5rUVNJaDhsV29VTFVURXBiRV9pZ2pSZUhmeFhDTTE4UkNFeF9qcGlRT3htSGc1dmdVYTQ2MUdvSkg?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 5,
-   "symbol": "SYNCOMF",
-   "name": "Syncom Formulations (India)",
-   "sector": "Pharmaceuticals",
-   "mcap_cr": 2684.0,
-   "pe": 28.1,
-   "return_pct": 17.6,
-   "close_start": 24.3,
-   "close_end": 28.58,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 13.7,
-   "big_day_turnover_cr": 368.9,
-   "median_turnover_cr": 334.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 24.3,
-     "change_pct": null,
-     "turnover_cr": 52.4
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 13.7,
-     "turnover_cr": 368.9,
-     "close": 27.63
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 3.4,
-     "turnover_cr": 334.1,
-     "close": 28.58
-    }
-   ],
-   "evidence_hash": "5242253f8b3d8f60",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock surges 13.7% on massive trading volume without fresh corporate announcements",
-   "business_summary": "Syncom Formulations (India) manufactures and markets a diverse range of pharmaceutical formulations, including generic drugs and OTC products, across domestic and international markets.",
-   "what": "On 1 December 2026, the stock jumped 13.7% to close at Rs 27.63 as traded value surged sharply to Rs 368.9 crore from Rs 52.4 crore the previous day. No new exchange filings, order wins, or material developments were reported by the company on or immediately preceding this date. Media reports highlighted high trading volumes and technical momentum reaching fresh 52-week highs, coming several weeks after its Q2 financial results were announced on 13 November 2026.",
-   "numbers": "",
-   "caveat": "Because there were no official company announcements explaining the sudden surge, the price increase may be driven primarily by speculative momentum or technical trading, which can reverse rapidly.",
-   "sources": [
-    {
-     "label": "MarketsMojo: Broad-Based Technical Strength Lifts Syncom Formulations (India) Ltd to 52-Week High of Rs",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa0hZeVBpTlcyenZPSkxyMVlNaDJ0N1lnQ2pyTk43NTNwaExtSXNJWGlIdGpYbWVRbjhONVpJR0Izc2hMakxReXpDeWk4eVYtNi1sdDRqaFVHMUhLWUdxYUh3Z3BCOUFqRWNfZnVnSmh5dnpKeV9lTlpoOERVeU92b2JpOUJFekFsM250eXBXWXVJVktfWVdLdDluNjBMUjJya2ljWmJ0cW5iX1BNVXM5dmxUTEZjQl9lY0xV?oc=5"
-    },
-    {
-     "label": "Multibagg AI: Top Traded by Volume Today 01-Dec-2026: Vodafone Idea Ltd Leads - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT2htbkhPamtHOEVzaVY1TlJQcXdaWXlYRUI4b3hxS2ZlTlhBNVBrb0dQMW9wS3FDbXkwbXZsLVZwd1hXeVBDMXM3aldpYXl6MWFpVXFReTBLTHpwaS1Cdkd5cnROWDNxX0NxOTU2MTV1Mmp6UGlUM1Q3enQ5VWxMOFZ3ZzV1b05EaGJFNi04NVdINmJXaFhNbGxEOA?oc=5"
-    },
-    {
-     "label": "Exchange filing, 2026-11-13: Submission Of Standalone & Consolidated Unaudited Financial Results For The Quarter And Ha",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=66e4734c-3337-4f8b-8668-6f70c4389c60.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 6,
-   "symbol": "RATNAVEER",
-   "name": "Ratnaveer Precision Engineering",
-   "sector": "Iron & Steel Products",
-   "mcap_cr": 3799.0,
-   "pe": 49.8,
-   "return_pct": 16.5,
-   "close_start": 388.1,
-   "close_end": 452.25,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 14.6,
-   "big_day_turnover_cr": 1021.4,
-   "median_turnover_cr": 216.6,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 388.1,
-     "change_pct": null,
-     "turnover_cr": 105.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 14.6,
-     "turnover_cr": 1021.4,
-     "close": 444.75
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 1.7,
-     "turnover_cr": 216.6,
-     "close": 452.25
-    }
-   ],
-   "evidence_hash": "7e9c8b71b87a6775",
-   "trigger_type": "Growth plan",
-   "confidence": "High",
-   "headline": "Ambitious FY29 guidance and Rs 338 cr Copper Clad Laminate expansion spark sharp rally",
-   "business_summary": "Ratnaveer Precision Engineering manufactures stainless steel products, including industrial fasteners, washers, pipes, tubes, and solar mounting solutions.",
-   "what": "The stock surged 14.6% on 1 December 2026 with a massive traded turnover of Rs 1,021.4 crore, before adding another 1.7% on 2 December to hit new highs. The rally followed exchange releases and growing investor attention around the company's aggressive targets for FY29, guiding for Rs 3,914 crore in revenue and Rs 775 crore in EBITDA. This growth is anchored by its Rs 338 crore Copper Clad Laminate (CCL) project, where the company announced orders for roughly 50% of capacity ahead of production starting in February 2027. Substantial trading volume was further amplified by reported block deals on 1 December.",
-   "numbers": "Sep 2026 sales rose to Rs 387 crore from Rs 286 crore in Sep 2025; net profit rose to Rs 24 crore from Rs 15 crore. Management guided for FY29 revenue of Rs 3,914 crore and EBITDA of Rs 775 crore.",
-   "caveat": "The projected tenfold increase in scale relies on the timely execution and operational success of the new CCL electronics material business, which is a new vertical distinct from its traditional steel manufacturing operations.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-26: Announcement under Regulation 30 (LODR)-Press Release / Media Release (Revised)",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=d2b6b5d2-f273-4045-b1a8-745362615dba.pdf"
-    },
-    {
-     "label": "scanx.trade: Ratnaveer Precision targets ₹3,914 crore revenue and ₹775 crore EBITDA by FY29 - scanx.tra",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM1ZjZkZoZjJ1R0FUaEFnNVVHYW9qOWFudm9lLUtUdWJpV3FFbXJEa3lZLThzN2xSNVU4NEthWC1wWU1FX3RfcGRJMXh4RTcwYmhBa0c0WE1zc01JZWJTN1NXbGQ0SFJYcHhBNkl3bDI2MFRYVl9Jd3JPSUFsTnA1M0FBTDI2emd0bnBpSVlqUzRqUVFVTVJBczdWbDFEbUNZalZ5S1dzNmwtaVk3cXFvQw?oc=5"
-    },
-    {
-     "label": "CNBC TV18: Block deals worth over ₹800 crore hit Corona Remedies, Zetwerk, Ratnaveer Precision and Te",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOFk3c0NUemtfc2tBWmlIbWd1WUR0d2d0bHA3c3FhVHdBUVZWdjFvRXVhOHFEbEJITkxRZEhab2ZmZGhiM0RqcXkzNThIX25qX2ZGUjBjZm1lbTJBMUpoZ3YxYTdDU3pOdlVheC1rZnhoVm1WYngzZjlQSWNkZVotNE9SU0hBT1Q2eEo4NC1DOTZnS0lMTWtHVGdmLUVJTDVGRU01OXUxenFjYTR1M2k4ZmdfYTBWQkNkdjdrRzJlN3FjNG1LZDI4STBjUnFQOGtPY0xaOHVPZ1LSAd4BQVVfeXFMUENmaW9LdWlNcjlBMmQ5NWY5bTNienlsWGk5b0gxZ2VueDRRbGZJdEJBMVlJaDJiSFc4M093TmFWQnlNaC1nZkhZM2R0dkxFRWh6OVQ4Y05jUzZ1enBLcl92U1JXM0hTVkJjNWRQYkhyWnVHbnd1c2gxSFRFQmxUZklMVFJxQTB4OVRHdUY2RFg3WUNjNVZwMjBiaEtHNDRHbkRkMk5OWDVGTGxaZEdqT3g2RUViUkxIY1dGdm1ya2RWUlZKQ2U1NGJ3a3VVTHhLaGJDOThnVV9RaXp0ajR3?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 7,
-   "symbol": "DHANBANK",
-   "name": "Dhanlaxmi Bank",
-   "sector": "Private Sector Bank",
-   "mcap_cr": 1748.0,
-   "pe": 12.4,
-   "return_pct": 16.2,
-   "close_start": 38.23,
-   "close_end": 44.44,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 13.6,
-   "big_day_turnover_cr": 602.7,
-   "median_turnover_cr": 602.7,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 38.23,
-     "change_pct": null,
-     "turnover_cr": 12.0
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 13.6,
-     "turnover_cr": 602.7,
-     "close": 43.44
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 2.3,
-     "turnover_cr": 621.6,
-     "close": 44.44
-    }
-   ],
-   "evidence_hash": "7dd20f8be1dc1ff1",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Dhanlaxmi Bank jumps 13.6% on heavy trading volume without fresh corporate news",
-   "business_summary": "Dhanlaxmi Bank is an Indian private sector bank providing personal banking, corporate banking, agricultural finance, and treasury operations.",
-   "what": "On 1 December 2026, Dhanlaxmi Bank rose 13.6% to close at Rs 43.44, up from Rs 38.23 on 30 November 2026. Traded value spiked sharply to Rs 602.7 crore during the session, compared to Rs 12.0 crore on the prior day. Despite the sudden surge in trading interest, there were no new corporate filings, financial disclosures, or material announcements released on the day. The bank had also recently stated on 18 November 2026 that it had no undisclosed price-sensitive information driving its share movement.",
-   "numbers": "",
-   "caveat": "Because there is no documented company announcement or confirmed development explaining the move, the jump may reflect speculative trading or high market volume rather than fundamental changes.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-18: Clarification On Price Movement",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=eba15cf9-8d13-476a-bd13-859419fd3ba4.pdf"
-    },
-    {
-     "label": "HDFC Sky: Most Active Stocks Today, December 1, 2026 at 3:30 PM IST - HDFC Sky",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5rXzN4eWlVaEVFRDhremo5Q2V5U3VPY3VSdzQ2VE82b3BFNWhZeE5ZanFSUUNrd09pMkw4YllNOC1yMEotQU1fVUhEYm1PdVBKYzNidGJFeWZpUzJCREQtTnRaWHAyS1BwUExDLWhXaGg3dS1uSUExcHRR?oc=5"
-    },
-    {
-     "label": "Multibagg AI: Top Traded by Volume Today 01-Dec-2026: Vodafone Idea Ltd Leads - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT2htbkhPamtHOEVzaVY1TlJQcXdaWXlYRUI4b3hxS2ZlTlhBNVBrb0dQMW9wS3FDbXkwbXZsLVZwd1hXeVBDMXM3aldpYXl6MWFpVXFReTBLTHpwaS1Cdkd5cnROWDNxX0NxOTU2MTV1Mmp6UGlUM1Q3enQ5VWxMOFZ3ZzV1b05EaGJFNi04NVdINmJXaFhNbGxEOA?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 8,
-   "symbol": "VEEGALAND",
-   "name": "Veegaland Developers",
-   "sector": "Residential, Commercial Projects",
-   "mcap_cr": 810.0,
-   "pe": 30.4,
-   "return_pct": 15.2,
-   "close_start": 144.23,
-   "close_end": 166.13,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 9.6,
-   "big_day_turnover_cr": 167.0,
-   "median_turnover_cr": 167.0,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 144.23,
-     "change_pct": null,
-     "turnover_cr": 5.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 9.6,
-     "turnover_cr": 167.0,
-     "close": 158.12
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.1,
-     "turnover_cr": 979.8,
-     "close": 166.13
-    }
-   ],
-   "evidence_hash": "cb4f923ff8c66c4e",
-   "trigger_type": "Growth plan",
-   "confidence": "Medium",
-   "headline": "Veegaland rises 15% following launch of new residential project in Kozhikode",
-   "business_summary": "Veegaland Developers is a Kerala-based real estate developer focused on developing mid-premium, premium, and luxury residential apartment projects.",
-   "what": "On December 1, 2026, the stock surged 9.6% to Rs 158.12 with trading turnover reaching Rs 167.0 crore. On December 2, 2026, the company announced the launch of its residential project 'Veegaland Sarovar' in Kozhikode following K-RERA registration, which adds 1,79,520 sq ft of saleable area in line with earlier management guidance. The stock advanced another 5.1% to Rs 166.13 on December 2 on massive traded value of Rs 979.8 crore.",
-   "numbers": "",
-   "caveat": "The rally began on December 1 before the project launch was formally announced, and traded value on December 2 surpassed the company's entire market cap without any filings explaining the trading volume. The company also announced a provisional court attachment order of Rs 4.26 crore on another project on December 2.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-02: Announcement Under Regulation 30 Of LODR",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=adb040ee-1160-4f23-881b-fd9b0401c003.pdf"
-    },
-    {
-     "label": "scanx.trade: Veegaland Developers launches premium residential project in Kozhikode - scanx.trade",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUWdKSm1uMWpLcXUtUkk0cExhZXNkSUtUemM5TjNJQ2JBWmMzcXJ2OWdxc2hnMFREYWZKTHhMeHNaT2Y1SUFvaFhCZ0VObTQ2UjJsUjBldEY5RFlIaktTMWlBX2VXUzV2X2ctRUxiRFRiVTNEdHpqNFFadG1GWnFLcTNlNEtqOFRwQzJvVTVrel9sdVcyVVN2dUxnYWRJRm5PLUJROWprRGVqS3AzSkl5cEpyU19zWjNLcndwUWcxZUJjZ0xQ?oc=5"
-    },
-    {
-     "label": "Exchange filing, 2026-12-02: Announcement Under Regulation 30 Of LODR",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=ac7b4347-23af-419a-89d7-52b8b9f67127.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 9,
-   "symbol": "MACPOWER",
-   "name": "Macpower CNC Machines",
-   "sector": "Industrial Products",
-   "mcap_cr": 2557.0,
-   "pe": null,
-   "return_pct": 13.5,
-   "close_start": 2251.2,
-   "close_end": 2555.8,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 11.0,
-   "big_day_turnover_cr": 69.5,
-   "median_turnover_cr": 19.8,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 2251.2,
-     "change_pct": null,
-     "turnover_cr": 19.8
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 2.3,
-     "turnover_cr": 12.2,
-     "close": 2302.1
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 11.0,
-     "turnover_cr": 69.5,
-     "close": 2555.8
-    }
-   ],
-   "evidence_hash": "de825b13c8ed6058",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Macpower CNC surges 11% on heavy volume with no fresh filings or news",
-   "business_summary": "Macpower CNC Machines Limited manufactures a wide range of computerised numerical control (CNC) machines, including turning centres, vertical machining centres, and cylindrical grinders for various industrial sectors.",
-   "what": "Between November 30 and December 2, 2026, Macpower CNC Machines gained 13.5%. The bulk of the move took place on December 2, 2026, when the stock jumped 11.0% to Rs 2,555.8 as traded value surged to Rs 69.5 crore from Rs 12.2 crore the previous day. However, the company made no material exchange announcements or disclosures on either December 1 or December 2 to account for the sudden surge in trading interest.",
-   "numbers": "",
-   "caveat": "There are no company filings, order wins, or specific news items in the evidence for December 1 or 2, 2026 to explain the sharp spike in price and volume.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-27: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/MACPOWER_27112026155117_Intimation_for_Group_call_on_8th_December_2026.pdf"
-    },
-    {
-     "label": "Univest: Macpower CNC Machines Share Price News: Price and Valuation - Univest",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcmVzME5EdVI3OEZIS1l6bmVxVmhQSnhMVURUb1UxRjE0QnB0R1RaSERDV3V4X1gzeXdyTG9paHVIOVVqOHQ0RlpvMTNhN211R094aXpWZlNSTXlySWxiVXpjRHJ1X1R5QThHeXVUM0h6NEY3MFRleUZQWTZGcE5SZjN1bXFCTEVtMmc?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 10,
-   "symbol": "INDNIPPON",
-   "name": "India Nippon Electricals",
-   "sector": "Auto Components & Equipments",
-   "mcap_cr": 2921.0,
-   "pe": 32.0,
-   "return_pct": 13.5,
-   "close_start": 1139.3,
-   "close_end": 1292.8,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 11.9,
-   "big_day_turnover_cr": 775.0,
-   "median_turnover_cr": 2.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 1139.3,
-     "change_pct": null,
-     "turnover_cr": 1.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 1.4,
-     "turnover_cr": 2.1,
-     "close": 1155.0
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 11.9,
-     "turnover_cr": 775.0,
-     "close": 1292.8
-    }
-   ],
-   "evidence_hash": "9ea2861ebe3565c5",
-   "trigger_type": "Growth plan",
-   "confidence": "Medium",
-   "headline": "India Nippon surges 12% on heavy volumes following BorgWarner partnership for EFI control units",
-   "business_summary": "India Nippon Electricals Limited manufactures electronic ignition systems, sensors, and electronic controllers primarily for two-wheelers, three-wheelers, and portable engines.",
-   "what": "On November 30, 2026, the company uploaded its Q2 FY27 investor presentation alongside media reports that it entered into a licensing deal with BorgWarner to enter the electronic fuel injection (EFI) control-unit market. After a modest 1.4% rise on December 1, the stock surged 11.9% on December 2 to close at Rs 1,292.8. Trading activity expanded extraordinarily on December 2, with daily traded value leaping from Rs 2.1 crore to Rs 775.0 crore.",
-   "numbers": "For H1 FY27, revenue stood at Rs 651.96 crore with a net profit of Rs 48.84 crore, while Q2 revenue was reported at Rs 347.5 crore with net profit of Rs 21.8 crore.",
-   "caveat": "Specific commercial terms, contract values, and rollout schedules for the BorgWarner partnership were not detailed in the stock exchange filings. Additionally, the sudden massive spike in traded turnover suggests significant institutional or block trading.",
-   "sources": [
-    {
-     "label": "Business Upturn: India Nippon Electricals enters BorgWarner licensing deal to enter EFI control-unit market",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMzE0LW5fVnM3Vkl5TUdfMzBPS0ljcFgtcDJYcTU1WW12Y1VDdEhWOTNPSEtkOWptUmpaU3FQeEZoLVBtRFA3V1E2NTg0MWJLa1N6dGNVQmJ0a1lFenFVams2TnNRRnVRWndCRTV5MFVuSWYtS2Z0cllEQXF5czk5THpIa2o2S0tLWkt1LWwzdWtZREhpcjZHd09wU28yaE9hR2I5OGtpTGRkRnoxdHZoMzlzWGpIZjZzdFhkcmtSejZVTGt5NFE?oc=5"
-    },
-    {
-     "label": "Sahi: India Nippon Electricals Partners With BorgWarner For EFI Control Units - Sahi",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWHZ6Tm5tSnFST1g4b01PNU9HVzhaQUE1bHVxdDNxd181RXhaQ1pLeWxKZWdzQjVaaGFPWFljbU8xeHU0dWw5NEVrUEF4dUUtdl9xN08wWjZiR1ZtQUJuTTEyMVZkQ3Q3bTM5Qm1QeV92dHV0bUY2UHFEYldKYTV6WHg1M0s5cWFFTWx6WlNNYkhkR0Q2QjJwenBwX3NXUQ?oc=5"
-    },
-    {
-     "label": "Exchange filing, 2026-11-30: Announcement under Regulation 30 (LODR)-Investor Presentation",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5d68afe0-46a5-4ee7-bb8e-886749699bea.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 11,
    "symbol": "HALEOSLABS",
    "name": "Haleos Labs Limited",
    "sector": "Pharmaceuticals",
-   "mcap_cr": 668.0,
-   "pe": 51.5,
-   "return_pct": 13.2,
+   "mcap_cr": 734.0,
+   "pe": 56.6,
+   "return_pct": 22.9,
    "close_start": 1962.1,
-   "close_end": 2221.0,
+   "close_end": 2412.4,
    "price_adjusted": false,
    "big_day": "2026-12-02",
    "big_day_pct": 10.6,
    "big_day_turnover_cr": 4.4,
-   "median_turnover_cr": 4.1,
+   "median_turnover_cr": 4.2,
    "series": [
     {
      "date": "2026-11-30",
@@ -612,16 +100,22 @@
      "change_pct": 10.6,
      "turnover_cr": 4.4,
      "close": 2221.0
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 8.6,
+     "turnover_cr": 5.6,
+     "close": 2412.4
     }
    ],
-   "evidence_hash": "cf2457f07ae5fdb0",
+   "evidence_hash": "507508b1e9aeaba1",
    "trigger_type": "Order win or contract",
    "confidence": "High",
-   "headline": "Collaboration and supply agreement with HRV Global Life Sciences sparks a 10.6% single-day surge",
-   "business_summary": "Haleos Labs Limited is an Indian pharmaceutical company engaged in the research, development, and manufacturing of active pharmaceutical ingredients (APIs) and advanced intermediates.",
-   "what": "The stock rose 13.2% over two trading sessions, propelled primarily by an announcement on 2 December 2026. On that day, Haleos Labs reported signing a product collaboration and supply agreement with HRV Global Life Sciences covering R&D, manufacturing, regulatory filings, and distribution. Following the news, the stock rallied 10.6% on 2 December to close at Rs 2,221 with traded turnover rising to Rs 4.4 crore. This extended a modest 2.4% gain on 1 December following a minor open-market share acquisition by a promoter.",
-   "numbers": "",
-   "caveat": "The company did not disclose the financial terms, potential revenue value, or execution timeline of the HRV Global Life Sciences agreement.",
+   "headline": "Haleos Labs jumps 23% after signing collaboration and supply pact with HRV Global Life Sciences",
+   "business_summary": "Haleos Labs Limited manufactures active pharmaceutical ingredients (APIs) and chemical intermediates for global generic and innovator pharmaceutical companies.",
+   "what": "On 2 December 2026, Haleos Labs announced that it entered into a product collaboration and supply agreement with HRV Global Life Sciences covering R&D, manufacturing, regulatory filings, and distribution. Following the announcement, the stock jumped 10.6% on 2 December with traded value rising to Rs 4.4 crore. The rally extended into 3 December with an 8.6% gain to close at Rs 2,412.4 on traded value of Rs 5.6 crore. In total, the stock gained 22.9% across the three-day trading window.",
+   "numbers": "For the quarter ended September 2026, sales rose to Rs 91.38 crore from Rs 81.37 crore a year earlier, though net profit declined to Rs 1.76 crore from Rs 6.42 crore.",
+   "caveat": "The financial terms, contract value, and execution timelines of the agreement with HRV Global Life Sciences were not disclosed in the exchange filing. In addition, the stock trades on relatively low daily turnover, which can lead to heightened price volatility.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-02: Collaboration Agreement (HRV)",
@@ -632,26 +126,214 @@
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNm13X21aSS1JNkQtcHU3c0hwTGg5aXhKNldtejROSElyOWtraV8yU1o5NV85ODBMRnJ0RkVHZ24tV1UtQXVadzdVZWlXcnR3ZEJIRm1MVTg0SUVEa3ZaN1h2ejJqcnIwempyMURWdTNrSVpaYzBvOGFudjBjUVBralhRQzNpQlAtYmhjVy02QURCb3o3MHR4YkdDVEphSHlzd29ES2hfVkhrandERjNYOEtHUkFrQQ?oc=5"
     },
     {
-     "label": "Exchange filing, 2026-12-01: Disclosures under Reg. 29(2) of SEBI (SAST) Regulations, 2011",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=F528EA3B_A0D0_438E_A310_07283CFF7DFE_173709.pdf"
+     "label": "TradingView: Haleos Labs Enters Product Collaboration And Supply Agreement With HRV Global Life Science",
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQVE5IVXBUU3NNZUctRmIzY0FqVmdBQ1cxeFY0N1NMNW5VbnJGMGd4Yno5T2t2SFdRVjdralhVVkItcUZpTUhUVEJ0RDU0aF9IWng2d3oxcGlsZEt6blZTbjh1eDlRLVVrZ1pMUF9PSlVUTGVoTFdrVVVWUTR1RUxCSlkwSmJEM05GcU8zaVQxWmI0V1lJZW93UGF6a01RdVBlbklVX3hQS1JpSjl2dnY5TFNoOE1jOXBIRFlSVERMckRGRVpDd3NDbFA3SzlOeW9XR2M3cDBmUVBqeEJpNGt1a0pkX2RqZEJQR0l6MkpYSWZEZGc?oc=5"
     }
    ]
   },
   {
-   "rank": 12,
+   "rank": 3,
+   "symbol": "SOLEX",
+   "name": "Solex Energy",
+   "sector": "Other Electrical Equipment",
+   "mcap_cr": 773.0,
+   "pe": 9.87,
+   "return_pct": 22.8,
+   "close_start": 582.75,
+   "close_end": 715.6,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 20.0,
+   "big_day_turnover_cr": 77.2,
+   "median_turnover_cr": 1.4,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 582.75,
+     "change_pct": null,
+     "turnover_cr": 2.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 1.0,
+     "turnover_cr": 0.6,
+     "close": 588.3
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 1.4,
+     "turnover_cr": 0.7,
+     "close": 596.35
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 20.0,
+     "turnover_cr": 77.2,
+     "close": 715.6
+    }
+   ],
+   "evidence_hash": "2779d644202b7f60",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Solex Energy locks in 20% upper circuit on heavy volume without fresh corporate disclosures",
+   "business_summary": "Solex Energy Limited is an Indian renewable energy company engaged in manufacturing solar photovoltaic modules and executing solar EPC projects.",
+   "what": "Solex Energy gained 22.8% between November 30 and December 3, 2026, with nearly all the gains occurring on the final day. On December 3, the stock jumped 20.0% to close at Rs 715.6, backed by a massive surge in traded value to Rs 77.2 crore, compared to less than Rs 1 crore daily on preceding sessions. Media reports documented the stock hitting an upper circuit as a top volume gainer, but there were no new corporate filings or news items released around that date to explain the move.",
+   "numbers": "",
+   "caveat": "The company's latest quarterly earnings call and disclosures took place in mid-November, leaving a multi-week gap before this sudden single-day surge, which suggests the move may have been driven by speculative trading or technical momentum rather than fresh fundamental news.",
+   "sources": [
+    {
+     "label": "Multibagg AI: Top Gainers Today 03-Dec-2026: Solex Energy Climbs 20% - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOLTJMWmtUOFlkWnVFZ2VUaEVPUHB6Vk83T2U1VmdsOFQxUkJVaGozYnU0M0JxdnFvbEV2U19WN0ZGWE1fV1JLWTViMTIwWmUtamdCbHhGVXZvY1ctcXZhaHFBdGItcFM4WlpQSFgwOFVweHg3ZEZESExFano0UHdMM2E3NFBLYXJzX1k3M1d1cTlZZjFCR2l4dFRKa2I?oc=5"
+    },
+    {
+     "label": "HDFC Sky: Upper & Lower Circuit Stocks Today, December 3, 2026 at 3:30 PM IST - HDFC Sky",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdUJCVWVtTXhLRm1oLUh6U2paVDVPRTNIWVAydFZXZGxURGlOMEFuQ0ZCSURiWnR0dzhjSGFKRjFQRWdXcHpBRkZRMDkxQ29YcXVEeVZCY254eF9uV3lGLTRnQUsweXJsYUNVVXNrcWp2TVdPMm95eXBuaDEwUXdWanc5dHM?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-19: Announcement under Regulation 30 (LODR)-Earnings Call Transcript",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3b052a94-6d30-4de6-8211-bf3d9d1721a1.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "symbol": "KITEX",
+   "name": "Kitex Garments",
+   "sector": "Garments & Apparels",
+   "mcap_cr": 3663.0,
+   "pe": null,
+   "return_pct": 19.7,
+   "close_start": 153.58,
+   "close_end": 183.9,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 14.8,
+   "big_day_turnover_cr": 1124.4,
+   "median_turnover_cr": 618.8,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 153.58,
+     "change_pct": null,
+     "turnover_cr": 440.8
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 6.7,
+     "turnover_cr": 796.7,
+     "close": 163.85
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -2.2,
+     "turnover_cr": 119.7,
+     "close": 160.2
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 14.8,
+     "turnover_cr": 1124.4,
+     "close": 183.9
+    }
+   ],
+   "evidence_hash": "6abaf78a7a9983bb",
+   "trigger_type": "Sector or policy news",
+   "confidence": "High",
+   "headline": "Stock surges as company highlights export tailwinds from US tariffs and Bangladesh order shifts",
+   "business_summary": "Kitex Garments is an Indian export-focused manufacturer and exporter of infantwear and children's apparel, operating vertically integrated production facilities.",
+   "what": "Between 30 November and 3 December 2026, Kitex Garments rallied 19.7% amid broader momentum across Indian textile exporters. In an exchange clarification issued on 1 December following elevated volumes, the company stated that potential US tariff impacts and order shifts away from Bangladesh could increase export demand for Indian manufacturers. After rising 6.7% on 1 December, the stock surged 14.8% on 3 December with heavy traded turnover of Rs 1,124.4 crore, prompting an exchange price query.",
+   "numbers": "For the quarter ended September 2026, revenue increased to Rs 203 crore from Rs 122 crore a year earlier, while net profit improved to Rs 14 crore from a net loss of Rs 6 crore.",
+   "caveat": "The expected boost from Bangladesh order diversions and US tariff realignments is contingent on macro trade policies and customer reallocation, which have not yet translated into reported contracts.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-12-01: Response To Clarification Sought",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=68116656-f900-4c2c-acad-a8eafadafb6d.pdf"
+    },
+    {
+     "label": "Apparel Resources: Why Did Kitex Shares Hit Upper Circuit? Company Cites US Tariffs, Bangladesh Order Shifts ",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWVFDTnFvdnp5NWdLTmpJc1RTWEF3OVNKdEdJVWVLcDU0TGR0N2pJZC1VcEw4eXBWN2pENUJ0dWxrd3RYb2ZsbU9ROFFZV2VXbWhjUC1VXy1qMWtzQTRDcklabjlQYjI4TS00Y2VaTkdSTTQ4TU5YRHlDWkxkQWN3RFczcnZOcWYxekdKSlhUMWpSS0RuYmxOekwzRmxIMERTTGQ1Ni1ERF92ak0zRlRGaXEtWG1GbUNyeDU5WnA0TGpTMlFiUFhvQ3FGTElNeG1MejZz?oc=5"
+    },
+    {
+     "label": "Sahi: Kitex Garments Explains Share Volume Spurt Citing 80% US Export Reliance And Tariff Impact",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQ1ZzbFdDZ21ESGlfMzBUTWJiWWtMelVGa3pKbGhEYlBjbGN2cFlaZm44dHloRFVwdzhjTS1aRmF6WHBWMUxJbk1KTVMwdlgyd0R6NkFiN1pwVUkzNlJJbTRsVWxxcEhZc1V1Yno4RWlfMVg5b2tWb0x6OXlRTGZOYU4wbUNvVDEzOEUwaE9hbmZobVZDSDZIRmFOd2NYQ01XMGRqdDM1Q0h3TUQ0SGhSVW1jVVpiQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "symbol": "MTARTECH",
+   "name": "MTAR Technologies",
+   "sector": "Other Electrical Equipment",
+   "mcap_cr": 21611.0,
+   "pe": 159.0,
+   "return_pct": 19.6,
+   "close_start": 5873.0,
+   "close_end": 7026.0,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 20.0,
+   "big_day_turnover_cr": 970.6,
+   "median_turnover_cr": 589.8,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 5873.0,
+     "change_pct": null,
+     "turnover_cr": 78.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 20.0,
+     "turnover_cr": 970.6,
+     "close": 7047.5
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -0.1,
+     "turnover_cr": 1193.0,
+     "close": 7037.5
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -0.2,
+     "turnover_cr": 208.9,
+     "close": 7026.0
+    }
+   ],
+   "evidence_hash": "9e811c28fe1dbb05",
+   "trigger_type": "Sector or policy news",
+   "confidence": "High",
+   "headline": "Stock hits 20% upper circuit on SpaceX-Bloom Energy deal buzz despite MTAR denying involvement",
+   "business_summary": "MTAR Technologies is a precision engineering company that manufactures critical equipment and components for the civil nuclear power, space, defence, and clean energy sectors.",
+   "what": "On 1 December 2026, MTAR Technologies shares locked in a 20.0% upper circuit at Rs 7,047.5 as traded value jumped to Rs 970.6 crore from Rs 78.1 crore on the previous day. The rally was triggered by market excitement over reports of a commercial arrangement between Bloom Energy and SpaceX, putting MTAR in focus as a key supplier to Bloom Energy. On the same day, following an exchange inquiry, the company clarified under Regulation 30(11) that it was not a party to the Bloom Energy-SpaceX deal and had no involvement in discussions. The stock consolidated around peak levels over the next two sessions, closing at Rs 7,026.0 on 3 December 2026 with an overall period gain of 19.6%.",
+   "numbers": "",
+   "caveat": "MTAR officially clarified to the stock exchanges that it is neither a party to nor involved in the SpaceX-Bloom Energy negotiations. Investors should note that the sharp price surge was driven by market speculation regarding potential indirect supplier benefits rather than confirmed new contracts.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-12-01: Rumour verification - Regulation 30(11)",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=dd0dfbe7-5aaa-477b-93a5-d845ab3d76ad.pdf"
+    },
+    {
+     "label": "Moneycontrol.com: MTAR Tech shares hit 20% upper circuit on SpaceX-Bloom Energy deal: Here's why - Moneycont",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQVTdkc0x3U1RHMDVfbGJwaXl3QnJkQXJoa05hUzhSV0Jxa01IaU1rcGxZZlhRZnJ4M0FzNVdRb0tCOHl3UkpPN2FIaWhjV1FlU004dlRIeS1iUHdZQW1GalQ4YnJDT0ZZZUprU0NLdmVValp0NnFUY0lzRTY2eFNzRUtwNUs4enJkTkJuZ0dDMVdmT1Npb1U2eEw4RlUyNVhDVElueXJsb0g5bWJnUGprblE3dERpcjJrSHJzVnhHMkNhek9lZGh4azdZNlQ3Y1BLSlRYR010Y1DSAd4BQVVfeXFMTlY0M25XVDdkQlBDVjJ5cHRDaDFCMVo4dXpxZFpUWWNyX2syNGt3dUpVaVlKdkFLWGxaM3NPeEZ1MjFhaUl0T3ZQV1RVcUJJbERhc0QxcEdUSUtzc3p3S0J4REwtWFJVbjVhLVoxcjhpNkNxdEVabk5YYzBSV2VCX0trWk96YWwtQmRXWHNVNjBKM0hOb1lZMVhhSGZCZm9yNDVHTjdKQ01oNFN2UFZrQ3VUZVNxYVdUSFdHZ3Q5TW0tVXFZOGgtbndMaGhQcmlKaHg3NUhkQjJCWEJ6dFpB?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 6,
    "symbol": "SUKHJITS",
    "name": "Sukhjit Starch & Chemicals",
    "sector": "Other Agricultural Products",
-   "mcap_cr": 556.0,
-   "pe": 12.3,
-   "return_pct": 13.2,
+   "mcap_cr": 592.0,
+   "pe": 13.1,
+   "return_pct": 19.3,
    "close_start": 158.14,
-   "close_end": 178.94,
+   "close_end": 188.65,
    "price_adjusted": false,
    "big_day": "2026-12-02",
    "big_day_pct": 14.5,
    "big_day_turnover_cr": 17.9,
-   "median_turnover_cr": 0.5,
+   "median_turnover_cr": 5.7,
    "series": [
     {
      "date": "2026-11-30",
@@ -670,16 +352,22 @@
      "change_pct": 14.5,
      "turnover_cr": 17.9,
      "close": 178.94
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.4,
+     "turnover_cr": 10.8,
+     "close": 188.65
     }
    ],
-   "evidence_hash": "6f32430106666a7c",
+   "evidence_hash": "6f1fc713fcf2f4f3",
    "trigger_type": "Corporate action",
    "confidence": "High",
-   "headline": "Board approves Rs 45 crore share buyback at Rs 250 per share, a nearly 60% premium",
-   "business_summary": "Sukhjit Starch & Chemicals produces corn-based starch, liquid glucose, and other derivatives used in the food, pharma, paper, and textile industries.",
-   "what": "On 2 December 2026, the company announced that its board approved a share buyback of up to 18 lakh equity shares at Rs 250 per share via a tender offer, aggregating to Rs 45 crore. The buyback price represented a premium of nearly 60% over the prior day's close of Rs 156.31. Reacting to the announcement, the stock jumped 14.5% on 2 December 2026 to close at Rs 178.94, accompanied by a sharp volume surge with traded value rising to Rs 17.9 crore from Rs 0.3 crore the prior day. The record date for determining eligible shareholders was set for 8 December 2026.",
-   "numbers": "Buyback of up to 18 lakh equity shares at Rs 250 per share, aggregating up to Rs 45 crore.",
-   "caveat": "Because the buyback is via a tender offer, the number of shares actually accepted from any shareholder depends on the overall acceptance ratio.",
+   "headline": "Board approves Rs 45 crore share buyback at Rs 250 per share via tender offer",
+   "business_summary": "Sukhjit Starch & Chemicals is an agribusiness company that manufactures starch, liquid glucose, dextrose, and other corn-derived derivative products for food, pharmaceutical, and industrial applications.",
+   "what": "On 2 December 2026, the company announced that its board approved a share buyback of up to 18 lakh shares at Rs 250 per share through a tender offer, aggregating Rs 45 crore. The buyback price represented a significant premium of nearly 60% over the previous day's closing price of Rs 156.31. In response, the stock surged 14.5% on 2 December 2026 as daily traded turnover jumped from Rs 0.3 crore to Rs 17.9 crore. The momentum continued on 3 December 2026 with a further 5.4% gain to close at Rs 188.65 on a traded value of Rs 10.8 crore.",
+   "numbers": "Buyback: up to 18 lakh shares at Rs 250 each, total value Rs 45 crore; Record date: 8 December 2026",
+   "caveat": "The final benefit to individual shareholders depends on the tender offer acceptance ratio, which varies based on how many shares are tendered by public investors.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-02: Corporate Action-Buy back",
@@ -690,26 +378,650 @@
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=aafd691e-ec75-48fd-8c2e-580734b18c56.pdf"
     },
     {
-     "label": "scanx.trade: Sukhjit Starch approves ₹45 crore buyback at ₹250 per share - scanx.trade",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOM0hrRV9mMWhpdXUzOXBwTFN4UFdNSXk3UkxqLUs4eWtDeXM3amUwQzl5aExWY29HVXBHVmNqVHRmelVhTWlkUl9tei04OUNLVjdfQnRPN3ViRG03VEFmU3pTQkNHX2RSOXRuRnBnUms2YUhMTVJmczdYbkk5bWxnQUlXUG9jelFNeTJNS2h0LXkyMTRjN3B5VmN2RHFIakQ2MmJBdXdZWEFNeEFxY3dxdWVfWU5NcDNldGc?oc=5"
+     "label": "Dalal Street Investment Journal: Sukhjit Starch Approves Rs 45 Crore Buyback at Rs 250 a Share, Sets December 8, 2026 as Re",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQNmFVb2hzT0lLemtoSDI2WEpUQkNxOUxNVy10YjBfelRHd1IyazdQaGo2UGh4cE9oWmk0OXo5ZTNaYUZBLVBZWDdQNlhwbzIwU3hvM0s1Z1gzUmxkVHR3TWV1X0ZCdXZrLVpWeW5XZ2dmY2hHUmVGYjBJaHA3Z3hrVUdVR2ZtZUJLSUgtNS14NWJIeWhTSE91a3N5VDVXazVkVUFhUWdvcHR0d1dPa0drcUpRWW92Z0pwT01TS1k3Z3RISU8wdU9EdVN1bWNIdF8zckpySGhYRQ?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "symbol": "GMMPFAUDLR",
+   "name": "GMM Pfaudler",
+   "sector": "Industrial Products",
+   "mcap_cr": 6807.0,
+   "pe": 57.8,
+   "return_pct": 18.4,
+   "close_start": 1275.4,
+   "close_end": 1510.7,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 11.7,
+   "big_day_turnover_cr": 299.6,
+   "median_turnover_cr": 146.4,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 1275.4,
+     "change_pct": null,
+     "turnover_cr": 25.4
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 11.7,
+     "turnover_cr": 299.6,
+     "close": 1424.0
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 6.3,
+     "turnover_cr": 237.8,
+     "close": 1513.2
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -0.2,
+     "turnover_cr": 55.0,
+     "close": 1510.7
+    }
+   ],
+   "evidence_hash": "0e421650e1a5a506",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "GMM Pfaudler jumps 18% following an investor meeting, drawing an exchange clarification query",
+   "business_summary": "GMM Pfaudler is a global provider of corrosion-resistant technologies and engineered process equipment, primarily manufacturing glass-lined reactors, filtration, drying, and mixing systems for the pharmaceutical and chemical industries.",
+   "what": "GMM Pfaudler rallied sharply across two sessions, surging 11.7% on December 1, 2026, on Rs 299.6 crore in traded value, followed by a 6.3% rise to Rs 1,513.20 on December 2 on Rs 237.8 crore in turnover. The surge immediately followed an in-person institutional investor group meeting held in Mumbai on November 30. However, with no fresh material announcements released to the exchanges during the run-up, the stock exchange sought clarification on December 3 regarding the significant price movement.",
+   "numbers": "For Sep 2026: Sales rose 18.1% to Rs 1,065 crore (vs Rs 902 crore in Sep 2025), while Net Profit was Rs 35 crore (vs Rs 38 crore in Sep 2025). Order backlog stood at Rs 2,446 crore.",
+   "caveat": "No public disclosures, financial results, or contract awards were issued during the rally to explain the sharp spike in volume and price, indicating the movement may have been driven by post-meeting market speculation.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-25: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=87b09743-6b5f-4055-9597-cd8765cb033e.pdf"
+    },
+    {
+     "label": "Univest: GMM Pfaudler Ltd. (GMMPFAUDLR) Share Price Rise Streak Continues in Second Straight Sessio",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPdVU5S1JkNTdBM2RiSzZ4dndCeXRmLWJaeXJOcURwSkJPVUNDZTVrVk52SDlWY3cwc0pSbzYzNy1sbENOUUt0TUxJMl9naWZzWUxHc1d3UHR3UWpiWGxNSVhiRmlHbEhoWUlmcmNTaXJuREt6S0RqRXloTlo5c29LaHBpc1dhdw?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "symbol": "RATNAVEER",
+   "name": "Ratnaveer Precision Engineering",
+   "sector": "Iron & Steel Products",
+   "mcap_cr": 3804.0,
+   "pe": 49.9,
+   "return_pct": 16.8,
+   "close_start": 388.1,
+   "close_end": 453.4,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 14.6,
+   "big_day_turnover_cr": 1021.4,
+   "median_turnover_cr": 165.6,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 388.1,
+     "change_pct": null,
+     "turnover_cr": 105.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 14.6,
+     "turnover_cr": 1021.4,
+     "close": 444.75
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 1.7,
+     "turnover_cr": 216.6,
+     "close": 452.25
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 0.3,
+     "turnover_cr": 114.5,
+     "close": 453.4
+    }
+   ],
+   "evidence_hash": "5721f6df18ec8e91",
+   "trigger_type": "Growth plan",
+   "confidence": "High",
+   "headline": "Stock surges 15% on massive volume amid ambitious CCL project targets and block deals",
+   "business_summary": "Ratnaveer Precision Engineering manufactures stainless steel finished and semi-finished products, including industrial fasteners, tubes, pipes, solar clips, and sheet metal components.",
+   "what": "Ratnaveer's stock surged 14.6% on December 1, 2026, with traded turnover spiking to Rs 1,021.4 crore, before consolidating over the next two sessions to close with a 16.8% gain by December 3. Investor interest followed recent corporate announcements detailing a Rs 338 crore investment into a new Copper Clad Laminate (CCL) project, for which the company set an ambitious FY29 revenue target of Rs 3,914 crore and EBITDA target of Rs 775 crore. Heavy trading on December 1 was also accompanied by reported large block deal activity.",
+   "numbers": "For Q2 FY27 (Sep 2026), sales rose 35.5% YoY to Rs 387 crore from Rs 286 crore, and net profit grew 60% YoY to Rs 24 crore from Rs 15 crore. For FY29, management guided for Rs 3,914 crore in revenue and Rs 775 crore in EBITDA.",
+   "caveat": "The FY29 projections represent a dramatic multi-fold jump from the company's current operating scale and heavily rely on the timely execution and commercial success of the unproven CCL project.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-26: Announcement under Regulation 30 (LODR)-Press Release / Media Release (Revised)",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=d2b6b5d2-f273-4045-b1a8-745362615dba.pdf"
+    },
+    {
+     "label": "scanx.trade: Ratnaveer Precision targets ₹3,914 crore revenue and ₹775 crore EBITDA by FY29 - scanx.tra",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM1ZjZkZoZjJ1R0FUaEFnNVVHYW9qOWFudm9lLUtUdWJpV3FFbXJEa3lZLThzN2xSNVU4NEthWC1wWU1FX3RfcGRJMXh4RTcwYmhBa0c0WE1zc01JZWJTN1NXbGQ0SFJYcHhBNkl3bDI2MFRYVl9Jd3JPSUFsTnA1M0FBTDI2emd0bnBpSVlqUzRqUVFVTVJBczdWbDFEbUNZalZ5S1dzNmwtaVk3cXFvQw?oc=5"
+    },
+    {
+     "label": "CNBC TV18: Block deals worth over ₹800 crore hit Corona Remedies, Zetwerk, Ratnaveer Precision and Te",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOFk3c0NUemtfc2tBWmlIbWd1WUR0d2d0bHA3c3FhVHdBUVZWdjFvRXVhOHFEbEJITkxRZEhab2ZmZGhiM0RqcXkzNThIX25qX2ZGUjBjZm1lbTJBMUpoZ3YxYTdDU3pOdlVheC1rZnhoVm1WYngzZjlQSWNkZVotNE9SU0hBT1Q2eEo4NC1DOTZnS0lMTWtHVGdmLUVJTDVGRU01OXUxenFjYTR1M2k4ZmdfYTBWQkNkdjdrRzJlN3FjNG1LZDI4STBjUnFQOGtPY0xaOHVPZ1LSAd4BQVVfeXFMUENmaW9LdWlNcjlBMmQ5NWY5bTNienlsWGk5b0gxZ2VueDRRbGZJdEJBMVlJaDJiSFc4M093TmFWQnlNaC1nZkhZM2R0dkxFRWh6OVQ4Y05jUzZ1enBLcl92U1JXM0hTVkJjNWRQYkhyWnVHbnd1c2gxSFRFQmxUZklMVFJxQTB4OVRHdUY2RFg3WUNjNVZwMjBiaEtHNDRHbkRkMk5OWDVGTGxaZEdqT3g2RUViUkxIY1dGdm1ya2RWUlZKQ2U1NGJ3a3VVTHhLaGJDOThnVV9RaXp0ajR3?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "symbol": "RELINFRA",
+   "name": "Reliance Infrastructure",
+   "sector": "Integrated Power Utilities",
+   "mcap_cr": 2428.0,
+   "pe": 1.39,
+   "return_pct": 15.7,
+   "close_start": 51.22,
+   "close_end": 59.28,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.7,
+   "median_turnover_cr": 0.6,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 51.22,
+     "change_pct": null,
+     "turnover_cr": 0.4
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 5.0,
+     "turnover_cr": 0.7,
+     "close": 53.78
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 0.5,
+     "close": 56.46
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 5.1,
+     "close": 59.28
+    }
+   ],
+   "evidence_hash": "f83c722bd8d164d7",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Reliance Infrastructure hits consecutive 5% upper circuits without fresh material company announcements",
+   "business_summary": "Reliance Infrastructure is an infrastructure company with operations in power distribution, transportation projects such as roads and metro rail, and defence manufacturing.",
+   "what": "Between November 30 and December 3, 2026, the company's shares gained 15.7%, hitting three consecutive 5.0% daily upper circuits to close at Rs 59.28. Daily traded value rose from Rs 0.7 crore on December 1 to Rs 5.1 crore on December 3 as the circuit streak continued. However, the only corporate filing during this period was a routine notice on November 30 regarding a change in the office address of its Registrar and Transfer Agent. Media coverage during these days merely documented the stock's upper-circuit movement without pointing to any specific fundamental trigger.",
+   "numbers": "",
+   "caveat": "There are no company announcements, contracts, or financial disclosures in the period to explain the rally, indicating the move may be driven by speculative retail interest or market momentum.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-30: Change In Corporate Office Address Of Registrar And Transfer Agent Of The Company 30 Nov",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=763161ef-cf42-4d28-b3b9-b5e105a4d054.pdf"
+    },
+    {
+     "label": "Univest: Reliance Infrastructure Upper Circuit Today: Price, Data and Peers - Univest",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE83R0tiXzFGU1hUYWtXWk9jZnlienFGWjJiV0plYk5DSWRZM3hqblpZM1BhU0JVNHNFYUZXbUJjV0pDTmZhRHVUTVFnZ0tnelNnelBOVHpfTVN6YWJlckhES1RKeDZTeEh1aHN4UUs1NGMyS0NwU055Zm1HSmNRUUU?oc=5"
+    },
+    {
+     "label": "Univest: Reliance Infrastructure Upper Circuit Streak: Day 2 Price and Data - Univest",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9uYTV0X2tyRzhFUTRibjFrWXM5YU1Sd0tzRHhfM2w4cjZBY0k3WXVLN0Z0V0N6VVRRU05qcTktMTdoZ3R4OWFMaXR2YjBVQnp6UzAycTJLdERmdEZ3S1daLTNPOHlSSWZSNG4tdzdHbjRCNlhqMlZGSUdUZ1REb1k?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "symbol": "ARFIN",
+   "name": "Arfin India",
+   "sector": "Aluminium",
+   "mcap_cr": 1837.0,
+   "pe": 83.7,
+   "return_pct": 15.7,
+   "close_start": 94.23,
+   "close_end": 109.03,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 7.7,
+   "big_day_turnover_cr": 43.3,
+   "median_turnover_cr": 16.3,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 94.23,
+     "change_pct": null,
+     "turnover_cr": 9.7
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 3.0,
+     "turnover_cr": 12.1,
+     "close": 97.04
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 4.3,
+     "turnover_cr": 20.5,
+     "close": 101.24
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 7.7,
+     "turnover_cr": 43.3,
+     "close": 109.03
+    }
+   ],
+   "evidence_hash": "fd1544140cdb071c",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Arfin India rises 15.7% over three trading days on surging volume with no fresh disclosures",
+   "business_summary": "Arfin India Limited is an aluminium recycling and manufacturing company producing aluminium wire rods, deoxidants, alloy ingots, cored wires, and ferro alloys for the steel, automobile, and power industries.",
+   "what": "Between November 30 and December 3, 2026, Arfin India's share price increased from Rs 94.23 to Rs 109.03, marking a 15.7% return over three sessions. The advance steadily accelerated each day, gaining 3.0% on December 1, 4.3% on December 2, and 7.7% on December 3. Traded value expanded sharply alongside the rally, rising from Rs 9.7 crore on November 30 to Rs 43.3 crore on December 3. However, the company made no regulatory filings or public disclosures during this period to explain the sharp increase in trading activity and price.",
+   "numbers": "",
+   "caveat": "No company-specific developments, news reports, or exchange filings were published during these dates, meaning the move may be driven by broader market trading activity rather than fundamental news.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/ARFIN/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "symbol": "AHCL",
+   "name": "Anlon Healthcare",
+   "sector": "Pharmaceuticals",
+   "mcap_cr": 1535.0,
+   "pe": 43.0,
+   "return_pct": 15.7,
+   "close_start": 24.95,
+   "close_end": 28.86,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 7.0,
+   "median_turnover_cr": 8.0,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 24.95,
+     "change_pct": null,
+     "turnover_cr": 4.4
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 5.0,
+     "turnover_cr": 7.0,
+     "close": 26.19
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 9.0,
+     "close": 27.49
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 19.3,
+     "close": 28.86
+    }
+   ],
+   "evidence_hash": "55dd1dc8c6f444d5",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock surges across consecutive 5% upper circuits without fresh company-specific disclosures",
+   "business_summary": "Anlon Healthcare Limited is an Indian pharmaceutical company that manufactures active pharmaceutical ingredients (APIs), pharmaceutical intermediates, and specialty chemicals.",
+   "what": "Between November 30 and December 3, 2026, the stock gained 15.7%, locking into 5% upper circuits on three consecutive trading sessions. Daily traded value rose steadily from Rs 7.0 crore on December 1 to Rs 19.3 crore on December 3, reflecting heavy buyer demand. However, the company made no exchange filings or announcements during this window to explain the sudden price surge. Media coverage during these days was limited to reporting the circuit lock-ins without identifying any specific fundamental catalyst.",
+   "numbers": "",
+   "caveat": "While the company reported strong Q2 FY27 financial performance and capacity expansion plans, those were disclosed a month earlier in early November. Consecutive circuit moves without fresh news can indicate speculative trading activity.",
+   "sources": [
+    {
+     "label": "MarketsMojo: Anlon Healthcare Ltd Locks at Upper Circuit With 4.99% Gain — Buyers Queue, Sellers Absent",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRWxyMVh3ZnVEV1h4N1ZNU0U1Q1M1SldJUlRSQzEzSy1ybHI4TXZoSWN4cmoxRFVuSGRJcWR4X3RFcmFZSExaOUlqYWJHeGhHTG5rdURZbGlpVU1icGZfLXhfdEluT21TQWxQaTVRQnFBb2ZFb2RqMlpUbWtUWnpkWUhmOXd2N0VzVzVpMzVaX0RraEhHMTZBX1BrUTF2NDg2VlM0YWZfcWlxQlBwZE1DTXJINU5xUWYweWQzaXB6VXhrc3c?oc=5"
+    },
+    {
+     "label": "Univest: ANLON HEALTHCARE Upper Circuit Today: Price, Data and Peers - Univest",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAwTHU0RVJsaUVoOW5aaExWdkRBbFhCRkFzSlZZQmdjdFpiaFZ3YTlUVTJ1ZU44VWxrQWJPRy1ndEtJNUhFbFNmRUtQMzlGYXNmNjREQWlWUnFZd2NsX0ZsYktETXhtSlVCZ0RBdXRlZ1hydzlzdTZDdS13?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-19: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5646d3a4-eafd-486b-a55e-3786473f7b1e.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "symbol": "NEUEON",
+   "name": "Neueon Corporation",
+   "sector": "Heavy Electrical Equipment",
+   "mcap_cr": 616.0,
+   "pe": null,
+   "return_pct": 15.6,
+   "close_start": 9.53,
+   "close_end": 11.02,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.0,
+   "median_turnover_cr": 0.0,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 9.53,
+     "change_pct": null,
+     "turnover_cr": 0.0
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 4.9,
+     "turnover_cr": 0.0,
+     "close": 10.0
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 0.0,
+     "close": 10.5
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 0.0,
+     "close": 11.02
+    }
+   ],
+   "evidence_hash": "38f09c646acb13bf",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock hits consecutive upper circuits with no fresh company disclosures",
+   "business_summary": "Neueon Corporation is an Indian company involved in the manufacturing of heavy electrical equipment and related infrastructure components.",
+   "what": "Between 30 November and 3 December 2026, Neueon Corporation's stock climbed 15.6% from Rs 9.53 to Rs 11.02. The stock locked into consecutive daily 5% upper circuits on 1 December, 2 December, and 3 December. Traded turnover remained negligible throughout the stretch, with news reports highlighting buyer-only queues. The company issued no material announcements or updates during this period to explain the rally.",
+   "numbers": "",
+   "caveat": "The move occurred on negligible trading volume with repeated circuit locks, pointing to low market liquidity and speculative trading rather than fundamental developments.",
+   "sources": [
+    {
+     "label": "MarketsMojo: Neueon Corporation Ltd Locks at Upper Circuit With 4.95% Gain — Buyers Queue, Sellers Abse",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUUtldzVJWm1obXFJQUZoU3I4Zjc3S280MU1aN2NhQUVwRFRVdFJpVjM5aEZkY2hqeTUzQ2tCVEotLTd5WVZNSEdqdWF1b0ZEWlMwaVVHcDE0aXBBWFlyZm96X0dMRWxBM28zS1FsVmtYLTBCa1hMSHBiSS1FdDA1bVFBdEIwdDZOZzR4UG5DWnpSWTFPTW54d2dUaXVESF96SGlNRnpGWkVnb0k4WWsxQXhKVk9hcFhhNkdUa1pOc19XOUpnVUE?oc=5"
+    },
+    {
+     "label": "MarketsMojo: Neueon Corporation Ltd Locks at Upper Circuit With 5% Gain — Buyers Queue, Sellers Absent ",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOU1BOREMtR2hkaTdEbFNDSC05aXUxcmNhVm5GLTM0aU9VUF9wdDE1dUp3NFlPa3JhSTZkTmNlQmo1NGhpNUNNUXdlNUdkUThpOG5fVkFxYlR3YzZYbERjeDM5cFE4ZWJ2c0tKOTNCQ2VpcUJxeDZ3YmxsdWwtOXZiYkhUM3dNbjg4cUhnaHNObTRzOXl3cE9zUW1qS0k0XzQ5WG1pUFBTa3p1U2NoM3dhR1NIMnhQM0dwQ1VnYkxtb0IyazZ2eE16UDZMai0?oc=5"
     }
    ]
   },
   {
    "rank": 13,
+   "symbol": "EMUDHRA",
+   "name": "eMudhra",
+   "sector": "IT Enabled Services",
+   "mcap_cr": 3333.0,
+   "pe": 27.2,
+   "return_pct": 15.6,
+   "close_start": 348.25,
+   "close_end": 402.45,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 8.1,
+   "big_day_turnover_cr": 51.2,
+   "median_turnover_cr": 28.5,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 348.25,
+     "change_pct": null,
+     "turnover_cr": 5.8
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 2.3,
+     "turnover_cr": 4.5,
+     "close": 356.15
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 4.5,
+     "turnover_cr": 62.6,
+     "close": 372.25
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 8.1,
+     "turnover_cr": 51.2,
+     "close": 402.45
+    }
+   ],
+   "evidence_hash": "bfdb57622e80306d",
+   "trigger_type": "Growth plan",
+   "confidence": "High",
+   "headline": "Shares surge as Investor Day reassures markets and quantifies fallout from TLS security incident",
+   "business_summary": "eMudhra is a digital identity and cybersecurity company that provides digital signature certificates, public key infrastructure (PKI) solutions, and paperless workflow software.",
+   "what": "eMudhra shares gained 15.6% between November 30 and December 3, 2026, driven by a sharp rally on December 2 (+4.5%) and December 3 (+8.1%) on heavy trading volumes of Rs 62.6 crore and Rs 51.2 crore respectively. The rally followed the company's Investor and Analyst Day on December 2 in Mumbai, which gave investors clarity following an October security incident involving weak keys in intermediate TLS certificates. Management reassured investors that the affected public TLS business accounted for only about 1% of total revenue, which the company is exiting to focus on core enterprise platforms, effectively ring-fencing the fallout.",
+   "numbers": "For Q2 FY27, management reported revenue of Rs 209 crore (up ~20% YoY) and net profit of Rs 33.4 crore (up 26% YoY). The company revised its FY27 revenue guidance to about Rs 800 crore (down from Rs 825 crore) and PAT guidance to about Rs 125 crore (down from Rs 137 crore) to account for an estimated Rs 20-23 crore income hit from the TLS exit.",
+   "caveat": "Although the market welcomed the containment of the issue, the company still suffered browser distrust and reputational scrutiny, and full normalization depends on smooth execution over the next two quarters without further customer churn.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-12-02: Announcement under Regulation 30 (LODR)-Investor Presentation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=fc2eee4e-8d9f-4935-b1fe-5a25a31bfcd8.pdf"
+    },
+    {
+     "label": "TradingView: eMudhra shares hit 10% upper circuit as company revises FY27 profit outlook after TLS inci",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNaDNTcVo1SHM3UW9yNEFZQUdMSEhlQ21uSVN4ZTR3Q3RrdE13ZTA5TUF0dFIzbnZJR1QyX1M4V1VYdzBpSEhSUUQ4ZUtJZ3I5b0ttVFFhQlI4QWJ3eU1sQ2JORXdFN2tmVGNxX0FuS2tPVVBBLTFIaGYzSnNVOXVaNUNTTk1VWFQ2a21zT0tBUS1UYm9Lalp3ODhQM2R1bEQ3U2pTT1BUb0p2d1N4UkxhaFNpQjNnLUdObi1TR1NQckt1MDlfSDFrR2N1WE82blc2WWp4RWYzVHd1TnRKTng3SWR0T2FIQTVFQXZWTQ?oc=5"
+    },
+    {
+     "label": "CNBC TV18: eMudhra shares jump 10% after investor day; company cuts FY27 profit outlook after TLS inc",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOY1pudGZvSkI0UGVxYnZOYlRiNS1RVXV5SDdidkhsUVF0OWhPLXZseWVBZzFEWEVjY0hDcUEyZmZibGhjQ2owVGVWNl9MdGFudUw3aS0tNnJJYnZOVUVBU0J0NldlVnJMSERYSHFwelU5R1Q4Q3lfVExfVHBQdl9tVkVzQzFMSGJVTWRfeHJyNFhLQURaV1JCT2hMOXA2b2pWVDRibUhIaE1GUjNzYUYxT3lqbGRSdWtiM3lyMTg2Wm9XRHk1TmhRWDVNeEp0V1JaRU0teldkTE1MRFMtWHfSAeMBQVVfeXFMT1BOZHZsVEJqVmVGanRxWU0yam9kOUhpamZqNGQwV3NpbGJfRGNHRGNZdS1ydXZrbFM2VGR0ZEk1WkdBbUJIb1lkWERGVnJPc3phNFN3VEUycWtMV1VMTUROYmhEUzhTZFVZSDlibDE0Qy1CRVNPUzNncmJwTzdqSTFVZU9Fazd3UTBXTXBvQ2dBQVJJS0c0Ul8yLTNHV1dUZVBmaFFLUXhEdDYyeG1SdWZNOXNWbk1EVnVTYTlaZ3ZDRE9JdTVia3VWSUlqbmlTWkw5T3MtVkg0bmtjY3p1Um1fdEk?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "symbol": "MOREPENLAB",
+   "name": "Morepen Laboratories",
+   "sector": "Pharmaceuticals",
+   "mcap_cr": 5168.0,
+   "pe": 27.4,
+   "return_pct": 15.2,
+   "close_start": 81.47,
+   "close_end": 93.83,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 34.4,
+   "median_turnover_cr": 31.2,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 81.47,
+     "change_pct": null,
+     "turnover_cr": 28.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 5.0,
+     "turnover_cr": 34.4,
+     "close": 85.54
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 28.0,
+     "close": 89.81
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 4.5,
+     "turnover_cr": 35.0,
+     "close": 93.83
+    }
+   ],
+   "evidence_hash": "bec97c35a451e79f",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Stock surges as Q2 concall details rapid margin expansion and ramp-up of Rs 825 crore CDMO order",
+   "business_summary": "Morepen Laboratories is an Indian pharmaceutical company that manufactures active pharmaceutical ingredients (APIs), finished formulations, and home diagnostic medical devices.",
+   "what": "On 30 November 2026, the company filed the transcript of its Q2 FY27 earnings call, triggering strong buying over the next three trading sessions. Management detailed a structural shift toward high-margin CDMO services under its 'Morepen 2.0' strategy, driven by execution of a multi-year Rs 825 crore CDMO contract. CDMO revenues surged from Rs 58 crore in Q1 to Rs 253 crore in Q2 (totaling Rs 311 crore for H1), significantly expanding operating margins. Consequently, the stock rallied 5.0% on 1 December, 5.0% on 2 December, and 4.5% on 3 December 2026 on healthy daily traded values between Rs 28 crore and Rs 35 crore.",
+   "numbers": "For Q2 FY27 (Sep 2026 quarter), revenue grew 81% year-on-year to Rs 746 crore (Rs 755 crore per concall) compared to Rs 412 crore in Sep 2025. Operating profit climbed to Rs 123 crore from Rs 31 crore, while net profit rose 117% year-on-year to Rs 89 crore from Rs 41 crore.",
+   "caveat": "The investor conference call took place on 25 November 2026, though the stock's sharpest gains followed the official transcript disclosure on 30 November. News reports also pointed to an expected 10% to 11% EPS dilution stemming from an ongoing medical devices unit transfer.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-30: Announcement under Regulation 30 (LODR)-Earnings Call Transcript",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=56fe0ead-f05a-49d8-91e7-44546d176654.pdf"
+    },
+    {
+     "label": "Multibagg AI: Morepen's Rs 825 crore programme delivers Rs 311 crore CDMO sales - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOV1pjR0hfc0d4NU5jNlVPc19MYjA1cHphWkNIWG9KX2FQektnMnlkRk5PVEhTLWtUNzI0blZFTlZ5UnBmcFR2WHBNRkJaZFpYcVF1NUhkSTRMcV9LOVlnajNfUzZWWHJJam4tTmhkUlJYdUZPVVRvUWpzVkN3QzRjc1dXN3NoVVE4eHh3M3NQdW4zS0hKUE1qejhQMmZ4QXVqVjMwc0ZvcTZGWGhaZnllYlZVZWRDeDRGUkE?oc=5"
+    },
+    {
+     "label": "Multibagg AI: Morepen Laboratories Q2 FY27 profit rises 117% on CDMO - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORUdfVmlVZ3BZS3ltSlJhSUpjbmk0Z015SVRjbU05WVI1RDljZ2ZFZmhLT0RacGJ2bWpuSnpjbXp5UEQxNU9QTng0MW9WcjV1dWc3VGdyT1hUVEZNY1Y3XzF3SUV5RVFjN3pZclVQY3VRbXJ5U0FOUW1NWjBRVktTek1hODhhMVBJY3VPZEJlcHE1REpaWHFyMkJXbFk3cXZ0Mnc?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "symbol": "THOMASCOTT",
+   "name": "Thomas Scott India",
+   "sector": "Garments & Apparels",
+   "mcap_cr": 568.0,
+   "pe": 23.9,
+   "return_pct": 14.9,
+   "close_start": 332.55,
+   "close_end": 382.25,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 17.9,
+   "big_day_turnover_cr": 50.2,
+   "median_turnover_cr": 14.8,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 332.55,
+     "change_pct": null,
+     "turnover_cr": 13.5
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 2.9,
+     "turnover_cr": 2.7,
+     "close": 342.2
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 17.9,
+     "turnover_cr": 50.2,
+     "close": 403.35
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -5.2,
+     "turnover_cr": 16.2,
+     "close": 382.25
+    }
+   ],
+   "evidence_hash": "a6530a6a4d935a41",
+   "trigger_type": "Fundraise or stake change",
+   "confidence": "High",
+   "headline": "Board meeting intimation to consider fundraising via equity or convertible securities spurred sharp rally",
+   "business_summary": "Thomas Scott (India) Limited manufactures and retails apparel and fashion products, offering both proprietary brands and licensed international labels across e-commerce platforms and offline stores.",
+   "what": "On 2 December 2026, the company notified the exchanges that its board of directors would meet on 5 December 2026 to evaluate and consider fundraising options through equity shares or convertible securities. The announcement triggered strong buying interest, propelling the stock up 17.9% to close at Rs 403.35 on 2 December 2026. Traded value expanded substantially to Rs 50.2 crore on that day, up from Rs 2.7 crore on 1 December. Despite a 5.2% pullback on 3 December to Rs 382.25 on Rs 16.2 crore traded turnover, the stock closed the short window with a net gain of 14.9%.",
+   "numbers": "",
+   "caveat": "The notice was merely an advance intimation of a board meeting, with no details disclosed regarding the fundraising amount, instrument structure, or potential equity dilution. The stock also witnessed quick profit-taking the following day.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-12-02: Board Meeting Intimation for Prior Intimation Under Regulation 29 Of The SEBI (LODR) Regul",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=844f26b5-e7e8-4d3c-955a-08635ce66218.pdf"
+    },
+    {
+     "label": "scanx.trade: Thomas Scott board to decide fundraising mode on Dec 5 - scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSGFELU1uQWRiZlU5Z0NQZ2UycFppLXdSaE84dG5jaWwzVzJnRHo5ODZrRGF5TjJhaTh1dWtXRF8tRWN2ZFRORXBZc1RwbVItU3dkNG00SVk5bHVyc3VKTmRHZmpwM2I5SFhyN0Q0V3FraURjS2J0NGQtVXBHN2dvdWZMVGpfY2ppcWpLTzdRdVczQllUMmNsMG1oVWhtbjdwME9QV1pKNEtvTzNyT3lPQ0dUQXpVR1dGb0E?oc=5"
+    },
+    {
+     "label": "Sahi: Thomas Scott Explores Fundraising via Equity and Convertible Securities - Sahi",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMFZ5VFlHanJGUkVYSktPbnQ3ODQzRDVEdmV6OHloZ05rdWtxN1YzNjBPalVvRjBGV2RQQkNwYmZXd3hESWRWUWJHVzJub1I5c3BCT1cyTUR6UXdNR1hkWXVkeHVVZkdvdmNlRUh0N3NqSnkzOF9GUzVuV0U2Y0ZSMnFXM1N5SnJyU2xDYlR3Rzc1eWU0cTBLeTFrRC1oUQ?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "symbol": "AONESTEELS",
+   "name": "A-One Steels India",
+   "sector": "Iron & Steel Products",
+   "mcap_cr": 4085.0,
+   "pe": 44.4,
+   "return_pct": 14.6,
+   "close_start": 463.8,
+   "close_end": 531.55,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 11.0,
+   "big_day_turnover_cr": 485.8,
+   "median_turnover_cr": 185.2,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 463.8,
+     "change_pct": null,
+     "turnover_cr": 8.8
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.7,
+     "turnover_cr": 18.3,
+     "close": 467.15
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 11.0,
+     "turnover_cr": 485.8,
+     "close": 518.65
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 2.5,
+     "turnover_cr": 352.2,
+     "close": 531.55
+    }
+   ],
+   "evidence_hash": "cb9a36c730c12768",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Shares reach record highs on massive trading volume without fresh company disclosures",
+   "business_summary": "A-One Steels India manufactures and markets iron and steel products, primarily structural steel and pipes.",
+   "what": "Between November 30 and December 3, 2026, the company's shares gained 14.6%. The major move occurred on December 2, when the stock rallied 11.0% to Rs 518.65 as traded value surged to Rs 485.8 crore from Rs 18.3 crore the previous day. The rally continued on December 3 with a 2.5% rise on Rs 352.2 crore turnover, touching fresh all-time highs. However, there were no new corporate filings or fundamental news updates released during this period to account for the sudden trading interest.",
+   "numbers": "",
+   "caveat": "Because the sharp rise was unaccompanied by any fresh disclosures or earnings news, the move appears to have been driven primarily by momentum and market technicals.",
+   "sources": [
+    {
+     "label": "MarketsMojo: A-One Steels India Ltd Hits All-Time High of Rs 500 as Momentum Builds Across Timeframes -",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdnpUcDVHaDc2dzJwa2s1eGpQako4Zi1EZ3hrVWxDbWFuY1ZUQm9jWEVaV3poOVlHMFM1NXlDejRHSlA5b0lGOXdRbUUtZWJTMlVPRjZJd0cwT2Y4VVNTN01sNEhJSXdWRkRIR05zRkw1MGRsTnhHRWZCeWVyRWwtTE5wcVdsNzd4OUFUQUN1Ymd3WmF1UFR4STA1ZmlURVhwWTNpdFVJb1gyel9hQnVxc3JXeVItZmxoeFN3WXRGNGlkbjR5QWZORlNUdw?oc=5"
+    },
+    {
+     "label": "MarketsMojo: Broad-Based Technical Strength Lifts A-One Steels India Ltd to 52-Week High of Rs 502.75 -",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWmR3bnY0bHJ2ZHZMeGY5TTFoTWF6cTZIVWwxLVAwQmJ4c3kwX3NZNy03WEVGeC0yX2pIVVhTZ08tVkpBOHd4RWxXNVpYTzEtU3dvSnU5UU9pcHEtSzRFS21HTjVqa2cwWkZHUjFBOW0tUTdqSElCRmhDaUpMWUp6UjFTc09IalpSQTBUdktxRGJwbWtOQkZBLTJaSnBQNDBTMTd6cE5YbTI3MUc4eUU4VlpUcw?oc=5"
+    },
+    {
+     "label": "MarketsMojo: A-One Steels India Ltd Surges 7.24% to Day's High of Rs 485 — Outperforms Sector by 4.84 P",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbjB5ZGVTTlhOQlFfZWRwU3cyc0NDZGNaODRCUjU1ZW5ubVktcjQ1X2tHRDZGNHJlMUpGQnFSYkpxNEZ4ZEx3eEpJeVVEQXBzV0V3OHdsRUVfc3RpeFFQaFU2YWVtdmxFcXduTkw3OW1SQzZPOC1GQ1JfTEdkLWZST1pqbGpyQVJpMzM4RFdNaUZaYzkxRXZIWEI0dGNwaVJrdHJlcEhPXzNZejVkYVQ1WDVYSkdmdzhuZjZXT1dLQ1VubGZjS1Nj?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 17,
    "symbol": "HUBTOWN",
    "name": "Hubtown",
    "sector": "Residential, Commercial Projects",
-   "mcap_cr": 3393.0,
-   "pe": 37.4,
-   "return_pct": 12.6,
+   "mcap_cr": 3457.0,
+   "pe": 38.1,
+   "return_pct": 14.5,
    "close_start": 212.18,
-   "close_end": 238.95,
+   "close_end": 242.94,
    "price_adjusted": false,
    "big_day": "2026-12-02",
    "big_day_pct": 9.5,
    "big_day_turnover_cr": 416.0,
-   "median_turnover_cr": 337.4,
+   "median_turnover_cr": 268.0,
    "series": [
     {
      "date": "2026-11-30",
@@ -728,6 +1040,12 @@
      "change_pct": 9.5,
      "turnover_cr": 416.0,
      "close": 238.95
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 1.7,
+     "turnover_cr": 198.7,
+     "close": 242.94
     }
    ],
    "evidence_hash": "47aab4c38bde8c85",
@@ -750,384 +1068,190 @@
    ]
   },
   {
-   "rank": 14,
-   "symbol": "AONESTEELS",
-   "name": "A-One Steels India",
-   "sector": "Iron & Steel Products",
-   "mcap_cr": 4014.0,
-   "pe": 43.6,
-   "return_pct": 11.8,
-   "close_start": 463.8,
-   "close_end": 518.65,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 11.0,
-   "big_day_turnover_cr": 485.8,
-   "median_turnover_cr": 18.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 463.8,
-     "change_pct": null,
-     "turnover_cr": 8.8
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 0.7,
-     "turnover_cr": 18.3,
-     "close": 467.15
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 11.0,
-     "turnover_cr": 485.8,
-     "close": 518.65
-    }
-   ],
-   "evidence_hash": "ec7136cb01879919",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "A-One Steels jumps 11% to record highs on massive trading volume without fresh disclosures",
-   "business_summary": "A-One Steels India manufactures iron and steel products, including TMT bars, structural steel, and related billets.",
-   "what": "A-One Steels gained 11.8% between November 30 and December 2, 2026, led by an 11.0% jump on December 2 to close at Rs 518.65. Traded value expanded dramatically on that day to Rs 485.8 crore, compared to Rs 18.3 crore the previous day. No material exchange filings or corporate updates were issued during the period to explain the rally. Media reports cited broad-based technical strength and momentum pushing the stock to all-time highs.",
-   "numbers": "",
-   "caveat": "Because there were no official corporate disclosures or fundamental news updates during the period, the sharp volume-led move may reflect technical momentum or speculative activity.",
-   "sources": [
-    {
-     "label": "MarketsMojo: A-One Steels India Ltd Hits All-Time High of Rs 500 as Momentum Builds Across Timeframes -",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdnpUcDVHaDc2dzJwa2s1eGpQako4Zi1EZ3hrVWxDbWFuY1ZUQm9jWEVaV3poOVlHMFM1NXlDejRHSlA5b0lGOXdRbUUtZWJTMlVPRjZJd0cwT2Y4VVNTN01sNEhJSXdWRkRIR05zRkw1MGRsTnhHRWZCeWVyRWwtTE5wcVdsNzd4OUFUQUN1Ymd3WmF1UFR4STA1ZmlURVhwWTNpdFVJb1gyel9hQnVxc3JXeVItZmxoeFN3WXRGNGlkbjR5QWZORlNUdw?oc=5"
-    },
-    {
-     "label": "MarketsMojo: Broad-Based Technical Strength Lifts A-One Steels India Ltd to 52-Week High of Rs 502.75 -",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWmR3bnY0bHJ2ZHZMeGY5TTFoTWF6cTZIVWwxLVAwQmJ4c3kwX3NZNy03WEVGeC0yX2pIVVhTZ08tVkpBOHd4RWxXNVpYTzEtU3dvSnU5UU9pcHEtSzRFS21HTjVqa2cwWkZHUjFBOW0tUTdqSElCRmhDaUpMWUp6UjFTc09IalpSQTBUdktxRGJwbWtOQkZBLTJaSnBQNDBTMTd6cE5YbTI3MUc4eUU4VlpUcw?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 15,
-   "symbol": "ANDHRSUGAR",
-   "name": "Andhra Sugars",
-   "sector": "Commodity Chemicals",
-   "mcap_cr": 1178.0,
-   "pe": 10.6,
-   "return_pct": 11.6,
-   "close_start": 77.86,
-   "close_end": 86.86,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 10.5,
-   "big_day_turnover_cr": 606.6,
-   "median_turnover_cr": 1.7,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 77.86,
-     "change_pct": null,
-     "turnover_cr": 1.4
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 1.0,
-     "turnover_cr": 1.7,
-     "close": 78.61
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 10.5,
-     "turnover_cr": 606.6,
-     "close": 86.86
-    }
-   ],
-   "evidence_hash": "0bdbd78773097831",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Shares jump 10.5% on an abrupt surge in trading volumes without fresh disclosures",
-   "business_summary": "The Andhra Sugars Limited is an Indian producer of sugar, caustic soda, industrial chemicals, and allied products.",
-   "what": "Andhra Sugars gained 11.6% over the two-day period, driven almost entirely by a 10.5% surge on 2 December 2026 to close at Rs 86.86. The move was accompanied by an extraordinary rise in traded value to Rs 606.6 crore, compared to just Rs 1.7 crore the previous day. However, there were no regulatory filings or company-specific announcements during the window to explain the sudden interest.",
-   "numbers": "",
-   "caveat": "The available evidence does not provide any fundamental catalyst, corporate filing, or clear news event driving the sudden spike in trading turnover and price.",
-   "sources": [
-    {
-     "label": "HDFC Sky: Volume Gainers Today, December 2, 2026 at 3:30 PM IST - HDFC Sky",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE55VExuZHB0c1phSmN6NXByZGFWUVpkb015WkNlZUdDMFpRY0VrMnE3TGhKUWU4cVF1Z190aEVRSzU0MThISjVJblhlakg3Zk9YYVdaREdDdURoU3pFV2lhd0ppUzh6Z0QxaXVaa3lBMnE4OElR?oc=5"
-    },
-    {
-     "label": "Multibagg AI: Top Traded by Volume Today 02 Dec 2026: Vodafone Idea Leads - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVlhjM3hETXZSeVhTQ3lvbFIwcE5odjJ5ZzNkNnFpcURVVnhkMkhYRWNmWVJaMnYtN2dtV2NJTGJhTlZjVW9SV3dpWnRFNkYxckhkWWFHaXA4clE0aF96QVZtTENVa3FTV19jMzZUT2FHbW5iVHp6TUNGakxib0ZYRmZNNkhnOWxONUpYVlhFdjliMnZUZ2Y0R3NmRQ?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 16,
-   "symbol": "ORCHPHARMA",
-   "name": "Orchid Pharma",
-   "sector": "Pharmaceuticals",
-   "mcap_cr": 6365.0,
-   "pe": 122.0,
-   "return_pct": 11.4,
-   "close_start": 954.45,
-   "close_end": 1063.25,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 5.7,
-   "big_day_turnover_cr": 19.5,
-   "median_turnover_cr": 19.5,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 954.45,
-     "change_pct": null,
-     "turnover_cr": 6.8
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.3,
-     "turnover_cr": 19.6,
-     "close": 1005.5
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.7,
-     "turnover_cr": 19.5,
-     "close": 1063.25
-    }
-   ],
-   "evidence_hash": "3fc22ca68a844737",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Orchid Pharma gains 11.4% over two sessions without fresh filings or confirmed triggers",
-   "business_summary": "Orchid Pharma is an Indian pharmaceutical company that manufactures active pharmaceutical ingredients (APIs) and dosage formulations, with a specialization in cephalosporin antibiotics.",
-   "what": "Orchid Pharma's stock rose 5.3% on December 1, 2026, as traded value jumped nearly threefold to Rs 19.6 crore from Rs 6.8 crore on the prior trading day. The upward momentum continued on December 2, with the stock advancing another 5.7% to close at Rs 1,063.25 on Rs 19.5 crore of traded value. The company released no fresh filings or official disclosures with the stock exchanges during this period. The provided news articles provide no verified company-specific news to explain the sharp two-day move.",
-   "numbers": "Q2 FY27 revenue rose 14% YoY to Rs 341 crore from Rs 299 crore; net profit stood at Rs 28.6 crore compared to a net loss of Rs 0.9 crore in Q2 FY26.",
-   "caveat": "A news report on December 1 referenced the foundation laying of a pharma facility in Jammu & Kashmir, where Orchid has an upcoming 7-ACA project, but the evidence does not establish any confirmed link. The rally could also reflect delayed market interest following the company's strong Q2 turnaround and management concall in mid-November.",
-   "sources": [
-    {
-     "label": "DD News: Jitendra Singh lays foundation of ₹600–700 crore multinational pharma facility in J&K’s Ka",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPaXRBNldZS2V1YjNSekw0YTlhQ2FHQ3BPYjVQbTFEQ3lTTl81Znp5VW5HT3lJcmx0NUFzNlhKbHpKQzc2MU1aQzlyQjVQV3RQNFp3bVZORTRkM0syZV9hZTBjOGRHZmtTMHhsUGZrMEQyQjlfX3RWUDhkTnk3N3JfLW9VSk84allQek9hcTlMdDNxY1Q4cnV3YVZfSFJXOUR1MHZsZmtUQmpjalBGbEhTTVZkd0czcnktcmFrWnA1Mmw2QUJw?oc=5"
-    },
-    {
-     "label": "Univest: Orchid Pharma (ORCHPHARMA) Share Price Rises 5.98% Today to Rs 1,012.55 - Univest",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzbjhCZS1wMnZib3ZXa1dJeS0zMTVYQy1hMU5mS0xEQ3VNV3VYUG5OT0xsZDc1TEdOLXdzT0lXWEhBUGR6LTZIeXkySlBlbDFOaEg0RXA2LTF4bERLLUlTTWZjVWFTZzNjSDQ2bEUyZjdicXpUUllBcmtTekdnZnM?oc=5"
-    },
-    {
-     "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Earnings Call Transcript",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6c4e3d8e-adb6-4eb2-a081-6f4c3fcde45c.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 17,
-   "symbol": "KOPRAN",
-   "name": "Kopran",
-   "sector": "Pharmaceuticals",
-   "mcap_cr": 1441.0,
-   "pe": 36.7,
-   "return_pct": 11.4,
-   "close_start": 267.35,
-   "close_end": 297.8,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 7.0,
-   "big_day_turnover_cr": 41.9,
-   "median_turnover_cr": 37.9,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 267.35,
-     "change_pct": null,
-     "turnover_cr": 11.7
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 7.0,
-     "turnover_cr": 41.9,
-     "close": 285.95
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 4.1,
-     "turnover_cr": 37.9,
-     "close": 297.8
-    }
-   ],
-   "evidence_hash": "c824ea2f16c2145a",
-   "trigger_type": "Fundraise or stake change",
-   "confidence": "Medium",
-   "headline": "Kopran gains 11% after promoter group entity increases stake through market purchases",
-   "business_summary": "Kopran Limited is an integrated pharmaceutical company engaged in the manufacture and marketing of active pharmaceutical ingredients (APIs) and finished dosage formulations.",
-   "what": "On November 30, 2026, regulatory disclosures revealed that Sarvamangal Mercantile acquired 200,000 shares (a 0.41% stake) via market purchases between November 26 and 27, raising its holding to 6.77%. Following the announcement, the stock gained 7.0% on December 1, 2026, with trading value surging to Rs 41.9 crore from Rs 11.7 crore on the previous trading day. Buying continued on December 2, 2026, lifting the stock another 4.1% to close at Rs 297.80 on Rs 37.9 crore traded value.",
-   "numbers": "",
-   "caveat": "The stake increase was relatively small at 0.41% of total equity, meaning the sharp two-day volume expansion and price rally may have been amplified by speculative trading.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-30: Disclosures under Reg. 29(2) of SEBI (SAST) Regulations, 2011",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=D8AC81B4_36F0_4A68_A249_4BEEBF8DA916_144506.pdf"
-    },
-    {
-     "label": "scanx.trade: Sarvamangal Mercantile raises stake in Kopran to 6.77% via market buy - scanx.trade",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOXZxSVh3UFQ5NzRteUJhNXJqaGlUbVBITGFtRElydEhsSHMyWm4zZzQ2ZTVXdUZSOGRZQUdVa2FyMldkd1QzcnFULUVwaXlOZFF4WXg4WFIxZjNSU2VSRXZ1QTNMS2ZKcDNRVFFXRl9yS09RM1l5MVRyTkFTUVhGVXl1V0gycjFSOXV2XzhZWFNqN0J6QnRjVFRteFpnV0lsb2labWwyanI5RHVvaWg3Y0h5SEktc01rSzA0?oc=5"
-    }
-   ]
-  },
-  {
    "rank": 18,
-   "symbol": "SBCL",
-   "name": "Shivalik Bimetal Controls",
-   "sector": "Iron & Steel Products",
-   "mcap_cr": 6639.0,
-   "pe": 56.8,
-   "return_pct": 11.4,
-   "close_start": 1035.8,
-   "close_end": 1153.6,
+   "symbol": "MARSONS",
+   "name": "Marsons",
+   "sector": "Heavy Electrical Equipment",
+   "mcap_cr": 2992.0,
+   "pe": 61.9,
+   "return_pct": 14.0,
+   "close_start": 152.09,
+   "close_end": 173.36,
    "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.9,
-   "big_day_turnover_cr": 21.9,
-   "median_turnover_cr": 21.9,
+   "big_day": "2026-12-03",
+   "big_day_pct": 14.4,
+   "big_day_turnover_cr": 419.4,
+   "median_turnover_cr": 64.5,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 1035.8,
+     "close": 152.09,
      "change_pct": null,
-     "turnover_cr": 11.4
+     "turnover_cr": 97.7
     },
     {
      "date": "2026-12-01",
-     "change_pct": 5.9,
-     "turnover_cr": 21.9,
-     "close": 1096.8
+     "change_pct": 0.4,
+     "turnover_cr": 16.5,
+     "close": 152.64
     },
     {
      "date": "2026-12-02",
-     "change_pct": 5.2,
-     "turnover_cr": 57.0,
-     "close": 1153.6
-    }
-   ],
-   "evidence_hash": "9e4cba3087339540",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Shivalik Bimetal rises 11.4% over two sessions without fresh corporate announcements",
-   "business_summary": "Shivalik Bimetal Controls manufactures thermostatic bimetal and trimetal strips, shunt resistors, and electrical contact materials used in switchgear, automotive applications, and electronics.",
-   "what": "Shivalik Bimetal Controls gained 11.4% between November 30 and December 2, 2026. The share price advanced 5.9% on December 1 and a further 5.2% on December 2, accompanied by a sharp jump in daily traded value from Rs 11.4 crore on November 30 to Rs 57.0 crore on December 2. However, the company issued no new stock exchange filings, operational updates, or earnings releases during these two trading days to directly explain the surge.",
-   "numbers": "Sep 2026 quarter: Sales of Rs 198 crore vs Rs 137 crore in Sep 2025; Net profit of Rs 35 crore vs Rs 25 crore in Sep 2025.",
-   "caveat": "The stock move came after earlier corporate events in late November, including a planned 2:1 bonus share issue and investor meetings held on November 26–27, but linking these directly to the December 1–2 volume spike is speculative.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-20: Notice Of Shareholders Meeting - Extra Ordinary General Meeting Schedule To Be Held On Dec",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=03acb645-a2d0-4f7a-b3f2-af4cadc7e9d5.pdf"
+     "change_pct": -0.7,
+     "turnover_cr": 31.2,
+     "close": 151.59
     },
     {
-     "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f24e073c-2859-4ae4-8931-4cf325ba3c33.pdf"
+     "date": "2026-12-03",
+     "change_pct": 14.4,
+     "turnover_cr": 419.4,
+     "close": 173.36
+    }
+   ],
+   "evidence_hash": "05bdaa2e806fc30b",
+   "trigger_type": "Sector or policy news",
+   "confidence": "Medium",
+   "headline": "Stock surges 14% amid bullish industry reports projecting strong growth for transformer makers",
+   "business_summary": "Marsons Limited manufactures power, distribution, and specialty transformers ranging up to 160 MVA for power utilities and industrial clients.",
+   "what": "Marsons' share price surged 14.4% on 3 December 2026 to close at Rs 173.36, up from Rs 151.59 the day before. Trading activity exploded alongside the move, with daily traded value jumping to Rs 419.4 crore compared to Rs 31.2 crore on 2 December. The surge followed media reports on 2 December highlighting a Rs 1.25 lakh crore market opportunity and projected 25% revenue growth for Indian transformer manufacturers. Aside from the sector commentary, the company had only issued a routine notice regarding an extraordinary general meeting.",
+   "numbers": "",
+   "caveat": "Marsons issued no company-specific operational updates or order wins during this period, indicating the sharp rally was primarily driven by sector-wide sentiment.",
+   "sources": [
+    {
+     "label": "Free Press Journal: Indian Transformer Makers Set To Power Ahead With 25% Revenue Growth, ₹1.25 Lakh Crore Opp",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQLU84SGlfdDdDTmh6Z1pUZzFJNkJIYmhGbzA4d0hiVF9IeVRRX2N1RGdIWmhUejQ4MUNsZVVjVDVyMFFGcnVYaVZ6Nk54ZDNmQjhuaFVjUC1CRVdlSnpnMHJmQ2VTY2tjeGxoMnFqMm1ncm80TUcxNGIyVC1reTl5TnhibERZLTRYd2JHMnFlMmtBR1FFOEhFeW9PX0t3UG5SeDhmSF80Y3JXc0FLeVZOSVZqeVVLMGJrY1NSVUVlMHZfZmFqS3NoZ3hZQV9WS1N4bF9mbTJicHNQSU1kSTZWVTQzRGrSAeoBQVVfeXFMTXBmNWVHMjdralNGMEpPdFFHazJQWkdFN1YxVGk0Qnh3eFB4b2VlbDVJQjlYNkhpUTJhU0xoaEU5T0plQUlFM3B1Z3FJYmtpa18zYWxvbjRtYk9uaE9YdnQ5SUpERWV5NktJVUgzb1NwX1cyNS16RmdEUzJ2NVc1d2x2SUg5U194czNneHdQQ05mRW9KamtZcFdVaFdrYTZSakppa19faVBSVXVLYTMtWnF0aTg4REZ1UTBZakc1MnA0VHV0bFd1YW91eVZ4M0FDanMySEZ2cTNLTGM4UjNlcEx0djBFQklZdXV3?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-12-02: Extra-Ordinary General Meeting To Be Held On 24Th December 2026.",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=cd411cee-c5e5-4edb-8116-68c082c524f1.pdf"
     }
    ]
   },
   {
    "rank": 19,
-   "symbol": "TAALTECH",
-   "name": "TAAL Tech",
-   "sector": "Airline",
-   "mcap_cr": 1434.0,
-   "pe": 20.7,
-   "return_pct": 11.1,
-   "close_start": 829.5,
-   "close_end": 921.9,
+   "symbol": "CORDELIA",
+   "name": "Waterways Leisure Tourism Limited",
+   "sector": "Tour, Travel Related Services",
+   "mcap_cr": 6779.0,
+   "pe": 94.1,
+   "return_pct": 13.9,
+   "close_start": 81.72,
+   "close_end": 93.1,
    "price_adjusted": false,
-   "big_day": "2026-12-01",
+   "big_day": "2026-12-02",
    "big_day_pct": 9.8,
-   "big_day_turnover_cr": 4.2,
-   "median_turnover_cr": 3.0,
+   "big_day_turnover_cr": 37.0,
+   "median_turnover_cr": 19.9,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 829.5,
+     "close": 81.72,
      "change_pct": null,
-     "turnover_cr": 0.7
+     "turnover_cr": 2.3
     },
     {
      "date": "2026-12-01",
-     "change_pct": 9.8,
-     "turnover_cr": 4.2,
-     "close": 910.65
+     "change_pct": -0.2,
+     "turnover_cr": 2.7,
+     "close": 81.54
     },
     {
      "date": "2026-12-02",
-     "change_pct": 1.2,
-     "turnover_cr": 3.0,
-     "close": 921.9
+     "change_pct": 9.8,
+     "turnover_cr": 37.0,
+     "close": 89.51
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 4.0,
+     "turnover_cr": 38.4,
+     "close": 93.1
     }
    ],
-   "evidence_hash": "4c4f9f62733b6682",
+   "evidence_hash": "ca3a13b44431c896",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "TAAL Tech surges nearly 10% in a single session without fresh corporate announcements",
-   "business_summary": "TAAL Tech provides engineering design and technology solutions, primarily serving aerospace, defense, transportation, and industrial manufacturing sectors.",
-   "what": "On 1 December 2026, TAAL Tech's stock rose 9.8% to close at Rs 910.65, up from Rs 829.50 on the previous trading day. Trading activity expanded sharply, with daily traded value jumping to Rs 4.2 crore from Rs 0.7 crore. However, there were no new corporate filings, financial disclosures, or news reports published around this date to explain the sudden spike.",
-   "numbers": "",
-   "caveat": "Because there was no fresh news or company disclosure on the day of the move, the surge may be due to market trading dynamics or delayed reaction rather than verified fundamental developments.",
+   "headline": "Stock surges nearly 14% post an institutional investor meet without fresh announcements",
+   "business_summary": "Waterways Leisure Tourism Limited operates Cordelia Cruises, offering premium ocean and coastal leisure cruise travel and hospitality services in India.",
+   "what": "The stock surged 9.8% to Rs 89.51 on December 2, 2026, accompanied by a sharp jump in traded value to Rs 37.0 crore from Rs 2.7 crore the previous day. The upward momentum continued on December 3, rising another 4.0% to Rs 93.1 on Rs 38.4 crore traded. This rally immediately followed an institutional investor meet held in Mumbai on December 1, 2026. However, filings indicate management merely discussed existing Q2 FY27 financial performance, leaving no verified new corporate development to explain the sudden price spike.",
+   "numbers": "For the quarter ended September 2026, revenue stood at Rs 133 crore versus Rs 102 crore in September 2025, and net profit was Rs 58 crore (boosted by Rs 68 crore in other income) compared to a net loss of Rs 9 crore a year earlier.",
+   "caveat": "No new commercial deals, earnings updates, or regulatory approvals were reported during this window. The rally may simply reflect renewed market visibility from the roadshow rather than any structural business change.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/TAALTECH/consolidated/"
+     "label": "Exchange filing, 2026-12-01: Update On Institutional Investors' Meeting",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=486325e1-87fd-4913-a777-607a5ecddc29.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-12-03: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f67d9d4e-7759-4874-a8b2-b63b19c349de.pdf"
+    },
+    {
+     "label": "scanx.trade: Waterways shares Q2FY26 financials at Mumbai investor meet - scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMEVXR0pzNEg3MktQYXhnT3FONi1hSnM5Tkk1cUZqTlVFaUktUnZsS3ZTemZFYkJFTUVVZjhBaGM4MW5XWGFtZGk3aUdoZm5sNmhwZ0J1c3Z0ZXJoVllla2cta1NSUXFEeER5c05pcjVjaVk5dHpsWGN2WTlUVzZQMUhvbi1GNnp4NWFXakFjdS1IdEkwRkhDRlFZdDJlbnpVSE5KeDVDQWlwVTNyWVo4RA?oc=5"
     }
    ]
   },
   {
    "rank": 20,
-   "symbol": "MOSCHIP",
-   "name": "Moschip Technologies",
-   "sector": "Computers Hardware & Equipments",
-   "mcap_cr": 3476.0,
-   "pe": null,
-   "return_pct": 10.4,
-   "close_start": 160.79,
-   "close_end": 177.54,
+   "symbol": "KECL",
+   "name": "Kirloskar Electric Company",
+   "sector": "Other Electrical Equipment",
+   "mcap_cr": 873.0,
+   "pe": 77.0,
+   "return_pct": 13.8,
+   "close_start": 110.3,
+   "close_end": 125.48,
    "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 9.7,
-   "big_day_turnover_cr": 685.4,
-   "median_turnover_cr": 7.7,
+   "big_day": "2026-12-03",
+   "big_day_pct": 13.2,
+   "big_day_turnover_cr": 196.7,
+   "median_turnover_cr": 1.7,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 160.79,
+     "close": 110.3,
      "change_pct": null,
-     "turnover_cr": 6.6
+     "turnover_cr": 1.8
     },
     {
      "date": "2026-12-01",
-     "change_pct": 0.7,
-     "turnover_cr": 7.7,
-     "close": 161.84
+     "change_pct": 0.4,
+     "turnover_cr": 1.6,
+     "close": 110.79
     },
     {
      "date": "2026-12-02",
-     "change_pct": 9.7,
-     "turnover_cr": 685.4,
-     "close": 177.54
+     "change_pct": 0.1,
+     "turnover_cr": 0.8,
+     "close": 110.89
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 13.2,
+     "turnover_cr": 196.7,
+     "close": 125.48
     }
    ],
-   "evidence_hash": "5f4947459ae637bd",
-   "trigger_type": "Growth plan",
+   "evidence_hash": "75175cf4d0f6aa17",
+   "trigger_type": "Fundraise or stake change",
    "confidence": "Medium",
-   "headline": "MosChip surges 10% on heavy volumes following EGM approval for Vayavya Labs acquisition",
-   "business_summary": "MosChip Technologies is a semiconductor design and embedded software services company specializing in turnkey ASICs, system-on-chip (SoC) solutions, and IoT products.",
-   "what": "MosChip shares jumped 9.7% on December 2, 2026, climbing from Rs 161.84 to Rs 177.54, accompanied by a massive surge in traded turnover to Rs 685.4 crore compared to just Rs 7.7 crore the previous day. This followed shareholder approval granted at an Extraordinary General Meeting for the strategic acquisition of embedded software and semiconductor engineering firm Vayavya Labs. MosChip is acquiring a 73% initial stake for Rs 154.52 crore in cash and issuing 50,38,472 new shares valued at Rs 111.92 crore, with the remaining 27% to be acquired after March 2028. The transaction brings Vayavya's capabilities in automotive software, digital twins, and virtual platforms under MosChip.",
-   "numbers": "Vayavya Labs reported FY26 revenue of Rs 85.2 crore (up from Rs 38.7 crore in FY23) with an EBITDA of Rs 15.7 crore and an 18.4% margin. MosChip's own Q2 FY27 (Sep 2026) revenue stood at Rs 119 crore with a net loss of Rs 30 crore.",
-   "caveat": "The EGM approval and presentation were disclosed on November 25, 2026, meaning the sharp volume-led rally occurred a few trading sessions later. Additionally, MosChip's recent financial performance has been under pressure, posting operating and net losses in the quarter ended September 2026.",
+   "headline": "Shares surge 13% with heavy volumes on trading approval for preferential shares issued to promoter entity",
+   "business_summary": "Kirloskar Electric Company manufactures a wide range of electrical equipment, including electric motors, transformers, generators, and power electronics for industrial and infrastructure applications.",
+   "what": "After trading quietly near Rs 110.8 on low turnover, the stock jumped 13.2% on 3 December 2026 to finish at Rs 125.48. Trading activity spiked dramatically, with daily traded value jumping from under Rs 2 crore in prior sessions to Rs 196.7 crore. The sharp rally followed the exchange announcement that the company received trading approval and listed 34,68,007 equity shares allotted on a preferential basis to promoter group entity Kirloskar Power Equipments at Rs 115.34 per share.",
+   "numbers": "Preferential allotment of 34,68,007 equity shares at Rs 115.34 each.",
+   "caveat": "Trading approval primarily facilitates the liquidity and listing of already-allotted shares rather than injecting fresh operational revenue, and a sudden single-day volume surge of this size relative to market cap may reflect short-term speculative trading.",
    "sources": [
     {
-     "label": "Exchange filing, 2026-11-25: Shareholder Meeting / Postal Ballot-Scrutinizer\"s Report",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=71ef7eec-932a-4d53-8935-a6fe047ccce8.pdf"
+     "label": "Exchange filing, 2026-12-03: Intimation Of Receipt Of Trading Approval For 34,68,007 Equity Shares Allotted On Preferen",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6b1383db-0be2-4a8f-a8ac-843f6b9958c3.pdf"
     },
     {
-     "label": "Exchange filing, 2026-11-25: EGM Presentation",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=b6575a9f-fe60-4501-a16d-41c2552dbe6d.pdf"
+     "label": "scanx.trade: Kirloskar Electric shares listed after ₹115.34 preferential allotment - scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRXBqZWlaYWtYR25XamZNXzJTWHhzeUFYYThVaVZQX2pzN0NIRVVPWHROUE9aYjN6UldhVEkzamtodmpQUEtUSnQyUjRJQlJiN29ZRFRKM3JVbHJhWWxTbGcyTUdZSmJCZm51TFVHOXF0REstZTA0Z2NBWWE0amtyT3ZmVk5KdlRkdENKWXJtZ3NVUkhwUFRIUUoyR3RQU1QzdU8tQURuaFNtY1J0UnlNZTd5akM4QzJjSzhlVjNqdXAyQQ?oc=5"
     },
     {
-     "label": "Exchange filing, 2026-11-20: Corrigendum To EGM Notice Dated 28-October-2026",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8b78663a-d509-4ee3-ba4f-732502fcc7c2.pdf"
+     "label": "Sahi: Kirloskar Electric Receives Trading Approval For 34,68,007 Shares At ₹115.34 Per Share - S",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaGhjRnYzYnlhcHRLQXpRWEd0RFdsSzhwYUlRTWlGOUpNVVk0SkRqRnZ6c3hSUVdWZTByZERYRHYwSENvSEFzd1R3UURiUFNrbmV4dFVnSUYzdEw4MG45SUcwa0hvSnlOMmdQTXRkVDhUMEZNOHU3T3czalFhVnRXLVd2NUduTGpHUWxOUHFEdnd4eF96a3VwckRERmp2OWhXT2VZd01udm81Y003UUZUSw?oc=5"
     }
    ]
   }
@@ -1138,11 +1262,11 @@
    "symbol": "WOMANCART",
    "name": "Womancart",
    "sector": "E-Retail/ E-Commerce",
-   "mcap_cr": 86.8,
-   "pe": 9.36,
-   "return_pct": 17.3,
+   "mcap_cr": 92.1,
+   "pe": 9.92,
+   "return_pct": 24.3,
    "close_start": 90.15,
-   "close_end": 105.75,
+   "close_end": 112.1,
    "price_adjusted": false,
    "big_day": "2026-12-02",
    "big_day_pct": 17.6,
@@ -1166,362 +1290,94 @@
      "change_pct": 17.6,
      "turnover_cr": 1.4,
      "close": 105.75
-    }
-   ],
-   "evidence_hash": "06e1f996b8f49164",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock surges 17.6% on 2 December without any fresh corporate disclosures",
-   "business_summary": "Womancart is an e-commerce platform retail company offering women-focused lifestyle products, including beauty, personal care, fashion, and home essentials, through third-party and in-house brands.",
-   "what": "Womancart shares rose 17.6% on 2 December 2026 to close at Rs 105.75, up from Rs 89.90 on 1 December 2026, on traded turnover of Rs 1.4 crore. There were no material exchange announcements, regulatory filings, or fundamental corporate developments published during the period to account for the sudden price move. Prior corporate actions, including a draft rights issue filing and Q2 results, were announced over a month earlier in late October 2026.",
-   "numbers": "",
-   "caveat": "Given the micro-cap size of Rs 87 crore and relatively small absolute trading volumes, the sharp price movement may be driven by low liquidity and speculative trading rather than fundamental developments.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-05: Updates",
-     "url": "https://nsearchives.nseindia.com/corporate/WOMANCART_05112026180510_Update.pdf"
     },
     {
-     "label": "IPO Watch: WomanCart IPO GMP Today with Trend - IPO Watch",
-     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1SQ1F2WUJoVDBBR3lscGRoWml3SzhXS05zcnNZT3hOQ2U5UXFVRGRZMHBjdkNvNnJweVN3eWtLMTVUQlp4THVRYXBMb2xMUGs?oc=5"
+     "date": "2026-12-03",
+     "change_pct": 6.0,
+     "turnover_cr": 0.7,
+     "close": 112.1
+    }
+   ],
+   "evidence_hash": "966e99f2abf9616d",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock gains over 24% in two trading sessions without fresh company announcements or news",
+   "business_summary": "Womancart is an online multi-category lifestyle commerce platform offering beauty, personal care, fashion, wellness, and home products.",
+   "what": "Womancart's stock surged 24.3% between November 30 and December 3, 2026. The sharpest rise took place on December 2, when the stock gained 17.6% to Rs 105.75 on an elevated traded value of Rs 1.4 crore. It added another 6.0% on December 3 to close at Rs 112.1. No corporate filings or news reports were released during this period to explain the sudden spike.",
+   "numbers": "",
+   "caveat": "Given the micro-cap size of Rs 92 crore and low absolute daily traded turnover, the move may reflect speculative retail trading or illiquidity rather than fundamental developments.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/WOMANCART/consolidated/"
     }
    ]
   },
   {
    "rank": 2,
-   "symbol": "ALPEXSOLAR",
-   "name": "Alpex Solar",
-   "sector": "Other Electrical Equipment",
-   "mcap_cr": 1869.0,
-   "pe": 11.1,
-   "return_pct": 14.4,
-   "close_start": 639.8,
-   "close_end": 731.85,
+   "symbol": "INM",
+   "name": "Interiors & More",
+   "sector": "Furniture, Home Furnishing",
+   "mcap_cr": 213.0,
+   "pe": 14.4,
+   "return_pct": 22.5,
+   "close_start": 124.0,
+   "close_end": 151.9,
    "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 15.5,
-   "big_day_turnover_cr": 13.6,
-   "median_turnover_cr": 2.2,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 639.8,
-     "change_pct": null,
-     "turnover_cr": 2.2
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": -1.0,
-     "turnover_cr": 1.9,
-     "close": 633.45
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 15.5,
-     "turnover_cr": 13.6,
-     "close": 731.85
-    }
-   ],
-   "evidence_hash": "f0b7633ed18ef532",
-   "trigger_type": "Growth plan",
-   "confidence": "High",
-   "headline": "Alpex Solar surges 15.5% after commissioning 2.2 GW TOPCon solar cell manufacturing plant",
-   "business_summary": "Alpex Solar Limited manufactures solar photovoltaic (PV) modules and provides solar energy solutions, expanding backward into solar cell production.",
-   "what": "Alpex Solar announced the commencement of commercial production at its 2.2 GW G12R TOPCon third-generation solar cell manufacturing facility. Widespread media coverage on 1 and 2 December detailed the plant's operational rollout and the company's backward-integration strategy. On 2 December 2026, the stock surged 15.5% to close at Rs 731.85, with daily traded value spiking to Rs 13.6 crore from Rs 1.9 crore on the previous day. In its recent earnings call, management emphasized that captive cell production would significantly drive margins and profitability amid industry-wide margin pressures on standalone modules.",
-   "numbers": "Q2 FY27 (Sep 2026) sales declined to Rs 382 crore from Rs 523 crore in Sep 2025, and net profit fell to Rs 20 crore from Rs 53 crore.",
-   "caveat": "While commercial production was notified to the exchange on 28 November, the major price reaction occurred with a slight delay on 2 December following media coverage. Additionally, recent quarterly financial results have shown a year-on-year drop in sales and profitability.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-28: Commencement of commercial production/operations",
-     "url": "https://nsearchives.nseindia.in/corporate/ALPEXSOLAR_28112026185345_Solar_Cell.pdf"
-    },
-    {
-     "label": "Renewable Watch: Alpex Solar commissions 2.2 GW solar cell manufacturing plant - Renewable Watch",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPb0hZUWpnNm9Ka1phSi1BYlBtbkIyelBSMFNwVHJPWElBQlFXS2Q2THYyZkU1bnYyX29zaU9xc2IwT0FNT19YRXdFMVJBWVBXTEpROXprVlk5ZTlWTk40eV9yelhrejRmbzRLeVRqblVaR0FEcFJRbWRndnZ6dENQSmZjRXB3TW1OTDZhaGpUNENwYUFMMzNnUndBeVN6clY1S3c?oc=5"
-    },
-    {
-     "label": "Saur Energy: Alpex Solar Starts 2.2 GW TOPCon Plant, Turns Focus to Wafer and Ingot Manufacturing - Sau",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQVBOQ183YjYtYUxqVkxIZ3RscDAzcFRGNjVjMHp0LUlZc0dVbE1QekNRalI5Q1BIVGFBUXhhZlIyd3lGSUhvU2V3SV9lWndqZ1dZOF9DWEo2MVg3WG8yeloyaVczRTdXX0VEUkFVSDc0cER5TnQ0Q1RrRlFCaTlUek4tNUtXSHZSUmt4bWFMTEJHRXpjMkQxYXpfLXJnenZoWjlmcnc4NFNXWGg4eVdBZ3hwN1hIMUFPUHpHejhuSVAyUmI0QXZ6aWR2WlZuTXJGcUE?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 3,
-   "symbol": "SACHEEROME",
-   "name": "Sacheerome",
-   "sector": "Specialty Chemicals",
-   "mcap_cr": 1032.0,
-   "pe": 34.1,
-   "return_pct": 12.7,
-   "close_start": 409.25,
-   "close_end": 461.25,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 9.5,
-   "big_day_turnover_cr": 3.7,
-   "median_turnover_cr": 3.7,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 409.25,
-     "change_pct": null,
-     "turnover_cr": 5.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 2.9,
-     "turnover_cr": 1.8,
-     "close": 421.1
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 9.5,
-     "turnover_cr": 3.7,
-     "close": 461.25
-    }
-   ],
-   "evidence_hash": "5376d0ab6cdb45a6",
-   "trigger_type": "Growth plan",
-   "confidence": "High",
-   "headline": "Sacheerome gains 12.7% on commencing commercial production at its Rs 184 crore YEIDA facility",
-   "business_summary": "Sacheerome is an Indian manufacturer of fragrances and flavor solutions used across consumer goods and specialty applications.",
-   "what": "On November 28, 2026, Sacheerome announced that following the receipt of its completion certificate, commercial production at its new YEIDA manufacturing facility would begin on November 30, 2026. The new plant, representing a capital expenditure of approximately Rs 184 crore, had completed trials in September 2026. Following the start date, the stock rose 2.9% on December 1 and jumped 9.5% on December 2, with daily traded value increasing to Rs 3.7 crore.",
-   "numbers": "H1 FY27 total income stood at Rs 85.92 crore (up 9.84% YoY from Rs 78.22 crore) and net profit rose 12.38% YoY to Rs 16.79 crore.",
-   "caveat": "While commercial production has started, the plant's financial impact depends on how quickly capacity utilization ramps up and customer orders translate into realized revenue.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-28: General Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/SACHEEROME_28112026205529_Intimation_Commercial_Production_Sacheerome_28112026_1.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-28: General Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/SACHEEROME_28112026203235_Intimation_Commercial_Production_Sacheerome_28112026.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-06: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.com/corporate/SACHEEROME_06112026191238_H1_FY27_Transcript_Earning_Call_Conference_06112026.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 4,
-   "symbol": "IDEALTECHO",
-   "name": "Ideal Technoplast Industries",
-   "sector": "Packaging",
-   "mcap_cr": 76.0,
-   "pe": 36.5,
-   "return_pct": 12.6,
-   "close_start": 67.5,
-   "close_end": 76.0,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 12.6,
-   "big_day_turnover_cr": 0.0,
+   "big_day": "2026-12-03",
+   "big_day_pct": 16.8,
+   "big_day_turnover_cr": 0.2,
    "median_turnover_cr": 0.0,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 67.5,
+     "close": 124.0,
      "change_pct": null,
      "turnover_cr": 0.0
     },
     {
      "date": "2026-12-01",
-     "change_pct": 0.0,
+     "change_pct": 4.8,
      "turnover_cr": 0.0,
-     "close": 67.5
+     "close": 130.0
     },
     {
-     "date": "2026-12-02",
-     "change_pct": 12.6,
-     "turnover_cr": 0.0,
-     "close": 76.0
-    }
-   ],
-   "evidence_hash": "a1a0627af73df4b6",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Ideal Technoplast rises 12.6% in a single session with no company-specific news",
-   "business_summary": "Ideal Technoplast Industries manufactures rigid plastic packaging containers, bottles, and drums used across industrial and consumer sectors.",
-   "what": "Ideal Technoplast Industries gained 12.6% over the two-day period, moving from Rs 67.50 on November 30, 2026, to Rs 76.00 on December 2, 2026. The entire gain occurred on December 2 after remaining flat on December 1. The only exchange filing in this window was a routine trading window closure notice on December 1, offering no fundamental reason for the sharp jump. Recorded trading turnover remained negligible across the period.",
-   "numbers": "",
-   "caveat": "With a market capitalization of just Rs 76 crore and negligible trading volumes, the stock is highly illiquid and susceptible to sharp price swings without any corporate news.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-01: Trading Window",
-     "url": "https://nsearchives.nseindia.in/corporate/IDEAL_01122026190119_TWC_s.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 5,
-   "symbol": "TEJA",
-   "name": "Teja Engineering Industries",
-   "sector": "Oil Equipment & Services",
-   "mcap_cr": 137.0,
-   "pe": 16.4,
-   "return_pct": 10.5,
-   "close_start": 193.9,
-   "close_end": 214.2,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 7.5,
-   "big_day_turnover_cr": 0.1,
-   "median_turnover_cr": 0.2,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 193.9,
-     "change_pct": null,
-     "turnover_cr": 0.2
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 2.8,
+     "date": "2026-12-03",
+     "change_pct": 16.8,
      "turnover_cr": 0.2,
-     "close": 199.25
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 7.5,
-     "turnover_cr": 0.1,
-     "close": 214.2
+     "close": 151.9
     }
    ],
-   "evidence_hash": "97f2666cd83dbb90",
+   "evidence_hash": "493ec4b0633d1983",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "Stock gains 10.5% over two sessions without fresh announcements or news",
-   "business_summary": "Teja Engineering Industries provides precision engineering components and equipment, primarily catering to the oil and gas services industry.",
-   "what": "Teja Engineering Industries rose 10.5% between November 30 and December 2, 2026, climbing from Rs 193.9 to Rs 214.2. The gain was led by a 7.5% jump on December 2, following a 2.8% increase on December 1. However, daily traded volumes remained very thin at Rs 0.1 crore to Rs 0.2 crore. There were no corporate filings, news reports, or disclosures released during this period to account for the move.",
+   "headline": "No clear company announcement or news to explain sharp price surge on low liquidity",
+   "business_summary": "Interiors & More Limited manufactures and trades artificial flowers, plants, wedding props, and decorative items for event decor and home furnishings.",
+   "what": "The stock gained 22.5% between November 30 and December 3, 2026, rising from Rs 124.0 to Rs 151.9. The bulk of the advance occurred on December 3, 2026, when the stock jumped 16.8% on a traded value of Rs 0.2 crore. No corporate announcements, earnings updates, or news reports were published during this period to account for the move.",
    "numbers": "",
-   "caveat": "The stock has a small market cap of around Rs 137 crore and low daily liquidity, making it vulnerable to sharp price swings without any company-specific developments.",
+   "caveat": "The rally took place on minimal trading volume of just Rs 0.2 crore, suggesting that low market liquidity in a micro-cap stock may have driven the sharp price fluctuation rather than business fundamentals.",
    "sources": [
     {
      "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/TEJA/"
+     "url": "https://www.screener.in/company/INM/consolidated/"
     }
    ]
   },
   {
-   "rank": 6,
-   "symbol": "BMISL",
-   "name": "Bench Mark Infotech Services",
-   "sector": "IT Enabled Services",
-   "mcap_cr": 294.0,
-   "pe": 25.7,
-   "return_pct": 10.2,
-   "close_start": 186.7,
-   "close_end": 205.8,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.7,
-   "median_turnover_cr": 0.7,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 186.7,
-     "change_pct": null,
-     "turnover_cr": 2.0
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.0,
-     "turnover_cr": 0.7,
-     "close": 196.0
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.0,
-     "turnover_cr": 0.2,
-     "close": 205.8
-    }
-   ],
-   "evidence_hash": "a09f819a31899006",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock gains 5% to hit daily band without fresh material operational announcements",
-   "business_summary": "Bench Mark Infotech Services provides IT-enabled services, networking, cybersecurity, data storage, and integrated audio-visual technology solutions, primarily catering to public sector and enterprise clients.",
-   "what": "On 1 December 2026, the stock rose 5.0% to close at Rs 196.0 on a traded value of Rs 0.7 crore. The only exchange filing on that date was a routine administrative update confirming the change in its Corporate Identification Number (CIN) to reflect its listed status with the Ministry of Corporate Affairs after its NSE SME listing. Prior developments included a Rs 6.67 crore order win announced on 25 November 2026 and H1 FY27 earnings commentary shared in mid-November, but no fresh business catalyst emerged on the day of the move.",
-   "numbers": "",
-   "caveat": "The stock trades on the NSE SME platform with narrow daily circuit bands, meaning even modest trading value can trigger a 5% move without new fundamental catalysts.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-01: General Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/BENCHMARK_01122026142706_Intimation_of_CIN_Change.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-25: Press Release",
-     "url": "https://nsearchives.nseindia.in/corporate/BENCHMARK_25112026163322_Final_Press_Release_dated_25th_Nov_SIGNED.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 7,
-   "symbol": "KKJEWELS",
-   "name": "Kabra Jewels",
-   "sector": "Gems, Jewellery And Watches",
-   "mcap_cr": 264.0,
-   "pe": null,
-   "return_pct": 10.2,
-   "close_start": 228.25,
-   "close_end": 251.6,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.5,
-   "median_turnover_cr": 0.6,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 228.25,
-     "change_pct": null,
-     "turnover_cr": 0.6
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.0,
-     "turnover_cr": 0.5,
-     "close": 239.65
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.0,
-     "turnover_cr": 1.3,
-     "close": 251.6
-    }
-   ],
-   "evidence_hash": "443ac7f42f561e15",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Kabra Jewels rose 5% with no fresh corporate announcements or news",
-   "business_summary": "Kabra Jewels operates in the gems and jewellery sector, dealing in the retail and wholesale of gold, diamond, and silver ornaments.",
-   "what": "On 1 December 2026, shares of Kabra Jewels gained 5.0% to close at Rs 239.65 compared to Rs 228.25 on the previous trading day. The move occurred on a relatively modest traded value of Rs 0.5 crore. There were no company announcements, financial disclosures, or news reports released around this period to explain the price increase.",
-   "numbers": "",
-   "caveat": "Given the company's small market cap of Rs 251 crore and low trading liquidity, the stock may experience sharp price swings driven by general market activity rather than fundamental triggers.",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/KKJEWELS/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 8,
+   "rank": 3,
    "symbol": "BIKEWO",
    "name": "Bikewo Green Tech",
    "sector": "Auto Dealer",
-   "mcap_cr": 217.0,
-   "pe": 26.6,
-   "return_pct": 10.2,
+   "mcap_cr": 227.0,
+   "pe": 27.9,
+   "return_pct": 15.7,
    "close_start": 150.65,
-   "close_end": 166.05,
+   "close_end": 174.35,
    "price_adjusted": false,
    "big_day": "2026-12-01",
    "big_day_pct": 5.0,
    "big_day_turnover_cr": 0.5,
-   "median_turnover_cr": 0.5,
+   "median_turnover_cr": 0.9,
    "series": [
     {
      "date": "2026-11-30",
@@ -1540,16 +1396,22 @@
      "change_pct": 5.0,
      "turnover_cr": 0.4,
      "close": 166.05
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 1.3,
+     "close": 174.35
     }
    ],
-   "evidence_hash": "7b062c6ab72797e1",
+   "evidence_hash": "bdb2f928f68eb685",
    "trigger_type": "Fundraise or stake change",
    "confidence": "High",
-   "headline": "Stock hits 5% upper circuit on mega preferential issue plan and Montra Electric tie-up",
-   "business_summary": "Bikewo Green Tech Limited operates in the electric vehicle ecosystem, providing EV fleet solutions, dealership operations, and energy and mobility infrastructure for logistics.",
-   "what": "Bikewo Green Tech rose 5.0% on December 1, 2026, moving from Rs 150.65 to Rs 158.15 with Rs 0.5 crore in traded value. On the same day, the company issued an EGM notice to approve raising its authorised share capital to Rs 70 crore and issuing 12 lakh equity shares along with 1.99 crore convertible warrants at Rs 124 each. This followed an announcement on November 30, 2026, where the company signed a memorandum of understanding with Montra Electric to deploy electric vehicles across multiple commercial logistics categories.",
+   "headline": "EGM called for Rs 262.5 crore preferential issue alongside Montra Electric partnership MoU",
+   "business_summary": "Bikewo Green Tech Limited operates as an electric vehicle retailer and distribution company, providing EV two-wheelers, accessories, charging infrastructure, and fleet management services.",
+   "what": "On 30 November 2026, BikeWo signed an MoU with Montra Electric to explore deploying electric vehicles across logistics operations, including electric three-wheelers and commercial vehicles. On 1 December 2026, the company issued an EGM notice to approve raising its authorised share capital to Rs 70 crore and issuing 12 lakh shares alongside 1.99 crore convertible warrants at Rs 124 each, proposing an aggregate fundraise of approximately Rs 262.48 crore. Following these announcements, the stock gained 5.0% each day in three consecutive upper circuits, rising from Rs 150.65 on 30 November to Rs 174.35 on 3 December 2026. Traded turnover ranged between Rs 0.4 crore and Rs 1.3 crore during the circuit-bound rally.",
    "numbers": "",
-   "caveat": "The proposed warrant and equity issuance involves significant equity dilution relative to the company's current market capitalisation and is subject to shareholder approval at the upcoming EGM. Additionally, the partnership with Montra Electric is an exploratory MoU rather than a binding commercial order.",
+   "caveat": "The proposed issue of over 2.11 crore equity shares and warrants represents substantial potential equity dilution and was priced at Rs 124, well below prevailing market prices. Furthermore, the tie-up with Montra Electric is an exploratory MoU without specified commercial order values.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-01: Shareholders meeting",
@@ -1566,70 +1428,76 @@
    ]
   },
   {
-   "rank": 9,
-   "symbol": "CADSYS",
-   "name": "Cadsys (India)",
-   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
-   "mcap_cr": 53.1,
-   "pe": 4.25,
-   "return_pct": 10.2,
-   "close_start": 48.2,
-   "close_end": 53.1,
+   "rank": 4,
+   "symbol": "KKJEWELS",
+   "name": "Kabra Jewels",
+   "sector": "Gems, Jewellery And Watches",
+   "mcap_cr": 277.0,
+   "pe": null,
+   "return_pct": 15.7,
+   "close_start": 228.25,
+   "close_end": 264.15,
    "price_adjusted": false,
    "big_day": "2026-12-01",
    "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.0,
-   "median_turnover_cr": 0.0,
+   "big_day_turnover_cr": 0.5,
+   "median_turnover_cr": 0.8,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 48.2,
+     "close": 228.25,
      "change_pct": null,
-     "turnover_cr": 0.0
+     "turnover_cr": 0.6
     },
     {
      "date": "2026-12-01",
      "change_pct": 5.0,
-     "turnover_cr": 0.0,
-     "close": 50.6
+     "turnover_cr": 0.5,
+     "close": 239.65
     },
     {
      "date": "2026-12-02",
-     "change_pct": 4.9,
-     "turnover_cr": 0.1,
-     "close": 53.1
+     "change_pct": 5.0,
+     "turnover_cr": 1.3,
+     "close": 251.6
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 0.9,
+     "close": 264.15
     }
    ],
-   "evidence_hash": "02b588be17e60a27",
+   "evidence_hash": "443ac7f42f561e15",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "No clear trigger for single-day 5% gain amid negligible trading volume",
-   "business_summary": "Cadsys (India) Limited provides IT and IT-enabled services, specializing in geospatial engineering, CAD/GIS solutions, and software development for utility and telecom sectors.",
-   "what": "Shares of Cadsys (India) rose 5.0% from Rs 48.2 on November 30, 2026, to Rs 50.6 on December 1, 2026. The move occurred with negligible traded value rounding to Rs 0.0 crore. There were no new regulatory filings, earnings announcements, or news updates released on or immediately around December 1. Earlier announcements, including H1 FY27 business updates, had already been disclosed in mid-November.",
+   "headline": "Kabra Jewels rose 5% with no fresh corporate announcements or news",
+   "business_summary": "Kabra Jewels operates in the gems and jewellery sector, dealing in the retail and wholesale of gold, diamond, and silver ornaments.",
+   "what": "On 1 December 2026, shares of Kabra Jewels gained 5.0% to close at Rs 239.65 compared to Rs 228.25 on the previous trading day. The move occurred on a relatively modest traded value of Rs 0.5 crore. There were no company announcements, financial disclosures, or news reports released around this period to explain the price increase.",
    "numbers": "",
-   "caveat": "Given the company's micro-cap size of Rs 51 crore and extremely thin liquidity, the price movement could simply reflect minor order flows rather than fundamental changes.",
+   "caveat": "Given the company's small market cap of Rs 251 crore and low trading liquidity, the stock may experience sharp price swings driven by general market activity rather than fundamental triggers.",
    "sources": [
     {
      "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/CADSYS/consolidated/"
+     "url": "https://www.screener.in/company/KKJEWELS/consolidated/"
     }
    ]
   },
   {
-   "rank": 10,
+   "rank": 5,
    "symbol": "MYMUDRA",
    "name": "My Mudra Fincorp",
    "sector": "Other Financial Services",
-   "mcap_cr": 83.4,
-   "pe": 6.58,
-   "return_pct": 10.2,
+   "mcap_cr": 87.5,
+   "pe": 6.9,
+   "return_pct": 15.6,
    "close_start": 66.5,
-   "close_end": 73.25,
+   "close_end": 76.85,
    "price_adjusted": false,
    "big_day": "2026-12-01",
    "big_day_pct": 5.0,
    "big_day_turnover_cr": 1.1,
-   "median_turnover_cr": 0.7,
+   "median_turnover_cr": 0.5,
    "series": [
     {
      "date": "2026-11-30",
@@ -1648,6 +1516,12 @@
      "change_pct": 4.9,
      "turnover_cr": 0.1,
      "close": 73.25
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 4.9,
+     "turnover_cr": 0.3,
+     "close": 76.85
     }
    ],
    "evidence_hash": "b3bcaa33fb07ac80",
@@ -1674,73 +1548,15 @@
    ]
   },
   {
-   "rank": 11,
-   "symbol": "MAXVOLT",
-   "name": "Maxvolt Energy Industries",
-   "sector": "Auto Components & Equipments",
-   "mcap_cr": 410.0,
-   "pe": 13.0,
-   "return_pct": 9.8,
-   "close_start": 342.8,
-   "close_end": 376.35,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.9,
-   "median_turnover_cr": 1.9,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 342.8,
-     "change_pct": null,
-     "turnover_cr": 4.5
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.0,
-     "turnover_cr": 0.9,
-     "close": 359.9
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 4.6,
-     "turnover_cr": 1.9,
-     "close": 376.35
-    }
-   ],
-   "evidence_hash": "b61719dd8d8710f6",
-   "trigger_type": "Growth plan",
-   "confidence": "Medium",
-   "headline": "Stock gains 5% after securing Patent Office registration for lithium-ion battery casing design",
-   "business_summary": "Maxvolt Energy Industries manufactures lithium-ion battery packs and systems primarily for electric two-wheelers, three-wheelers, and energy storage solutions.",
-   "what": "On November 30, 2026, Maxvolt announced that it received a 10-year design registration (No. 521064-001) from the Indian Patent Office for its indigenous lithium-ion battery casing. Industry media reported on the patent office registration on December 1, highlighting the development as an intellectual property milestone for its battery packaging. Following this announcement, the stock rose 5.0% on December 1, 2026, to close at Rs 359.9, with Rs 0.9 crore in traded value.",
-   "numbers": "",
-   "caveat": "A design registration protects aesthetic casing design but does not provide immediate commercial order inflows or guaranteed revenue additions. Traded volume on the day was also relatively thin at Rs 0.9 crore.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-30: Press Release",
-     "url": "https://nsearchives.nseindia.in/corporate/MAXVOLT2019_30112026221648_INTIMATION_NSE_PATENT.pdf"
-    },
-    {
-     "label": "Energetica India Magazine: MaxVolt Energy Industries Secures Design Registration for Lithium-Ion Battery Casing - Ene",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRUl2NHVsYjljbWp1VklGYVNNZlBneE1ReTU0SmVhVVA3VTF3VTExMlZ4b0tVRkdxWW9tMjBiSjVtYkptUGduLU5fNmhiek9mVVFlMnA3M0M0d0FKV2FKbzNZXzBPZDYzYVR1OXZsZWZYNXZtaTVJMTFuU3RtX0hlVlpqMXo1WXExX3lkVEtyeTBIazhmdFdsM0tQbnFkUXdoYXp0YXF1RU1fcUZYeFJYRGNVU25lWjZGMFZ3Y1JPRQ?oc=5"
-    },
-    {
-     "label": "Indian Chemical News: MaxVolt Energy bags Patent Office registration for indigenous lithium-ion battery casing d",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQNjRfcTFhRnVxZXpFSlpwTlFJSThiZHBmOGhoRDhldG1UN240bzA3SEZrSVJqQlZOQXg5TTBoc3dmbmdKdWFRWFhGTGh1YjZjU0NCZkY5TUZ4bnNLXzEtODUxMHVEcEhnb3JPbkpZVVFZZDBoejdDUklQOUFjclAtenVSVkZaTkVsa3ExYklqQVFDWW14UUp6MnZDdUNFaVZYMkN5eEpFbmJacXJoX0dpQ0lKem5QMDJWYVlXUTAyQVQ1ZDBUcE9WMnhWQmY5VzVPNkJaWnRXZEhwZ1hC0gHjAUFVX3lxTFBiZWV1Nk1yZnZoUnBMcDNsR01MRU1TVVZ0LW03WElTN3pSVERVWXJnNng0TVVpaXN5aGtNU3cyVnVaYUl6UTVxNkJORFpCcWdNMzJnbmZ1TlBPOEtubHlISzVqVmFRYVNZUFA0SmhQUUZkZFRNdmpka3BQcldNSnpubU5fbGY0NkQwaFdlaWhPdjEwUlUwOVdDNlUzMy1CNFk1MVpnNEI4d3dTbnBwUzc2YUhHZHRYdDlnNVNadmpDU3lUVmoxUnpYWUZVSDBuWHFGaFNpb2RwelJZZjY5N1lqajRZ?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 12,
+   "rank": 6,
    "symbol": "APEXECO",
    "name": "Apex Ecotech",
    "sector": "Water Supply & Management",
-   "mcap_cr": 250.0,
-   "pe": 13.5,
-   "return_pct": 9.6,
+   "mcap_cr": 262.0,
+   "pe": 14.2,
+   "return_pct": 15.1,
    "close_start": 172.85,
-   "close_end": 189.5,
+   "close_end": 198.95,
    "price_adjusted": false,
    "big_day": "2026-12-02",
    "big_day_pct": 5.0,
@@ -1764,100 +1580,826 @@
      "change_pct": 5.0,
      "turnover_cr": 0.2,
      "close": 189.5
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 0.2,
+     "close": 198.95
     }
    ],
-   "evidence_hash": "7938edaa1ef23ce8",
+   "evidence_hash": "2890b62f0dd2f0fe",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "Apex Ecotech rises nearly 10% on low trading volumes without fresh company announcements",
-   "business_summary": "Apex Ecotech provides turnkey water and wastewater treatment infrastructure, including effluent treatment, sewage recycling, and zero liquid discharge systems for industrial clients.",
-   "what": "Between November 30 and December 2, 2026, Apex Ecotech's share price climbed from Rs 172.85 to Rs 189.50, delivering a 9.6% return over two sessions. The stock rose 4.4% on December 1 and another 5.0% on December 2, though daily turnover remained very thin at Rs 0.1 crore and Rs 0.2 crore respectively. There were no new corporate announcements, regulatory filings, or major news items reported during this period. The most recent formal update was the release of the company's H1 FY27 earnings conference call transcript a week earlier on November 24.",
-   "numbers": "Sep 2026 quarter: sales rose 185% YoY to Rs 94 crore (vs Rs 33 crore), net profit increased 33% YoY to Rs 4 crore (vs Rs 3 crore)",
-   "caveat": "Because traded value was extremely low at Rs 0.1 to Rs 0.2 crore per day, minor order flows could have caused outsized price volatility in this micro-cap stock without any fundamental change.",
+   "headline": "Apex Ecotech hits upper circuits without any fresh disclosures or news",
+   "business_summary": "Apex Ecotech is an engineering company that provides turnkey water and wastewater treatment solutions, including effluent recycling, zero liquid discharge (ZLD), and sewage treatment systems for industrial clients.",
+   "what": "Apex Ecotech gained 15.1% over three trading days between 30 November and 3 December 2026, rising from Rs 172.85 to Rs 198.95. The stock climbed in consecutive 5% daily moves hitting upper circuits on 2 and 3 December. However, daily traded volumes remained very thin at Rs 0.1 to 0.2 crore, and the company issued no fresh regulatory filings or announcements during this period.",
+   "numbers": "H1 FY27: Revenue at Rs 94.27 crore (vs Rs 32.57 crore in H1 FY26); PAT at Rs 4.00 crore (vs Rs 2.57 crore in H1 FY26); EBITDA at Rs 5.25 crore (up 75% YoY).",
+   "caveat": "The rally happened on very low liquidity without any immediate news or filings to justify the sudden price surge. Investors should note that prior H1 results and concall transcripts had already been disclosed more than a week earlier.",
    "sources": [
+    {
+     "label": "Univest: APEX ECOTECH Upper Circuit Streak: Day 2 Price and Data - Univest",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE05YjA2S0xxZWIwNFpPWWxBTjdNWGc5MU1VS25IWlczdnY5U0x2YWhxVUJzSWM2bUJtaXNhR1BVTzViclZWWV9LYzMtZGdScndvTk1uOFFzaTBLQ000M0JSdnhBSGgxeUVEOUF4QzFsaTFLWjMxWDJvNVZtemU2QQ?oc=5"
+    },
     {
      "label": "Exchange filing, 2026-11-24: Analysts/Institutional Investor Meet/Con. Call Updates",
      "url": "https://nsearchives.nseindia.in/corporate/APEXECO_24112026134914_Transcript.pdf"
     },
     {
-     "label": "Simply Wall St: Apex Ecotech (NSEI:APEXECO) - Stock Analysis - Simply Wall St",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNblZuOW9HLUNtME5iMmZkUFd5eHZEU2RlXy1ZZWoxQ085UDd0eUN3R1Bwd3JzS0UzMnJueVJLS0U0M2ZuOXdHZWtwZVZBWjNPdklyZGgwd3c5dE9reHZDZEpaOVl4d24zX1JiZ05JVFhUSzI2TmVyeldjdVhDSUJmNzc1OA?oc=5"
+     "label": "Exchange filing, 2026-11-18: Investor Presentation",
+     "url": "https://nsearchives.nseindia.in/corporate/APEXECO_18112026134516_InvestorPresentationsigned.pdf"
     }
    ]
   },
   {
-   "rank": 13,
-   "symbol": "SEL",
-   "name": "Sungarner Energies",
-   "sector": "Other Electrical Equipment",
-   "mcap_cr": 62.7,
-   "pe": 12.3,
-   "return_pct": 8.6,
-   "close_start": 249.05,
-   "close_end": 270.4,
+   "rank": 7,
+   "symbol": "C2C",
+   "name": "C2C Advanced Systems",
+   "sector": "Aerospace & Defense",
+   "mcap_cr": 239.0,
+   "pe": null,
+   "return_pct": 13.1,
+   "close_start": 124.6,
+   "close_end": 140.9,
    "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 9.5,
-   "big_day_turnover_cr": 0.1,
-   "median_turnover_cr": 0.1,
+   "big_day": "2026-12-03",
+   "big_day_pct": 9.9,
+   "big_day_turnover_cr": 3.4,
+   "median_turnover_cr": 1.9,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 249.05,
+     "close": 124.6,
+     "change_pct": null,
+     "turnover_cr": 2.7
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.6,
+     "turnover_cr": 1.0,
+     "close": 125.35
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 2.3,
+     "turnover_cr": 0.7,
+     "close": 128.25
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 9.9,
+     "turnover_cr": 3.4,
+     "close": 140.9
+    }
+   ],
+   "evidence_hash": "205e8889708666d6",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock jumped nearly 10% on December 3 without fresh corporate filings amid defence sector activity",
+   "business_summary": "C2C Advanced Systems develops combat management systems, strategic software solutions, and integrated electronic hardware for the defense and aerospace sectors.",
+   "what": "C2C Advanced Systems gained 13.1% between November 30 and December 3, 2026, with the bulk of the advance occurring on December 3, when the stock surged 9.9% to close at Rs 140.9 on an elevated traded value of Rs 3.4 crore. No corporate announcements or regulatory filings were released by the company during this four-day trading window. The rally coincided with broad-based trading gains across multiple domestic defense sector stocks on December 3. Earlier on November 27, the company had announced a three-year lifecycle support pact worth up to Rs 27.89 crore along with its half-yearly financial results, but trading had already absorbed those disclosures prior to this surge.",
+   "numbers": "For September 2026, sales stood at Rs 52 crore versus Rs 66 crore in September 2025, while net profit dropped to Rs -0 crore from Rs 24 crore. The contract announced on November 27 was valued at up to USD 3 million (Rs 27.89 crore).",
+   "caveat": "Because there were no new filings or measurable catalysts between December 1 and December 3, the price jump may reflect short-term speculative interest or generic sector momentum rather than any fundamental change.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-27: Agreements",
+     "url": "https://nsearchives.nseindia.in/corporate/C2CAS_27112026200818_C2C_ADV_SEPT_2026_Contract_F.pdf"
+    },
+    {
+     "label": "Business Upturn: Defence sector stocks surge today, December 3: Kaynes Technology gains 4.77%, ideaForge ri",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPSExmZzVuZE81YlBhRUpkU0xqdXhIbmwxNmhvTkM1S3FRQjFCdmdxRGFLa0hNNlg4dlBCV2gwcm41YmRZVEF2NzRSakxyOWhfQ3dQUkdObUYtWUVJOV9qbVJzTE03SktwN2lvc1FqR0tleWh3VDEyLVAwSm5ZNWZVbzR0RXJTaVplLVktVlhnc3pGRTl6NEplODI2SG1xZ04zZ29mc0NWdHFZNmtlOVN0RDlWVW9nekxCZnNTZEg0Y1hBQW5LRmlMR1J2THQyaG1CbE5yNWRlWUYtVjN1cE1nemRGazdPN09PTC11Nm5kdXR0bzJEb3BWLUxmR2s?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-11-27: Outcome of Board Meeting",
+     "url": "https://nsearchives.nseindia.in/corporate/C2CAS_27112026210738_C2C_BM_OUTCOME_27112026.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "symbol": "AISL",
+   "name": "ANI Integrated Services",
+   "sector": "Diversified Commercial Services",
+   "mcap_cr": 96.5,
+   "pe": 50.3,
+   "return_pct": 12.4,
+   "close_start": 36.75,
+   "close_end": 41.3,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 4.6,
+   "big_day_turnover_cr": 0.0,
+   "median_turnover_cr": 0.0,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 36.75,
      "change_pct": null,
      "turnover_cr": 0.0
     },
     {
      "date": "2026-12-01",
-     "change_pct": -0.9,
-     "turnover_cr": 0.1,
-     "close": 246.9
+     "change_pct": 4.1,
+     "turnover_cr": 0.0,
+     "close": 38.25
     },
     {
      "date": "2026-12-02",
-     "change_pct": 9.5,
-     "turnover_cr": 0.1,
-     "close": 270.4
+     "change_pct": 3.3,
+     "turnover_cr": 0.0,
+     "close": 39.5
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 4.6,
+     "turnover_cr": 0.0,
+     "close": 41.3
     }
    ],
-   "evidence_hash": "459678113c0c8104",
-   "trigger_type": "Corporate action",
-   "confidence": "High",
-   "headline": "Board approves 2:1 bonus share issue and acquisition of transformer business",
-   "business_summary": "Sungarner Energies designs and manufactures solar power products, inverters, UPS systems, and batteries, and offers solar EPC solutions.",
-   "what": "On 30 November 2026, the company announced that its board approved a 2:1 bonus share issue to triple its share capital, alongside acquiring a controlling stake in a transformer company and fundraising by two subsidiaries. After a minor dip of 0.9% on 1 December, the stock reacted positively on 2 December 2026, surging 9.5% to close at Rs 270.4. The rally across the two-day period resulted in a total gain of 8.6%.",
-   "numbers": "For the half-year ended September 2026, sales stood at Rs 57 crore compared to Rs 25 crore in September 2025, while net profit was Rs 2 crore compared to Rs 1 crore in the year-ago period.",
-   "caveat": "Trading volumes are very low with daily turnover of around Rs 0.1 crore, and a bonus share issue only expands the equity base without altering the company's underlying financial fundamentals.",
+   "evidence_hash": "af254888815c8ac3",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "Medium",
+   "headline": "Stock gains as company update highlights Q2 profit turnaround and overseas expansion into Israel",
+   "business_summary": "ANI Integrated Services provides engineering, technical manpower deputation, and operations and maintenance services across industrial sectors such as oil and gas, power, and infrastructure.",
+   "what": "The stock gained 12.4% over three consecutive sessions from November 30 to December 3, 2026, rising from Rs 36.75 to Rs 41.30. It gained 4.1% on December 1, 3.3% on December 2, and 4.6% on December 3. This upward momentum followed an investor update released on November 25 that showcased sequential revenue growth across all three segments, a turnaround back into profitability after a loss in Q1, and a strategic expansion into Israel.",
+   "numbers": "For Q2 FY27 (Sep 2026), sales rose to Rs 73.71 crore from Rs 65.67 crore in Sep 2025. Net profit was Rs 0.24 crore compared to Rs 1.96 crore in Sep 2025, rebounding sequentially from a net loss of Rs 0.87 crore in Jun 2026.",
+   "caveat": "Daily traded value was negligible across the period, indicating extremely low liquidity where even minimal order volumes can cause outsized price moves. Furthermore, despite sequential improvement, net profit was significantly lower than the year-ago quarter.",
    "sources": [
     {
-     "label": "Exchange filing, 2026-11-30: Outcome of Board Meeting",
-     "url": "https://nsearchives.nseindia.in/corporate/SUNGARNER_30112026181940_Outcome_of_BM.pdf"
+     "label": "Exchange filing, 2026-11-25: Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/AISL_25112026185539_AISL_SD.pdf"
     },
     {
-     "label": "Exchange filing, 2026-11-30: Bonus",
-     "url": "https://nsearchives.nseindia.in/corporate/SUNGARNER_30112026181034_Outcome_of_BM.pdf"
+     "label": "Exchange filing, 2026-11-16: Outcome of Board Meeting",
+     "url": "https://nsearchives.nseindia.in/corporate/AISL_16112026151919_AISL_OutcomeRevisedsign.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "symbol": "ALPEXSOLAR",
+   "name": "Alpex Solar",
+   "sector": "Other Electrical Equipment",
+   "mcap_cr": 1836.0,
+   "pe": 10.9,
+   "return_pct": 12.3,
+   "close_start": 639.8,
+   "close_end": 718.75,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 15.5,
+   "big_day_turnover_cr": 13.6,
+   "median_turnover_cr": 2.5,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 639.8,
+     "change_pct": null,
+     "turnover_cr": 2.2
     },
     {
-     "label": "Multibagg AI: Sungarner Energies Approves 2:1 Bonus Issue of 46.38 Lakh Shares - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMlNTYU5qVXR2Q0diMjBUMDFWRVZHOFdZeU1fa3U2UUc1TUhKamNad29nMi1McmZOQzRqc2oxRlEyYXFTQXo4UXRiV2xQNWdCbnk4Y3lvd1hUXzNzZW03TmxzQmhUcS1RMFhqQVo5MGxxdjVwN3o4T3R3UGZWdVVWbUlBMUV1M1AyYmRjLVVQYmxvNjE4ZmxwbUwwS1QyVTNadVN5Q1R3?oc=5"
+     "date": "2026-12-01",
+     "change_pct": -1.0,
+     "turnover_cr": 1.9,
+     "close": 633.45
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 15.5,
+     "turnover_cr": 13.6,
+     "close": 731.85
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -1.8,
+     "turnover_cr": 2.9,
+     "close": 718.75
+    }
+   ],
+   "evidence_hash": "ca36be2314cfcdb8",
+   "trigger_type": "Growth plan",
+   "confidence": "High",
+   "headline": "Alpex Solar surges 15.5% on commercial commissioning of 2.2 GW TOPCon solar cell plant",
+   "business_summary": "Alpex Solar manufactures solar photovoltaic (PV) modules and solar cells, alongside providing solar energy solutions such as solar water pumping systems.",
+   "what": "Alpex Solar announced the commencement of commercial operations for its 2.2 GW G12R TOPCon third-generation solar cell manufacturing facility, effective 28 November 2026. As news of the plant's operational rollout gained market attention on 1 and 2 December 2026, the stock spiked 15.5% to close at Rs 731.85 on 2 December 2026. Traded value surged to Rs 13.6 crore from Rs 1.9 crore on the preceding day, followed by a slight consolidation of 1.8% on 3 December 2026.",
+   "numbers": "Commissioned 2.2 GW G12R TOPCon solar cell manufacturing capacity.",
+   "caveat": "The company's financial performance in the September 2026 quarter weakened sharply quarter-on-quarter, so the stock's future trajectory depends on timely ramp-up and ALMM regulatory enlistment for the new cell capacity.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-28: Commencement of commercial production/operations",
+     "url": "https://nsearchives.nseindia.in/corporate/ALPEXSOLAR_28112026185345_Solar_Cell.pdf"
+    },
+    {
+     "label": "Renewable Watch: Alpex Solar commissions 2.2 GW solar cell manufacturing plant - Renewable Watch",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPb0hZUWpnNm9Ka1phSi1BYlBtbkIyelBSMFNwVHJPWElBQlFXS2Q2THYyZkU1bnYyX29zaU9xc2IwT0FNT19YRXdFMVJBWVBXTEpROXprVlk5ZTlWTk40eV9yelhrejRmbzRLeVRqblVaR0FEcFJRbWRndnZ6dENQSmZjRXB3TW1OTDZhaGpUNENwYUFMMzNnUndBeVN6clY1S3c?oc=5"
+    },
+    {
+     "label": "https://www.mvapulse.com/: Alpex Solar Jumps on Cell Plant Commissioning - https://www.mvapulse.com/",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE41bi03MkxnaXY2aWxMWFZSZjlDRU5BLTZLVXRLYVZTVWNxV1oxS29VOTZxWHB4NlY3MUE4RS0yOEJ0eFdIaC0tanpuOExrX2s1VEhGbEZGbE5qY1YwSGsxTEZOdW4xNFZCYXZhTnpSS0Z1ZjEtYUlXaUxpQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "symbol": "FROG",
+   "name": "Frog Innovations",
+   "sector": "Telecom -  Equipment & Accessories",
+   "mcap_cr": 507.0,
+   "pe": 676.0,
+   "return_pct": 12.0,
+   "close_start": 291.0,
+   "close_end": 325.95,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 10.6,
+   "big_day_turnover_cr": 11.0,
+   "median_turnover_cr": 0.7,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 291.0,
+     "change_pct": null,
+     "turnover_cr": 0.5
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 1.9,
+     "turnover_cr": 0.9,
+     "close": 296.5
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -0.6,
+     "turnover_cr": 0.2,
+     "close": 294.75
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 10.6,
+     "turnover_cr": 11.0,
+     "close": 325.95
+    }
+   ],
+   "evidence_hash": "7eef478c49bcafa1",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock surges 10.6% on December 3 with heavy trading volume amid no fresh announcements",
+   "business_summary": "Frog Innovations Limited manufactures telecom equipment and indoor coverage solutions, including Distributed Antenna Systems (DAS) and electronic manufacturing services.",
+   "what": "Frog Innovations traded quietly between November 30 and December 2, 2026, hovering around Rs 295 on low volumes. On December 3, 2026, the stock rallied 10.6% to close at Rs 325.95 as traded value surged to Rs 11.0 crore from Rs 0.2 crore on the previous day. Prior filings in mid-November had highlighted an H1 FY27 financial turnaround and a Rs 91.97 crore Indus Towers LOI. However, no fresh regulatory disclosures or news reports were released during the December 1–3 period to directly explain the price move.",
+   "numbers": "",
+   "caveat": "The absence of any corporate filings or news items during December 1–3, 2026, means the sharp surge on December 3 cannot be directly tied to a specific verified catalyst.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-19: Analysts/Institutional Investor Meet/Con. Call Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/FROGCELLSAT_19112026161052_Disclosure_of_Transcript_signed.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-13: Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/FROGCELLSAT_13112026200824_Disclosure_Earning_Release_signed.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "symbol": "K2INFRA",
+   "name": "K2 Infragen",
+   "sector": "Civil Construction",
+   "mcap_cr": 50.4,
+   "pe": 29.1,
+   "return_pct": 11.6,
+   "close_start": 35.8,
+   "close_end": 39.95,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.0,
+   "median_turnover_cr": 0.0,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 35.8,
+     "change_pct": null,
+     "turnover_cr": 0.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 3.2,
+     "turnover_cr": 0.0,
+     "close": 36.95
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 0.0,
+     "close": 38.8
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 3.0,
+     "turnover_cr": 0.0,
+     "close": 39.95
+    }
+   ],
+   "evidence_hash": "7862dc50dec83268",
+   "trigger_type": "Order win or contract",
+   "confidence": "Medium",
+   "headline": "Media reports highlight major order wins, including a Rs 391 crore Telangana road project",
+   "business_summary": "K2 Infragen is an engineering, procurement, and construction (EPC) company that executes infrastructure projects across roads, railways, power transmission, and water management.",
+   "what": "Between November 30 and December 3, 2026, the stock rose 11.6% from Rs 35.80 to Rs 39.95, recording steady daily gains between 3% and 5%. The upward momentum was driven by news reports covering significant contract developments, primarily the formalization of a Rs 390.91 crore Telangana rural road project under the hybrid annuity model and a Rs 158.58 crore railway electrification contract. While these awards were highlighted in the mid-November earnings concall transcript, fresh media coverage during this period spurred market interest. Daily traded values remained small, rounding to Rs 0.0 crore each day.",
+   "numbers": "Order book: Rs 907 crore as of Sep 2026 (up 114% from March 2026); Q2 FY27 Sales: Rs 63 crore vs Rs 91 crore year-ago; Net Loss: Rs 4 crore vs profit of Rs 7 crore year-ago",
+   "caveat": "Trading liquidity was extremely thin with daily traded values near zero, meaning small order flows could move the stock substantially. In addition, the company turned loss-making in the recent September 2026 quarter due to raw material cost pressure.",
+   "sources": [
+    {
+     "label": "Construction World India: K2 Infragen signs Rs 3.91 billion HAM road project in Telangana - Construction World India",
+     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNQUtGVnE2MDlScmlrS3RqOWg5clI2U3EtTG5ldm0zNHJrLTkxQzUzWW1ZZm5pekxOT0VsV0c0c0d1Ym5SczhaeHZIX0hRTjlUM0ZEU3ZBMUFuamY0YjJBRlVOMi1zeHNUdVJJbFJWQVJVWXVHbGR3N2FieGtyRjFnYjJKRmJHZEVwTThZeWs4TVJzTzFwTjd1WlZHVFFoaXdFZUxydnB4LU1lSHVPdG9UVmxkM3VhbUhYVEUzNEtINzlEekRMU1FGUUw1Z0djNWZvTXg1S2gzZEJYT1hMczQxVC1GNGhoLTZ5TkJVYm5BTmVSblBi?oc=5"
+    },
+    {
+     "label": "scanx.trade: K2 Infragen wins ₹158.58 Cr order for railway traction upgradation - scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMm5zd2Q2emxQVW5SbjJ3Wm5KbFJJbW52eW4wX3QwNld0LXN5OWJ0ZWlPSnA4MTdyZHBHMUR6aVhCbzJwR0x4X21NTnRiNXpaZVVYZHZJMXhzZHlxeW1aaFJFZTFFMGlSSHdsV2EwY080Y2ExUzBiZW5fakhIdTNGMVgzajF6WmVrYWp0XzVGT2lMTldjMkZnM0thbzhCMEdlNDB2WmRHeTl0clIwTV9Oc0t3bE9nUUkwb19udnJNYjdHSGc?oc=5"
+    },
+    {
+     "label": "Rediff MoneyWiz: K2 Infragen Secures Rs 391 Cr Telangana Road Project (HAM) - Rediff MoneyWiz",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOHM2dkpyMEhBSXNHOXB2aGxHWHF4bW5rN3ZWai1ITHplSGhBeUE0TG1qVmk0d3FiNVViZ2MyeHpqZWRIS2pYNkhFTEdrb3BkU1FQX0l2b2ZlVThhamFaV1BCQkNNa3JycVpCeURrR1FicEdReUxBeGo5RjNNenAzREduNmZLYTFrZkkwWHF0NXhQcU90OWdKVnNSNDVQNnVOaGJhN2Z0UUQtSno10gGyAUFVX3lxTE9jbGhHVkZGRW5yT1RnQ0RSRVN0S2lESmc1dUdYMUlXNGRqb096cHBTSnI0cVdlRVFJQnJERVU0cmFiSkwyZ0g2RGxVekdZc3JiZV9EY3ZaeVlySFMyaU1tWlJkcWpkSUFVbV9zdGhScHpieC1QU19iWnpWcEUtN2pBWVJncjRDcHB5OGUwLXlNcmhyWEw3bTBrWk5GZ3RBdGM3NnNrSF95UzZBRnUwdlZ6WlE?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "symbol": "GOYALSALT",
+   "name": "Goyal Salt",
+   "sector": "Other Food Products",
+   "mcap_cr": 177.0,
+   "pe": 18.4,
+   "return_pct": 11.1,
+   "close_start": 88.9,
+   "close_end": 98.8,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 10.1,
+   "big_day_turnover_cr": 0.1,
+   "median_turnover_cr": 0.0,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 88.9,
+     "change_pct": null,
+     "turnover_cr": 0.0
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 1.0,
+     "turnover_cr": 0.0,
+     "close": 89.75
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 0.0,
+     "turnover_cr": 0.0,
+     "close": 89.75
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 10.1,
+     "turnover_cr": 0.1,
+     "close": 98.8
+    }
+   ],
+   "evidence_hash": "a7b0ed3e992a4729",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Goyal Salt jumps 10% on thin trading volume with no fresh corporate disclosures",
+   "business_summary": "Goyal Salt produces and refines raw salt, edible salts, and industrial salts, primarily sourced from sub-soil brine in Rajasthan.",
+   "what": "Goyal Salt rose 11.1% between November 30 and December 3, 2026. The move was driven entirely on December 3, 2026, when the stock climbed 10.1% to Rs 98.8 on a traded turnover of Rs 0.1 crore. No new announcements, quarterly updates, or news developments were reported during this window to explain the move.",
+   "numbers": "",
+   "caveat": "The stock is a microcap with extremely low daily trading turnover, making it prone to sharp price swings on minimal buying interest.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/GOYALSALT/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "symbol": "TECHERA",
+   "name": "Techera Engineering India",
+   "sector": "Aerospace & Defense",
+   "mcap_cr": 171.0,
+   "pe": null,
+   "return_pct": 10.4,
+   "close_start": 93.9,
+   "close_end": 103.7,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.5,
+   "median_turnover_cr": 0.5,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 93.9,
+     "change_pct": null,
+     "turnover_cr": 0.4
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.2,
+     "turnover_cr": 0.5,
+     "close": 94.1
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 0.5,
+     "close": 98.8
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 0.3,
+     "close": 103.7
+    }
+   ],
+   "evidence_hash": "34b9db7c9f2e39a3",
+   "trigger_type": "Order win or contract",
+   "confidence": "Medium",
+   "headline": "Consecutive 5% circuits follow space sector order wins and renewed media coverage",
+   "business_summary": "TechEra Engineering India designs and manufactures precision tooling, fixtures, ground support equipment, and machined components for the aerospace, defence, and space sectors.",
+   "what": "TechEra's stock rose 10.4% across the brief period, driven by consecutive 5.0% gains on 2 December (closing at Rs 98.8) and 3 December (closing at Rs 103.7). The rally was supported by investor attention returning to the company's 24 November disclosure of securing six orders worth Rs 8.63 crore for space launch vehicle ground support equipment, to be executed by February 2027. A media spotlight on 3 December brought fresh visibility to these contract wins alongside management's recent concall commentary highlighting a Rs 55 to Rs 57 crore order book and opportunities with the Indian Air Force. Daily traded turnover remained light at Rs 0.5 crore on 2 December and Rs 0.3 crore on 3 December.",
+   "numbers": "For the quarter ended September 2026, revenue stood at Rs 21.78 crore compared to Rs 24.30 crore in September 2025, while net profit dropped to a loss of Rs 2.60 crore against a profit of Rs 1.31 crore a year earlier. The new ground support equipment orders totalled Rs 8.63 crore.",
+   "caveat": "The formal exchange filing for the Rs 8.63 crore order occurred on 24 November, well ahead of the price jump on 2 and 3 December. In addition, the micro-cap stock traded on very thin daily liquidity and reported a net loss for the September 2026 quarter.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-24: Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/TECHERA_24112026182743_TechEra_Press_Release_24Nov2026.pdf"
+    },
+    {
+     "label": "https://smallcapspotlight.in/: TechEra Engineering Secures ₹8.63 Crore Order for Launch Vehicle Ground Support Equipment ",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNV0I1OGRUU0xzYnl5a3NmMm5BQjNyaVlCc2J0UUgwQ2ZPSXJhR0loZkxhUmtZMEZMQk9nX1lia3dFaWljN1ZIR3JFUU9kTnFnQVJzS051eGgyTk1zV01WRmtIWk5OR0FRdngtNGVDQXRSZ2FiOW1Pdll4NUpXSXRHUV9ZOVVVaGUwVmdYSFBxZzBmQncybFlXUmxiTGJQYU1FNXk2eG9ZUFBhSGlpZ1JjZUtwMWVXUVB5T2ZFNTA1Q1Z1Q19nU24xUWpGYzI?oc=5"
     }
    ]
   },
   {
    "rank": 14,
+   "symbol": "SACHEEROME",
+   "name": "Sacheerome",
+   "sector": "Specialty Chemicals",
+   "mcap_cr": 1004.0,
+   "pe": 33.1,
+   "return_pct": 9.6,
+   "close_start": 409.25,
+   "close_end": 448.65,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 9.5,
+   "big_day_turnover_cr": 3.7,
+   "median_turnover_cr": 2.8,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 409.25,
+     "change_pct": null,
+     "turnover_cr": 5.3
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 2.9,
+     "turnover_cr": 1.8,
+     "close": 421.1
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 9.5,
+     "turnover_cr": 3.7,
+     "close": 461.25
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -2.7,
+     "turnover_cr": 1.4,
+     "close": 448.65
+    }
+   ],
+   "evidence_hash": "29c1a6a83a7b804e",
+   "trigger_type": "Growth plan",
+   "confidence": "High",
+   "headline": "Commercial production begins at new Rs 184-crore YEIDA plant following regulatory clearance",
+   "business_summary": "Sacheerome Limited manufactures and supplies specialty fragrances, flavours, and aromatic chemical solutions for FMCG, personal care, and food and beverage industries.",
+   "what": "On 28 November 2026, the company announced that it received the completion certificate and scheduled the commencement of commercial production at its new YEIDA facility for 30 November 2026. The greenfield facility, which had undergone trial production since September 2026, significantly expands the company's manufacturing and R&D capabilities. In response, the stock rose 2.9% on 1 December and jumped 9.5% on 2 December as daily turnover increased to Rs 3.7 crore. Despite a 2.7% pullback on 3 December, the stock ended the period up 9.6%.",
+   "numbers": "YEIDA facility capex: ~Rs 184 crore (Rs 110 crore spent as of Sep 2026); H1 FY27 total income rose 9.8% YoY to Rs 85.92 crore; net profit rose 12.4% YoY to Rs 16.79 crore",
+   "caveat": "While commercial production has started, financial benefits depend on timely capacity utilization and managing residual capex as auxiliary departments come online.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-28: General Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/SACHEEROME_28112026205529_Intimation_Commercial_Production_Sacheerome_28112026_1.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-28: General Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/SACHEEROME_28112026203235_Intimation_Commercial_Production_Sacheerome_28112026.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-06: Analysts/Institutional Investor Meet/Con. Call Updates",
+     "url": "https://nsearchives.nseindia.com/corporate/SACHEEROME_06112026191238_H1_FY27_Transcript_Earning_Call_Conference_06112026.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "symbol": "ACCPL",
+   "name": "Accretion Pharmaceuticals",
+   "sector": "Pharmaceuticals",
+   "mcap_cr": 279.0,
+   "pe": 21.3,
+   "return_pct": 9.3,
+   "close_start": 229.8,
+   "close_end": 251.2,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 4.3,
+   "big_day_turnover_cr": 0.4,
+   "median_turnover_cr": 0.5,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 229.8,
+     "change_pct": null,
+     "turnover_cr": 0.3
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 4.3,
+     "turnover_cr": 0.4,
+     "close": 239.75
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 3.3,
+     "turnover_cr": 2.1,
+     "close": 247.6
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 1.5,
+     "turnover_cr": 0.5,
+     "close": 251.2
+    }
+   ],
+   "evidence_hash": "d324878082a00bda",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Accretion Pharmaceuticals rises 9.3% over three sessions without fresh announcements",
+   "business_summary": "Accretion Pharmaceuticals Limited manufactures and distributes finished dosage pharmaceutical formulations for both domestic and international markets.",
+   "what": "Between 30 November and 3 December 2026, Accretion Pharmaceuticals rose 9.3% from Rs 229.8 to Rs 251.2. The stock saw steady gains each day, with the strongest trading activity occurring on 2 December 2026, when the share price climbed 3.3% on a traded value of Rs 2.1 crore. However, there were no new exchange filings, management disclosures, or company-specific news reports released during this window.",
+   "numbers": "Sep 2026: Sales of Rs 55 crore (vs Rs 44 crore in Sep 2025) and Net Profit of Rs 8 crore (vs Rs 5 crore in Sep 2025)",
+   "caveat": "Because the company released its half-yearly financial results a month prior in early November 2026, this short-term move lacks any clear or immediate company-specific catalyst in the provided evidence.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-02: Outcome of Board Meeting",
+     "url": "https://nsearchives.nseindia.com/corporate/APL2024_02112026120436_Outcome31102026signed.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-10-31: Press Release",
+     "url": "https://nsearchives.nseindia.com/corporate/APL2024_31102026172328_SEMR30092026signed.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "symbol": "SHKSIL",
+   "name": "Shri Hare-Krishna Sponge Iron",
+   "sector": "Sponge Iron",
+   "mcap_cr": 58.5,
+   "pe": 12.3,
+   "return_pct": 8.9,
+   "close_start": 28.0,
+   "close_end": 30.5,
+   "price_adjusted": false,
+   "big_day": "2026-12-02",
+   "big_day_pct": 5.4,
+   "big_day_turnover_cr": 0.0,
+   "median_turnover_cr": 0.1,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 28.0,
+     "change_pct": null,
+     "turnover_cr": 0.1
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.4,
+     "turnover_cr": 0.0,
+     "close": 29.5
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 3.4,
+     "turnover_cr": 0.1,
+     "close": 30.5
+    }
+   ],
+   "evidence_hash": "f25f7819687cbe23",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "No company-specific news to explain the 8.9% price rise on light volume",
+   "business_summary": "Shri Hare-Krishna Sponge Iron produces sponge iron, mild steel ingots, and specialized steel castings for industrial and engineering sectors.",
+   "what": "Between 30 November 2026 and 3 December 2026, the company's share price rose 8.9% from Rs 28.0 to Rs 30.5. The biggest advance occurred on 2 December 2026 with a 5.4% gain, followed by a 3.4% rise on 3 December 2026. However, there were no corporate disclosures, earnings releases, or news developments reported during this timeframe.",
+   "numbers": "",
+   "caveat": "The stock has a small market cap of Rs 58 crore and daily trading turnover was extremely low at Rs 0.0 to 0.1 crore, meaning small order flows can cause sharp percentage fluctuations without any fundamental catalyst.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/SHKSIL/"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "symbol": "GRCL",
+   "name": "Gayatri Rubbers and Chemicals",
+   "sector": "Rubber",
+   "mcap_cr": 357.0,
+   "pe": 51.0,
+   "return_pct": 8.9,
+   "close_start": 572.0,
+   "close_end": 622.65,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.1,
+   "median_turnover_cr": 0.1,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 572.0,
+     "change_pct": null,
+     "turnover_cr": 0.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.1,
+     "turnover_cr": 0.1,
+     "close": 572.6
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 3.6,
+     "turnover_cr": 0.1,
+     "close": 593.0
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 0.1,
+     "close": 622.65
+    }
+   ],
+   "evidence_hash": "c63c55790e52b930",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Shares gain 8.9% across three sessions amid thin volumes without fresh company disclosures",
+   "business_summary": "Gayatri Rubbers and Chemicals Limited manufactures specialized rubber profiles, EPDM products, and elastomeric components for railways, smart meters, and industrial sectors.",
+   "what": "Between November 30 and December 3, 2026, the company's share price rose 8.9% from Rs 572.0 to Rs 622.65. The move picked up momentum on December 2 with a 3.6% gain and continued on December 3 with a 5.0% rise. Daily trading turnover remained low throughout at approximately Rs 0.1 crore per day, and no new exchange filings or news updates were released during this window.",
+   "numbers": "",
+   "caveat": "The absence of any corporate filings or news during these trading sessions, combined with very low trading turnover, suggests the price move may reflect thin liquidity rather than fundamental developments.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/GRCL/"
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "symbol": "BMISL",
+   "name": "Bench Mark Infotech Services",
+   "sector": "IT Enabled Services",
+   "mcap_cr": 290.0,
+   "pe": 25.3,
+   "return_pct": 8.7,
+   "close_start": 186.7,
+   "close_end": 203.0,
+   "price_adjusted": false,
+   "big_day": "2026-12-01",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.7,
+   "median_turnover_cr": 0.4,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 186.7,
+     "change_pct": null,
+     "turnover_cr": 2.0
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 5.0,
+     "turnover_cr": 0.7,
+     "close": 196.0
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 0.2,
+     "close": 205.8
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -1.4,
+     "turnover_cr": 0.2,
+     "close": 203.0
+    }
+   ],
+   "evidence_hash": "a09f819a31899006",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock gains 5% to hit daily band without fresh material operational announcements",
+   "business_summary": "Bench Mark Infotech Services provides IT-enabled services, networking, cybersecurity, data storage, and integrated audio-visual technology solutions, primarily catering to public sector and enterprise clients.",
+   "what": "On 1 December 2026, the stock rose 5.0% to close at Rs 196.0 on a traded value of Rs 0.7 crore. The only exchange filing on that date was a routine administrative update confirming the change in its Corporate Identification Number (CIN) to reflect its listed status with the Ministry of Corporate Affairs after its NSE SME listing. Prior developments included a Rs 6.67 crore order win announced on 25 November 2026 and H1 FY27 earnings commentary shared in mid-November, but no fresh business catalyst emerged on the day of the move.",
+   "numbers": "",
+   "caveat": "The stock trades on the NSE SME platform with narrow daily circuit bands, meaning even modest trading value can trigger a 5% move without new fundamental catalysts.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-12-01: General Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/BENCHMARK_01122026142706_Intimation_of_CIN_Change.pdf"
+    },
+    {
+     "label": "Exchange filing, 2026-11-25: Press Release",
+     "url": "https://nsearchives.nseindia.in/corporate/BENCHMARK_25112026163322_Final_Press_Release_dated_25th_Nov_SIGNED.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "symbol": "MASTER",
+   "name": "Master Components",
+   "sector": "Plastic Products - Industrial",
+   "mcap_cr": 177.0,
+   "pe": 18.3,
+   "return_pct": 8.6,
+   "close_start": 408.15,
+   "close_end": 443.4,
+   "price_adjusted": false,
+   "big_day": "2026-12-03",
+   "big_day_pct": 4.9,
+   "big_day_turnover_cr": 0.2,
+   "median_turnover_cr": 0.1,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 408.15,
+     "change_pct": null,
+     "turnover_cr": 0.0
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.9,
+     "turnover_cr": 0.1,
+     "close": 411.95
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 2.6,
+     "turnover_cr": 0.1,
+     "close": 422.55
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 4.9,
+     "turnover_cr": 0.2,
+     "close": 443.4
+    }
+   ],
+   "evidence_hash": "da703c3d2251862f",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Master Components gained 8.6% over three sessions without fresh corporate announcements",
+   "business_summary": "Master Components Limited manufactures plastic injection molded components and sub-assemblies used in automotive, electrical, and industrial applications.",
+   "what": "Shares of Master Components climbed from Rs 408.15 on 30 November 2026 to Rs 443.40 on 3 December 2026, delivering an 8.6% gain. The advance accelerated on 3 December with a 4.9% rise on a traded value of Rs 0.2 crore, which news reports noted as an upper circuit hit. However, there were no new regulatory filings, earnings releases, or material news announcements during this three-day period to explain the movement.",
+   "numbers": "",
+   "caveat": "Trading volumes were extremely light at Rs 0.1 crore to Rs 0.2 crore daily, making the micro-cap stock susceptible to sharp price swings on minimal trading activity.",
+   "sources": [
+    {
+     "label": "Univest: Master Components Upper Circuit Today: Price, Data and Peers - Univest",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1SVzlIbVE1cHVJdFAtLTBMVVBYTWZpSGFpQ2h0NG1fY2hEN1duRjllZXNLS1NWT1VYaTRiMno0Y2dlS3RuQTBnMldRVUs4cmlBQ0l2ZTJtUkdlYVFad0w5UWJ0THJlMzhrR0pHMFRhbUZXaTA2ZXZ3aTBNdi0?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 20,
    "symbol": "VINYAS",
    "name": "Vinyas Innovative Technologies",
    "sector": "Industrial Products",
-   "mcap_cr": 1840.0,
-   "pe": 51.7,
-   "return_pct": 7.8,
+   "mcap_cr": 1852.0,
+   "pe": 52.1,
+   "return_pct": 8.6,
    "close_start": 1345.9,
-   "close_end": 1451.2,
+   "close_end": 1461.0,
    "price_adjusted": false,
    "big_day": "2026-12-01",
    "big_day_pct": 8.1,
    "big_day_turnover_cr": 2.5,
-   "median_turnover_cr": 2.3,
+   "median_turnover_cr": 1.8,
    "series": [
     {
      "date": "2026-11-30",
@@ -1876,6 +2418,12 @@
      "change_pct": -0.3,
      "turnover_cr": 1.3,
      "close": 1451.2
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 0.7,
+     "turnover_cr": 0.5,
+     "close": 1461.0
     }
    ],
    "evidence_hash": "873c7628cba9b068",
@@ -1898,318 +2446,6 @@
     {
      "label": "Univest: Vinyas Innovative Technologies Share Price Today Gains 8.48% - Univest",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOOUlsbm9KXzNZTjRSSDBydFNvWW9ROHR3ZjVJQmNtRjFrNV9zd0xGdDFISVAySHBZcU5wWGY5NGR1S1B3V0xaVmg5UzRCSG9OaWFpb1ZrVzBmcWJIYUh4QXZmcmxDLXJiZ3BXZzFyM0w5aUZrbjJmdXUzR2QwdVppUkNoOUxPdkREcm5sNGhVb1lkMmtaOWc?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 15,
-   "symbol": "ACCPL",
-   "name": "Accretion Pharmaceuticals",
-   "sector": "Pharmaceuticals",
-   "mcap_cr": 275.0,
-   "pe": 21.0,
-   "return_pct": 7.7,
-   "close_start": 229.8,
-   "close_end": 247.6,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 4.3,
-   "big_day_turnover_cr": 0.4,
-   "median_turnover_cr": 0.4,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 229.8,
-     "change_pct": null,
-     "turnover_cr": 0.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 4.3,
-     "turnover_cr": 0.4,
-     "close": 239.75
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 3.3,
-     "turnover_cr": 2.1,
-     "close": 247.6
-    }
-   ],
-   "evidence_hash": "3b14d1e0e1974b4e",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Accretion Pharmaceuticals rises 7.7% without fresh corporate announcements",
-   "business_summary": "Accretion Pharmaceuticals Limited manufactures and distributes a range of finished pharmaceutical formulations for both domestic and export markets.",
-   "what": "Shares of Accretion Pharmaceuticals rose 7.7% between 30 November and 2 December 2026, climbing from Rs 229.80 to Rs 247.60. The stock gained 4.3% on 1 December and an additional 3.3% on 2 December, accompanied by a volume pickup to Rs 2.1 crore in traded value on the final day. However, there were no new exchange filings, business updates, or news releases during this window to explain the upward movement.",
-   "numbers": "",
-   "caveat": "The company's last major disclosure was its half-year results published a month earlier in early November 2026, so the recent price action cannot be directly tied to any verified news or regulatory filing in the evidence.",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/ACCPL/"
-    }
-   ]
-  },
-  {
-   "rank": 16,
-   "symbol": "SHRIAHIMSA",
-   "name": "Shri Ahimsa Naturals",
-   "sector": "Other Food Products",
-   "mcap_cr": 1020.0,
-   "pe": 33.6,
-   "return_pct": 7.6,
-   "close_start": 398.0,
-   "close_end": 428.4,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 7.2,
-   "big_day_turnover_cr": 1.5,
-   "median_turnover_cr": 1.5,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 398.0,
-     "change_pct": null,
-     "turnover_cr": 0.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 0.4,
-     "turnover_cr": 5.5,
-     "close": 399.5
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 7.2,
-     "turnover_cr": 1.5,
-     "close": 428.4
-    }
-   ],
-   "evidence_hash": "f47bd5636120945b",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Shares rise 7.6% over two days with no fresh fundamental triggers beyond an analyst meet notice",
-   "business_summary": "Shri Ahimsa Naturals extracts and manufactures natural caffeine and green coffee bean extracts for global food, beverage, nutraceutical, and pharmaceutical companies.",
-   "what": "On 30 November 2026, the company announced an upcoming investor and analyst plant visit scheduled for 7 December 2026. Traded value spiked significantly to Rs 5.5 crore on 1 December 2026 while the stock remained essentially flat (+0.4%). The following day, 2 December 2026, the stock climbed 7.2% to close at Rs 428.4 on Rs 1.5 crore traded value. No other operational announcements, corporate actions, or order wins were disclosed during this window.",
-   "numbers": "For Sep 2026, sales were Rs 80 crore compared to Rs 61 crore in Sep 2025, while net profit was Rs 16 crore compared to Rs 15 crore a year earlier.",
-   "caveat": "An announcement of an analyst site visit does not constitute a fundamental business development or change in earnings. The sudden volume surge and price advance may simply reflect speculative trading or thin market liquidity.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-30: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/AHIMSANATURALS_30112026145052_Intimation_for_Plant_Visit_Signed.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-06: Press Release",
-     "url": "https://nsearchives.nseindia.com/corporate/AHIMSANATURALS_06112026201840_H1FY2027_Press_Release_0611_Signed.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 17,
-   "symbol": "AISL",
-   "name": "ANI Integrated Services",
-   "sector": "Diversified Commercial Services",
-   "mcap_cr": 92.3,
-   "pe": 48.1,
-   "return_pct": 7.5,
-   "close_start": 36.75,
-   "close_end": 39.5,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 4.1,
-   "big_day_turnover_cr": 0.0,
-   "median_turnover_cr": 0.0,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 36.75,
-     "change_pct": null,
-     "turnover_cr": 0.0
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 4.1,
-     "turnover_cr": 0.0,
-     "close": 38.25
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 3.3,
-     "turnover_cr": 0.0,
-     "close": 39.5
-    }
-   ],
-   "evidence_hash": "83a3ef8505d6aeaf",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "No fresh company trigger found as the microcap stock advanced 7.5% on negligible trading volume",
-   "business_summary": "ANI Integrated Services Limited provides technical manpower deputation, operations and maintenance (O&M), and project engineering consultancy services to various industrial sectors.",
-   "what": "The stock rose 7.5% from Rs 36.75 on November 30, 2026, to Rs 39.50 on December 2, 2026. It gained 4.1% on December 1 and another 3.3% on December 2, though daily traded value rounded to Rs 0.0 crore on both sessions. There were no new corporate announcements or press releases issued during this specific two-day trading window. The only preceding event was an investor presentation released on November 25 detailing Q2 FY27 results and an international expansion into Israel.",
-   "numbers": "For Q2 FY27 (Sep 2026), sales stood at Rs 73.71 crore versus Rs 65.67 crore in Sep 2025, while net profit dropped to Rs 0.24 crore compared to Rs 1.96 crore in the year-ago period.",
-   "caveat": "Traded volumes were minimal and the market capitalization is under Rs 100 crore, indicating that illiquidity rather than fundamental catalysts may have driven the price move.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-25: Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/AISL_25112026185539_AISL_SD.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 18,
-   "symbol": "DIVINEHIRA",
-   "name": "Divine Hira Jewellers",
-   "sector": "Gems, Jewellery And Watches",
-   "mcap_cr": 317.0,
-   "pe": 34.0,
-   "return_pct": 6.0,
-   "close_start": 76.45,
-   "close_end": 81.0,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 4.3,
-   "big_day_turnover_cr": 0.0,
-   "median_turnover_cr": 0.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 76.45,
-     "change_pct": null,
-     "turnover_cr": 0.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 4.3,
-     "turnover_cr": 0.0,
-     "close": 79.7
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 1.6,
-     "turnover_cr": 0.3,
-     "close": 81.0
-    }
-   ],
-   "evidence_hash": "f4f531076343773b",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Divine Hira Jewellers gains 6% over two sessions without fresh corporate disclosures",
-   "business_summary": "Divine Hira Jewellers is engaged in the manufacturing, wholesale, and trading of gold, diamond, and precious jewellery.",
-   "what": "Shares of Divine Hira Jewellers rose 6.0% from Rs 76.45 on 30 November 2026 to Rs 81.0 on 2 December 2026. The gain was led by a 4.3% jump on 1 December, followed by another 1.6% rise on 2 December. However, there were no company announcements or news items reported during this period to explain the movement.",
-   "numbers": "",
-   "caveat": "Trading volumes were extremely thin, with daily traded value ranging between Rs 0.0 crore and Rs 0.3 crore, meaning minor retail trades may have caused the price fluctuation.",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/DIVINEHIRA/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 19,
-   "symbol": "INFINIUM",
-   "name": "Infinium Pharmachem",
-   "sector": "Pharmaceuticals",
-   "mcap_cr": 492.0,
-   "pe": 31.8,
-   "return_pct": 5.9,
-   "close_start": 298.0,
-   "close_end": 315.6,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.5,
-   "median_turnover_cr": 0.5,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 298.0,
-     "change_pct": null,
-     "turnover_cr": 0.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.0,
-     "turnover_cr": 0.5,
-     "close": 312.9
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 0.9,
-     "turnover_cr": 2.1,
-     "close": 315.6
-    }
-   ],
-   "evidence_hash": "419135de8c96c82f",
-   "trigger_type": "Corporate action",
-   "confidence": "High",
-   "headline": "Stock gains 5% after NSE approves migration from SME Emerge platform to Main Board",
-   "business_summary": "Infinium Pharmachem manufactures iodine derivatives, active pharmaceutical ingredients (APIs), and specialty chemicals, operating primarily through a contract research and manufacturing services (CRAMS) model.",
-   "what": "On November 30, 2026, the company announced that the National Stock Exchange approved the migration of its equity shares from the NSE SME Emerge platform to the Main Board, effective December 2, 2026. The stock reacted positively to the development on December 1, 2026, advancing 5.0% to close at Rs 312.9. Daily traded value rose from Rs 0.3 crore to Rs 0.5 crore on the day.",
-   "numbers": "",
-   "caveat": "Migrating to the main board improves stock liquidity and institutional access, but it does not change the company's operating performance or fundamentals. Overall traded value also remained relatively small at Rs 0.5 crore.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-30: General Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/INFINIUM1_30112026190252_Intimation.pdf"
-    },
-    {
-     "label": "Business Remedies: Infinium Pharmachem Limited का NSE Mainboard पर हो रहा है Migration, आज से शुरू होगी Tradi",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRGZycVlvUXdSbzRIVWhyOFdKMUJjX0VOT1gtbG1JN1Bfbk9BZGE2ZmNOWU5GQjM2ZF93TG5Ld1lPOUlDbG9pUW50TFZDWFBLSE1pY2owVFd5eVBtLWwzQkw4bDBXYTYwZzc1X1RjMnREdVdRM0g4T2tqMF80dkVfV29IRVc0NzFFQjdyTGtWWmw4UXlYUUdnbjJwYWN5cUhVQVowRFBMRUlZWUEtVjM4S2tkWHN5bHc?oc=5"
-    },
-    {
-     "label": "Kotak Neo: Upper Circuit Stocks Today: Mtar Technologies, Ishan International and Filatex Fashions Am",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9mMkt5NUFMT3RvaHNNd2FOX1BFVEs3RjNGOHNOajU4QzltQ2xNUjVTOFpzM3NLZGNLY1d2MFYxU0ZwYW1WOFJZWHg1b3hGRWJtV2RsZDVfdENCTGpzTmgxcW05bE5vR2pFd3BodnEtSEJyR21nX0RCYg?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 20,
-   "symbol": "DHANSA",
-   "name": "Dhansa Labs",
-   "sector": "Pesticides & Agrochemicals",
-   "mcap_cr": 73.6,
-   "pe": 13.8,
-   "return_pct": 5.8,
-   "close_start": 25.85,
-   "close_end": 27.35,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 3.6,
-   "big_day_turnover_cr": 0.0,
-   "median_turnover_cr": 0.0,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 25.85,
-     "change_pct": null,
-     "turnover_cr": 0.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 2.1,
-     "turnover_cr": 0.0,
-     "close": 26.4
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 3.6,
-     "turnover_cr": 0.0,
-     "close": 27.35
-    }
-   ],
-   "evidence_hash": "f95a5aa462458d7e",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Dhansa Labs gains 5.8% amid negligible trading volumes without a clear reported catalyst",
-   "business_summary": "Dhansa Labs Limited (formerly Ambey Laboratories) manufactures agrochemical products, including active ingredients and crop protection formulations.",
-   "what": "Dhansa Labs shares increased by 5.8% between 30 November and 2 December 2026, rising from Rs 25.85 to Rs 27.35. The stock moved up 2.1% on 1 December and another 3.6% on 2 December. Traded turnover was negligible across both days at near zero crore. While the company filed a generic 'General Updates' notification with the exchange on 2 December, the evidence contains no specific details explaining the price movement.",
-   "numbers": "",
-   "caveat": "Trading activity was minimal, so small retail trades may have caused the modest percentage gain. Furthermore, no details of the 2 December exchange filing are available in the provided record.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-02: General Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/AMBEY_02122026152301_Intimation_under_Regulation_30_sd.pdf"
     }
    ]
   }
