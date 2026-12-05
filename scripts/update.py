@@ -328,6 +328,19 @@ def evidence_text(stock, period):
     if not stock["_ev"]["news"]: lines.append("  none found")
     return "\n".join(lines)
 
+def truncate_title(text, limit=90):
+    """Trim text to at most `limit` characters at a word boundary."""
+    s = " ".join(str(text or "").split())
+    if len(s) <= limit:
+        return s
+    head = s[:limit]
+    if " " in head:
+        candidate = head.rsplit(" ", 1)[0].rstrip(" ,;:-")
+        if len(candidate) >= limit // 2:
+            return candidate + "…"
+    return head[: max(1, limit - 1)].rstrip() + "…"
+
+
 def research_trigger(api_key, stock, period):
     ev = stock["_ev"]
     prompt = evidence_text(stock, period)
@@ -363,8 +376,8 @@ def research_trigger(api_key, stock, period):
         i = int(m.group(2)) - 1
         if 0 <= i < len(pool) and str(pool[i]["url"]).startswith("https://"):
             item = pool[i]
-            label = (f"Exchange filing, {item['date']}: " if m.group(1) == "A" else f"{item['source']}: ") + item["title"][:90]
-            sources.append({"label": label, "url": item["url"]})
+            prefix = f"Exchange filing, {item['date']}: " if m.group(1) == "A" else f"{item['source']}: "
+            sources.append({"label": prefix + truncate_title(item["title"], 90), "url": item["url"]})
             
     return {"trigger_type": ttype, "confidence": conf, "headline": str(data.get("headline", ""))[:160],
             "business_summary": str(data.get("business_summary", "")),
@@ -373,8 +386,13 @@ def research_trigger(api_key, stock, period):
 
 def evidence_hash(stock):
     ev = stock["_ev"]
-    key = json.dumps([[a["date"], a["title"]] for a in ev["announcements"]] + [n["title"] for n in ev["news"][:6]]
-                     + [ev["quarters"].get("periods", [])[-1:], stock["big_day"]], sort_keys=True)
+    key = json.dumps(
+        [[a["date"], a["title"]] for a in ev["announcements"]]
+        + [n["title"] for n in ev["news"][:6]]
+        + [[d.get("type", ""), d.get("date", ""), d.get("url", "")] for d in ev.get("deep_docs", [])]
+        + [ev["quarters"].get("periods", [])[-1:], stock["big_day"]],
+        sort_keys=True,
+    )
     return hashlib.sha1(key.encode()).hexdigest()[:16]
 
 # ----------------------------- build one month -----------------------------

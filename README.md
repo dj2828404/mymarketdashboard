@@ -41,6 +41,6 @@ Then open `http://localhost:8000/`.
 
 ## Notes
 
-- To save API calls, `scripts/update.py` caches an `evidence_hash` per stock and only calls Gemini again when new announcements, news, quarterly periods, or biggest-day moves appear.
+- To save API calls, `scripts/update.py` caches an `evidence_hash` per stock and only calls Gemini again when new announcements, concalls/presentations, news, quarterly periods, or biggest-day moves appear.
 - If NSE, BSE, or Screener.in temporarily blocks GitHub Actions runners, the workflow fails and GitHub Pages keeps serving the last good dataset.
 - Trigger explanations reflect the strongest explanation found in public filings and news, not proof of causation or investment advice.
