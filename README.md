@@ -1,38 +1,46 @@
 # Top 20 Monthly Gainers and Triggers
 
-A website that lists the 20 biggest NSE gainers of the calendar month (market cap of Rs 500 crore or more)
-and explains what triggered each move. It updates only when you ask it to: Actions tab > "Update gainers" > Run workflow.
+A dashboard tracking the top 20 Indian stock gainers of the calendar month across **Mainboard** (Rs 500 crore+ market cap) and **SME** (Rs 50 crore+ market cap) segments on NSE and BSE, with AI-generated trigger explanations and daily price/turnover charts.
+
+Live site: https://dj2828404.github.io/top20-monthly-gainers/
 
 ## How it works
 
-- `scripts/update.py` downloads NSE daily price files, ranks all stocks, checks market cap on Screener.in,
-  gathers announcements, quarterly numbers and news for the top 20, and asks Claude to write the trigger explanation.
-- `.github/workflows/update.yml` runs that script on GitHub's servers when you press Run workflow, and saves the result.
-- `docs/` is the website. GitHub Pages serves it. `docs/data/` holds one file per month, so past months stay available.
+- `scripts/update.py` downloads NSE and BSE daily bhavcopy files, ranks Mainboard and SME stocks by monthly split/bonus-adjusted return, checks market cap, valuation, quarterly financials, exchange announcements, and concall/presentation documents on Screener.in, gathers recent headlines from Google News RSS, and calls the Google Gemini API to generate trigger write-ups.
+- `.github/workflows/update.yml` runs `scripts/update.py` automatically Monday through Friday at **13:30 UTC (7:00 PM IST)** via cron, as well as manually from **Actions → Update gainers → Run workflow**, and commits updated data under `docs/data/`.
+- `docs/` is served by GitHub Pages as a zero-dependency static web app (with PWA support via `manifest.json` and `sw.js`). `docs/data/` stores `index.json` and one `YYYY-MM.json` file per month so past months remain browsable.
 
 ## One-time setup
 
-1. Create a repository on GitHub and put these files in it (keep the folder structure, including `.github`).
-2. **Turn on the website:** repository Settings > Pages > Source: "Deploy from a branch" > Branch: `main`, folder: `/docs` > Save.
-   After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
-3. **Add the Claude API key:** create a key at https://console.anthropic.com/ , then in the repository go to
-   Settings > Secrets and variables > Actions > New repository secret. Name: `ANTHROPIC_API_KEY`. Value: the key.
-   Without the key the prices still update but the trigger write-ups do not.
-4. **Run it once by hand:** Actions tab > "Update gainers" > Run workflow. Check that it finishes with a green tick.
+1. Fork or create a repository on GitHub with this folder structure (including `.github/workflows/update.yml`).
+2. **Enable GitHub Pages:** go to **Settings → Pages → Source: Deploy from a branch**, select branch `main` and folder `/docs`, and click **Save**.
+   The site will be live at `https://<your-username>.github.io/<repository-name>/`.
+3. **Add the Gemini API key:** create a key in Google AI Studio, then go to **Settings → Secrets and variables → Actions → New repository secret** and add:
+   - Name: `GEMINI_API_KEY`
+   - Value: your Gemini API key
+   Without the key, price rankings still update, while new trigger write-ups fall back to `"Not researched yet"`.
+4. **Run it manually once:** open **Actions → Update gainers → Run workflow** and confirm the run finishes cleanly.
 
-## Settings you can change
+## Configuration
 
-In `.github/workflows/update.yml`, under `env:` of the "Run the update" step, you can add:
+- **Schedule:** configured in `.github/workflows/update.yml` (`cron: '30 13 * * 1-5'` for 7:00 PM IST on weekdays, plus `workflow_dispatch` for manual runs).
+- **Gemini model:** override the default model (`gemini-3.8-flash`) by setting `GEMINI_MODEL` under `env:` in `.github/workflows/update.yml`.
+- **Universe & list limits:** defined at the top of `scripts/update.py`:
+  - `MIN_MCAP_MAIN_CR = 500` — minimum Mainboard market cap (Rs crore)
+  - `MIN_MCAP_SME_CR = 50` — minimum SME market cap (Rs crore)
+  - `TOP_N = 20` — number of stocks per segment
+  - `MAX_CANDIDATES = 250` — maximum top-ranked candidates checked on Screener.in
 
-- `MIN_MCAP_CR: "500"`  minimum market cap in Rs crore
-- `TOP_N: "20"`  number of stocks
-- `CLAUDE_MODEL: "claude-sonnet-5-5"`  the model that writes the triggers (a smaller model costs less)
+## Local preview
 
-To make it run automatically, uncomment the `schedule` lines at the top of the same file (GitHub uses UTC time).
+```bash
+python -m http.server 8000 -d docs
+```
 
-## Good to know
+Then open `http://localhost:8000/`.
 
-- The script only calls Claude for a stock when there is new evidence since the last run, which keeps the cost down.
-- If NSE or Screener.in blocks GitHub's servers, the run fails and the site keeps showing the last good data.
-  The Actions tab shows the error.
-- A trigger is the most likely explanation, not proof of cause. This is research support, not investment advice.
+## Notes
+
+- To save API calls, `scripts/update.py` caches an `evidence_hash` per stock and only calls Gemini again when new announcements, news, quarterly periods, or biggest-day moves appear.
+- If NSE, BSE, or Screener.in temporarily blocks GitHub Actions runners, the workflow fails and GitHub Pages keeps serving the last good dataset.
+- Trigger explanations reflect the strongest explanation found in public filings and news, not proof of causation or investment advice.
