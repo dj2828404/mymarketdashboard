@@ -7,7 +7,8 @@ Live site: https://dj2828404.github.io/top20-monthly-gainers/
 ## How it works
 
 - `scripts/update.py` downloads NSE and BSE daily bhavcopy files, ranks Mainboard and SME stocks by monthly split/bonus-adjusted return, checks market cap, valuation, quarterly financials, exchange announcements, and concall/presentation documents on Screener.in, gathers recent headlines from Google News RSS, and calls the Google Gemini API to generate trigger write-ups.
-- `.github/workflows/update.yml` runs `scripts/update.py` automatically Monday through Friday at **13:30 UTC (7:00 PM IST)** via cron, as well as manually from **Actions → Update gainers → Run workflow**, and commits updated data under `docs/data/`.
+- `scripts/update_oi.py` incrementally updates NSE Participant Derivative OI (`Client`, `DII`, `FII`, `Pro`), Nifty 50 & India VIX closes, and Cash FII/DII activity into `docs/data/fii_dii/` (per-year lazy-loaded JSON files).
+- `.github/workflows/update.yml` runs `scripts/update.py` and `scripts/update_oi.py` automatically Monday through Friday at **13:30 UTC (7:00 PM IST)** via cron, as well as manually from **Actions → Update gainers → Run workflow**, and commits updated data under `docs/data/`.
 - `docs/` is served by GitHub Pages as a zero-dependency static web app (with PWA support via `manifest.json` and `sw.js`). `docs/data/` stores `index.json` and one `YYYY-MM.json` file per month so past months remain browsable.
 
 ## One-time setup

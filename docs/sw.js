@@ -1,4 +1,4 @@
-const CACHE = 'gainers-v2';
+const CACHE = 'gainers-v3';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

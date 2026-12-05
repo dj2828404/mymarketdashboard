@@ -16,21 +16,24 @@
 <style>
 :root{
   --bg:#fbfaf7;--panel:#ffffff;--fg:#1c1b19;--muted:#6a675f;--line:#e2dfd6;
-  --accent:#1f5fa8;--accent-soft:rgba(31,95,168,.10);--ok:#2e7d4f;--warn:#b26a00;
+  --accent:#1f5fa8;--accent-soft:rgba(31,95,168,.10);--ok:#2e7d4f;--warn:#b26a00;--neg:#b42318;
+  --pos-bg:rgba(46,125,79,.10);--neg-bg:rgba(180,35,24,.10);
   --grid:#ebe8e0;--vol:rgba(31,95,168,.18);--vol-hi:rgba(31,95,168,.42);
   --shadow:0 1px 3px rgba(0,0,0,.04);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#161614;--panel:#1f1f1c;--fg:#ecebe6;--muted:#a19e95;--line:#33322e;
-    --accent:#7fb2ee;--accent-soft:rgba(127,178,238,.14);--ok:#6cc08b;--warn:#e0a84a;
+    --accent:#7fb2ee;--accent-soft:rgba(127,178,238,.14);--ok:#6cc08b;--warn:#e0a84a;--neg:#f2746b;
+    --pos-bg:rgba(108,192,139,.13);--neg-bg:rgba(242,116,107,.13);
     --grid:#2a2926;--vol:rgba(127,178,238,.20);--vol-hi:rgba(127,178,238,.48);
     --shadow:0 1px 3px rgba(0,0,0,.25);
   }
 }
 :root[data-theme="dark"]{
   --bg:#161614;--panel:#1f1f1c;--fg:#ecebe6;--muted:#a19e95;--line:#33322e;
-  --accent:#7fb2ee;--accent-soft:rgba(127,178,238,.14);--ok:#6cc08b;--warn:#e0a84a;
+  --accent:#7fb2ee;--accent-soft:rgba(127,178,238,.14);--ok:#6cc08b;--warn:#e0a84a;--neg:#f2746b;
+  --pos-bg:rgba(108,192,139,.13);--neg-bg:rgba(242,116,107,.13);
   --grid:#2a2926;--vol:rgba(127,178,238,.20);--vol-hi:rgba(127,178,238,.48);
   --shadow:0 1px 3px rgba(0,0,0,.25);
 }
@@ -184,25 +187,78 @@ details{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddi
 details summary{cursor:pointer;font-weight:600;color:var(--fg)}
 details p{margin:8px 0}
 
+/* Top section switch & FII/DII dashboard */
+.top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mode-switch{display:inline-flex;background:var(--grid);padding:3px;border-radius:10px;gap:3px;border:1px solid var(--line)}
+.mode-btn{
+  background:transparent;border:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;
+  padding:6px 14px;border-radius:7px;cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.mode-btn:hover{color:var(--fg)}
+.mode-btn.active{background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+.view-panel{display:flex;flex-direction:column;gap:28px}
+.tile-num.neg,.meta-item .v.neg,.neg-text{color:var(--neg)}
+.pos-text{color:var(--ok)}
+.pill.neg{border-color:var(--neg);color:var(--neg)}
+
+.pill-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill-btn{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  font:inherit;font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;
+  cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.pill-btn:hover{border-color:var(--muted);color:var(--fg)}
+.pill-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
+
+.fii-matrix{width:100%;border-collapse:collapse;font-size:13px}
+.fii-matrix th,.fii-matrix td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fii-matrix th:first-child,.fii-matrix td:first-child{text-align:left;font-weight:500;white-space:normal}
+.fii-matrix tr:last-child td{border-bottom:none}
+.fii-matrix tbody tr{cursor:default}
+.fii-matrix tbody tr:hover{background:transparent}
+
+.fii-scroll{position:relative;overflow:auto;max-height:560px;border-radius:10px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.fii-table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.fii-table th,.fii-table td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--grid);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fii-table th{position:sticky;top:0;background:var(--panel);z-index:3;font-size:11px;text-align:right;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.fii-table thead tr.grp-row th{top:0;text-align:center;font-size:11px;border-bottom:1px solid var(--grid);background:var(--bg);color:var(--fg)}
+.fii-table thead tr.sub-row th{top:29px}
+.fii-table th.left,.fii-table td.left{text-align:left}
+.fii-table th.sticky-col,.fii-table td.sticky-col{position:sticky;left:0;background:var(--panel);z-index:2;border-right:1px solid var(--line)}
+.fii-table thead th.sticky-col{z-index:5}
+.fii-table tbody tr:hover td{background:var(--bg)}
+.fii-table tbody tr.on td{background:var(--accent-soft)}
+.fii-table td.cell-pos,.fii-matrix td.cell-pos{color:var(--ok);background:var(--pos-bg);font-weight:500;text-align:right}
+.fii-table td.cell-neg,.fii-matrix td.cell-neg{color:var(--neg);background:var(--neg-bg);font-weight:500;text-align:right}
+.fii-table td.num{text-align:right}
+.fii-day-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.part-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.part-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.part-box h4{margin:0;color:var(--fg)}
+.part-kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.part-kv span:first-child{color:var(--muted)}
+
 @media (max-width: 780px){
   th,td{padding:9px 7px}
 }
 @media (max-width: 640px){
   main{padding:20px 14px 48px;gap:22px}
+  .view-panel{gap:22px}
   h1{font-size:25px}
   .lede{font-size:16px}
   .type-row{grid-template-columns:1fr auto;gap:4px 8px;padding:6px 8px}
   .type-track{grid-column:1 / -1;order:3;height:12px}
   .type-label{order:1}
   .type-n{order:2}
-  .detail-card{padding:16px}
+  .detail-card,.fii-day-card{padding:14px}
+  .fii-scroll{max-height:460px}
 
-  /* Card layout for table on mobile: zero horizontal overflow, all columns visible */
-  .scroll{background:transparent;border:none;box-shadow:none;overflow:visible}
-  table,tbody,tr,td{display:block;width:100%}
-  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  tbody{display:flex;flex-direction:column;gap:10px}
-  tbody tr{
+  /* Card layout for Monthly Gainers table on mobile */
+  #panel-stocks .scroll{background:transparent;border:none;box-shadow:none;overflow:visible}
+  #panel-stocks table,#panel-stocks tbody,#panel-stocks tr,#panel-stocks td{display:block;width:100%}
+  #panel-stocks thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #panel-stocks tbody{display:flex;flex-direction:column;gap:10px}
+  #panel-stocks tbody tr{
     background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:12px;box-shadow:var(--shadow);
     display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:
@@ -211,21 +267,21 @@ details p{margin:8px 0}
       "trig trig conf conf";
     gap:6px 10px;align-items:center;
   }
-  tbody tr.on{border-color:var(--accent);background:var(--accent-soft)}
-  tbody tr.on td:first-child{box-shadow:none}
-  td{border:none;padding:0}
-  td.c-rank{grid-area:rank;font-weight:600;color:var(--muted);font-size:13px;text-align:left}
-  td.c-rank::before{content:"#"}
-  td.c-name{grid-area:name;min-width:0}
-  td.c-ret{grid-area:ret;padding-right:0;font-size:15px}
-  td.c-spark{grid-area:spark;width:68px;padding:0}
-  td.c-spark svg{width:68px;height:20px}
-  td.c-sector{grid-area:sector;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--grid)}
-  td.c-mcap{grid-area:mcap;font-size:12px;color:var(--muted);text-align:right;padding-top:6px;border-top:1px solid var(--grid)}
-  td.c-mcap::before{content:"MCap: Rs "}
-  td.c-mcap::after{content:" Cr"}
-  td.c-trig{grid-area:trig}
-  td.c-conf{grid-area:conf;text-align:right;font-size:12px}
+  #panel-stocks tbody tr.on{border-color:var(--accent);background:var(--accent-soft)}
+  #panel-stocks tbody tr.on td:first-child{box-shadow:none}
+  #panel-stocks td{border:none;padding:0}
+  #panel-stocks td.c-rank{grid-area:rank;font-weight:600;color:var(--muted);font-size:13px;text-align:left}
+  #panel-stocks td.c-rank::before{content:"#"}
+  #panel-stocks td.c-name{grid-area:name;min-width:0}
+  #panel-stocks td.c-ret{grid-area:ret;padding-right:0;font-size:15px}
+  #panel-stocks td.c-spark{grid-area:spark;width:68px;padding:0}
+  #panel-stocks td.c-spark svg{width:68px;height:20px}
+  #panel-stocks td.c-sector{grid-area:sector;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--grid)}
+  #panel-stocks td.c-mcap{grid-area:mcap;font-size:12px;color:var(--muted);text-align:right;padding-top:6px;border-top:1px solid var(--grid)}
+  #panel-stocks td.c-mcap::before{content:"MCap: Rs "}
+  #panel-stocks td.c-mcap::after{content:" Cr"}
+  #panel-stocks td.c-trig{grid-area:trig}
+  #panel-stocks td.c-conf{grid-area:conf;text-align:right;font-size:12px}
 }
 </style>
 
@@ -242,12 +298,22 @@ details p{margin:8px 0}
 </head>
 <body>
 <main>
+<nav class="top-nav" aria-label="Primary dashboard switch">
+  <div class="mode-switch" role="tablist" aria-label="Dashboard mode">
+    <button type="button" id="nav-gainers" class="mode-btn active" role="tab" aria-selected="true" aria-controls="view-gainers">Monthly Gainers</button>
+    <button type="button" id="nav-fii" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-fii">FII / DII Data</button>
+  </div>
+  <div class="controls-top">
+    <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark theme">Theme: Auto</button>
+  </div>
+</nav>
+
+<div id="view-gainers" class="view-panel">
 <header class="header">
   <div class="bar-top">
     <h1>Top 20 gainers of the month and what moved them</h1>
     <div class="controls-top">
       <select id="month" aria-label="Month"></select>
-      <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark theme">Theme: Auto</button>
     </div>
   </div>
   <p class="lede" id="takeaway">Loading monthly market data…</p>
@@ -375,6 +441,152 @@ details p{margin:8px 0}
   <p>For each stock, an automated pipeline collects exchange announcements, quarterly numbers and news headlines, and an AI model generates the explanation from that evidence. "No clear trigger" means nothing public explains the move.</p>
   <p>This page is research support and not investment advice. <span id="generated"></span></p>
 </details>
+</div>
+
+<div id="view-fii" class="view-panel" hidden>
+<header class="header">
+  <div class="bar-top">
+    <h1>FII / DII Data</h1>
+    <div class="controls-top">
+      <select id="fii-year" aria-label="Archive year"></select>
+      <select id="fii-range" aria-label="Date range">
+        <option value="20">Last 1M (20D)</option>
+        <option value="60" selected>Last 3M (60D)</option>
+        <option value="125">Last 6M (125D)</option>
+        <option value="all">Full Year</option>
+      </select>
+    </div>
+  </div>
+  <p class="lede" id="fii-takeaway">Loading NSE Participant OI, Nifty 50, India VIX, and Cash FII/DII flows…</p>
+  <p class="note" id="fii-period"></p>
+  <div class="error-banner" id="fii-error" role="alert" hidden>
+    <span>FII / DII data could not be loaded. Check your connection or try again.</span>
+    <button type="button" class="btn" id="fii-retry-btn">Retry</button>
+  </div>
+</header>
+
+<section class="tiles" aria-label="Latest session snapshot">
+  <div class="card">
+    <div class="tile-label">Nifty 50 &amp; India VIX</div>
+    <div class="tile-num" id="ft-nifty">&mdash;</div>
+    <div class="tile-sub" id="ft-nifty-sub">Loading…</div>
+  </div>
+  <div class="card">
+    <div class="tile-label">FII Index Fut Long Ratio</div>
+    <div class="tile-num" id="ft-longpct">&mdash;</div>
+    <div class="tile-sub" id="ft-longpct-sub">Net contracts &amp; regime</div>
+  </div>
+  <div class="card">
+    <div class="tile-label">FII NPAH Score (Total)</div>
+    <div class="tile-num" id="ft-npah">&mdash;</div>
+    <div class="tile-sub" id="ft-npah-sub">Index &amp; Stock OI composite</div>
+  </div>
+  <div class="card">
+    <div class="tile-label">Cash Flow (Rs Cr) &amp; PCR</div>
+    <div class="tile-num" id="ft-cash">&mdash;</div>
+    <div class="tile-sub" id="ft-cash-sub">FII / DII Cash &amp; Index OI PCR</div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-fii-matrix">
+  <div class="section-head">
+    <h2 id="h-fii-matrix">1D · 5D · 20D Institutional Flow Summary</h2>
+    <span class="note" id="fii-matrix-asof">Rolling cumulative net activity</span>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="fii-matrix">
+      <thead>
+        <tr>
+          <th>Segment / Metric</th>
+          <th>Latest Day (1D)</th>
+          <th>Last 5 Days (5D)</th>
+          <th>Last 20 Days (20D)</th>
+          <th>Current Open Interest / Signal</th>
+        </tr>
+      </thead>
+      <tbody id="fii-matrix-rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-fii-chart">
+  <div class="section-head">
+    <h2 id="h-fii-chart">Trend &amp; Divergence Explorer</h2>
+    <span class="note" id="fii-chart-range"></span>
+  </div>
+  <div class="pill-bar" id="fii-chart-tabs" role="tablist" aria-label="Chart metric" style="margin-bottom:12px">
+    <button type="button" class="pill-btn active" data-chart="npah">Nifty vs NPAH Total</button>
+    <button type="button" class="pill-btn" data-chart="longpct">Nifty vs FII Fut Long %</button>
+    <button type="button" class="pill-btn" data-chart="cash">Cash FII vs DII (Rs Cr)</button>
+    <button type="button" class="pill-btn" data-chart="optflow">Index Opt Flow (FII vs Client vs PRO)</button>
+    <button type="button" class="pill-btn" data-chart="vix">Nifty vs India VIX</button>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart" id="fii-chart"></div>
+    <div class="chart-legend">
+      <span id="fii-chart-legend"></span>
+      <span id="fii-chart-stats"></span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fii-sheets">
+  <div class="section-head">
+    <h2 id="h-fii-sheets">Daily Breakdown &amp; Participant OI</h2>
+    <span class="note">Click any date row to inspect full 4-participant positioning below</span>
+  </div>
+  <div class="tabs" id="fii-subtabs" role="tablist" aria-label="FII DII workbook views" style="margin-bottom:12px">
+    <button type="button" class="tab active" data-sub="conclusion" role="tab" aria-selected="true">Conclusion</button>
+    <button type="button" class="tab" data-sub="cash" role="tab" aria-selected="false">Cash Flow (Rs Cr)</button>
+    <button type="button" class="tab" data-sub="idx_fut" role="tab" aria-selected="false">Index Fut OI</button>
+    <button type="button" class="tab" data-sub="idx_opt" role="tab" aria-selected="false">Index Opt OI</button>
+    <button type="button" class="tab" data-sub="stk_fut" role="tab" aria-selected="false">Stock Fut OI</button>
+    <button type="button" class="tab" data-sub="stk_opt" role="tab" aria-selected="false">Stock Opt OI</button>
+  </div>
+
+  <div class="table-tools">
+    <div class="controls-top" style="flex:1 1 auto">
+      <div class="search-wrap">
+        <input type="search" id="fii-search" class="search-input" placeholder="Filter date, day, or regime (e.g. 2026-11, Short Covering)…" aria-label="Filter FII DII rows">
+        <button type="button" id="fii-search-clear" class="search-clear" aria-label="Clear FII DII search" hidden>&times;</button>
+      </div>
+      <div class="pill-bar" id="fii-part-filter" hidden>
+        <button type="button" class="pill-btn active" data-part="ALL">All Participants</button>
+        <button type="button" class="pill-btn" data-part="FII">FII</button>
+        <button type="button" class="pill-btn" data-part="PRO">PRO</button>
+        <button type="button" class="pill-btn" data-part="Client">Client</button>
+        <button type="button" class="pill-btn" data-part="DII">DII</button>
+      </div>
+    </div>
+    <div class="filter-status">
+      <span id="fii-row-count"></span>
+      <button type="button" class="btn" id="fii-export-csv">Download CSV</button>
+    </div>
+  </div>
+
+  <div class="fii-scroll" id="fii-table-scroll">
+    <table class="fii-table" id="fii-table">
+      <thead id="fii-thead"></thead>
+      <tbody id="fii-rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="detail" id="fii-inspector" aria-labelledby="h-fii-day">
+  <div class="section-head">
+    <h2 id="h-fii-day">Session Positioning Card</h2>
+    <span class="note" id="fii-day-subtitle">Select any date above</span>
+  </div>
+  <div class="fii-day-card" id="fii-day-card"></div>
+</section>
+
+<details>
+  <summary>Methodology, formulas &amp; data sources (FII / DII Data)</summary>
+  <p>Participant OI contracts come from NSE's daily <code>fao_participant_oi</code> F&amp;O archive (Client, DII, FII, Pro). Daily Nifty 50 and India VIX closes track end-of-day exchange settlements, and Cash Market FII/DII values (Rs crore) reflect provisional exchange institutional figures from Oct 2026 onward.</p>
+  <p><b>Conclusion formulas:</b> Future daily flow = <code>Intra Long - Intra Short</code>. Option daily flow = <code>(Call Intra Long + Put Intra Short) - (Call Intra Short + Put Intra Long)</code>. <b>NPAH</b> weights FII futures (1.0x), puts (0.8x short / -0.3x long), and calls (0.3x long / -0.8x short) across Index and Stock contracts.</p>
+  <p>This page is research support and not investment advice. <span id="fii-generated"></span></p>
+</details>
+</div>
 </main>
 
 <script>
@@ -416,6 +628,7 @@ details p{margin:8px 0}
 
   var CONF_ORDER = {High: 3, Medium: 2, Low: 1, '': 0};
   var state = {
+    view: 'gainers',
     months: [],
     month: null,
     data: null,
@@ -426,6 +639,20 @@ details p{margin:8px 0}
     sortKey: 'rank',
     sortDir: 1,
     loading: true
+  };
+  var fiiState = {
+    initialized: false,
+    loading: false,
+    index: null,
+    yearCache: {},
+    year: null,
+    range: '60',
+    chartMode: 'npah',
+    subTab: 'conclusion',
+    partFilter: 'ALL',
+    query: '',
+    selDate: null,
+    rows: []
   };
 
   /* ---- Theme Toggle ---- */
@@ -447,23 +674,59 @@ details p{margin:8px 0}
   };
   updateThemeUI();
 
-  /* ---- URL Sync ---- */
+  /* ---- URL Sync & View Switch ---- */
   function readParams() {
     try {
       var p = new URLSearchParams(window.location.search);
-      return {month: p.get('month'), tab: p.get('tab'), stock: p.get('stock')};
+      return {
+        view: p.get('view'),
+        month: p.get('month'),
+        tab: p.get('tab'),
+        stock: p.get('stock'),
+        yr: p.get('yr'),
+        range: p.get('range'),
+        sub: p.get('sub')
+      };
     } catch (e) { return {}; }
   }
   function writeParams() {
     try {
       var p = new URLSearchParams();
-      if (state.month) p.set('month', state.month);
-      if (state.tab !== 'main') p.set('tab', state.tab);
-      if (state.sel) p.set('stock', state.sel);
+      if (state.view === 'fii') {
+        p.set('view', 'fii-dii');
+        if (fiiState.year) p.set('yr', String(fiiState.year));
+        if (fiiState.range !== '60') p.set('range', fiiState.range);
+        if (fiiState.subTab !== 'conclusion') p.set('sub', fiiState.subTab);
+      } else {
+        if (state.month) p.set('month', state.month);
+        if (state.tab !== 'main') p.set('tab', state.tab);
+        if (state.sel) p.set('stock', state.sel);
+      }
       var qs = p.toString();
       history.replaceState(null, '', qs ? '?' + qs : window.location.pathname);
     } catch (e) {}
   }
+  function setView(v, skipUrl) {
+    state.view = v === 'fii' ? 'fii' : 'gainers';
+    var isFii = state.view === 'fii';
+    $('nav-gainers').className = 'mode-btn' + (isFii ? '' : ' active');
+    $('nav-fii').className = 'mode-btn' + (isFii ? ' active' : '');
+    $('nav-gainers').setAttribute('aria-selected', isFii ? 'false' : 'true');
+    $('nav-fii').setAttribute('aria-selected', isFii ? 'true' : 'false');
+    $('view-gainers').hidden = isFii;
+    $('view-fii').hidden = !isFii;
+    document.title = isFii ? 'FII / DII Data · NSE Participant OI & Flows' : 'Top 20 Monthly Gainers and Triggers';
+    if (isFii) {
+      if (!fiiState.initialized) initFii();
+      else drawFiiChart();
+    } else {
+      if (!state.months.length) initGainers();
+      else if (state.data) drawChart(current(getActiveList()));
+    }
+    if (!skipUrl) writeParams();
+  }
+  $('nav-gainers').onclick = function () { setView('gainers'); };
+  $('nav-fii').onclick = function () { setView('fii'); };
 
   function getActiveList() {
     if (!state.data) return [];
@@ -947,10 +1210,773 @@ details p{margin:8px 0}
   $('month').onchange = function () { loadMonth($('month').value); };
   $('retry-btn').onclick = function () {
     if (state.month) loadMonth(state.month);
-    else init();
+    else initGainers();
   };
 
+  /* ---- FII / DII Module ---- */
+  var snum = function (v, digits) {
+    if (v == null || isNaN(v)) return '—';
+    return (v > 0 ? '+' : '') + Number(v).toLocaleString('en-IN', {maximumFractionDigits: digits == null ? 0 : digits});
+  };
+  var lakhStr = function (v) {
+    if (v == null || isNaN(v)) return '—';
+    return (v > 0 ? '+' : '') + (v / 100000).toFixed(2) + 'L';
+  };
+  var weekdayShort = function (s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return '';
+    var dtObj = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dtObj.getUTCDay()] || '';
+  };
+
+  function computeFiiRows(payload) {
+    var days = payload.days || [];
+    var prevAnchor = payload.prev_anchor || null;
+    var out = [];
+    for (var i = 0; i < days.length; i++) {
+      var cur = days[i];
+      var prev = i > 0 ? days[i - 1] : prevAnchor;
+      var nChg = (cur.n != null && prev && prev.n != null) ? (cur.n - prev.n) : null;
+      var nPct = (nChg != null && prev.n) ? (nChg / prev.n * 100) : null;
+      var vChg = (cur.v != null && prev && prev.v != null) ? (cur.v - prev.v) : null;
+      var parts = {};
+      ['Client', 'DII', 'FII', 'Pro'].forEach(function (p) {
+        var c = cur.oi[p] || [];
+        var pr = prev && prev.oi ? prev.oi[p] : null;
+        var mk = function (li, si) {
+          var l = c[li] || 0, s = c[si] || 0;
+          var il = pr ? (l - (pr[li] || 0)) : null;
+          var is = pr ? (s - (pr[si] || 0)) : null;
+          return {long: l, short: s, net: l - s, il: il, is: is, flow: (il != null && is != null) ? (il - is) : null};
+        };
+        var ic = mk(4, 6), ip = mk(5, 7), sc = mk(8, 10), sp = mk(9, 11);
+        parts[p] = {
+          idxFut: mk(0, 1),
+          stkFut: mk(2, 3),
+          idxCall: ic,
+          idxPut: ip,
+          stkCall: sc,
+          stkPut: sp,
+          idxOptFlow: (ic.il != null && ip.is != null && ic.is != null && ip.il != null) ? ((ic.il + ip.is) - (ic.is + ip.il)) : null,
+          stkOptFlow: (sc.il != null && sp.is != null && sc.is != null && sp.il != null) ? ((sc.il + sp.is) - (sc.is + sp.il)) : null
+        };
+      });
+      var f = cur.oi.FII || [];
+      var npahIdx = (f[0] + f[7] * 0.8 + f[4] * 0.3) - (f[1] + f[6] * 0.8 + f[5] * 0.3);
+      var npahStk = (f[2] + f[11] * 0.8 + f[8] * 0.3) - (f[3] + f[10] * 0.8 + f[9] * 0.3);
+      var npahTot = npahIdx + npahStk;
+      var prevNpah = out.length ? out[out.length - 1].npahTot : (prev && prev.oi && prev.oi.FII ? (
+        ((prev.oi.FII[0] + prev.oi.FII[7] * 0.8 + prev.oi.FII[4] * 0.3) - (prev.oi.FII[1] + prev.oi.FII[6] * 0.8 + prev.oi.FII[5] * 0.3)) +
+        ((prev.oi.FII[2] + prev.oi.FII[11] * 0.8 + prev.oi.FII[8] * 0.3) - (prev.oi.FII[3] + prev.oi.FII[10] * 0.8 + prev.oi.FII[9] * 0.3))
+      ) : null);
+      var fiiLongPct = (f[0] + f[1]) ? (f[0] / (f[0] + f[1]) * 100) : null;
+      var totCall = (cur.oi.Client[4] || 0) + (cur.oi.DII[4] || 0) + (cur.oi.FII[4] || 0) + (cur.oi.Pro[4] || 0);
+      var totPut = (cur.oi.Client[5] || 0) + (cur.oi.DII[5] || 0) + (cur.oi.FII[5] || 0) + (cur.oi.Pro[5] || 0);
+      var idxPcr = totCall ? (totPut / totCall) : null;
+      var iff = parts.FII.idxFut;
+      var regime = '—';
+      if (iff.flow != null) {
+        if (iff.flow > 0) regime = iff.il >= Math.abs(iff.is) ? 'Long Buildup' : 'Short Covering';
+        else if (iff.flow < 0) regime = iff.is >= Math.abs(iff.il) ? 'Short Buildup' : 'Long Unwinding';
+        else regime = 'Flat';
+      }
+      out.push({
+        d: cur.d,
+        day: weekdayShort(cur.d),
+        n: cur.n,
+        nChg: nChg,
+        nPct: nPct,
+        v: cur.v,
+        vChg: vChg,
+        c: cur.c || null,
+        parts: parts,
+        npahIdx: npahIdx,
+        npahStk: npahStk,
+        npahTot: npahTot,
+        npahChg: prevNpah != null ? (npahTot - prevNpah) : null,
+        fiiLongPct: fiiLongPct,
+        idxPcr: idxPcr,
+        regime: regime
+      });
+    }
+    return out;
+  }
+
+  function rollingSum(rows, n, fn) {
+    var slice = rows.slice(Math.max(0, rows.length - n));
+    var sum = 0, cnt = 0;
+    for (var i = 0; i < slice.length; i++) {
+      var val = fn(slice[i]);
+      if (val != null && !isNaN(val)) { sum += val; cnt++; }
+    }
+    return {sum: cnt ? sum : null, cnt: cnt, req: slice.length};
+  }
+
+  function makeFlowTd(val, digits, useSign) {
+    var cls = val == null ? 'num' : val > 0 ? 'cell-pos' : val < 0 ? 'cell-neg' : 'num';
+    var txt = val == null ? '—' : (useSign === false ? num(val, digits) : snum(val, digits));
+    return el('td', cls, txt);
+  }
+
+  function getRangeRows() {
+    var all = fiiState.rows || [];
+    if (fiiState.range === 'all') return all;
+    var n = Number(fiiState.range) || 60;
+    return all.slice(Math.max(0, all.length - n));
+  }
+
+  function getFilteredFiiRows() {
+    var base = getRangeRows().slice().reverse();
+    var q = fiiState.query.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(function (r) {
+      return r.d.indexOf(q) !== -1 ||
+             r.day.toLowerCase().indexOf(q) !== -1 ||
+             r.regime.toLowerCase().indexOf(q) !== -1 ||
+             day(r.d, true).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function loadFiiYear(y) {
+    fiiState.year = y;
+    $('fii-error').hidden = true;
+    if (fiiState.yearCache[y]) {
+      fiiState.rows = fiiState.yearCache[y];
+      if (!fiiState.rows.some(function (r) { return r.d === fiiState.selDate; })) {
+        fiiState.selDate = fiiState.rows.length ? fiiState.rows[fiiState.rows.length - 1].d : null;
+      }
+      renderFii();
+      writeParams();
+      return;
+    }
+    $('fii-takeaway').textContent = 'Loading ' + y + ' FII / DII & Participant OI archive…';
+    getJSON('data/fii_dii/' + y + '.json').then(function (payload) {
+      var computed = computeFiiRows(payload);
+      fiiState.yearCache[y] = computed;
+      fiiState.rows = computed;
+      fiiState.selDate = computed.length ? computed[computed.length - 1].d : null;
+      renderFii();
+      writeParams();
+    }).catch(function () {
+      $('fii-error').hidden = false;
+    });
+  }
+
+  function renderFii() {
+    var all = fiiState.rows || [];
+    if (!all.length) return;
+    var latest = all[all.length - 1];
+    var vis = getRangeRows();
+
+    // Lede plain-English summary
+    var partsText = ['On ' + day(latest.d, true) + ', Nifty 50 ' + (latest.nChg >= 0 ? 'gained ' : 'fell ') + pct(latest.nPct) + ' to ' + num(latest.n, 1) + (latest.v != null ? ' (VIX ' + num(latest.v, 2) + ')' : '') + '.'];
+    if (latest.parts.FII.idxFut.flow != null) {
+      partsText.push('FIIs showed ' + latest.regime + ' in Index Futures (' + snum(latest.parts.FII.idxFut.flow, 0) + ' contracts, Long ratio ' + num(latest.fiiLongPct, 1) + '%; NPAH ' + lakhStr(latest.npahTot) + ').');
+    }
+    if (latest.c) {
+      partsText.push('Cash FIIs ' + (latest.c.fii_n >= 0 ? 'bought Rs ' : 'sold Rs ') + num(Math.abs(latest.c.fii_n), 0) + ' Cr and DIIs ' + (latest.c.dii_n >= 0 ? 'bought Rs ' : 'sold Rs ') + num(Math.abs(latest.c.dii_n), 0) + ' Cr.');
+    }
+    $('fii-takeaway').textContent = partsText.join(' ');
+    $('fii-period').textContent = 'Showing ' + vis.length + ' of ' + all.length + ' trading days in ' + fiiState.year + ' (' + day(vis[0].d, true) + ' → ' + day(vis[vis.length - 1].d, true) + '). Cash FII/DII covers Oct 23, 2026 onward.';
+    if (fiiState.index && fiiState.index.generated_at) {
+      $('fii-generated').textContent = 'Last updated ' + String(fiiState.index.generated_at).slice(0, 10) + '.';
+    }
+
+    // KPI tiles
+    $('ft-nifty').textContent = latest.n != null ? num(latest.n, 1) : '—';
+    $('ft-nifty').className = 'tile-num' + (latest.nChg > 0 ? ' pos' : latest.nChg < 0 ? ' neg' : '');
+    $('ft-nifty-sub').textContent = (latest.nChg != null ? snum(latest.nChg, 1) + ' (' + pct(latest.nPct) + ')' : 'Close') + (latest.v != null ? ' · VIX ' + num(latest.v, 2) + (latest.vChg != null ? ' (' + snum(latest.vChg, 2) + ')' : '') : '');
+
+    $('ft-longpct').textContent = latest.fiiLongPct != null ? (num(latest.fiiLongPct, 1) + '%') : '—';
+    $('ft-longpct').className = 'tile-num' + (latest.fiiLongPct >= 50 ? ' pos' : latest.fiiLongPct < 30 ? ' neg' : '');
+    $('ft-longpct-sub').textContent = 'Net ' + snum(latest.parts.FII.idxFut.net, 0) + ' · ' + latest.regime + ' (' + snum(latest.parts.FII.idxFut.flow, 0) + ')';
+
+    $('ft-npah').textContent = lakhStr(latest.npahTot);
+    $('ft-npah').className = 'tile-num' + (latest.npahTot > 0 ? ' pos' : latest.npahTot < 0 ? ' neg' : '');
+    $('ft-npah-sub').textContent = 'Index ' + lakhStr(latest.npahIdx) + ' · Stock ' + lakhStr(latest.npahStk) + (latest.npahChg != null ? ' · 1D ' + snum(latest.npahChg, 0) : '');
+
+    if (latest.c) {
+      $('ft-cash').textContent = snum(latest.c.fii_n, 0);
+      $('ft-cash').className = 'tile-num' + (latest.c.fii_n >= 0 ? ' pos' : ' neg');
+      $('ft-cash-sub').textContent = 'DII Cash: ' + snum(latest.c.dii_n, 0) + ' Cr' + (latest.idxPcr != null ? ' · Idx OI PCR ' + num(latest.idxPcr, 2) : '');
+    } else {
+      $('ft-cash').textContent = latest.idxPcr != null ? num(latest.idxPcr, 2) : '—';
+      $('ft-cash').className = 'tile-num';
+      $('ft-cash-sub').textContent = 'Index OI PCR';
+    }
+
+    renderFiiMatrix(all, latest);
+    drawFiiChart();
+    renderFiiTable();
+    renderDayCard();
+  }
+
+  function renderFiiMatrix(all, latest) {
+    $('fii-matrix-asof').textContent = 'As of ' + day(latest.d, true);
+    var rowsDef = [
+      {label: 'Cash FII Net (Rs Cr)', fn: function (r) { return r.c ? r.c.fii_n : null; }, d: 0, sig: latest.c ? ('Buy ' + num(latest.c.fii_b, 0) + ' / Sell ' + num(latest.c.fii_s, 0)) : 'Latest unavailable'},
+      {label: 'Cash DII Net (Rs Cr)', fn: function (r) { return r.c ? r.c.dii_n : null; }, d: 0, sig: latest.c ? ('Buy ' + num(latest.c.dii_b, 0) + ' / Sell ' + num(latest.c.dii_s, 0)) : 'Latest unavailable'},
+      {label: 'FII Index Futures (Contracts)', fn: function (r) { return r.parts.FII.idxFut.flow; }, d: 0, sig: 'Net OI: ' + snum(latest.parts.FII.idxFut.net, 0) + ' (' + num(latest.fiiLongPct, 1) + '% L)'},
+      {label: 'Client Index Futures (Contracts)', fn: function (r) { return r.parts.Client.idxFut.flow; }, d: 0, sig: 'Net OI: ' + snum(latest.parts.Client.idxFut.net, 0)},
+      {label: 'FII Index Options Flow', fn: function (r) { return r.parts.FII.idxOptFlow; }, d: 0, sig: 'Call Net ' + snum(latest.parts.FII.idxCall.net, 0) + ' · Put Net ' + snum(latest.parts.FII.idxPut.net, 0)},
+      {label: 'PRO Index Options Flow', fn: function (r) { return r.parts.Pro.idxOptFlow; }, d: 0, sig: 'Call Net ' + snum(latest.parts.Pro.idxCall.net, 0) + ' · Put Net ' + snum(latest.parts.Pro.idxPut.net, 0)},
+      {label: 'FII Stock Futures (Contracts)', fn: function (r) { return r.parts.FII.stkFut.flow; }, d: 0, sig: 'Net OI: ' + snum(latest.parts.FII.stkFut.net, 0)}
+    ];
+    $('fii-matrix-rows').replaceChildren.apply($('fii-matrix-rows'), rowsDef.map(function (item) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, item.label));
+      [1, 5, 20].forEach(function (w) {
+        var rs = rollingSum(all, w, item.fn);
+        var td = makeFlowTd(rs.sum, item.d, true);
+        if (rs.sum != null && rs.cnt < rs.req) td.title = 'Computed across ' + rs.cnt + ' available sessions';
+        tr.appendChild(td);
+      });
+      tr.appendChild(el('td', 'note', item.sig));
+      return tr;
+    }));
+  }
+
+  function drawFiiChart() {
+    var box = $('fii-chart'), rows = getRangeRows();
+    box.replaceChildren();
+    if (!rows.length) return;
+    $('fii-chart-range').textContent = day(rows[0].d, true) + ' → ' + day(rows[rows.length - 1].d, true) + ' (' + rows.length + ' sessions)';
+
+    var mode = fiiState.chartMode;
+    var W = Math.max(300, box.clientWidth || 640), H = 285, mt = 24, mb = 28, mr = 54;
+    var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'FII DII and Nifty 50 chart'});
+    box.appendChild(svg);
+
+    var niftyVals = rows.map(function (r) { return r.n; }).filter(function (v) { return v != null; });
+    if (!niftyVals.length) return;
+    var nTicks = niceTicks(Math.min.apply(null, niftyVals), Math.max.apply(null, niftyVals), 4);
+    var nLo = nTicks[0], nHi = nTicks[nTicks.length - 1];
+    var plotBottom = H - mb;
+    var yN = function (v) { return plotBottom - (v - nLo) / (nHi - nLo || 1) * (plotBottom - mt); };
+
+    var secVals = [];
+    rows.forEach(function (r) {
+      if (mode === 'npah') secVals.push(r.npahTot);
+      else if (mode === 'longpct' && r.fiiLongPct != null) secVals.push(r.fiiLongPct);
+      else if (mode === 'cash' && r.c) { secVals.push(r.c.fii_n); secVals.push(r.c.dii_n); }
+      else if (mode === 'optflow') {
+        if (r.parts.FII.idxOptFlow != null) secVals.push(r.parts.FII.idxOptFlow);
+        if (r.parts.Client.idxOptFlow != null) secVals.push(r.parts.Client.idxOptFlow);
+        if (r.parts.Pro.idxOptFlow != null) secVals.push(r.parts.Pro.idxOptFlow);
+      } else if (mode === 'vix' && r.v != null) secVals.push(r.v);
+    });
+    if (!secVals.length) secVals = [0, 1];
+    var sMin = Math.min.apply(null, secVals), sMax = Math.max.apply(null, secVals);
+    if (mode === 'cash' || mode === 'optflow' || mode === 'npah') {
+      sMin = Math.min(0, sMin);
+      sMax = Math.max(0, sMax);
+    } else if (mode === 'longpct') {
+      sMin = Math.max(0, Math.floor(Math.min(sMin, 15) / 10) * 10);
+      sMax = Math.min(100, Math.ceil(Math.max(sMax, 75) / 10) * 10);
+    }
+    var sTicks = niceTicks(sMin, sMax, 4);
+    var sLo = sTicks[0], sHi = sTicks[sTicks.length - 1];
+    var yS = function (v) { return plotBottom - (v - sLo) / (sHi - sLo || 1) * (plotBottom - mt); };
+    var fmtSec = function (v) {
+      if (mode === 'npah') return (v / 100000).toFixed(1) + 'L';
+      if (mode === 'longpct') return v.toFixed(0) + '%';
+      if (mode === 'optflow') return (Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'K' : String(Math.round(v)));
+      if (mode === 'vix') return v.toFixed(1);
+      return Number(v).toLocaleString('en-IN', {maximumFractionDigits: 0});
+    };
+
+    var labelsL = nTicks.map(function (t) {
+      var e = svgEl('text', {'text-anchor': 'end', dy: '0.32em'});
+      e.textContent = Number(t).toLocaleString('en-IN', {maximumFractionDigits: 0});
+      svg.appendChild(e);
+      return e;
+    });
+    var widestL = Math.max.apply(null, labelsL.map(function (e) { return e.getComputedTextLength(); }));
+    var ml = Math.ceil(widestL) + 12;
+
+    var labelsR = sTicks.map(function (t) {
+      var e = svgEl('text', {'text-anchor': 'start', dy: '0.32em'});
+      e.textContent = fmtSec(t);
+      svg.appendChild(e);
+      return e;
+    });
+    var widestR = Math.max.apply(null, labelsR.map(function (e) { return e.getComputedTextLength(); }));
+    mr = Math.ceil(widestR) + 12;
+
+    var step = rows.length > 1 ? (W - mr - ml) / (rows.length - 1 + 0.8) : 0;
+    var xp = function (i) { return rows.length === 1 ? (ml + W - mr) / 2 : ml + step * (i + 0.4); };
+
+    nTicks.forEach(function (t, i) {
+      labelsL[i].setAttribute('x', ml - 8);
+      labelsL[i].setAttribute('y', yN(t));
+      svg.appendChild(svgEl('line', {x1: ml, x2: W - mr, y1: yN(t), y2: yN(t), stroke: 'var(--grid)'}));
+    });
+    sTicks.forEach(function (t, i) {
+      labelsR[i].setAttribute('x', W - mr + 8);
+      labelsR[i].setAttribute('y', yS(t));
+    });
+    if ((mode === 'cash' || mode === 'optflow' || mode === 'npah') && sLo < 0 && sHi > 0) {
+      svg.appendChild(svgEl('line', {x1: ml, x2: W - mr, y1: yS(0), y2: yS(0), stroke: 'var(--muted)', 'stroke-dasharray': '3 3', opacity: '0.6'}));
+    }
+    if (mode === 'longpct') {
+      [20, 50, 70].forEach(function (lv) {
+        if (lv >= sLo && lv <= sHi) {
+          svg.appendChild(svgEl('line', {x1: ml, x2: W - mr, y1: yS(lv), y2: yS(lv), stroke: lv === 50 ? 'var(--muted)' : 'var(--warn)', 'stroke-dasharray': '3 3', opacity: '0.45'}));
+        }
+      });
+    }
+
+    // Secondary series rendering
+    if (mode === 'cash') {
+      var bw = rows.length > 1 ? Math.max(2, Math.min(8, step * 0.36)) : 10;
+      var z = yS(0);
+      rows.forEach(function (r, i) {
+        if (!r.c) return;
+        [{v: r.c.fii_n, dx: -bw / 2 - 0.5, op: 0.78}, {v: r.c.dii_n, dx: bw / 2 + 0.5, op: 0.45}].forEach(function (b) {
+          var topY = b.v >= 0 ? yS(b.v) : z;
+          var bh = Math.max(1, Math.abs(yS(b.v) - z));
+          svg.appendChild(svgEl('rect', {
+            x: (xp(i) + b.dx - bw / 2).toFixed(1),
+            y: topY.toFixed(1),
+            width: bw.toFixed(1),
+            height: bh.toFixed(1),
+            fill: b.v >= 0 ? 'var(--ok)' : 'var(--neg)',
+            opacity: b.op
+          }));
+        });
+      });
+      $('fii-chart-legend').textContent = 'Line: Nifty 50 (left) · Bars: Cash FII (bold) & DII (soft) Rs Cr (right)';
+    } else if (mode === 'optflow') {
+      var optSeries = [
+        {k: 'FII', c: 'var(--ok)'},
+        {k: 'Client', c: 'var(--neg)'},
+        {k: 'Pro', c: 'var(--warn)'}
+      ];
+      optSeries.forEach(function (os) {
+        var pts = [];
+        rows.forEach(function (r, i) {
+          var v = r.parts[os.k].idxOptFlow;
+          if (v != null) pts.push((pts.length ? 'L' : 'M') + xp(i).toFixed(1) + ' ' + yS(v).toFixed(1));
+        });
+        if (pts.length) svg.appendChild(svgEl('path', {d: pts.join(' '), fill: 'none', stroke: os.c, 'stroke-width': 1.6, opacity: 0.85}));
+      });
+      $('fii-chart-legend').textContent = 'Nifty (left, blue) · FII (green), Client (red), PRO (amber) Option flow (right)';
+    } else {
+      var secColor = mode === 'vix' ? 'var(--warn)' : 'var(--ok)';
+      var sPts = [];
+      rows.forEach(function (r, i) {
+        var v = mode === 'npah' ? r.npahTot : mode === 'longpct' ? r.fiiLongPct : r.v;
+        if (v != null) sPts.push((sPts.length ? 'L' : 'M') + xp(i).toFixed(1) + ' ' + yS(v).toFixed(1));
+      });
+      if (sPts.length) svg.appendChild(svgEl('path', {d: sPts.join(' '), fill: 'none', stroke: secColor, 'stroke-width': 1.9, 'stroke-linejoin': 'round'}));
+      $('fii-chart-legend').textContent = mode === 'npah'
+        ? 'Blue: Nifty 50 (left) · Green: FII NPAH Total (right)'
+        : mode === 'longpct'
+          ? 'Blue: Nifty 50 (left) · Green: FII Index Fut Long % (right)'
+          : 'Blue: Nifty 50 (left) · Amber: India VIX (right)';
+    }
+
+    // Nifty 50 primary overlay line
+    var nPts = [];
+    rows.forEach(function (r, i) {
+      if (r.n != null) nPts.push((nPts.length ? 'L' : 'M') + xp(i).toFixed(1) + ' ' + yN(r.n).toFixed(1));
+    });
+    if (nPts.length) svg.appendChild(svgEl('path', {d: nPts.join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2, 'stroke-linejoin': 'round'}));
+
+    // X-axis labels
+    var every = Math.max(1, Math.ceil(58 / (step || 58)));
+    rows.forEach(function (r, i) {
+      if ((rows.length - 1 - i) % every) return;
+      var e = svgEl('text', {x: xp(i), y: H - 8, 'text-anchor': 'middle'});
+      e.textContent = day(r.d);
+      svg.appendChild(e);
+    });
+
+    $('fii-chart-stats').textContent = 'Nifty: ' + num(rows[0].n, 0) + ' → ' + num(rows[rows.length - 1].n, 0);
+
+    // Crosshair & tooltip
+    var cross = svgEl('line', {y1: mt, y2: plotBottom, stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 1, display: 'none'});
+    var focus = svgEl('circle', {r: 5.5, fill: 'var(--panel)', stroke: 'var(--accent)', 'stroke-width': 2.2, display: 'none'});
+    svg.append(cross, focus);
+    var tip = el('div', 'tip'), tHead = el('b'), t1 = el('span'), t2 = el('span'), t3 = el('span');
+    tip.append(tHead, t1, t2, t3);
+    box.appendChild(tip);
+
+    var show = function (ev) {
+      var rect = box.getBoundingClientRect(), scale = rect.width ? W / rect.width : 1, px = (ev.clientX - rect.left) * scale, near = 0;
+      rows.forEach(function (r, i) { if (Math.abs(xp(i) - px) < Math.abs(xp(near) - px)) near = i; });
+      var r = rows[near];
+      cross.setAttribute('display', ''); cross.setAttribute('x1', xp(near)); cross.setAttribute('x2', xp(near));
+      if (r.n != null) { focus.setAttribute('display', ''); focus.setAttribute('cx', xp(near)); focus.setAttribute('cy', yN(r.n)); }
+      tHead.textContent = day(r.d, true) + ' (' + r.day + ')';
+      t1.textContent = 'Nifty: ' + num(r.n, 1) + (r.nPct != null ? ' (' + pct(r.nPct) + ')' : '') + (r.v != null ? ' · VIX ' + num(r.v, 2) : '');
+      if (mode === 'npah') {
+        t2.textContent = 'NPAH Total: ' + lakhStr(r.npahTot) + ' (Idx ' + lakhStr(r.npahIdx) + ')';
+        t3.textContent = 'FII Idx Fut Flow: ' + snum(r.parts.FII.idxFut.flow, 0) + ' · ' + r.regime;
+      } else if (mode === 'longpct') {
+        t2.textContent = 'FII Idx Fut Long%: ' + num(r.fiiLongPct, 1) + '%';
+        t3.textContent = 'Net Position: ' + snum(r.parts.FII.idxFut.net, 0) + ' · ' + r.regime;
+      } else if (mode === 'cash') {
+        t2.textContent = r.c ? ('FII Cash: ' + snum(r.c.fii_n, 1) + ' Cr') : 'FII Cash: —';
+        t3.textContent = r.c ? ('DII Cash: ' + snum(r.c.dii_n, 1) + ' Cr') : 'DII Cash: —';
+      } else if (mode === 'optflow') {
+        t2.textContent = 'Idx Opt Flow · FII: ' + snum(r.parts.FII.idxOptFlow, 0) + ' · PRO: ' + snum(r.parts.Pro.idxOptFlow, 0);
+        t3.textContent = 'Client Idx Opt Flow: ' + snum(r.parts.Client.idxOptFlow, 0);
+      } else {
+        t2.textContent = 'India VIX: ' + num(r.v, 2) + (r.vChg != null ? ' (' + snum(r.vChg, 2) + ')' : '');
+        t3.textContent = 'Idx OI PCR: ' + num(r.idxPcr, 2);
+      }
+      tip.style.display = 'block';
+      var tipLeft = xp(near) / scale + 12;
+      if (tipLeft + tip.offsetWidth > rect.width) tipLeft = xp(near) / scale - tip.offsetWidth - 12;
+      tip.style.left = Math.max(0, Math.min(tipLeft, Math.max(0, rect.width - tip.offsetWidth))) + 'px';
+      tip.style.top = Math.max(0, (r.n != null ? yN(r.n) : H / 2) / scale - tip.offsetHeight - 10) + 'px';
+    };
+    var hide = function () {
+      tip.style.display = 'none'; focus.setAttribute('display', 'none'); cross.setAttribute('display', 'none');
+    };
+    var hit = svgEl('rect', {x: 0, y: 0, width: W, height: H, fill: 'transparent'});
+    hit.addEventListener('pointermove', show);
+    hit.addEventListener('pointerdown', show);
+    hit.addEventListener('pointerleave', hide);
+    svg.appendChild(hit);
+  }
+
+  function activePartList() {
+    if (fiiState.partFilter === 'ALL') return ['FII', 'PRO', 'Client', 'DII'];
+    return [fiiState.partFilter];
+  }
+  function partKey(label) { return label === 'PRO' ? 'Pro' : label; }
+
+  function renderFiiTable() {
+    var rows = getFilteredFiiRows();
+    var total = getRangeRows().length;
+    var sub = fiiState.subTab;
+    $('fii-search-clear').hidden = !fiiState.query;
+    $('fii-part-filter').hidden = !(sub === 'idx_fut' || sub === 'idx_opt' || sub === 'stk_fut' || sub === 'stk_opt');
+    $('fii-row-count').textContent = rows.length === total ? (total + ' sessions') : ('Showing ' + rows.length + ' of ' + total);
+
+    var thead = $('fii-thead'), tbody = $('fii-rows');
+    thead.replaceChildren();
+    var grpRow = el('tr', 'grp-row'), subRow = el('tr', 'sub-row');
+    var mkTh = function (txt, cls, colSpan) {
+      var th = el('th', cls, txt);
+      if (colSpan > 1) th.colSpan = colSpan;
+      return th;
+    };
+
+    if (sub === 'conclusion') {
+      grpRow.append(
+        mkTh('Session', 'left sticky-col', 1),
+        mkTh('Market', null, 4),
+        mkTh('Cash (Rs Cr)', null, 2),
+        mkTh('Index Option', null, 3),
+        mkTh('Index Future', null, 5),
+        mkTh('Stock Future', null, 4),
+        mkTh('Stock Option', null, 3),
+        mkTh('NPAH', null, 3)
+      );
+      ['Date', 'Nifty', 'Chg %', 'VIX', 'PCR', 'FII Net', 'DII Net', 'Client', 'FII', 'PRO', 'Client', 'FII', 'PRO', 'DII', 'FII L%', 'Client', 'FII', 'PRO', 'DII', 'Client', 'FII', 'PRO', 'Index', 'Stock', 'Total'].forEach(function (h, idx) {
+        subRow.appendChild(mkTh(h, idx === 0 ? 'left sticky-col' : null, 1));
+      });
+      thead.append(grpRow, subRow);
+    } else if (sub === 'cash') {
+      subRow.append(
+        mkTh('Date', 'left sticky-col', 1),
+        mkTh('Day', 'left', 1),
+        mkTh('Nifty', null, 1),
+        mkTh('Chg %', null, 1),
+        mkTh('FII Buy', null, 1),
+        mkTh('FII Sell', null, 1),
+        mkTh('FII Net', null, 1),
+        mkTh('DII Buy', null, 1),
+        mkTh('DII Sell', null, 1),
+        mkTh('DII Net', null, 1),
+        mkTh('FII + DII Net', null, 1)
+      );
+      thead.append(subRow);
+    } else if (sub === 'idx_fut' || sub === 'stk_fut') {
+      var plistF = activePartList();
+      grpRow.append(mkTh('Session', 'left sticky-col', 1), mkTh('Nifty', null, 2));
+      subRow.append(mkTh('Date', 'left sticky-col', 1), mkTh('Close', null, 1), mkTh('Chg %', null, 1));
+      plistF.forEach(function (p) {
+        grpRow.appendChild(mkTh(p, null, 5));
+        ['Long', 'Short', 'Intra L', 'Intra S', 'Net'].forEach(function (h) { subRow.appendChild(mkTh(h, null, 1)); });
+      });
+      thead.append(grpRow, subRow);
+    } else {
+      var plistO = activePartList();
+      grpRow.append(mkTh('Session', 'left sticky-col', 1), mkTh('Nifty', null, 2));
+      subRow.append(mkTh('Date', 'left sticky-col', 1), mkTh('Close', null, 1), mkTh('Chg %', null, 1));
+      plistO.forEach(function (p) {
+        grpRow.appendChild(mkTh(p + ' (Call | Put)', null, 10));
+        ['C Long', 'C Short', 'C Intra L', 'C Intra S', 'C Net', 'P Long', 'P Short', 'P Intra L', 'P Intra S', 'P Net'].forEach(function (h) {
+          subRow.appendChild(mkTh(h, null, 1));
+        });
+      });
+      thead.append(grpRow, subRow);
+    }
+
+    if (!rows.length) {
+      var trE = el('tr'), tdE = el('td', 'empty-row', 'No trading sessions match your filter.');
+      tdE.colSpan = 26;
+      trE.appendChild(tdE);
+      tbody.replaceChildren(trE);
+      return;
+    }
+
+    var cashFiltered = sub === 'cash' ? rows.filter(function (r) { return r.c != null; }) : rows;
+    if (!cashFiltered.length && sub === 'cash') {
+      var trC = el('tr'), tdC = el('td', 'empty-row', 'No Cash FII/DII sessions available in the selected range (Cash data begins Oct 23, 2026).');
+      tdC.colSpan = 11;
+      trC.appendChild(tdC);
+      tbody.replaceChildren(trC);
+      return;
+    }
+
+    tbody.replaceChildren.apply(tbody, (sub === 'cash' ? cashFiltered : rows).map(function (r) {
+      var tr = el('tr', r.d === fiiState.selDate ? 'on' : null);
+      tr.tabIndex = 0;
+      var tdDate = el('td', 'left sticky-col', day(r.d, true) + ' · ' + r.day);
+      tr.appendChild(tdDate);
+
+      if (sub === 'conclusion') {
+        tr.append(
+          el('td', 'num', num(r.n, 1)),
+          makeFlowTd(r.nPct, 2, true),
+          el('td', 'num', r.v != null ? num(r.v, 2) : '—'),
+          el('td', 'num', r.idxPcr != null ? num(r.idxPcr, 2) : '—'),
+          makeFlowTd(r.c ? r.c.fii_n : null, 0, true),
+          makeFlowTd(r.c ? r.c.dii_n : null, 0, true),
+          makeFlowTd(r.parts.Client.idxOptFlow, 0, true),
+          makeFlowTd(r.parts.FII.idxOptFlow, 0, true),
+          makeFlowTd(r.parts.Pro.idxOptFlow, 0, true),
+          makeFlowTd(r.parts.Client.idxFut.flow, 0, true),
+          makeFlowTd(r.parts.FII.idxFut.flow, 0, true),
+          makeFlowTd(r.parts.Pro.idxFut.flow, 0, true),
+          makeFlowTd(r.parts.DII.idxFut.flow, 0, true),
+          el('td', 'num', r.fiiLongPct != null ? num(r.fiiLongPct, 1) + '%' : '—'),
+          makeFlowTd(r.parts.Client.stkFut.flow, 0, true),
+          makeFlowTd(r.parts.FII.stkFut.flow, 0, true),
+          makeFlowTd(r.parts.Pro.stkFut.flow, 0, true),
+          makeFlowTd(r.parts.DII.stkFut.flow, 0, true),
+          makeFlowTd(r.parts.Client.stkOptFlow, 0, true),
+          makeFlowTd(r.parts.FII.stkOptFlow, 0, true),
+          makeFlowTd(r.parts.Pro.stkOptFlow, 0, true),
+          makeFlowTd(r.npahIdx, 0, true),
+          makeFlowTd(r.npahStk, 0, true),
+          makeFlowTd(r.npahTot, 0, true)
+        );
+      } else if (sub === 'cash') {
+        var comb = (r.c.fii_n || 0) + (r.c.dii_n || 0);
+        tr.append(
+          el('td', 'left', r.day),
+          el('td', 'num', num(r.n, 1)),
+          makeFlowTd(r.nPct, 2, true),
+          el('td', 'num', num(r.c.fii_b, 1)),
+          el('td', 'num', num(r.c.fii_s, 1)),
+          makeFlowTd(r.c.fii_n, 1, true),
+          el('td', 'num', num(r.c.dii_b, 1)),
+          el('td', 'num', num(r.c.dii_s, 1)),
+          makeFlowTd(r.c.dii_n, 1, true),
+          makeFlowTd(comb, 1, true)
+        );
+      } else if (sub === 'idx_fut' || sub === 'stk_fut') {
+        var fk = sub === 'idx_fut' ? 'idxFut' : 'stkFut';
+        tr.append(el('td', 'num', num(r.n, 1)), makeFlowTd(r.nPct, 2, true));
+        activePartList().forEach(function (pl) {
+          var b = r.parts[partKey(pl)][fk];
+          tr.append(
+            el('td', 'num', num(b.long, 0)),
+            el('td', 'num', num(b.short, 0)),
+            makeFlowTd(b.il, 0, true),
+            makeFlowTd(b.is, 0, true),
+            makeFlowTd(b.net, 0, true)
+          );
+        });
+      } else {
+        var ok1 = sub === 'idx_opt' ? 'idxCall' : 'stkCall';
+        var ok2 = sub === 'idx_opt' ? 'idxPut' : 'stkPut';
+        tr.append(el('td', 'num', num(r.n, 1)), makeFlowTd(r.nPct, 2, true));
+        activePartList().forEach(function (pl) {
+          var pk = partKey(pl), c1 = r.parts[pk][ok1], p1 = r.parts[pk][ok2];
+          tr.append(
+            el('td', 'num', num(c1.long, 0)),
+            el('td', 'num', num(c1.short, 0)),
+            makeFlowTd(c1.il, 0, true),
+            makeFlowTd(c1.is, 0, true),
+            makeFlowTd(c1.net, 0, true),
+            el('td', 'num', num(p1.long, 0)),
+            el('td', 'num', num(p1.short, 0)),
+            makeFlowTd(p1.il, 0, true),
+            makeFlowTd(p1.is, 0, true),
+            makeFlowTd(p1.net, 0, true)
+          );
+        });
+      }
+
+      tr.onclick = function () {
+        fiiState.selDate = r.d;
+        renderFiiTable();
+        renderDayCard();
+      };
+      return tr;
+    }));
+  }
+
+  function renderDayCard() {
+    var box = $('fii-day-card');
+    var all = fiiState.rows || [];
+    var r = null;
+    for (var i = 0; i < all.length; i++) if (all[i].d === fiiState.selDate) { r = all[i]; break; }
+    if (!r && all.length) r = all[all.length - 1];
+    if (!r) { box.replaceChildren(el('p', 'note', 'No session selected.')); return; }
+
+    $('fii-day-subtitle').textContent = day(r.d, true) + ' (' + r.day + ') · Regime: ' + r.regime;
+    box.replaceChildren();
+    var meta = el('div', 'meta-grid');
+    [
+      ['Nifty 50', num(r.n, 1) + (r.nChg != null ? ' (' + snum(r.nChg, 1) + ')' : ''), r.nChg >= 0 ? 'pos' : 'neg'],
+      ['India VIX', r.v != null ? num(r.v, 2) + (r.vChg != null ? ' (' + snum(r.vChg, 2) + ')' : '') : '—', ''],
+      ['FII Idx Fut Long%', num(r.fiiLongPct, 1) + '%', r.fiiLongPct >= 50 ? 'pos' : 'neg'],
+      ['NPAH Total', snum(r.npahTot, 0), r.npahTot >= 0 ? 'pos' : 'neg'],
+      ['Cash FII / DII', r.c ? (snum(r.c.fii_n, 0) + ' / ' + snum(r.c.dii_n, 0) + ' Cr') : '—', '']
+    ].forEach(function (m) {
+      var item = el('div', 'meta-item');
+      item.append(el('span', 'k', m[0]), el('span', 'v' + (m[2] ? ' ' + m[2] : ''), m[1]));
+      meta.appendChild(item);
+    });
+    box.appendChild(meta);
+
+    var grid = el('div', 'part-grid');
+    ['FII', 'PRO', 'Client', 'DII'].forEach(function (pl) {
+      var p = r.parts[partKey(pl)];
+      var pb = el('div', 'part-box');
+      pb.appendChild(el('h4', null, pl + ' Positions'));
+      [
+        ['Index Fut Net', snum(p.idxFut.net, 0) + ' (' + snum(p.idxFut.flow, 0) + ' 1D)'],
+        ['Stock Fut Net', snum(p.stkFut.net, 0) + ' (' + snum(p.stkFut.flow, 0) + ' 1D)'],
+        ['Idx Call / Put Net', snum(p.idxCall.net, 0) + ' / ' + snum(p.idxPut.net, 0)],
+        ['Idx Opt Flow (1D)', snum(p.idxOptFlow, 0)]
+      ].forEach(function (kv) {
+        var row = el('div', 'part-kv');
+        row.append(el('span', null, kv[0]), el('strong', null, kv[1]));
+        pb.appendChild(row);
+      });
+      grid.appendChild(pb);
+    });
+    box.appendChild(grid);
+  }
+
+  function exportFiiCsv() {
+    var rows = getFilteredFiiRows();
+    if (!rows.length) return;
+    var esc = function (v) {
+      var s = v == null ? '' : String(v);
+      return /[,"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    var lines = [['Date', 'Day', 'Nifty', 'Nifty_Chg_Pct', 'India_VIX', 'Idx_PCR', 'Cash_FII_Net_Cr', 'Cash_DII_Net_Cr', 'FII_IdxFut_LongPct', 'Regime', 'IdxOpt_Client', 'IdxOpt_FII', 'IdxOpt_PRO', 'IdxFut_Client', 'IdxFut_FII', 'IdxFut_PRO', 'IdxFut_DII', 'StkFut_Client', 'StkFut_FII', 'StkFut_PRO', 'StkFut_DII', 'StkOpt_Client', 'StkOpt_FII', 'StkOpt_PRO', 'NPAH_Index', 'NPAH_Stock', 'NPAH_Total'].join(',')];
+    rows.forEach(function (r) {
+      lines.push([
+        r.d, r.day, r.n, r.nPct != null ? r.nPct.toFixed(2) : '', r.v, r.idxPcr != null ? r.idxPcr.toFixed(3) : '',
+        r.c ? r.c.fii_n : '', r.c ? r.c.dii_n : '',
+        r.fiiLongPct != null ? r.fiiLongPct.toFixed(2) : '', r.regime,
+        r.parts.Client.idxOptFlow, r.parts.FII.idxOptFlow, r.parts.Pro.idxOptFlow,
+        r.parts.Client.idxFut.flow, r.parts.FII.idxFut.flow, r.parts.Pro.idxFut.flow, r.parts.DII.idxFut.flow,
+        r.parts.Client.stkFut.flow, r.parts.FII.stkFut.flow, r.parts.Pro.stkFut.flow, r.parts.DII.stkFut.flow,
+        r.parts.Client.stkOptFlow, r.parts.FII.stkOptFlow, r.parts.Pro.stkOptFlow,
+        r.npahIdx.toFixed(1), r.npahStk.toFixed(1), r.npahTot.toFixed(1)
+      ].map(esc).join(','));
+    });
+    var blob = new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'fii-dii-' + fiiState.year + '-' + fiiState.subTab + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ---- Wire FII/DII controls ---- */
+  $('fii-year').onchange = function () { loadFiiYear(Number($('fii-year').value)); };
+  $('fii-range').onchange = function () { fiiState.range = $('fii-range').value; renderFii(); writeParams(); };
+  $('fii-search').addEventListener('input', function () { fiiState.query = $('fii-search').value; renderFiiTable(); });
+  $('fii-search-clear').onclick = function () { fiiState.query = ''; $('fii-search').value = ''; renderFiiTable(); $('fii-search').focus(); };
+  $('fii-export-csv').onclick = exportFiiCsv;
+  $('fii-retry-btn').onclick = function () { fiiState.initialized = false; initFii(); };
+
+  var fChartBtns = $('fii-chart-tabs').querySelectorAll('button[data-chart]');
+  for (var ci = 0; ci < fChartBtns.length; ci++) {
+    (function (btn) {
+      btn.onclick = function () {
+        fiiState.chartMode = btn.getAttribute('data-chart');
+        for (var j = 0; j < fChartBtns.length; j++) fChartBtns[j].classList.toggle('active', fChartBtns[j] === btn);
+        drawFiiChart();
+      };
+    })(fChartBtns[ci]);
+  }
+  var fSubBtns = $('fii-subtabs').querySelectorAll('button[data-sub]');
+  for (var si = 0; si < fSubBtns.length; si++) {
+    (function (btn) {
+      btn.onclick = function () {
+        fiiState.subTab = btn.getAttribute('data-sub');
+        for (var j = 0; j < fSubBtns.length; j++) {
+          var on = fSubBtns[j] === btn;
+          fSubBtns[j].classList.toggle('active', on);
+          fSubBtns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        renderFiiTable();
+        writeParams();
+      };
+    })(fSubBtns[si]);
+  }
+  var fPartBtns = $('fii-part-filter').querySelectorAll('button[data-part]');
+  for (var pi = 0; pi < fPartBtns.length; pi++) {
+    (function (btn) {
+      btn.onclick = function () {
+        fiiState.partFilter = btn.getAttribute('data-part');
+        for (var j = 0; j < fPartBtns.length; j++) fPartBtns[j].classList.toggle('active', fPartBtns[j] === btn);
+        renderFiiTable();
+      };
+    })(fPartBtns[pi]);
+  }
+
+  function initFii() {
+    fiiState.initialized = true;
+    $('fii-error').hidden = true;
+    var params = readParams();
+    if (params.range && ['20', '60', '125', 'all'].indexOf(params.range) !== -1) {
+      fiiState.range = params.range;
+      $('fii-range').value = params.range;
+    }
+    if (params.sub) {
+      for (var k = 0; k < fSubBtns.length; k++) {
+        var on = fSubBtns[k].getAttribute('data-sub') === params.sub;
+        fSubBtns[k].classList.toggle('active', on);
+        fSubBtns[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) fiiState.subTab = params.sub;
+      }
+    }
+    getJSON('data/fii_dii/index.json').then(function (ix) {
+      fiiState.index = ix;
+      var years = (ix.years || []).map(function (y) { return y.year; });
+      if (!years.length) { $('fii-error').hidden = false; return; }
+      $('fii-year').replaceChildren.apply($('fii-year'), ix.years.map(function (y) {
+        return new Option(y.year + ' (' + y.days + ' days)', String(y.year));
+      }));
+      var reqYr = params.yr ? Number(params.yr) : null;
+      var chosenYr = (reqYr && years.indexOf(reqYr) !== -1) ? reqYr : years[0];
+      $('fii-year').value = String(chosenYr);
+      loadFiiYear(chosenYr);
+    }).catch(function () {
+      $('fii-error').hidden = false;
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
+    if (state.view !== 'gainers') return;
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
     if (e.key === 'ArrowLeft') $('prev-stock').click();
@@ -961,11 +1987,15 @@ details p{margin:8px 0}
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (state.data) drawChart(current(getActiveList()));
+      if (state.view === 'fii') {
+        if (fiiState.rows.length) drawFiiChart();
+      } else if (state.data) {
+        drawChart(current(getActiveList()));
+      }
     }, 150);
   });
 
-  function init() {
+  function initGainers() {
     var params = readParams();
     if (params.tab === 'sme') state.tab = 'sme';
     getJSON('data/index.json').then(function (ix) {
@@ -979,6 +2009,12 @@ details p{margin:8px 0}
       $('month').value = chosen;
       loadMonth(chosen, params.stock);
     }).catch(fail);
+  }
+
+  function init() {
+    var params = readParams();
+    if (params.view === 'fii-dii') setView('fii', true);
+    else initGainers();
   }
   init();
 })();

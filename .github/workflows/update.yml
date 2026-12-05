@@ -26,6 +26,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/update.py
+
+      - name: Run FII / DII OI update script
+        run: python scripts/update_oi.py
         
       - name: Commit and push changes
         run: |
