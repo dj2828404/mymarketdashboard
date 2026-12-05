@@ -1,15 +1,16 @@
 {
-  "name": "Top 20 Gainers",
-  "short_name": "Gainers",
+  "name": "Top 20 Monthly Gainers & Triggers",
+  "short_name": "Top 20 Gainers",
   "start_url": "/top20-monthly-gainers/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
   "icons": [
     {
       "src": "icon.png",
-      "sizes": "192x192 512x512",
-      "type": "image/png"
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
