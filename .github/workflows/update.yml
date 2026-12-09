@@ -3,8 +3,11 @@ name: Update gainers
 on:
   workflow_dispatch:
   schedule:
-    # 13:30 UTC is exactly 7:00 PM IST (runs Monday through Friday)
+    # Monday-Friday at 7:00, 8:00, 9:00, 10:00 PM IST (retries only if today's data is missing)
     - cron: '30 13 * * 1-5'
+    - cron: '30 14 * * 1-5'
+    - cron: '30 15 * * 1-5'
+    - cron: '30 16 * * 1-5'
 
 jobs:
   update:
@@ -13,24 +16,33 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check if today's data already exists
+        id: check
+        run: python3 scripts/check_today.py
       
       - name: Set up Python
+        if: steps.check.outputs.need_any == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           
       - name: Install dependencies
+        if: steps.check.outputs.need_any == 'true'
         run: pip install -r requirements.txt
         
       - name: Run update script
+        if: steps.check.outputs.run_gainers == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/update.py
 
       - name: Run FII / DII OI update script
+        if: steps.check.outputs.run_oi == 'true'
         run: python scripts/update_oi.py
         
       - name: Commit and push changes
+        if: steps.check.outputs.need_any == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"

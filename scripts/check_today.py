@@ -1,0 +1,63 @@
+"""Check whether today's IST data is already complete so retry cron runs can skip."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+from pathlib import Path
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+DATA_DIR = Path(__file__).resolve().parent.parent / "docs" / "data"
+
+
+def is_gainers_done(today_str: str) -> bool:
+    month_file = DATA_DIR / f"{today_str[:7]}.json"
+    if not month_file.exists():
+        return False
+    try:
+        data = json.loads(month_file.read_text(encoding="utf-8"))
+        return str(data.get("end_date") or "") >= today_str
+    except (OSError, ValueError):
+        return False
+
+
+def is_oi_done(today_str: str) -> bool:
+    year_file = DATA_DIR / "fii_dii" / f"{today_str[:4]}.json"
+    if not year_file.exists():
+        return False
+    try:
+        data = json.loads(year_file.read_text(encoding="utf-8"))
+        days = data.get("days") or []
+        if not days:
+            return False
+        latest = days[-1]
+        if str(latest.get("d") or "") < today_str:
+            return False
+        return all(k in latest for k in ("oi", "vol", "fs", "c"))
+    except (OSError, ValueError):
+        return False
+
+
+def main() -> None:
+    today_str = dt.datetime.now(IST).date().isoformat()
+    is_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+
+    run_gainers = True if is_manual else not is_gainers_done(today_str)
+    run_oi = True if is_manual else not is_oi_done(today_str)
+    need_any = run_gainers or run_oi
+
+    print(
+        f"IST date={today_str}, manual={is_manual} -> "
+        f"run_gainers={run_gainers}, run_oi={run_oi}, need_any={need_any}"
+    )
+
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a", encoding="utf-8") as fh:
+            fh.write(f"run_gainers={'true' if run_gainers else 'false'}\n")
+            fh.write(f"run_oi={'true' if run_oi else 'false'}\n")
+            fh.write(f"need_any={'true' if need_any else 'false'}\n")
+
+
+if __name__ == "__main__":
+    main()
