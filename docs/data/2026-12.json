@@ -5,14 +5,14 @@
  "complete": false,
  "min_mcap_cr": 500,
  "min_sme_mcap_cr": 50,
- "generated_at": "2026-12-10T04:38:26Z",
+ "generated_at": "2026-12-10T05:16:24Z",
  "stocks": [
   {
    "rank": 1,
    "symbol": "QUICKHEAL",
    "name": "Quick Heal Technologies",
    "sector": "Software Products",
-   "mcap_cr": 1269.0,
+   "mcap_cr": 1231.0,
    "pe": null,
    "return_pct": 80.4,
    "close_start": 124.82,
@@ -78,18 +78,22 @@
      "close": 225.14
     }
    ],
-   "evidence_hash": "7c7f18da862f29da",
+   "evidence_hash": "a2df06717d3fad3e",
    "trigger_type": "Sector or policy news",
-   "confidence": "Medium",
-   "headline": "Cybersecurity rally amid AI attack and encryption concerns sparks massive trading volumes",
-   "business_summary": "Quick Heal Technologies develops and provides security software products, including antivirus, endpoint security, and data protection solutions for retail consumers and enterprise clients under the Quick Heal and Seqrite brands.",
-   "what": "The stock began its sharp ascent on December 4, 2026, gaining 14.4% as traded turnover surged to Rs 222 crore. Momentum accelerated on December 8 when the stock climbed 20.0% on Rs 599.8 crore in traded value, supported by industry-wide buzz around cybersecurity names amid rising concerns over AI threats and encryption. The rally extended into December 9 with a 16.2% rise to close at Rs 225.14, accompanied by massive traded turnover of Rs 1,889.1 crore. Over the full period, the stock gained 80.4%, drawing an inquiry from stock exchanges regarding the unusual price movement.",
-   "numbers": "",
-   "caveat": "The company did not release any new financial results or material business contracts during the surge, and the stock exchange formally sought a clarification regarding the sudden price and volume jump on December 9.",
+   "confidence": "High",
+   "headline": "Cybersecurity and AI threat concerns spark sector-wide rally in Quick Heal shares",
+   "business_summary": "Quick Heal Technologies is a cybersecurity software provider that offers antivirus, data security, and endpoint protection solutions to retail consumers and enterprise clients under the Quick Heal and Seqrite brands.",
+   "what": "Quick Heal shares surged 80.4% over a seven-session period, climbing from Rs 124.82 on November 30 to Rs 225.14 on December 9, 2026. The rally began on December 4 with a 14.4% jump on Rs 222 crore traded value and accelerated sharply on December 8 (+20.0%, Rs 599.8 crore) and December 9 (+16.2%, Rs 1,889.1 crore). Market reports attributed the sudden spike to sector-wide momentum in cybersecurity stocks following heightened global concerns over artificial intelligence attacks, encryption risks, and a cybersecurity warning from Microsoft. On December 9, stock exchanges formally sought clarification from the company regarding the significant price and volume movement.",
+   "numbers": "Q2 FY27 (ended Sep 2026): Revenue at Rs 64.93 crore (down 22.3% YoY from Rs 83.52 crore); Net profit at Rs 5.80 crore (down 26.7% YoY from Rs 7.91 crore); Operating profit at Rs 2.30 crore vs Rs 9.23 crore a year ago.",
+   "caveat": "The surge was fueled primarily by external sectoral momentum and cybersecurity thematic interest rather than any company-specific earnings beat or fresh contract announcement. The company's underlying financial performance in the most recent quarter reflected a year-on-year decline in both revenue and profit.",
    "sources": [
     {
      "label": "Kotak Neo: Quick Heal Technologies Share Price Rallies Today; Cybersecurity Stocks Gain on AI Attack…",
      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRXpjYi0zNU9fQXhrMEQ3UzBtOWZrdHptM2VDc3Njdmhlek1XbTRjeVd4aEJISTBTd3RWa3VzeGdRTkNxTXl3Q0xKUUk2YjV4MnZWd19IM1VLMktITzdZR2xxb2N6V0ktNTFYRDdESjBmMmpFcG44TEs2Vm1iVWJ3TkR5RlY1M3gzTFJaSHdmc3V2NGFwN3lEZHE4dGg0UzJ3VGxOOHZrM1doUmZ0Q2MzYmQwNkg2dktwbUlJcHdkWW90al9RRzJTS0pmTERrTlU2Y0FRM0V1UDM2OXY0Ml94MGlYb3I?oc=5"
+    },
+    {
+     "label": "Livemint: AI stock Quick Heal Technologies shares soar 54% in a week, up 15% today after Microsoft…",
+     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPZ0ttbEw5M01zdU1VQzdLYUhoWjg4TF9NbEwtek11TUpXYTVVcjJXaGVTbHBoTW1IZVdMSnZHOE5MNVh2c0ZlU2ZVellDRUprQnlRM1ZCaTR6Qm5PTGVMQlZxWEl1WDF2X0dxRVh1OWQ3U0VYdmNiLW1jYlZmQnNlWlZwb0NvemJxdUJ3dzZzaVlPekhtOEw0b000djZNSXFFaUJDQlh1c0FPa1p4NlFQeDBMcXljbno5TU5rRE92Tm1ycTVHaUU4OGd0TTQyUS1NNU9FQU1HYVVQa3hsWDhWQy1NYlNwRUNkMVBjeWdQNHZLR205Nk8tbjRHd1VmVkdKdXlJMm5RY2NMclJ6WDg4aUlR0gGXAkFVX3lxTE5SWlFseFhBNTBROVZjMEVBT3pyUUhlUXN0YWhiam5ZUkt6TEFKNXZXSGNYTS1aRFVZcEQ1ak14clUwMTNRa2VwV09JUWZycnhNYndOR2hvYUFUS0pZS1JmNWd6aUhNOVFmR0NCMjJ1OEpLYlgzQ01hd0pyeXRLQzlHOEFsX3dfd0FSM0ExYnBGTFNibnpnLWxJZGMzYU5MeFFDeXJ2UXFOOHdBSjVPUmhGU0dJLU82alA3MVJkRnQzRGFNenhWZ00yMzdaY1Q5Q3pRcGJydGFYUmc5TDRsZzBmV1FqdG1vQXZIbThqckVIdTcyUWh1NkRPX1BRWkxzUHZESE9BZEVFXzM3TzdnYmMwT1ZyeEJZcw?oc=5"
     },
     {
      "label": "Business Standard: Quick Heal, Saksoft zoom up to 20% on huge volume; what's behind the rally? - Business…",
@@ -102,8 +106,8 @@
    "symbol": "SAKSOFT",
    "name": "Saksoft",
    "sector": "Computers - Software & Consulting",
-   "mcap_cr": 2240.0,
-   "pe": 17.2,
+   "mcap_cr": 2303.0,
+   "pe": 17.7,
    "return_pct": 68.5,
    "close_start": 97.82,
    "close_end": 164.86,
@@ -196,8 +200,8 @@
    "symbol": "ENNATURE",
    "name": "Ennature Bio Pharma",
    "sector": "Biotechnology",
-   "mcap_cr": 638.0,
-   "pe": 83.9,
+   "mcap_cr": 639.0,
+   "pe": 84.0,
    "return_pct": 63.3,
    "close_start": 167.26,
    "close_end": 273.17,
@@ -262,14 +266,14 @@
      "close": 273.17
     }
    ],
-   "evidence_hash": "c2c86e0236939fac",
+   "evidence_hash": "a2ac4c347c97d26a",
    "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Shares gained over 63% despite the company clarifying there was no undisclosed material news",
-   "business_summary": "Ennature Bio Pharma is a biotechnology and life sciences firm that manufactures plant extracts, nutraceuticals, and active pharmaceutical ingredients.",
-   "what": "The rally began with a 20.0% jump on December 1, 2026, followed by a 9.4% rise on heavy turnover of Rs 19.7 crore on December 2. In response to an exchange query regarding the sudden price movement, the company stated that it had no undisclosed material information. After a minor consolidation, the stock surged again between December 7 and December 9, hitting a 20.0% upper circuit on December 8 and gaining another 11.3% on December 9 as traded value reached Rs 25.5 crore. The only corporate filing during this second leg was a routine postal ballot notice regarding board appointments and updating the Articles of Association.",
-   "numbers": "Sep 2026 vs Sep 2025: Sales grew to Rs 78.46 crore from Rs 54.14 crore; Net profit turned positive to Rs 4.89 crore from a net loss of Rs 1.28 crore.",
-   "caveat": "The company explicitly confirmed to the exchange that no price-sensitive announcements were withheld, meaning the sharp increase in price and trading activity was not supported by disclosed fundamental developments.",
+   "confidence": "Medium",
+   "headline": "Ennature Bio Pharma surges 63% across sharp circuit moves without clear corporate triggers",
+   "business_summary": "Ennature Bio Pharma is a biotechnology company engaged in the extraction and manufacturing of plant-based active pharmaceutical ingredients (APIs), nutraceuticals, and botanical extracts.",
+   "what": "The stock surged 63.3% between November 30 and December 9, 2026, rising from Rs 167.26 to Rs 273.17. The rally occurred in two waves: first hitting a 20.0% upper circuit on December 1, and later surging another 20.0% on December 8 followed by an 11.3% climb on December 9 with traded value peaking at Rs 25.5 crore. When queried by the stock exchange regarding the unusual price movement on December 3, the company confirmed that there was no undisclosed material information. The only announcement during this period was a December 7 postal ballot notice seeking shareholder approval for director appointments and updated Articles of Association.",
+   "numbers": "In the quarter ended September 2026, sales rose 44.9% year-on-year to Rs 78.46 crore from Rs 54.14 crore, while net profit turned positive at Rs 4.89 crore compared to a loss of Rs 1.28 crore.",
+   "caveat": "The company has explicitly confirmed to the exchanges that it has no undisclosed price-sensitive information, indicating the rally may be speculative or driven purely by momentum trading.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-03: Clarification On Movement In Price 3 Dec",
@@ -286,8 +290,8 @@
    "symbol": "EMUDHRA",
    "name": "eMudhra",
    "sector": "IT Enabled Services",
-   "mcap_cr": 4240.0,
-   "pe": 34.6,
+   "mcap_cr": 4326.0,
+   "pe": 35.3,
    "return_pct": 61.8,
    "close_start": 316.62,
    "close_end": 512.3,
@@ -352,22 +356,22 @@
      "close": 512.3
     }
    ],
-   "evidence_hash": "8fdfc598ab69e7c2",
+   "evidence_hash": "f33a631554c23dbd",
    "trigger_type": "Growth plan",
    "confidence": "High",
-   "headline": "Stock surges 62% following Investor Day detailing growth plans and ring-fencing TLS incident impact",
-   "business_summary": "eMudhra provides digital trust services, cybersecurity software, public key infrastructure (PKI), and digital identity management solutions to enterprise and retail customers globally.",
-   "what": "eMudhra's stock underwent an aggressive rally starting December 2, 2026, coinciding with its Investor & Analyst Day held in Mumbai. Traded turnover spiked to Rs 62.6 crore on December 2 and Rs 51.2 crore on December 3, after which the stock logged consecutive upper circuits, including 10% jumps on December 4 and December 6. Management's presentation and commentary reassured investors regarding the October TLS certificate security incident, clarifying that it affected an isolated business representing only about 1% of revenue while reaffirming strong growth in core enterprise solutions and post-quantum cryptography.",
-   "numbers": "For Q2 FY27 (Sep 2026), sales rose to Rs 207 crore from Rs 173 crore a year earlier, and net profit increased to Rs 33 crore from Rs 26 crore. FY27 revised revenue guidance stood at around Rs 800 crore and net profit at approximately Rs 125 crore after accounting for a Rs 10-12 crore impact from exiting the public TLS business.",
-   "caveat": "The company reduced its FY27 revenue and profit expectations following the certificate security issue, and risks remain around browser distrust and potential customer hesitation in international markets. Additionally, trading volume fell off sharply as the stock hit upper circuit bands towards the end of the rally.",
+   "headline": "Stock surges 62% after Investor Day clarifies TLS incident impact and long-term enterprise outlook",
+   "business_summary": "eMudhra is a digital identity and cybersecurity solutions provider specializing in public key infrastructure (PKI), digital signature certificates, and paperless workflow platforms.",
+   "what": "On December 2, 2026, eMudhra hosted its Investor & Analyst Day in Mumbai, offering market participants detailed clarity regarding the fallout from an October security incident involving its public TLS business. Management reassured investors that the issue was isolated to weak keys in a segment accounting for roughly 1% of revenue, leaving its core enterprise products unaffected. The market responded with intense buying: trading turnover jumped to Rs 62.6 crore on December 2, followed by an 8.1% gain on December 3 and consecutive upper circuit lockouts of 10% on December 4 and December 6, before hitting 5% circuits through December 9 to finish at Rs 512.30.",
+   "numbers": "Management revised FY27 total income guidance to around Rs 800 crore and PAT to around Rs 125 crore, incorporating an estimated hit of Rs 20 crore to Rs 23 crore on revenue and Rs 10 crore to Rs 12 crore on PAT. For the Sep 2026 quarter, sales were Rs 207 crore versus Rs 173 crore in Sep 2025, and net profit was Rs 33 crore versus Rs 26 crore.",
+   "caveat": "Although management ringfenced the financial damage to two quarters, the company had to exit the sale of publicly trusted TLS certificates, and independent reviews of its key-generation procedures remain ongoing.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-02: Announcement under Regulation 30 (LODR)-Investor Presentation",
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=fc2eee4e-8d9f-4935-b1fe-5a25a31bfcd8.pdf"
     },
     {
-     "label": "The Economic Times: eMudhra shares surge 10% as company outlines growth strategy, flags TLS incident impact…",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPOHZWTVU4N2JqTWNETkFGbTdvZkJwVWQ2Uzg1SF9GQzJUV3JzcXRHMXc0T0xMeUZyWmd4THJvbFBDbzFMc3lzVlFqVzhWVUVhUmV2UkpNSk0xWnZzLW81dXFhOUVwWWVSRTFHRkhORVJ3TXFxYVdmY3VUQ0Z1U0dwUTlHM1VZNEd2VEN1eko2Zk9qRDdaRUtQSUVqSUFWd3ZoczB1eXltcEZDZHNDS1Zia2VhV2VCMWhkNkl2QXl0b3o0Sm5ZenUtdlpQVVV6VU45OW5Jdzl5cUJOTVlxSHBmXzhFTnRFZVdwbnBaR19ZZmzSAfYBQVVfeXFMTVJuOEtBNWszdkkwdDcxU3JwWDVZTmdVeWpKbHo5S3ZJM2loaTVRb0pLSVQzNXpWOExDWXRnNWd5ZGRCMEc5aVA5NkZ2aGR2NkJUdHYxbTFSdlMwb1YySXZ0SVlsZkNrMDBOMWtET1lJNVNiWjJybG9FMzdkREZOWGZBVW5xNDRZSlFWTlpkREtxSko3YWI3cmpPVVhIbkxNRUhJbXQwVXVtNnU4WEdTM2dybU5hc01iU0cwUC1wWmJGLThISkhWUzhtNXQ5MlJEcThpenN2S1h3NlY1ZVRLVXpNQzU2b2V5T0xHQV9BMmhsc0c5ZDFB?oc=5"
+     "label": "Moneycontrol.com: eMudhra shares hit 10% upper circuit as company revises FY27 profit outlook after TLS…",
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQQ19VV29zSG5WS0t0aHNCSWVQMHJ1bmVHb18yZ2U1T1pyS0dteGZkaUlFczNSZGJPREhuVEN3RjV4OHNfV0RJTmNDcDFiNGxVNnJyb1Y3OGpXaFdVT1QwcV8tdkY3QXdHTGh1Y2dCVHFSaDVkbEppWFFhR245NV9TMHpVX2xJMUgyVGRmd2FCLUR5NUpwT1I5cDhmcVMyWldOZTMtNTI4Y05vbnpFMHpWdnV1ZktzUHVBUXl3djBmdHV4WE5KWk1YUnhWdVlFY0VtTlNvYTAyejc3NGN2LVVKSDNTYzJBUTluUkF1Ym1VY9IB9AFBVV95cUxQY2xvSjhQZHNDajdQNWZMejB2ZkRaOTNrNWZRSzNJSnJMYklrM3JHWF9MZEFvc2RTNDY1S21yQkJab0VJYXUzcFh5WnJkczVDVktRWXRoVUVkUDNJVmxLeDZ5ZXRUX3k0WGJFLWJfWUZSLTBKUHdCR1RjNUhBcVVHcXVQRGRzVmdwdVBQZFhZSGltWDZCcHNwNUk3YTNWRzRZd3J2YW4tNTQyRTVmRUY0ZnVMUjhjaDdMNlFoTzNJSjlHNDNZOXQyNVBiYTVlMFlxRnBpN1dWeVYwbXRzQ2hwQlhqbWhxY05EcVoyTnRaaG5SOFZI?oc=5"
     },
     {
      "label": "CNBC TV18: eMudhra shares jump 10% after investor day; company cuts FY27 profit outlook after TLS…",
@@ -380,7 +384,7 @@
    "symbol": "NEUEON",
    "name": "Neueon Corporation",
    "sector": "Heavy Electrical Equipment",
-   "mcap_cr": 803.0,
+   "mcap_cr": 802.0,
    "pe": null,
    "return_pct": 47.3,
    "close_start": 9.08,
@@ -474,8 +478,8 @@
    "symbol": "CARRARO",
    "name": "Carraro India",
    "sector": "Auto Components & Equipments",
-   "mcap_cr": 3737.0,
-   "pe": 26.2,
+   "mcap_cr": 3758.0,
+   "pe": 26.3,
    "return_pct": 46.4,
    "close_start": 447.19,
    "close_end": 654.6,
@@ -540,14 +544,14 @@
      "close": 654.6
     }
    ],
-   "evidence_hash": "9d7ce39a79291439",
+   "evidence_hash": "c355131643cbe60a",
    "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock surges over 46% on heavy trading volumes without fresh corporate announcements",
-   "business_summary": "Carraro India manufactures transmission systems, axles, and driveline components primarily for agricultural tractors and construction equipment.",
-   "what": "Carraro India shares jumped from Rs 447.19 on November 30 to a peak close of Rs 678.40 on December 8, 2026. The sharpest leg of the rally occurred between December 4 and December 7, with the stock posting back-to-back double-digit daily gains on massive traded values exceeding Rs 570 crore to Rs 647 crore per day compared to low single-to-double-digit turnover earlier. On December 8, stock exchanges sought a clarification from the company regarding significant price movement, following which the stock dipped 3.5% on December 9 as the company submitted its response.",
-   "numbers": "Q2 FY27 (ended Sep 2026): Revenue Rs 696 crore (+19% YoY vs Rs 586 crore), Net profit Rs 35 crore (+9% YoY vs Rs 32 crore)",
-   "caveat": "There were no new material corporate filings, contracts, or fundamental disclosures published during the week of the rally to justify the sudden surge. The exchange sought a clarification regarding the abnormal movement, indicating the rally may have been driven by technical or speculative trading.",
+   "confidence": "High",
+   "headline": "Sharp rally on massive trading volumes without company filings prompts stock exchange clarification",
+   "business_summary": "Carraro India Limited manufactures drivelines, transmission systems, drive axles, and gear components primarily for agricultural tractors and construction equipment OEMs.",
+   "what": "Carraro India surged 46.4% between November 30 and December 9, 2026, climbing from Rs 447.19 to Rs 654.60. The massive rally was sparked on December 4, when the stock jumped 10.3% as daily traded value exploded to Rs 647.9 crore from just Rs 16.7 crore the previous day. Strong buying momentum continued with gains of 10.3% on December 6 and 13.0% on December 7, with daily turnover remaining above Rs 570 crore. Because there were no official corporate filings or announcements explaining the sudden activity, the stock exchange sought clarification on the unusual price movement on December 8, which the company addressed on December 9.",
+   "numbers": "Sep 2026 quarter: Revenue Rs 696 crore (up 19% YoY from Rs 586 crore), Net Profit Rs 35 crore (up 9% YoY from Rs 32 crore)",
+   "caveat": "There were no fundamental announcements, contracts, or earnings updates during the week of the surge to justify the move. Such rapid, volume-heavy spikes without clear underlying corporate triggers can be speculative and vulnerable to swift pullbacks.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-09: Clarification On Price Movement 9 Dec",
@@ -564,8 +568,8 @@
    "symbol": "IVALUE",
    "name": "Ivalue Infosolutions",
    "sector": "IT Enabled Services",
-   "mcap_cr": 1715.0,
-   "pe": 16.9,
+   "mcap_cr": 1671.0,
+   "pe": 16.5,
    "return_pct": 43.0,
    "close_start": 218.18,
    "close_end": 312.1,
@@ -630,14 +634,14 @@
      "close": 312.1
     }
    ],
-   "evidence_hash": "d529fb53d0e50e80",
+   "evidence_hash": "d0f8d2e04a83dec4",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "Stock surges 43% amid massive trading volumes without fresh corporate disclosures",
-   "business_summary": "iValue Infosolutions is an enterprise technology solutions provider and distributor specializing in cybersecurity, data center infrastructure, and cloud management services.",
-   "what": "Between November 30 and December 9, 2026, the stock climbed 43.0% from Rs 218.18 to Rs 312.10. The sharp upward move began on December 4, when the stock gained 5.3% alongside an abrupt jump in traded value to Rs 535.2 crore amid media reports of circuit limits and analyst focus. Buying momentum accelerated through the week, culminating in an 18.2% jump on December 9 with traded value reaching Rs 793.7 crore. Aside from an intimation of attending an investor conference on December 8, the company made no material disclosures or announcements during this period to account for the heavy volume and price surge.",
+   "headline": "IVALUE surges 43% on massive trading volume without major corporate announcements",
+   "business_summary": "iValue Infosolutions is an enterprise technology solutions provider specializing in cybersecurity, data center infrastructure, and lifecycle management solutions.",
+   "what": "The stock remained quiet in early December before experiencing an abrupt surge in volume and price on December 4, gaining 5.3% with traded value jumping to Rs 535.2 crore. The rally continued across subsequent sessions, culminating in an 18.2% jump on December 9 to close at Rs 312.10 on Rs 793.7 crore of turnover. During this window, the company's only corporate announcement was an intimation on December 3 regarding participation in a virtual investor conference on December 8. While market outlets reported volume breakouts and circuit limits, no contract wins, earnings releases, or corporate actions were reported to explain the sudden spike.",
    "numbers": "",
-   "caveat": "The absence of new regulatory filings, contract wins, or financial updates suggests the rally was driven primarily by market speculation, technical trading, or investor conference interactions rather than confirmed fundamental changes.",
+   "caveat": "Trading turnover across several days was unusually large relative to the company's Rs 1,671 crore market cap, indicating that momentum or institutional block transactions may have driven the move rather than verified business developments.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-03: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
@@ -648,8 +652,8 @@
      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOTkVjYlBxbjdqeUNra1ZudkJIWG96RW93bm5GWjJBYjBmTnBHdjJwRGtlek5TTUI2MldsRTNfc040OTNWOEYxWFo4ZGYwU2pRZEFGRGZYbGVVZUh3eEhiMjR6aVM0WlJzZlhrVG1UZ25oeC1WeFhfSWpMaEg3aUpkb0VVWE5WdEN1c1J3djNhNXMtU2x3RUJBMUxvRTI5ZVduNmJqYUlTNFY4eDd3dDE3aEx3dWU1Qm5aZV8wV0hibGRoX0NhMHZuakljOFF4bF93QmFBOUhXb3VQQVZxQzBXdkFQcmZTck1uSEpqSVVhTnRZS1JrcmdRWkFsTnVmdTdDN2xNZDM1d1RROTlaTFHSAZMCQVVfeXFMTXppd1laSl9jVFFMOU5lajVOUXJHUkJ1NXpGS21LVTR4TGVoc2h6TVFpcDlEX3h3cDd6bHlxT1J6M3JoVzNnYjJUdXpvZzFkMjRQeVd4bXZQSFYxQ0VMNG5iTlhKMUJMUU5XdV9xNXVYN3BFOVFQTE1IZkUxS2tXOUo0YUt6T1FUTjM3bmRfdmEzUjh5OURXREdjZFYtYkUxVVM3VEZfX2p6a0NpOGU3Qk5tSTdpY0wwODdfQ0JjdTFwMUFMM3p4eHZkM2U4cDRIVjdzRjQtT3NwYUlYVWNUR2w4ZTZCV05YX2t2ZncwcU9DWE5fUGVtNFN5Q0ZHS0t3cG9GUFdKVW1wSl9VYkJwWUhscWc?oc=5"
     },
     {
-     "label": "Univest: IVALUE INFOSOLUTIONS Upper Circuit Today: Price, Data and Peers - Univest",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9CUXhNNmY0QUR6Y0lKSm1aeDVBbjdYOUtJOWFtSk5jOWVWMThsaWJwdHNOWnZzUFVibkkydnNTYWxaN0VVLWJ5ZEZ4em10bDVVc2lvWHdrMHNnd1daVnpjV0tuODNlWmZFT3BTTUU4dk53YzlrcGZheXlJejI?oc=5"
+     "label": "HDFC Sky: Upper & Lower Circuit Stocks Today, December 9, 2026 at 3:30 PM IST - HDFC Sky",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWFcxc3dZeDV4cGZ6WkpGMmNXUWo5Njc1bXRoc2I0akNBMWF3Q3k2ejVHQUQ4ZkJ6TFBkcWdPRzN3dlpiVGtTbmkxNWNaalkyWUFIcEQ0SnRzWHBqNlRSQkVIUDhoZXhDZ1dZWmRsN1NhRUZCRF9xcDFOZFJodDJidTc5RzQ?oc=5"
     }
    ]
   },
@@ -752,8 +756,8 @@
    "symbol": "NELCAST",
    "name": "Nelcast",
    "sector": "Castings & Forgings",
-   "mcap_cr": 1684.0,
-   "pe": 32.1,
+   "mcap_cr": 1681.0,
+   "pe": 32.0,
    "return_pct": 34.3,
    "close_start": 145.82,
    "close_end": 195.77,
@@ -842,8 +846,8 @@
    "symbol": "NIITMTS",
    "name": "NIIT Learning Systems",
    "sector": "Education",
-   "mcap_cr": 2954.0,
-   "pe": 13.5,
+   "mcap_cr": 2914.0,
+   "pe": 13.4,
    "return_pct": 33.6,
    "close_start": 157.05,
    "close_end": 209.89,
@@ -908,14 +912,14 @@
      "close": 209.89
     }
    ],
-   "evidence_hash": "4635f0046d00cb08",
+   "evidence_hash": "ec67b9ae64f3c1c8",
    "trigger_type": "Corporate action",
    "confidence": "High",
-   "headline": "Stock surges 20% to hit upper circuit on announcement of board meeting to consider share buyback",
-   "business_summary": "NIIT Learning Systems provides managed training and talent development solutions, including custom content design, learning delivery, and administration services for global enterprises.",
-   "what": "On December 8, 2026, NIIT Learning Systems notified exchanges that its board of directors would meet on December 11, 2026, to consider an equity share buyback proposal. Following the news, the stock surged 20.0% to lock at its upper circuit of Rs 209.89 on December 9, 2026. Trading activity exploded alongside the surge, with daily traded value spiking to Rs 315.8 crore from less than Rs 1 crore the previous day. This sharp single-day rally accounted for the bulk of the stock's 33.6% gain during the period.",
-   "numbers": "For the quarter ended September 2026, revenue stood at Rs 529 crore versus Rs 476 crore in September 2025, while net profit fell to Rs 37 crore from Rs 47 crore.",
-   "caveat": "The exchange intimation only scheduled the board meeting; the actual buyback size, premium, and execution route were still subject to board approval and remained unknown at the time of the rally.",
+   "headline": "Stock locked in 20% upper circuit after board scheduled meeting to consider share buyback",
+   "business_summary": "NIIT Learning Systems provides managed learning services, including custom content development, learning administration, and corporate training solutions to global corporations.",
+   "what": "On December 8, 2026, the company notified stock exchanges that its board of directors would meet on December 11, 2026, to consider a proposal for the buyback of equity shares. The stock surged by the 20.0% upper circuit limit on December 9, jumping from Rs 174.91 to Rs 209.89. Traded value expanded sharply to Rs 315.8 crore, compared to less than Rs 1 crore on the preceding trading day. This single session accounted for the dominant portion of the stock's 33.6% gain over the period.",
+   "numbers": "For Q2 FY27 (quarter ended September 2026), revenue stood at Rs 529 crore (up 11% YoY from Rs 476 crore) while net profit declined to Rs 37 crore from Rs 47 crore a year earlier.",
+   "caveat": "The board had only scheduled a meeting to consider a buyback; key details such as the buyback price, issue size, and route had not yet been determined or approved.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-08: Board Meeting Intimation for Intimation Under Regulation 29 Of The SEBI (LODR)…",
@@ -927,7 +931,7 @@
     },
     {
      "label": "CNBC TV18: NIIT Learning to consider share buyback on December 11 - Here are the likely scenarios…",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOMGJYV2MzWml3LUxoU2RhS1cxYXFRU2ZSNi0xaXZkNTR2bnVFWHA2bENTcUViNnRsU1c1d01WN0RSbVhRSENzMmFYaThOcE1iQWF1Wnp5TjVTbUF2UmdWU3Z5aEJ1dVBTcURTRUZ3T2lZNnVUZk9KamVIdHJBRVg5OVVZWnh3eXFsSDhfSEpET2p4aEVNczRUQlQyb2swdmN5RHlucGRkdGFrOTU4aHRmWjJpZG80R0dYb3dsdkdIeEZKTy1oLXZyUnd0QUdDOHZXWGp0NGpKYW81VFF2eWFCbkpkWFfSAeQBQVVfeXFMTjBiWFdjM1ppdy1MaFNkYUtXMWFxUVNmUjYtMWl2ZDU0dm51RVhwNmxDU3FFYjZ0bFNXNXdNVjdEUm1YUUhDczJhWGk4TnBNYkFhdVp6eU41U21BdlJnVlN2eWhCdXVQU3FEU0VGd09pWTZ1VGZPSmplSHRyQUVYOTlVWVp4d3lxbEg4X0hKRE9qeGhFTXM0VEJUMm9rMHZjeUR5bnBkZHRhazk1OGh0ZloyaWRvNEdHWG93bHZHSHhGSk8taC12clJ3dEFHQzh2V1hqdDRqSmFvNVRRdnlhQm5KZFhX?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNRW10OWdHQS14bko4R1ZqNW9WcFp0VWlLc1ZtamM0Y1ozLXhlYkZpQ3JzZmlPTEI5ZFFsN0ZoZ1NHbWRhR3BNRUM2RFQwR1ozSmNiSzQyV2k5ekhFOG85U1ZqQ1h4RnU3eGhTX1d0MFNKb0VEMWwyTnB2U3NCZ3BmVk1kdGhhQUJWSXhJb052X1phWE13TU5EMVFFSFc3U25ZcXJtX3hXeTlrYnVhZUJwQi1FZmVXZ0lpVGtTSlB2WUcxOFpCRXA5eXBvVDdGZUt4aXlsS3ZwMzBBejVNVHRZ0gHkAUFVX3lxTE4wYlhXYzNaaXctTGhTZGFLVzFhcVFTZlI2LTFpdmQ1NHZudUVYcDZsQ1NxRWI2dGxTVzV3TVY3RFJtWFFIQ3MyYVhpOE5wTWJBYXVaenlONVNtQXZSZ1ZTdnloQnV1UFNxRFNFRndPaVk2dVRmT0pqZUh0ckFFWDk5VVlaeHd5cWxIOF9ISkRPanhoRU1zNFRCVDJvazB2Y3lEeW5wZGR0YWs5NThodGZaMmlkbzRHR1hvd2x2R0h4RkpPLWgtdnJSd3RBR0M4dldYanQ0akphbzVUUXZ5YUJuSmRYVw?oc=5"
     }
    ]
   },
@@ -936,8 +940,8 @@
    "symbol": "NINSYS",
    "name": "NINtec Systems",
    "sector": "Computers - Software & Consulting",
-   "mcap_cr": 2473.0,
-   "pe": 68.2,
+   "mcap_cr": 2453.0,
+   "pe": 67.6,
    "return_pct": 33.0,
    "close_start": 971.13,
    "close_end": 1291.4,
@@ -1030,8 +1034,8 @@
    "symbol": "HEGAM",
    "name": "HEG Advanced Materials",
    "sector": "Electrodes & Refractories",
-   "mcap_cr": 12189.0,
-   "pe": 33.7,
+   "mcap_cr": 12404.0,
+   "pe": 34.3,
    "return_pct": 31.0,
    "close_start": 281.96,
    "close_end": 369.45,
@@ -1096,14 +1100,14 @@
      "close": 369.45
     }
    ],
-   "evidence_hash": "18eb2cb7e91e7128",
+   "evidence_hash": "04f17a8e7767019e",
    "trigger_type": "Order win or contract",
    "confidence": "High",
-   "headline": "HEG Advanced Materials jumps 31% after arm Replus inks 3 GWh battery supply MoU with EKA Mobility",
-   "business_summary": "HEG Advanced Materials is an industrial materials and clean energy company focusing on advanced carbon materials, battery energy storage solutions, and renewable power generation.",
-   "what": "On 1 December 2026, the company announced that its subsidiary, Replus Engitech, signed a Memorandum of Understanding (MoU) with EKA Mobility to supply up to 3 GWh of batteries for approximately 9,000 electric buses and trucks in FY2027-28. The stock surged 19.6% that day on turnover of Rs 1,407.8 crore and gained another 13.6% on 2 December 2026 with traded value reaching Rs 2,768.7 crore. After peaking above Rs 383, the stock consolidated over the next few sessions to end the period up 31.0% at Rs 369.45.",
-   "numbers": "For Sep 2026 (Q2 FY27), sales reached Rs 430 crore versus Rs 176 crore a year earlier, while net profit rose to Rs 306 crore from Rs 193 crore in Sep 2025. No monetary deal value was disclosed for the MoU.",
-   "caveat": "The deal with EKA Mobility is an MoU rather than a firm, binding purchase order, meaning final delivery volumes and revenue realization remain subject to definitive contracts.",
+   "headline": "Stock surges 31% after subsidiary Replus signs up to 3 GWh battery supply MoU with EKA Mobility",
+   "business_summary": "HEG Advanced Materials operates in the clean energy and advanced materials space, focusing on battery energy storage systems, EV solutions, battery anode materials, and green power generation.",
+   "what": "On December 1, 2026, the company announced that its subsidiary, Replus Engitech, signed a Memorandum of Understanding (MoU) with EKA Mobility. The pact entails supplying up to 3 GWh of battery solutions for approximately 9,000 electric buses and trucks during FY2027-28. The stock rallied sharply on the news, jumping 19.6% on December 1 with trading volume of Rs 1,407.8 crore, followed by another 13.6% surge on December 2 with Rs 2,768.7 crore in traded value.",
+   "numbers": "Under the MoU, Replus will supply up to 3 GWh of battery capacity for ~9,000 commercial EVs across FY2027-28. For Q2 FY27, continuing revenue was Rs 430 crore compared to Rs 176 crore in Q2 FY26.",
+   "caveat": "The agreement is currently an MoU rather than a firm, binding purchase contract, meaning final order size and revenues remain subject to execution and market demand.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-01: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
@@ -1218,8 +1222,8 @@
    "symbol": "SYNCOMF",
    "name": "Syncom Formulations (India)",
    "sector": "Pharmaceuticals",
-   "mcap_cr": 2641.0,
-   "pe": 27.6,
+   "mcap_cr": 2648.0,
+   "pe": 27.7,
    "return_pct": 30.3,
    "close_start": 21.72,
    "close_end": 28.31,
@@ -1284,22 +1288,22 @@
      "close": 28.31
     }
    ],
-   "evidence_hash": "15d5d069d6b77579",
+   "evidence_hash": "5d258aa7881edd97",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "Stock surges over 30% on heavy trading volumes without any material company announcements",
-   "business_summary": "Syncom Formulations (India) manufactures and markets a wide range of generic pharmaceutical formulations, including tablets, capsules, liquids, and injectables, for domestic and export markets.",
-   "what": "Between 30 November and 7 December 2026, the stock rallied from Rs 21.72 to a high of Rs 30.53 before closing at Rs 28.31 on 9 December 2026, logging a 30.3% gain. The rise was accompanied by a massive surge in trading activity, notably on 1 December (+13.7% on Rs 368.9 crore traded value) and 4 December (+11.9% on Rs 434.5 crore traded value). However, the company made no regulatory filings or business disclosures during this period to account for the sudden interest. Contemporary media coverage merely noted the stock hitting all-time highs and being heavily traded.",
-   "numbers": "For the quarter ended Sep 2026, sales were Rs 142 crore compared to Rs 122 crore in Sep 2025, while net profit reached Rs 27 crore versus Rs 17 crore a year earlier.",
-   "caveat": "The company issued no fresh disclosures, contract wins, or operational updates during the run-up. The sharp spike in volumes appears primarily driven by momentum trading, and the stock surrendered part of its gains towards the end of the period.",
+   "headline": "Sharp rally driven by heavy trading volume with no new company disclosures",
+   "business_summary": "Syncom Formulations (India) Limited manufactures and markets generic pharmaceutical formulations across various dosage forms, including tablets, capsules, liquids, and injectables, for domestic and export markets.",
+   "what": "The stock surged from Rs 21.72 on November 30 to a peak of Rs 30.53 on December 7, 2026, led by big volume spikes. Key moves occurred on December 1 (+13.7% on Rs 368.9 crore turnover) and December 4 and 6 (each gaining 11.9% on Rs 434.5 crore turnover). After hitting record highs, the stock witnessed profit-taking to close at Rs 28.31 on December 9. Despite the heavy trading activity, the company issued no exchange announcements or corporate updates during this window.",
+   "numbers": "For Sep 2026 quarter: Sales rose to Rs 142 crore from Rs 122 crore in Sep 2025; Net Profit rose to Rs 27 crore from Rs 17 crore; Operating Profit Margin was 22% versus 15%.",
+   "caveat": "The latest quarterly numbers were reported weeks earlier on November 13, 2026, and no fresh fundamental catalysts or news accompanied this sudden price and volume surge.",
    "sources": [
     {
      "label": "MarketsMojo: Strong Momentum Meets Stretched Valuations as Syncom Formulations Reaches All-Time High…",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNby1rTG1wOTk5M2E1b2Zma1ozREcwdFljUUNxdEJUby1pdUM2cjJIM3ZzYXpFUVppanppRnBtTFJVQmFnSS12dGoyWGtyRXQ0UWpENDhKYnpSajVYUTZhNm9sOHZBVjdYdEpGbGVKRm4wckpKR3ZEMDR2bDZuUXNCV2VSY01UdEZRM0xTdUcxVTFBY3RIRHhfOURYV0tqOHl4R3ZxbFpJTVhwZnVMd2VMSzV6allyem8?oc=5"
     },
     {
-     "label": "HDFC Sky: Most Active Stocks Today, December 1, 2026 at 12:00 PM IST - HDFC Sky",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0tLXZDTENBTllTLWV0TUNDUlRjRGUyc1pKOUdrRXBEanZZajFMVEQ2anJWOHNYZ1R4UXJqMG0xb0o5aWRlUk5PNXFteGdQR3NXWUo2b08wX2FqTTlaX1FGUFA3bFJSMENNeHBIZ1RlbWJ1aHBVMjRR?oc=5"
+     "label": "Exchange filing, 2026-11-13: Submission Of Standalone & Consolidated Unaudited Financial Results For The Quarter And…",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=66e4734c-3337-4f8b-8668-6f70c4389c60.pdf"
     },
     {
      "label": "HDFC Sky: Most Active Stocks Today, December 4, 2026 at 12:00 PM IST - HDFC Sky",
@@ -1312,8 +1316,8 @@
    "symbol": "RATNAVEER",
    "name": "Ratnaveer Precision Engineering",
    "sector": "Iron & Steel Products",
-   "mcap_cr": 3984.0,
-   "pe": 52.2,
+   "mcap_cr": 3995.0,
+   "pe": 52.4,
    "return_pct": 29.6,
    "close_start": 366.55,
    "close_end": 474.9,
@@ -1406,8 +1410,8 @@
    "symbol": "ARFIN",
    "name": "Arfin India",
    "sector": "Aluminium",
-   "mcap_cr": 1952.0,
-   "pe": 88.9,
+   "mcap_cr": 1989.0,
+   "pe": 90.6,
    "return_pct": 29.5,
    "close_start": 90.26,
    "close_end": 116.93,
@@ -1472,22 +1476,18 @@
      "close": 116.93
     }
    ],
-   "evidence_hash": "ffcded15df31a089",
+   "evidence_hash": "d576547a7f12b48e",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "Stock climbs 30% on heavy volume without fresh corporate disclosures",
-   "business_summary": "Arfin India manufactures aluminium products and ferro alloys, producing aluminium deox, alloy ingots, cored wires, and wire rods primarily for the steel and automotive sectors.",
-   "what": "Arfin India's share price surged 29.5% from Rs 90.26 on November 30 to Rs 116.93 on December 9, 2026. The strongest move came between December 1 and December 6, featuring a 7.7% gain on December 3 as daily traded value jumped to Rs 43.3 crore, followed by back-to-back sessions on December 4 and 6 recording Rs 55.9 crore in turnover. However, the company made no exchange announcements or corporate filings during this stretch to explain the sharp rise in trading activity.",
-   "numbers": "For the quarter ended September 2026, revenue grew 121.3% year-on-year to Rs 283.18 crore from Rs 127.94 crore, while net profit rose 143.7% to Rs 5.97 crore against Rs 2.45 crore in September 2025.",
-   "caveat": "The September 2026 financial results were declared nearly a month earlier on November 3, 2026, leaving no clear, contemporaneous public catalyst for the December price surge.",
+   "headline": "Arfin India surges 29.5% without fresh corporate disclosures or news",
+   "business_summary": "Arfin India Limited is an aluminium recycling and manufacturing company producing aluminium deox, alloy ingots, cored wire, wire rods, and master alloys for the steel and automotive sectors.",
+   "what": "Arfin India shares rallied 29.5% from Rs 90.26 on November 30 to Rs 116.93 on December 9, 2026. The sharpest gains occurred on December 3, when the stock gained 7.7% on traded turnover of Rs 43.3 crore, followed by back-to-back 4.4% advances on December 4 and December 6 with traded value of Rs 55.9 crore each day. However, no regulatory disclosures or media reports accompanied this sudden surge in price and trading volume.",
+   "numbers": "Sep 2026 quarter: Sales of Rs 283.18 crore (vs Rs 127.94 crore in Sep 2025) and Net Profit of Rs 5.97 crore (vs Rs 2.45 crore in Sep 2025)",
+   "caveat": "There were no company filings or news reports published during the rally period to justify the price movement. The company's September quarter financial results were announced nearly a month earlier on November 3, 2026.",
    "sources": [
     {
      "label": "Exchange filing, 2026-11-03: Approval Of Unaudited Financial Results For The Quarter And Half Year Ended September 30…",
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=aa53b10a-6827-4e58-8f1d-27f59a78b7ca.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-04: Announcement under Regulation 30 (LODR)-Newspaper Publication",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=1438bd70-34f8-4614-9172-0be7ba1ecacd.pdf"
     }
    ]
   },
@@ -1496,8 +1496,8 @@
    "symbol": "DSSL",
    "name": "Dynacons Systems & Solutions",
    "sector": "IT Enabled Services",
-   "mcap_cr": 1582.0,
-   "pe": 17.2,
+   "mcap_cr": 1601.0,
+   "pe": 17.4,
    "return_pct": 29.0,
    "close_start": 976.82,
    "close_end": 1260.5,
@@ -1590,8 +1590,8 @@
    "symbol": "ACI",
    "name": "Archean Chemical Industries",
    "sector": "Specialty Chemicals",
-   "mcap_cr": 6836.0,
-   "pe": 68.5,
+   "mcap_cr": 7005.0,
+   "pe": 70.2,
    "return_pct": 28.8,
    "close_start": 422.5,
    "close_end": 544.05,
@@ -1680,8 +1680,8 @@
    "symbol": "SUDEEPPHRM",
    "name": "Sudeep Pharma",
    "sector": "Pharmaceuticals",
-   "mcap_cr": 17902.0,
-   "pe": 95.0,
+   "mcap_cr": 17981.0,
+   "pe": 95.5,
    "return_pct": 27.7,
    "close_start": 1263.84,
    "close_end": 1614.2,
@@ -1774,8 +1774,8 @@
    "symbol": "SBCL",
    "name": "Shivalik Bimetal Controls",
    "sector": "Iron & Steel Products",
-   "mcap_cr": 7288.0,
-   "pe": 62.4,
+   "mcap_cr": 7276.0,
+   "pe": 62.3,
    "return_pct": 27.3,
    "close_start": 984.59,
    "close_end": 1253.7,
@@ -1840,14 +1840,14 @@
      "close": 1253.7
     }
    ],
-   "evidence_hash": "d1bcbf93ace659b8",
+   "evidence_hash": "dfd11929bcec3b83",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "SBCL rallies 27% post-analyst meets and strong H1 momentum without fresh December triggers",
-   "business_summary": "Shivalik Bimetal Controls specializes in the joining of metals, manufacturing thermostatic bimetal/trimetal strips, shunt resistors, and precision components used across electrical equipment, switchgear, and automotive applications.",
-   "what": "Between November 30 and December 9, 2026, SBCL shares advanced 27.3% from Rs 984.59 to Rs 1,253.70. The rally saw persistent daily gains of around 5.2% across multiple sessions, with daily traded value jumping from Rs 11.4 crore on November 30 to a peak of Rs 109.2 crore on December 7. However, the only corporate announcements during this specific window were routine disclosures regarding the appointment of a new Company Secretary. The surge closely followed institutional investor and analyst meetings conducted on November 26–27.",
-   "numbers": "For the quarter ended September 2026, sales rose to Rs 198 crore compared to Rs 137 crore in September 2025, operating profit reached Rs 50 crore versus Rs 31 crore, and net profit grew to Rs 35 crore from Rs 25 crore.",
-   "caveat": "No material business developments, earnings disclosures, or order announcements were published during December 1–9 to directly explain the price surge. The rally may reflect delayed market absorption of November's analyst presentations rather than a new trigger.",
+   "headline": "SBCL surges 27% across consecutive 5% gains without fresh company announcements",
+   "business_summary": "Shivalik Bimetal Controls manufactures thermostatic bimetal and trimetal strips, shunt resistors, and electrical contacts used primarily in switchgear, automotive, and energy management applications.",
+   "what": "SBCL stock gained 27.3% between November 30 and December 9, 2026, driven by a series of daily ~5.2% jumps on December 1, 2, 4, 6, and 7. Traded turnover expanded sharply during this run, peaking at Rs 109.2 crore on December 7 compared to just Rs 11.4 crore on November 30. However, the company issued no major operational updates or material disclosures during this span, with exchange filings limited to routine administrative items like appointing a new Company Secretary. The move came shortly after management conducted institutional investor meetings on November 26–27 following a strong Q2 performance.",
+   "numbers": "For the quarter ended September 2026, sales grew 44.5% year-on-year to Rs 198 crore (vs Rs 137 crore in Sep 2025), while net profit increased 40.0% to Rs 35 crore (vs Rs 25 crore).",
+   "caveat": "Because there were no immediate contract wins, earnings releases, or corporate developments reported during the rally itself, the price action may reflect market momentum or post-investor-meeting interest rather than a verified new fundamental catalyst.",
    "sources": [
     {
      "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
@@ -1936,14 +1936,14 @@
      "close": 197.3
     }
    ],
-   "evidence_hash": "d1e5a4d6a1119c11",
-   "trigger_type": "Order win or contract",
-   "confidence": "Medium",
-   "headline": "Stock surges 66% following Rs 27.89 crore Malaysia defense contract win and sectoral momentum",
-   "business_summary": "C2C Advanced Systems develops defense technology solutions, specializing in combat management systems, radar and sensor integration, and defense software applications.",
-   "what": "On 27 November 2026, C2C announced a three-year lifecycle support contract for combat management systems in Malaysia with Marine Crest, valued at up to USD 3 million (Rs 27.89 crore). The stock gained momentum through early December, breaking out with a 9.9% gain on 3 December before surging 19.6% to hit the upper circuit on 7 December on Rs 8.6 crore in traded value. It continued rising another 10.0% on 8 December, closing the period up 66.2% at Rs 197.3.",
-   "numbers": "Contract value: up to USD 3 million (Rs 27.89 crore) over 3 years; Q2 FY27 (Sep 2026) sales were Rs 52 crore vs Rs 66 crore a year ago, with net loss of Rs 0 crore vs net profit of Rs 24 crore.",
-   "caveat": "The order win was announced on 27 November, but the stock's heaviest volume and sharpest surge occurred a week later on 7 December, suggesting the move was also amplified by broader defense sector trading interest rather than the announcement alone.",
+   "evidence_hash": "8f71803c154f186c",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "No fresh company disclosures behind sharp 66% rally following prior overseas pact and sector buzz",
+   "business_summary": "C2C Advanced Systems develops defense electronics, tactical data links, and command-and-control software integration platforms for aerospace and defense applications.",
+   "what": "C2C Advanced Systems surged 66.2% between 30 November and 9 December 2026, rising from Rs 118.70 to Rs 197.30. The bulk of the rally occurred on 7 December (+19.6% to Rs 176.95 on Rs 8.6 crore traded value) and 8 December (+10.0% to Rs 194.60), triggering upper circuits. There were no fresh company disclosures issued during the days of the sharpest moves. The rally followed an earlier 27 November announcement of a USD 3 million (Rs 27.89 crore) Malaysia support contract, alongside broader momentum across Indian defense stocks.",
+   "numbers": "For the half year/quarter ended Sep 2026, revenue stood at Rs 52 crore vs Rs 66 crore in Sep 2025; operating profit fell to Rs 5 crore from Rs 29 crore, and net profit dropped to breakeven (Rs -0 crore) vs Rs 24 crore a year earlier.",
+   "caveat": "The stock's sharp multi-day move occurred without any immediate material filings, leading the stock exchange to seek a regulatory clarification on 10 December. Financial performance also weakened substantially in the latest reported period.",
    "sources": [
     {
      "label": "Exchange filing, 2026-11-27: Agreements",
@@ -1954,8 +1954,8 @@
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVUdxV1ZIcThvQ0NTQktyM29VLVhDV1hZcnRnTXo1d1lSMEhTQ2JoZ0VDcWw0QzR4ZjR5TzZ5bHViczFzdF9vcklFSVNfMkpIOVhnSnMya0ZucDI4REw1eEg5T3Bhb3BjYXBSd016TlBfUUQ5WEZ2bHlRYkNOVHJiRGRmV1o3YWtfN0xXRXVMNldYNkt1aFFZanlZbks3RnpFU1pLclNmOGRqN0VRZlp5NnZ2SVJ4OFd1Tk4wVXNUZ2Nodw?oc=5"
     },
     {
-     "label": "Business Upturn: Defence sector stocks rally today, December 9: ideaForge jumps 5.57%, Bharat Dynamics…",
-     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNSGU5aDF2X2pKUlNrTUk4LUhqUkpOQ1dxd0hkOW4yTDd3aS1VZVl3ZGlIWXpGTnp5Ny1BTVNOeFZqNG5yd1lTcEtPWVFKV3hmQ0NjdVM2RDVPdHd4c1pkbVJQMVA3MlREQW9pMFR6N0h6eU42Q2ZQZXV2Q2Mtb3N2LUdKWk1INWtLWmhGNEZ4d0lMQzJSS3lDWGNXLWF5N3NqYkJGaWMzU2E4X3QwVGFrN2EtZ3NKaFQ2TFE2Q3ptbk5LYzBsNWx6aEtON3FTZkNUNUdyaDY5bkVNTTZpbFZrQmVoRUJydkkzQU82RmJLLVRYdEp1?oc=5"
+     "label": "Exchange filing, 2026-12-10: Clarification - Financial Results",
+     "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=C2C&tabIndex=sme"
     }
    ]
   },
@@ -1964,7 +1964,7 @@
    "symbol": "ABHAPOWER",
    "name": "Abha Power and Steel",
    "sector": "Castings & Forgings",
-   "mcap_cr": 52.8,
+   "mcap_cr": 51.3,
    "pe": null,
    "return_pct": 65.6,
    "close_start": 17.54,
@@ -2058,8 +2058,8 @@
    "symbol": "MAXENGS",
    "name": "Maxwell Engineering Solutions",
    "sector": "Industrial Products",
-   "mcap_cr": 503.0,
-   "pe": 41.0,
+   "mcap_cr": 517.0,
+   "pe": 42.2,
    "return_pct": 48.0,
    "close_start": 252.95,
    "close_end": 374.45,
@@ -2152,8 +2152,8 @@
    "symbol": "PHANTOMFX",
    "name": "Phantom Digital Effects",
    "sector": "Media & Entertainment",
-   "mcap_cr": 180.0,
-   "pe": 5.51,
+   "mcap_cr": 185.0,
+   "pe": 5.65,
    "return_pct": 44.8,
    "close_start": 74.47,
    "close_end": 107.8,
@@ -2336,7 +2336,7 @@
    "symbol": "KKJEWELS",
    "name": "Kabra Jewels",
    "sector": "Gems, Jewellery And Watches",
-   "mcap_cr": 309.0,
+   "mcap_cr": 310.0,
    "pe": null,
    "return_pct": 35.7,
    "close_start": 217.39,
@@ -2422,8 +2422,8 @@
    "symbol": "ATMASTCO",
    "name": "Atmastco",
    "sector": "Civil Construction",
-   "mcap_cr": 313.0,
-   "pe": 11.5,
+   "mcap_cr": 319.0,
+   "pe": 11.7,
    "return_pct": 33.8,
    "close_start": 88.46,
    "close_end": 118.35,
@@ -2508,8 +2508,8 @@
    "symbol": "VISAMAN",
    "name": "Visaman Global Sales",
    "sector": "Iron & Steel Products",
-   "mcap_cr": 55.2,
-   "pe": 11.0,
+   "mcap_cr": 53.5,
+   "pe": 10.7,
    "return_pct": 32.3,
    "close_start": 20.75,
    "close_end": 27.45,
@@ -3112,7 +3112,7 @@
    "symbol": "UTSSAV",
    "name": "Utssav CZ Gold Jewels",
    "sector": "Gems, Jewellery And Watches",
-   "mcap_cr": 1850.0,
+   "mcap_cr": 1822.0,
    "pe": null,
    "return_pct": 25.3,
    "close_start": 568.75,
@@ -3560,8 +3560,8 @@
    "symbol": "COOLCAPS",
    "name": "Cool Caps Industries",
    "sector": "Packaging",
-   "mcap_cr": 340.0,
-   "pe": 48.0,
+   "mcap_cr": 335.0,
+   "pe": 47.3,
    "return_pct": 20.8,
    "close_start": 23.72,
    "close_end": 28.65,
