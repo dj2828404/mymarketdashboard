@@ -138,7 +138,9 @@ tbody tr:hover{background:var(--bg)}
 tbody tr.on{background:var(--accent-soft)}
 tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .co-name{font-weight:500;line-height:1.3}
-.sym{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.sym{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:2px}
+.tv-link{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);text-decoration:none;line-height:1.4;white-space:nowrap}
+.tv-link:hover{background:var(--accent);color:#fff}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap;background:var(--bg)}
 .pill.ok{border-color:var(--ok);color:var(--ok)}
 .pill.warn{border-color:var(--warn);color:var(--warn)}
@@ -415,6 +417,7 @@ details p{margin:8px 0}
     <button type="button" class="btn" id="prev-stock" aria-label="Previous stock">← Prev</button>
     <select id="pick" aria-label="Select stock"></select>
     <button type="button" class="btn" id="next-stock" aria-label="Next stock">Next →</button>
+    <a class="btn" id="s-tv" target="_blank" rel="noopener noreferrer" hidden>Open in TradingView ↗</a>
   </div>
   <div class="card loading-box" id="detail-loading">Loading stock analysis…</div>
   <div class="detail-card" id="detail-body" hidden>
@@ -1027,7 +1030,17 @@ details p{margin:8px 0}
       var nameTd = el('td', 'c-name');
       nameTd.appendChild(el('span', 'co-name', x.name));
       var symText = (!isNaN(x.symbol) && String(x.symbol).length === 6) ? ('BSE: ' + x.symbol) : x.symbol;
-      nameTd.appendChild(el('span', 'sym', symText));
+      var symEl = el('span', 'sym', symText);
+      if (x.symbol === 'QUICKHEAL') {
+        var tvA = el('a', 'tv-link', 'TradingView ↗');
+        tvA.href = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(x.symbol);
+        tvA.target = '_blank';
+        tvA.rel = 'noopener noreferrer';
+        tvA.onclick = function (e) { e.stopPropagation(); };
+        tvA.onkeydown = function (e) { e.stopPropagation(); };
+        symEl.appendChild(tvA);
+      }
+      nameTd.appendChild(symEl);
       tr.appendChild(nameTd);
 
       tr.appendChild(el('td', 'num ret c-ret', pct(x.return_pct)));
@@ -1075,6 +1088,15 @@ details p{margin:8px 0}
     $('next-stock').disabled = idx >= s.length - 1;
 
     $('s-headline').textContent = x.rank + '. ' + x.name + ' — ' + (x.headline || 'Price movement summary');
+    var tvBtn = $('s-tv');
+    if (tvBtn) {
+      if (x.symbol === 'QUICKHEAL') {
+        tvBtn.href = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(x.symbol);
+        tvBtn.hidden = false;
+      } else {
+        tvBtn.hidden = true;
+      }
+    }
     $('s-type').textContent = x.trigger_type || '—';
     $('s-conf').textContent = x.confidence || 'Not rated';
     $('s-ret').textContent = pct(x.return_pct);
