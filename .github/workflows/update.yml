@@ -3,11 +3,11 @@ name: Update gainers
 on:
   workflow_dispatch:
   schedule:
-    # Monday-Friday at 7:00, 8:00, 9:00, 10:00 PM IST (retries only if today's data is missing)
-    - cron: '30 13 * * 1-5'
-    - cron: '30 14 * * 1-5'
-    - cron: '30 15 * * 1-5'
-    - cron: '30 16 * * 1-5'
+    # Monday-Friday at 7:07, 8:07, 9:07, 10:07 PM IST (off-peak :37 UTC avoids :00/:30 queue spikes)
+    - cron: '37 13 * * 1-5'
+    - cron: '37 14 * * 1-5'
+    - cron: '37 15 * * 1-5'
+    - cron: '37 16 * * 1-5'
 
 jobs:
   update:

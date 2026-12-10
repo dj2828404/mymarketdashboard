@@ -38,16 +38,27 @@ def is_oi_done(today_str: str) -> bool:
         return False
 
 
+def latest_expected_trading_day(now_ist: dt.datetime) -> dt.date:
+    """Return the most recent expected trading weekday (prior weekday if before 15:30 IST close)."""
+    day = now_ist.date()
+    if day.weekday() < 5 and now_ist.time() < dt.time(15, 30):
+        day -= dt.timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= dt.timedelta(days=1)
+    return day
+
+
 def main() -> None:
-    today_str = dt.datetime.now(IST).date().isoformat()
+    now_ist = dt.datetime.now(IST)
+    target_str = latest_expected_trading_day(now_ist).isoformat()
     is_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
 
-    run_gainers = True if is_manual else not is_gainers_done(today_str)
-    run_oi = True if is_manual else not is_oi_done(today_str)
+    run_gainers = True if is_manual else not is_gainers_done(target_str)
+    run_oi = True if is_manual else not is_oi_done(target_str)
     need_any = run_gainers or run_oi
 
     print(
-        f"IST date={today_str}, manual={is_manual} -> "
+        f"IST now={now_ist.strftime('%Y-%m-%d %H:%M')}, target={target_str}, manual={is_manual} -> "
         f"run_gainers={run_gainers}, run_oi={run_oi}, need_any={need_any}"
     )
 
