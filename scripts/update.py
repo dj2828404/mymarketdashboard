@@ -68,7 +68,8 @@ def fetch_nse_bhavcopy(day):
                         rows[sym] = {
                             "prev": float(c[ix["PREV_CLOSE"]]), "close": float(c[ix["CLOSE_PRICE"]]),
                             "turnover_cr": float(c[ix["TURNOVER_LACS"]]) / 100.0,
-                            "is_sme": series in {"SM", "ST"}
+                            "is_sme": series in {"SM", "ST"},
+                            "nse_series": series,
                         }
                     except ValueError:
                         pass
@@ -160,8 +161,9 @@ def rank_returns(start, month_dates, days):
         start_point = {"date": start.isoformat(), "close": round(close_end / cum, 2), "change_pct": None,
                        "turnover_cr": round(base[sym]["turnover_cr"], 1)}
         raw = close_end / base[sym]["close"] - 1
-        out.append({"symbol": sym, "ret": (cum - 1) * 100, "is_sme": base[sym]["is_sme"], 
-                    "series": [start_point] + series, "close_start": start_point["close"], 
+        out.append({"symbol": sym, "ret": (cum - 1) * 100, "is_sme": base[sym]["is_sme"],
+                    "nse_series": latest[sym].get("nse_series", ""),
+                    "series": [start_point] + series, "close_start": start_point["close"],
                     "close_end": close_end, "adjusted": abs(raw - (cum - 1)) > 0.05})
     out.sort(key=lambda r: -r["ret"])
     return out
@@ -253,9 +255,16 @@ def fetch_screener(symbol):
                     if not url.startswith("http"): url = "https://www.screener.in" + url
                     deep_docs.append({"type": htext, "date": (t.get("datetime", "")[:10] if t else ""), "url": url})
                     
+        bse_id = ""
+        bse_link = soup.select_one('a[href*="bseindia.com/stock-share-price/"]')
+        if bse_link:
+            parts = [p for p in bse_link["href"].rstrip("/").split("/") if p]
+            if len(parts) >= 2 and parts[-1].isdigit():
+                bse_id = parts[-2].upper()
+
         return {"mcap_cr": mcap, "pe": pe, "name": h1.get_text(strip=True) if h1 else symbol,
                 "sector": sector_links[-1] if sector_links else "", "quarters": quarters, 
-                "announcements": anns, "deep_docs": deep_docs,
+                "announcements": anns, "deep_docs": deep_docs, "bse_id": bse_id,
                 "url": "https://www.screener.in" + path}
     return None
 
@@ -439,6 +448,10 @@ def build_month(year, month, today, api_key):
                  "big_day": big["date"], "big_day_pct": big["change_pct"], "big_day_turnover_cr": big["turnover_cr"],
                  "median_turnover_cr": round(statistics.median(p["turnover_cr"] for p in cand["series"]), 1),
                  "series": cand["series"]}
+        if cand.get("nse_series"):
+            stock["nse_series"] = cand["nse_series"]
+        elif info.get("bse_id"):
+            stock["bse_id"] = info["bse_id"]
         days_back = (today - start).days + 2
         stock["_ev"] = {"quarters": info["quarters"], "announcements": info["announcements"], 
                         "news": fetch_news(info["name"], days_back), "deep_docs": info.get("deep_docs", [])}

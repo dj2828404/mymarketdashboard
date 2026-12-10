@@ -1031,15 +1031,14 @@ details p{margin:8px 0}
       nameTd.appendChild(el('span', 'co-name', x.name));
       var symText = (!isNaN(x.symbol) && String(x.symbol).length === 6) ? ('BSE: ' + x.symbol) : x.symbol;
       var symEl = el('span', 'sym', symText);
-      if (x.symbol === 'QUICKHEAL') {
-        var tvA = el('a', 'tv-link', 'TradingView ↗');
-        tvA.href = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(x.symbol);
-        tvA.target = '_blank';
-        tvA.rel = 'noopener noreferrer';
-        tvA.onclick = function (e) { e.stopPropagation(); };
-        tvA.onkeydown = function (e) { e.stopPropagation(); };
-        symEl.appendChild(tvA);
-      }
+      var chartInfo = buildChartLink(x);
+      var tvA = el('a', 'tv-link', chartInfo.shortLabel);
+      tvA.href = chartInfo.url;
+      tvA.target = '_blank';
+      tvA.rel = 'noopener noreferrer';
+      tvA.onclick = function (e) { e.stopPropagation(); };
+      tvA.onkeydown = function (e) { e.stopPropagation(); };
+      symEl.appendChild(tvA);
       nameTd.appendChild(symEl);
       tr.appendChild(nameTd);
 
@@ -1068,6 +1067,24 @@ details p{margin:8px 0}
     }));
   }
 
+  function buildChartLink(x) {
+    var isBse = !isNaN(x.symbol) && String(x.symbol).length === 6;
+    if (isBse) {
+      var tvSym = x.bse_id || x.symbol;
+      return {
+        shortLabel: 'TradingView ↗',
+        fullLabel: 'Open in TradingView ↗',
+        url: 'https://www.tradingview.com/chart/?symbol=BSE:' + encodeURIComponent(tvSym)
+      };
+    }
+    var ser = x.nse_series || (state.seg === 'sme' ? 'SM' : 'EQ');
+    return {
+      shortLabel: 'NSE Chart ↗',
+      fullLabel: 'Open NSE Chart ↗',
+      url: 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(x.symbol + '-' + ser)
+    };
+  }
+
   function current(s) {
     for (var i = 0; i < s.length; i++) if (s[i].symbol === state.sel) return s[i];
     return s[0] || null;
@@ -1079,6 +1096,7 @@ details p{margin:8px 0}
       setLoading(true, 'No stocks available in this segment for the selected month.');
       $('prev-stock').disabled = true;
       $('next-stock').disabled = true;
+      if ($('s-tv')) $('s-tv').hidden = true;
       return;
     }
     setLoading(false);
@@ -1090,12 +1108,10 @@ details p{margin:8px 0}
     $('s-headline').textContent = x.rank + '. ' + x.name + ' — ' + (x.headline || 'Price movement summary');
     var tvBtn = $('s-tv');
     if (tvBtn) {
-      if (x.symbol === 'QUICKHEAL') {
-        tvBtn.href = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(x.symbol);
-        tvBtn.hidden = false;
-      } else {
-        tvBtn.hidden = true;
-      }
+      var chartInfo = buildChartLink(x);
+      tvBtn.href = chartInfo.url;
+      tvBtn.textContent = chartInfo.fullLabel;
+      tvBtn.hidden = false;
     }
     $('s-type').textContent = x.trigger_type || '—';
     $('s-conf').textContent = x.confidence || 'Not rated';
