@@ -1,7 +1,7 @@
 {
-  "name": "Top 20 Monthly Gainers & Triggers",
-  "short_name": "Top 20 Gainers",
-  "start_url": "/top20-monthly-gainers/",
+  "name": "My Market Dashboard",
+  "short_name": "MarketDash",
+  "start_url": "/mymarketdashboard/",
   "display": "standalone",
   "background_color": "#fbfaf7",
   "theme_color": "#fbfaf7",

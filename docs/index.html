@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="icon.png">
-<title>Top 20 Monthly Gainers and Triggers</title>
+<title>My Market Dashboard · Indian Equities, FII/DII &amp; Market Monitor</title>
 <script>
 (function () {
   try {
@@ -963,10 +963,10 @@ details p{margin:8px 0}
     $('view-fii').hidden = !isFii;
     $('view-monitor').hidden = !isMon;
     document.title = isMon
-      ? 'Market Monitor · NSE Situational Awareness & Breadth'
+      ? 'Market Monitor · My Market Dashboard'
       : isFii
-      ? 'FII / DII Data · NSE Participant OI & Flows'
-      : 'Top 20 Monthly Gainers and Triggers';
+      ? 'FII / DII Data · My Market Dashboard'
+      : 'Monthly Gainers · My Market Dashboard';
     if (isFii) {
       if (!fiiState.initialized) initFii();
       else drawFiiChart();
