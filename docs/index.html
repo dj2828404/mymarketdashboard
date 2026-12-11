@@ -323,6 +323,29 @@ details p{margin:8px 0}
 @media (max-width:860px){.mon-bars-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.mon-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-btn{padding:6px 10px;font-size:13px}}
 .fii-table tbody tr.selected td{background:var(--accent-soft)}
+/* ---- Stockbee Scanner Specific Styles ---- */
+.sb-verdict-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sb-verdict-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sb-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 14px;margin:8px 0 4px;padding:0;list-style:none}
+.sb-reasons li{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.4}
+.sb-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:0 0 auto}
+.sb-dot.pos{background:var(--ok)}.sb-dot.neg{background:var(--neg)}.sb-dot.warn{background:var(--warn)}
+.sb-toolbar{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.sb-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.sb-field input,.sb-field select{font:inherit;font-size:13.5px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.sb-tags{display:flex;gap:4px;flex-wrap:wrap}
+.sb-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--fg);white-space:nowrap}
+.sb-tag.fno{background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.35);color:var(--accent)}
+.sb-tag.good{background:rgba(15,118,110,.12);border-color:rgba(15,118,110,.35);color:var(--ok)}
+.sb-tag.warn{background:rgba(161,98,7,.14);border-color:rgba(161,98,7,.35);color:var(--warn)}
+.sb-tag.bad{background:rgba(185,28,28,.12);border-color:rgba(185,28,28,.35);color:var(--neg)}
+.sb-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}
+.sb-chk{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12.5px}
+.sb-chk.pass{border-color:rgba(15,118,110,.4);background:rgba(15,118,110,.08)}
+.sb-chk.fail{border-color:rgba(185,28,28,.35);background:rgba(185,28,28,.06);color:var(--muted)}
+.sb-sym-link{font-weight:700;color:var(--fg);text-decoration:none}
+.sb-sym-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
+.sb-spark svg{width:76px;height:22px;display:block}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -343,6 +366,7 @@ details p{margin:8px 0}
     <button type="button" id="nav-gainers" class="mode-btn active" role="tab" aria-selected="true" aria-controls="view-gainers">Monthly Gainers</button>
     <button type="button" id="nav-fii" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-fii">FII / DII Data</button>
     <button type="button" id="nav-monitor" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-monitor">Market Monitor</button>
+    <button type="button" id="nav-stockbee" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-stockbee">Stockbee Scanner</button>
   </div>
   <div class="controls-top">
     <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark theme">Theme: Auto</button>
@@ -802,6 +826,187 @@ details p{margin:8px 0}
   <p><b>Sectors (Weekly EMA):</b> Aggregates ~750 NSE Total Market equities across 20 broad NSE industries on Friday/latest-weekly closes against <code>10W, 20W, 50W, 100W, 150W, 200W</code> EMAs. <span id="mon-generated"></span></p>
 </details>
 </div>
+
+<div id="view-stockbee" class="view-panel" hidden>
+<header class="header">
+  <div class="bar-top">
+    <div>
+      <div class="kicker">Stockbee EOD Engine · Situational Awareness &amp; Setups</div>
+      <h1>Stockbee Scanner</h1>
+    </div>
+  </div>
+  <p class="lede" id="sb-takeaway">Loading NSE Stockbee Market Monitor verdict &amp; EOD breakout / anticipation scans…</p>
+  <p class="note" id="sb-period"></p>
+  <div class="error-banner" id="sb-error" role="alert" hidden>
+    <span>Stockbee EOD scanner data could not be loaded. Run <code>scripts/update_stockbee.py</code> or try again.</span>
+    <button type="button" class="btn" id="sb-retry-btn">Retry</button>
+  </div>
+</header>
+
+<!-- 1. Situational Awareness Verdict Card -->
+<section class="fii-day-card" aria-labelledby="h-sb-verdict">
+  <div class="sb-verdict-row">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 id="h-sb-verdict" style="margin:0">Situational Awareness Verdict</h2>
+      <span class="mon-badge sel" id="sb-verdict-badge">Loading…</span>
+    </div>
+    <div class="sb-verdict-pills">
+      <span class="sb-tag" id="sb-dir-pill">Direction: —</span>
+      <span class="sb-tag" id="sb-risk-pill">Suggested Risk: —</span>
+      <span class="note" id="sb-verdict-date"></span>
+    </div>
+  </div>
+  <p id="sb-verdict-summary" style="font-size:14.5px;line-height:1.45"></p>
+  <ul class="sb-reasons" id="sb-verdict-reasons"></ul>
+  <div class="mon-kpi-grid" id="sb-kpi-grid"></div>
+</section>
+
+<!-- 2. Position Sizing & Universe Controls -->
+<section class="card" aria-label="Position Size Calculator and Scanner Filters">
+  <div class="sb-toolbar">
+    <div class="controls-top" style="flex-wrap:wrap">
+      <div class="sb-field">
+        <label for="sb-capital">Account Capital (Rs)</label>
+        <input id="sb-capital" type="number" min="10000" step="10000" value="500000" style="width:140px">
+      </div>
+      <div class="sb-field">
+        <label for="sb-risk">Risk / Trade (%)</label>
+        <select id="sb-risk">
+          <option value="0.25">0.25% (Cautious)</option>
+          <option value="0.5" selected>0.50% (Standard)</option>
+          <option value="1">1.00% (Aggressive)</option>
+          <option value="2">2.00% (Max)</option>
+        </select>
+      </div>
+      <div class="sb-field">
+        <label for="sb-liq">Liquidity / Universe</label>
+        <select id="sb-liq">
+          <option value="all">All Liquid (&gt;= Rs 1 Cr 20D)</option>
+          <option value="5cr" selected>High Liquid (&gt;= Rs 5 Cr 20D)</option>
+          <option value="10cr">Institutional (&gt;= Rs 10 Cr 20D)</option>
+          <option value="fno">F&amp;O Stocks Only</option>
+        </select>
+      </div>
+      <div class="sb-field">
+        <label for="sb-min-score">Min A-Quality Score</label>
+        <select id="sb-min-score">
+          <option value="0">All Setups</option>
+          <option value="4">4+ Score</option>
+          <option value="5" selected>5+ (Strong)</option>
+          <option value="6">6+ (A-Quality)</option>
+          <option value="7">7+ (Top Tier)</option>
+        </select>
+      </div>
+      <div class="sb-field">
+        <label for="sb-max-risk">Max Risk %</label>
+        <select id="sb-max-risk">
+          <option value="0" selected>All Risk %</option>
+          <option value="5">&lt;= 5% (Tight)</option>
+          <option value="6">&lt;= 6% (Ideal)</option>
+          <option value="7">&lt;= 7% (Max EOD)</option>
+          <option value="10">&lt;= 10%</option>
+        </select>
+      </div>
+    </div>
+    <div class="controls-top">
+      <div class="search-wrap" style="min-width:200px">
+        <input type="search" id="sb-search" class="search-input" placeholder="Search symbol or sector…" aria-label="Search Stockbee candidates">
+        <button type="button" id="sb-search-clear" class="search-clear" aria-label="Clear Stockbee search" hidden>&times;</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="sb-export-csv">Export CSV</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Scanner Lists & Table -->
+<section aria-labelledby="h-sb-scans">
+  <div class="section-head">
+    <h2 id="h-sb-scans">EOD Candidates</h2>
+    <span class="note" id="sb-scan-count">Click any stock row below to inspect its 7-point Stockbee checklist &amp; chart links</span>
+  </div>
+  <div class="tabs" id="sb-subtabs" role="tablist" aria-label="Stockbee Scanner Lists" style="margin-bottom:12px">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-sbscan="bull_mb">Bullish Burst (4% / ₹)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="bull_ant">Anticipation (Long)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="ep_shock">EP / Volume Shock</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="bear_bd">Bearish Breakdown</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="bear_ant">Anticipation (Short)</button>
+  </div>
+  <div class="fii-scroll" style="max-height:540px">
+    <table class="fii-table" id="sb-table">
+      <thead id="sb-thead"></thead>
+      <tbody id="sb-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Selected Setup Inspector -->
+<section class="detail-card" id="sb-inspector" hidden aria-label="Selected Stockbee Setup Details">
+  <div class="sb-verdict-row">
+    <div>
+      <h3 id="sb-ins-title">—</h3>
+      <span class="note" id="sb-ins-sub"></span>
+    </div>
+    <div class="controls-top">
+      <a class="btn" id="sb-ins-nse" target="_blank" rel="noopener noreferrer">NSE Chart ↗</a>
+      <a class="btn" id="sb-ins-tv" target="_blank" rel="noopener noreferrer">TradingView ↗</a>
+      <a class="btn btn-ghost" id="sb-ins-scr" target="_blank" rel="noopener noreferrer">Screener ↗</a>
+    </div>
+  </div>
+  <div class="meta-grid" id="sb-ins-meta"></div>
+  <div>
+    <h4 style="margin-top:4px">Stockbee A-Quality Setup Checklist</h4>
+    <div class="sb-checks" id="sb-ins-checks"></div>
+  </div>
+</section>
+
+<details>
+  <summary>Stockbee EOD Rules, NSE Adaptations &amp; Intraday Roadmap</summary>
+  <p><b>Momentum Burst (4% + ₹ Breakout):</b> Captures Day 1 range expansion (<code>C/C1 &gt;= 1.04</code> &amp; <code>V &gt; V1</code>, or normalized rupee breakout <code>C-O &gt;= 3%</code> &amp; <code>&gt;= 1.2x ATR14</code>), sorted by A-Score and Open-to-Close <code>%</code> (<code>C-O</code>) to penalize <code>&gt; 8%</code> already-extended candles and gap-and-fade traps.</p>
+  <p><b>Anticipation (+1% / -1%):</b> Screens tight range coils inside <code>TI65 &gt;= 1.05</code> or <code>Double Trouble &gt;= 1.8x</code> (<code>C/MinLow252</code>) with no <code>-4%</code> breakdowns in 10 days, ready for pre-calculated buy triggers at the next session's open.</p>
+  <p><b>Risk &amp; Exits:</b> Stop sits at Entry Day Low (Long) or Entry Day High (Short). Shares = <code>(Capital * Risk%) / |Trigger - Stop|</code>. Standard Stockbee exits: cut immediately at stop, exit MBs in 3–5 days, or book 50%–75% into <code>10%+</code> single-day surges. Locked <code>H == L</code> circuit ticks are excluded automatically; overnight shorting in India applies to <b>F&amp;O stocks</b>. <span id="sb-generated"></span></p>
+</details>
+
+<details>
+  <summary>Terminology — Stockbee Market Monitor, Scans, Columns &amp; Signal Tags</summary>
+  <p><b>Situational Awareness &amp; Market Monitor:</b>
+    <code>SA</code> = Situational Awareness (market breadth regime before picking stocks).
+    <code>4% Daily (Up / Dn)</code> = count of liquid NSE stocks (<code>Close &gt;= Rs 20</code>, <code>20D Avg Turn &gt;= Rs 25 Lacs</code>) closing up <code>&gt;= +4%</code> vs. down <code>&lt;= -4%</code> on <code>V &gt; V1</code>.
+    <code>5D Thrust Days</code> = sessions in the last 5 days with <code>4% Up &gt;= 120</code> or <code>4% Dn &gt;= 120</code>.
+    <code>5D / 10D Breadth Ratio</code> = <code>Sum(4% Up) / Sum(4% Dn)</code> over 5 or 10 days (<code>&gt;= 2.0</code> bullish thrust; <code>&lt;= 0.50</code> bearish).
+    <code>Q25 (65D Up / Dn)</code> = Stockbee's primary trend indicator: stocks up <code>&gt;= 25%</code> from 65D min close vs. down <code>&lt;= -25%</code> from 65D max close (<code>&lt; 200 Up</code> = capitulation bottom watch; <code>&lt; 100 Dn</code> = euphoria top watch).
+    <code>M25</code> / <code>M50 (20D Up / Dn)</code> = stocks up/down <code>&gt;= 25%</code> or <code>&gt;= 50%</code> in 20 trading days (<code>M50 Up &gt;= 20</code> warns overheated pullback risk).
+    <code>34/13</code> = faster medium-term breadth (<code>&gt;= 13%</code> from 34D min/max).
+    <code>EM</code> = MBI 2.0 composite breadth score (<code>&gt;= 15</code> swing-friendly, <code>12–15</code> selective, <code>&lt; 12</code> risk-off).
+    <code>10SMA %</code> = % of universe above 10-day SMA.
+    <code>SIPS</code> = Stocks in Play (news/catalyst movers).
+  </p>
+  <p><b>Scans &amp; Columns:</b>
+    <code>Bullish Burst (4% / ₹)</code> = Day-1 Momentum Burst breakouts.
+    <code>Anticipation (Long / Short)</code> = tight <code>-1.5%..+1.5%</code> coils inside an active trend for pre-market triggers.
+    <code>EP / Volume Shock</code> = Episodic Pivots (<code>&gt;= 5%</code> move or <code>&gt;= 4%</code> gap on <code>&gt;= 3x</code> 50D avg volume &amp; <code>&gt;= Rs 5 Cr</code> turnover).
+    <code>F&amp;O</code> = NSE Futures &amp; Options eligible (required for overnight short swings in India without SLB).
+    <code>Open→Cls %</code> = intraday move from today's open to close.
+    <code>TI65</code> = Trend Intensity (<code>7-DMA / 65-DMA</code>; <code>&gt;= 1.05</code> bullish, <code>&lt;= 0.95</code> bearish).
+    <code>DT</code> = Double Trouble (<code>Close / 252D Low &gt;= 1.80</code>).
+    <code>ATR %</code> = 14D Average True Range % of price.
+    <code>Trigger</code> = next-day breakout level (Anticipation) or close reference (Burst).
+    <code>Stop (L/H)</code> = Day Low (Long) or Day High (Short).
+    <code>Risk %</code> = distance from Trigger to Stop.
+    <code>Shares &amp; Pos (Rs)</code> = <code>floor((Capital * Risk%) / |Trigger - Stop|)</code>.
+    <code>A-Score</code> = count of Stockbee setup checks passed (penalizes <code>&gt; 8%</code> already-extended Day-1 moves).
+  </p>
+  <p><b>Signal Tags:</b>
+    <code>4% BO / BD</code> = 4% breakout/breakdown on <code>V &gt; V1</code>.
+    <code>₹ BO / BD</code> = normalized Rupee/Dollar breakout (<code>Open→Close &gt;= 3%</code> &amp; body <code>&gt;= 1.2x ATR14</code>).
+    <code>3D RE</code> = 3-Day Range Expansion.
+    <code>TI65+ / TI65-</code> = strong trend intensity.
+    <code>DT</code> = Double Trouble leader.
+    <code>NR Coil / Bear Coil</code> = tight contraction (<code>Range &lt;= 0.75x ATR14</code>).
+    <code>EP Vol Shock / Mega Vol</code> = <code>&gt;= 3x</code> / <code>&gt;= 5x</code> 50D avg volume (or <code>&gt;= Rs 50 Cr</code> turnover).
+    <code>Ext &gt;8% / Ext &lt;-8%</code> = already moved over 8% in a single day (wide EOD stop; prefer tight follow-up pause).
+  </p>
+</details>
+</div>
 </main>
 
 <script>
@@ -890,6 +1095,18 @@ details p{margin:8px 0}
     query: '',
     selDate: null
   };
+  var sbState = {
+    initialized: false,
+    data: null,
+    scan: 'bull_mb',
+    liq: '5cr',
+    minScore: 5,
+    maxRisk: 0,
+    query: '',
+    sortKey: 'score',
+    sortDir: -1,
+    selSym: null
+  };
 
   /* ---- Theme Toggle ---- */
   function updateThemeUI() {
@@ -923,7 +1140,8 @@ details p{margin:8px 0}
         range: p.get('range'),
         sub: p.get('sub'),
         mrange: p.get('mrange'),
-        msub: p.get('msub')
+        msub: p.get('msub'),
+        sbscan: p.get('sbscan')
       };
     } catch (e) { return {}; }
   }
@@ -939,6 +1157,9 @@ details p{margin:8px 0}
         p.set('view', 'monitor');
         if (monState.range !== '60') p.set('mrange', monState.range);
         if (monState.subTab !== 'mbi') p.set('msub', monState.subTab);
+      } else if (state.view === 'stockbee') {
+        p.set('view', 'stockbee');
+        if (sbState.scan !== 'bull_mb') p.set('sbscan', sbState.scan);
       } else {
         if (state.month) p.set('month', state.month);
         if (state.tab !== 'main') p.set('tab', state.tab);
@@ -949,20 +1170,26 @@ details p{margin:8px 0}
     } catch (e) {}
   }
   function setView(v, skipUrl) {
-    state.view = v === 'fii' ? 'fii' : v === 'monitor' ? 'monitor' : 'gainers';
+    state.view = v === 'fii' ? 'fii' : v === 'monitor' ? 'monitor' : v === 'stockbee' ? 'stockbee' : 'gainers';
     var isFii = state.view === 'fii';
     var isMon = state.view === 'monitor';
+    var isSb = state.view === 'stockbee';
     var isGain = state.view === 'gainers';
     $('nav-gainers').className = 'mode-btn' + (isGain ? ' active' : '');
     $('nav-fii').className = 'mode-btn' + (isFii ? ' active' : '');
     $('nav-monitor').className = 'mode-btn' + (isMon ? ' active' : '');
+    $('nav-stockbee').className = 'mode-btn' + (isSb ? ' active' : '');
     $('nav-gainers').setAttribute('aria-selected', isGain ? 'true' : 'false');
     $('nav-fii').setAttribute('aria-selected', isFii ? 'true' : 'false');
     $('nav-monitor').setAttribute('aria-selected', isMon ? 'true' : 'false');
+    $('nav-stockbee').setAttribute('aria-selected', isSb ? 'true' : 'false');
     $('view-gainers').hidden = !isGain;
     $('view-fii').hidden = !isFii;
     $('view-monitor').hidden = !isMon;
-    document.title = isMon
+    $('view-stockbee').hidden = !isSb;
+    document.title = isSb
+      ? 'Stockbee Scanner · My Market Dashboard'
+      : isMon
       ? 'Market Monitor · My Market Dashboard'
       : isFii
       ? 'FII / DII Data · My Market Dashboard'
@@ -973,6 +1200,8 @@ details p{margin:8px 0}
     } else if (isMon) {
       if (!monState.initialized) initMonitor();
       else drawMonChart();
+    } else if (isSb) {
+      if (!sbState.initialized) initStockbee();
     } else {
       if (!state.months.length) initGainers();
       else if (state.data) drawChart(current(getActiveList()));
@@ -982,6 +1211,7 @@ details p{margin:8px 0}
   $('nav-gainers').onclick = function () { setView('gainers'); };
   $('nav-fii').onclick = function () { setView('fii'); };
   $('nav-monitor').onclick = function () { setView('monitor'); };
+  $('nav-stockbee').onclick = function () { setView('stockbee'); };
 
   function getActiveList() {
     if (!state.data) return [];
@@ -3470,10 +3700,365 @@ details p{margin:8px 0}
     }).catch(fail);
   }
 
+  /* ======================================================================
+     STOCKBEE EOD SCANNER & SITUATIONAL AWARENESS
+     ====================================================================== */
+  function sbCapital() {
+    var v = Number($('sb-capital').value);
+    return (v && v > 0) ? v : 500000;
+  }
+  function sbRiskPct() {
+    var v = Number($('sb-risk').value);
+    return (v && v > 0) ? v : 0.5;
+  }
+  function sbCalcPos(row) {
+    var cap = sbCapital(), rp = sbRiskPct();
+    var riskRs = cap * (rp / 100.0);
+    var dist = Math.abs((row.trig || row.c) - row.stop);
+    if (!dist || dist <= 0) dist = Math.max((row.trig || row.c) * 0.01, 0.05);
+    var qty = Math.max(0, Math.floor(riskRs / dist));
+    var val = qty * (row.trig || row.c);
+    var allocPct = (val / cap) * 100.0;
+    return {qty: qty, val: val, allocPct: allocPct, riskRs: riskRs};
+  }
+  function sbSparkSvg(pts, isShort) {
+    if (!pts || pts.length < 2) return '';
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), span = hi - lo || 1;
+    var W = 76, H = 22, pad = 2;
+    var coords = pts.map(function (v, i) {
+      var x = pad + (i / (pts.length - 1)) * (W - 2 * pad);
+      var y = H - pad - ((v - lo) / span) * (H - 2 * pad);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var up = pts[pts.length - 1] >= pts[0];
+    var col = isShort ? (up ? 'var(--warn)' : 'var(--neg)') : (up ? 'var(--ok)' : 'var(--neg)');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline fill="none" stroke="' + col + '" stroke-width="1.6" points="' + coords + '"/></svg>';
+  }
+  function getSbFilteredRows() {
+    if (!sbState.data || !sbState.data.scans) return [];
+    var rows = (sbState.data.scans[sbState.scan] || []).slice();
+    var q = sbState.query.trim().toLowerCase();
+    rows = rows.filter(function (r) {
+      if (sbState.liq === '5cr' && r.avg_turn_cr < 5) return false;
+      if (sbState.liq === '10cr' && r.avg_turn_cr < 10) return false;
+      if (sbState.liq === 'fno' && !r.fno) return false;
+      if (r.score < sbState.minScore) return false;
+      if (sbState.maxRisk > 0 && r.risk_pct > sbState.maxRisk) return false;
+      if (q && r.sym.toLowerCase().indexOf(q) === -1 && String(r.sec || '').toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var k = sbState.sortKey, dir = sbState.sortDir;
+    rows.sort(function (a, b) {
+      if (k === 'sym' || k === 'sec') return dir * String(a[k] || '').localeCompare(String(b[k] || ''));
+      if (k === 'qty') return dir * (sbCalcPos(a).qty - sbCalcPos(b).qty);
+      if (k === 'val') return dir * (sbCalcPos(a).val - sbCalcPos(b).val);
+      return dir * ((a[k] || 0) - (b[k] || 0));
+    });
+    return rows;
+  }
+  function renderSbVerdict() {
+    var d = sbState.data;
+    if (!d || !d.verdict) return;
+    var v = d.verdict, m = v.metrics || {};
+    var badge = $('sb-verdict-badge');
+    badge.textContent = v.verdict;
+    badge.className = 'mon-badge ' + (v.cls || 'sel');
+    $('sb-dir-pill').textContent = 'Bias: ' + v.direction;
+    $('sb-dir-pill').className = 'sb-tag ' + (v.cls === 'bull' ? 'good' : v.cls === 'bear' ? 'bad' : 'warn');
+    $('sb-risk-pill').textContent = 'Risk / Trade: ' + v.risk_pct;
+    $('sb-risk-pill').className = 'sb-tag';
+    $('sb-verdict-date').textContent = v.date ? ('Session: ' + day(v.date, true)) : '';
+    $('sb-verdict-summary').textContent = v.summary || '';
+
+    $('sb-verdict-reasons').replaceChildren.apply($('sb-verdict-reasons'), (v.reasons || []).map(function (item) {
+      var li = el('li');
+      li.appendChild(el('span', 'sb-dot ' + (item.tone || 'warn')));
+      li.appendChild(el('span', null, item.text));
+      return li;
+    }));
+
+    var kpis = [
+      {lbl: '4% Daily (Up / Dn)', val: (m.b4 || 0) + ' / ' + (m.s4 || 0), cls: (m.b4 || 0) >= (m.s4 || 0) ? 'pos-text' : 'neg-text', sub: '5D Thrust Days: +' + (m.thrust_up_5d || 0) + ' / -' + (m.thrust_dn_5d || 0)},
+      {lbl: '5D / 10D Breadth Ratio', val: num(m.r5, 2) + ' / ' + num(m.r10, 2), cls: (m.r10 || 0) >= 2 ? 'pos-text' : (m.r10 || 0) <= 0.5 ? 'neg-text' : '', sub: '>= 2.0 Bull Thrust · <= 0.50 Bear'},
+      {lbl: 'Q25 (65D Up / Dn)', val: (m.q25b || 0) + ' / ' + (m.q25s || 0), cls: (m.q25b || 0) > (m.q25s || 0) ? 'pos-text' : 'neg-text', sub: 'Primary Ratio: ' + num(m.q25r, 2) + (m.q25b < 200 ? ' (Capitulation!)' : '')},
+      {lbl: 'M25 (20D Up / Dn)', val: (m.m25b || 0) + ' / ' + (m.m25s || 0), cls: (m.m25b || 0) >= (m.m25s || 0) ? 'pos-text' : 'neg-text', sub: 'Intermediate 1-month movers'},
+      {lbl: 'M50 (20D Up / Dn)', val: (m.m50b || 0) + ' / ' + (m.m50s || 0), cls: (m.m50b || 0) >= 20 ? 'neg-text' : '', sub: '>= 20 Up warns pullback'},
+      {lbl: '34/13 Medium Breadth', val: (m.b34 || 0) + ' / ' + (m.s34 || 0), cls: (m.b34 || 0) >= (m.s34 || 0) ? 'pos-text' : 'neg-text', sub: 'EM ' + (m.em != null ? num(m.em, 2) : '—') + ' · 10SMA ' + num(m.ma10, 1) + '%'}
+    ];
+    $('sb-kpi-grid').replaceChildren.apply($('sb-kpi-grid'), kpis.map(function (k) {
+      var card = el('div', 'mon-kpi');
+      card.appendChild(el('div', 'mon-kpi-lbl', k.lbl));
+      card.appendChild(el('div', 'mon-kpi-val ' + k.cls, k.val));
+      card.appendChild(el('div', 'mon-kpi-sub', k.sub));
+      return card;
+    }));
+  }
+  function renderSbSubtabsCounts() {
+    if (!sbState.data || !sbState.data.scans) return;
+    var labels = {
+      bull_mb: 'Bullish Burst (4% / ₹)',
+      bull_ant: 'Anticipation (Long)',
+      ep_shock: 'EP / Volume Shock',
+      bear_bd: 'Bearish Breakdown',
+      bear_ant: 'Anticipation (Short)'
+    };
+    var btns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
+    for (var i = 0; i < btns.length; i++) {
+      var key = btns[i].getAttribute('data-sbscan');
+      var raw = (sbState.data.scans[key] || []).length;
+      btns[i].textContent = (labels[key] || key) + ' (' + raw + ')';
+    }
+  }
+  function renderSbInspector(row) {
+    var box = $('sb-inspector');
+    if (!row) { box.hidden = true; return; }
+    box.hidden = false;
+    var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
+    var pos = sbCalcPos(row);
+    $('sb-ins-title').textContent = row.sym + ' · Rs ' + num(row.c, 2) + ' (' + pct(row.pct) + ')' + (row.fno ? ' · F&O' : '');
+    $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + ' · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
+    $('sb-ins-nse').href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(row.sym + '-EQ') + '&interval=1D';
+    $('sb-ins-tv').href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + row.sym);
+    $('sb-ins-scr').href = 'https://www.screener.in/company/' + encodeURIComponent(row.sym) + '/';
+
+    var metaItems = [
+      {k: sbState.scan.indexOf('ant') !== -1 ? 'Trigger Price' : 'Entry Ref (Close)', v: 'Rs ' + num(row.trig, 2)},
+      {k: isShort ? 'Stop (Day High)' : 'Stop (Day Low)', v: 'Rs ' + num(row.stop, 2)},
+      {k: 'Stop Distance', v: num(row.risk_pct, 2) + '%'},
+      {k: 'Shares (' + sbRiskPct() + '% Risk)', v: num(pos.qty, 0) + ' qty'},
+      {k: 'Position Size', v: 'Rs ' + num(pos.val, 0) + ' (' + num(pos.allocPct, 1) + '% cap)'}
+    ];
+    $('sb-ins-meta').replaceChildren.apply($('sb-ins-meta'), metaItems.map(function (m) {
+      var d = el('div', 'meta-item');
+      d.appendChild(el('span', 'k', m.k));
+      d.appendChild(el('span', 'v', m.v));
+      return d;
+    }));
+    $('sb-ins-checks').replaceChildren.apply($('sb-ins-checks'), (row.checks || []).map(function (c) {
+      var d = el('div', 'sb-chk ' + (c.ok ? 'pass' : 'fail'));
+      d.appendChild(el('span', null, (c.ok ? '✓ ' : '✗ ') + c.k));
+      return d;
+    }));
+  }
+  function renderSbTable() {
+    var rows = getSbFilteredRows();
+    var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
+    var isAnt = sbState.scan === 'bull_ant' || sbState.scan === 'bear_ant';
+    $('sb-scan-count').textContent = 'Showing ' + rows.length + ' matching setups (click a row for checklist & chart links)';
+
+    var cols = [
+      ['sym', 'Symbol / Sector'],
+      ['c', 'Close'],
+      ['pct', '1D %'],
+      ['oc_pct', 'Open→Cls %'],
+      [null, '15D Trend'],
+      ['turn_cr', 'Turn (Cr)'],
+      ['vx20', 'Vol ×20D'],
+      ['ti65', 'TI65'],
+      ['trig', isAnt ? 'Trigger' : 'Entry Ref'],
+      ['stop', isShort ? 'Stop (H)' : 'Stop (L)'],
+      ['risk_pct', 'Risk %'],
+      ['qty', 'Shares'],
+      ['val', 'Pos (Rs)'],
+      ['score', 'A-Score'],
+      [null, 'Signals']
+    ];
+    var thead = $('sb-thead'), tbody = $('sb-tbody');
+    thead.replaceChildren();
+    var hr = el('tr');
+    cols.forEach(function (c) {
+      var isLeft = c[0] === 'sym' || c[1] === 'Signals' || c[1] === '15D Trend';
+      var txt = c[1] + (c[0] && sbState.sortKey === c[0] ? (sbState.sortDir > 0 ? ' ↑' : ' ↓') : '');
+      var th = el('th', (isLeft ? 'left' : 'num') + (c[0] ? ' sortable' : ''), txt);
+      if (c[0]) {
+        th.style.cursor = 'pointer';
+        th.onclick = function () {
+          if (sbState.sortKey === c[0]) sbState.sortDir = -sbState.sortDir;
+          else { sbState.sortKey = c[0]; sbState.sortDir = c[0] === 'sym' ? 1 : -1; }
+          renderSbTable();
+        };
+      }
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+
+    if (!rows.length) {
+      var trE = el('tr');
+      var tdE = el('td', 'left', 'No setups match the current liquidity / A-score / search filters.');
+      tdE.colSpan = cols.length;
+      tdE.style.padding = '20px';
+      tdE.style.color = 'var(--muted)';
+      trE.appendChild(tdE);
+      tbody.replaceChildren(trE);
+      renderSbInspector(null);
+      return;
+    }
+
+    var selectedRow = null;
+    tbody.replaceChildren.apply(tbody, rows.map(function (r) {
+      if (r.sym === sbState.selSym) selectedRow = r;
+      var pos = sbCalcPos(r);
+      var tr = el('tr', r.sym === sbState.selSym ? 'selected' : null);
+      tr.style.cursor = 'pointer';
+      tr.onclick = function () { sbState.selSym = r.sym; renderSbTable(); };
+
+      var tdSym = el('td', 'left sticky-col');
+      var topLine = el('div', null);
+      topLine.appendChild(el('span', 'sb-sym-link', r.sym));
+      if (r.fno) {
+        topLine.appendChild(document.createTextNode(' '));
+        topLine.appendChild(el('span', 'sb-tag fno', 'F&O'));
+      }
+      tdSym.appendChild(topLine);
+      tdSym.appendChild(el('div', 'sb-sym-sub', r.sec || '—'));
+
+      var tdSpark = el('td', 'sb-spark');
+      tdSpark.innerHTML = sbSparkSvg(r.spark, isShort);
+
+      var tdTags = el('td', 'left');
+      var tagWrap = el('div', 'sb-tags');
+      (r.tags || []).forEach(function (t) {
+        var cls = 'sb-tag';
+        if (t.indexOf('Ext') !== -1 || t.indexOf('Mega') !== -1 || t.indexOf('Gap') !== -1) cls += ' warn';
+        else if (t.indexOf('BO') !== -1 || t === 'TI65+' || t === 'DT' || t === 'NR Coil') cls += ' good';
+        else if (t.indexOf('BD') !== -1 || t === 'TI65-' || t === 'Bear Coil') cls += ' bad';
+        tagWrap.appendChild(el('span', cls, t));
+      });
+      tdTags.appendChild(tagWrap);
+
+      var scoreCls = r.score >= 6 ? 'cell-pos' : r.score <= 3 ? 'cell-neg' : 'num';
+      tr.append(
+        tdSym,
+        makeMonNumTd(r.c, 2, false),
+        makeMonNumTd(r.pct, 2, true),
+        makeMonNumTd(r.oc_pct, 2, true),
+        tdSpark,
+        makeMonNumTd(r.turn_cr, 1, false),
+        makeMonNumTd(r.vx20, 2, false),
+        makeMonNumTd(r.ti65, 3, false),
+        makeMonNumTd(r.trig, 2, false),
+        makeMonNumTd(r.stop, 2, false),
+        makeMonNumTd(r.risk_pct, 2, false),
+        makeMonNumTd(pos.qty, 0, false),
+        el('td', 'num', 'Rs ' + num(pos.val, 0)),
+        el('td', scoreCls, r.score + '/' + r.max_score),
+        tdTags
+      );
+      return tr;
+    }));
+    renderSbInspector(selectedRow || rows[0]);
+  }
+  function renderStockbee() {
+    var d = sbState.data;
+    if (!d) return;
+    var v = d.verdict || {};
+    var c = d.counts || {};
+    $('sb-takeaway').textContent = 'As of ' + day(d.date, true) + ': Verdict is ' + (v.verdict || '—') + ' (' + (v.direction || '—') + ', suggested risk ' + (v.risk_pct || '—') + '). Found ' + (c.bull_mb || 0) + ' Bullish Bursts, ' + (c.bull_ant || 0) + ' Long Anticipation coils, ' + (c.ep_shock || 0) + ' EP Vol Shocks, and ' + (c.bear_bd || 0) + ' Breakdowns.';
+    $('sb-period').textContent = 'Scanned ' + num(d.universe_checked, 0) + ' liquid NSE EQ/BE stocks (>= Rs 1 Cr 20D avg turnover; ' + num(d.fno_count, 0) + ' active F&O underlyings; locked circuit ticks excluded).';
+    if (d.generated_at) $('sb-generated').textContent = 'Last generated ' + String(d.generated_at).slice(0, 10) + '.';
+    renderSbVerdict();
+    renderSbSubtabsCounts();
+    renderSbTable();
+  }
+  function exportSbCsv() {
+    var rows = getSbFilteredRows();
+    if (!rows.length) return;
+    var lines = ['Symbol,Sector,FnO,Close,Pct_1D,OpenToClose_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
+    rows.forEach(function (r) {
+      var pos = sbCalcPos(r);
+      lines.push([
+        r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO',
+        r.c, r.pct, r.oc_pct, r.turn_cr, r.vx20, r.ti65, r.dt,
+        r.trig, r.stop, r.risk_pct, pos.qty, Math.round(pos.val), r.score + '/' + r.max_score,
+        '"' + (r.tags || []).join('; ') + '"'
+      ].join(','));
+    });
+    var blob = new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'stockbee-' + sbState.scan + '-' + (sbState.data && sbState.data.date || 'latest') + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  try {
+    var savedCap = localStorage.getItem('sb_capital');
+    if (savedCap && Number(savedCap) >= 10000) $('sb-capital').value = savedCap;
+    var savedRisk = localStorage.getItem('sb_risk');
+    if (savedRisk) $('sb-risk').value = savedRisk;
+  } catch (e) {}
+  $('sb-capital').addEventListener('input', function () {
+    try { localStorage.setItem('sb_capital', $('sb-capital').value); } catch (e) {}
+    renderSbTable();
+  });
+  $('sb-risk').onchange = function () {
+    try { localStorage.setItem('sb_risk', $('sb-risk').value); } catch (e) {}
+    renderSbTable();
+  };
+  $('sb-liq').onchange = function () { sbState.liq = $('sb-liq').value; renderSbTable(); };
+  $('sb-min-score').onchange = function () { sbState.minScore = Number($('sb-min-score').value) || 0; renderSbTable(); };
+  $('sb-max-risk').onchange = function () { sbState.maxRisk = Number($('sb-max-risk').value) || 0; renderSbTable(); };
+  $('sb-search').addEventListener('input', function () {
+    sbState.query = $('sb-search').value;
+    $('sb-search-clear').hidden = !sbState.query;
+    renderSbTable();
+  });
+  $('sb-search-clear').onclick = function () {
+    sbState.query = '';
+    $('sb-search').value = '';
+    $('sb-search-clear').hidden = true;
+    renderSbTable();
+    $('sb-search').focus();
+  };
+  $('sb-export-csv').onclick = exportSbCsv;
+  $('sb-retry-btn').onclick = function () { sbState.initialized = false; initStockbee(); };
+  var sbSubBtns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
+  for (var sbi = 0; sbi < sbSubBtns.length; sbi++) {
+    (function (btn) {
+      btn.onclick = function () {
+        sbState.scan = btn.getAttribute('data-sbscan');
+        sbState.selSym = null;
+        for (var j = 0; j < sbSubBtns.length; j++) {
+          var on = sbSubBtns[j] === btn;
+          sbSubBtns[j].classList.toggle('active', on);
+          sbSubBtns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        renderSbTable();
+        writeParams();
+      };
+    })(sbSubBtns[sbi]);
+  }
+  function initStockbee() {
+    sbState.initialized = true;
+    $('sb-error').hidden = true;
+    var params = readParams();
+    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant'].indexOf(params.sbscan) !== -1) {
+      sbState.scan = params.sbscan;
+    }
+    getJSON('data/stockbee/latest.json').then(function (d) {
+      sbState.data = d;
+      // Default to bearish breakdown tab when verdict is explicitly SHORT and no sbscan URL override
+      if (!params.sbscan && d.verdict && String(d.verdict.direction || '').indexOf('SHORT') === 0) {
+        sbState.scan = 'bear_bd';
+      }
+      for (var k = 0; k < sbSubBtns.length; k++) {
+        var on = sbSubBtns[k].getAttribute('data-sbscan') === sbState.scan;
+        sbSubBtns[k].classList.toggle('active', on);
+        sbSubBtns[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      renderStockbee();
+    }).catch(function () {
+      $('sb-error').hidden = false;
+    });
+  }
+
   function init() {
     var params = readParams();
     if (params.view === 'fii-dii') setView('fii', true);
     else if (params.view === 'monitor') setView('monitor', true);
+    else if (params.view === 'stockbee') setView('stockbee', true);
     else initGainers();
   }
   init();

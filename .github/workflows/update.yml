@@ -44,6 +44,10 @@ jobs:
       - name: Run Market Monitor update script
         if: steps.check.outputs.run_monitor == 'true'
         run: python scripts/update_monitor.py
+
+      - name: Run Stockbee EOD Scanner script
+        if: steps.check.outputs.run_stockbee == 'true'
+        run: python scripts/update_stockbee.py
         
       - name: Commit and push changes
         if: steps.check.outputs.need_any == 'true'
