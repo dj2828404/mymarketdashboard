@@ -40,12 +40,16 @@ jobs:
       - name: Run FII / DII OI update script
         if: steps.check.outputs.run_oi == 'true'
         run: python scripts/update_oi.py
+
+      - name: Run Market Monitor update script
+        if: steps.check.outputs.run_monitor == 'true'
+        run: python scripts/update_monitor.py
         
       - name: Commit and push changes
         if: steps.check.outputs.need_any == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add docs/data/
+          git add docs/data/ data_cache/
           git commit -m "Update monthly gainers data" || echo "No changes to commit"
           git push

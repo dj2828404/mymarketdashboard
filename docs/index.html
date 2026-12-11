@@ -191,7 +191,7 @@ details p{margin:8px 0}
 
 /* Top section switch & FII/DII dashboard */
 .top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.mode-switch{display:inline-flex;background:var(--grid);padding:3px;border-radius:10px;gap:3px;border:1px solid var(--line)}
+.mode-switch{display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--grid);padding:3px;border-radius:10px;gap:3px;border:1px solid var(--line)}
 .mode-btn{
   background:transparent;border:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;
   padding:6px 14px;border-radius:7px;cursor:pointer;transition:all .15s;white-space:nowrap;
@@ -299,6 +299,30 @@ details p{margin:8px 0}
   #panel-stocks td.c-trig{grid-area:trig}
   #panel-stocks td.c-conf{grid-area:conf;text-align:right;font-size:12px}
 }
+
+/* ---- Market Monitor Specific Styles ---- */
+.mon-kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.mon-kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.mon-kpi-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon-kpi-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.mon-kpi-sub{font-size:11.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.3}
+.mon-bars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mon-bar-box{border:1px solid var(--grid);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.mon-bar-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;margin-bottom:5px;gap:6px}
+.mon-bar-lbl{font-weight:600;color:var(--ink)}
+.mon-bar-nums{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--muted)}
+.mon-split-track{height:8px;border-radius:999px;background:var(--chip);overflow:hidden;display:flex;gap:1px}
+.mon-split-pos{height:100%;background:var(--ok);border-radius:999px 0 0 999px;transition:width .25s ease}
+.mon-split-neg{height:100%;background:var(--neg);border-radius:0 999px 999px 0;transition:width .25s ease}
+.mon-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.mon-badge.bull{background:rgba(15,118,110,.14);color:var(--ok)}
+.mon-badge.sel{background:rgba(161,98,7,.15);color:var(--warn)}
+.mon-badge.bear{background:rgba(185,28,28,.14);color:var(--neg)}
+.heat-cell{font-weight:600;border-radius:4px;text-align:right}
+@media (max-width:1100px){.mon-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.mon-bars-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.mon-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-btn{padding:6px 10px;font-size:13px}}
+.fii-table tbody tr.selected td{background:var(--accent-soft)}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -318,6 +342,7 @@ details p{margin:8px 0}
   <div class="mode-switch" role="tablist" aria-label="Dashboard mode">
     <button type="button" id="nav-gainers" class="mode-btn active" role="tab" aria-selected="true" aria-controls="view-gainers">Monthly Gainers</button>
     <button type="button" id="nav-fii" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-fii">FII / DII Data</button>
+    <button type="button" id="nav-monitor" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-monitor">Market Monitor</button>
   </div>
   <div class="controls-top">
     <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark theme">Theme: Auto</button>
@@ -674,6 +699,109 @@ details p{margin:8px 0}
   <p>This page is research support and not investment advice. <span id="fii-generated"></span></p>
 </details>
 </div>
+
+<div id="view-monitor" hidden>
+<header>
+  <div class="head">
+    <div>
+      <div class="kicker">Situational Awareness · Breadth &amp; Thrust Engine</div>
+      <h1>Market Monitor</h1>
+      <p class="lede" id="mon-takeaway">Loading 1.5-year NSE market breadth, EM/XP regime, Stockbee monitor &amp; sector telemetry…</p>
+    </div>
+    <div class="controls">
+      <div class="field">
+        <label for="mon-range">Chart / Table Window</label>
+        <select id="mon-range" aria-label="Choose Market Monitor lookback window">
+          <option value="30">Last 30 sessions</option>
+          <option value="60" selected>Last 60 sessions</option>
+          <option value="125">Last 125 sessions (6M)</option>
+          <option value="250">Last 250 sessions (1Y)</option>
+          <option value="all">Full 1.5Y archive</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="period" id="mon-period"></div>
+</header>
+
+<div id="mon-error" class="card" hidden>
+  <strong>Could not load Market Monitor archive.</strong> Check your connection and reload.
+  <div style="margin-top:10px"><button type="button" class="btn" id="mon-retry-btn">Try again</button></div>
+</div>
+
+<!-- 1. Situational Awareness Snapshot Card -->
+<section class="fii-day-card" aria-label="Selected Session Market Breadth Snapshot">
+  <div class="fii-day-top">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 id="mon-day-title">Session Snapshot</h2>
+      <span class="mon-badge" id="mon-regime-badge">Regime</span>
+    </div>
+    <div class="fii-day-nav">
+      <button type="button" class="btn btn-ghost" id="mon-prev-day" aria-label="Previous trading session">Prev</button>
+      <select id="mon-day-pick" aria-label="Select trading session"></select>
+      <button type="button" class="btn btn-ghost" id="mon-next-day" aria-label="Next trading session">Next</button>
+    </div>
+  </div>
+  <div class="mon-kpi-grid" id="mon-kpi-grid"></div>
+  <div class="mon-bars-grid" id="mon-bars-grid"></div>
+</section>
+
+<!-- 2. Multi-Series Breadth Chart Explorer -->
+<section class="fii-chart-box" aria-label="Breadth Time Series Explorer">
+  <div class="fii-chart-head">
+    <div class="pill-bar" id="mon-chart-tabs" role="tablist" aria-label="Breadth Chart Series">
+      <button type="button" class="pill-btn active" data-mchart="em">EM vs XP</button>
+      <button type="button" class="pill-btn" data-mchart="mbi45">4.5% Movers &amp; Rejection</button>
+      <button type="button" class="pill-btn" data-mchart="ma_pct">MA Breadth (%)</button>
+      <button type="button" class="pill-btn" data-mchart="ma_sm">Smoothed MA Counts</button>
+      <button type="button" class="pill-btn" data-mchart="dcr">10-DCR Breadth Ratio</button>
+      <button type="button" class="pill-btn" data-mchart="sb">Stockbee Q25 &amp; 5D Ratio</button>
+      <button type="button" class="pill-btn" data-mchart="vel">MBM Velocity &amp; ±10EMA Ext</button>
+      <button type="button" class="pill-btn" data-mchart="tape">Net BO, Vol Impulse &amp; 3D Rng</button>
+      <button type="button" class="pill-btn" data-mchart="nh">Net New Highs (1Y / 1Q / 1M)</button>
+    </div>
+    <div class="fii-chart-legend" id="mon-chart-legend"></div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart" id="mon-chart" style="height:285px"></div>
+    <div class="chart-foot"><span id="mon-chart-range"></span><span>Hover chart for values · Click a session to inspect above</span></div>
+  </div>
+</section>
+
+<!-- 3. Detailed Daily Matrices & Sector Heatmap -->
+<section class="fii-matrix" aria-label="Daily Breadth Matrices and Sector Heatmap">
+  <div class="fii-matrix-head">
+    <div class="tabs" id="mon-subtabs" role="tablist" aria-label="Market Monitor Data Views" style="margin-bottom:0">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-msub="mbi">MBI + EM</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-msub="stockbee">Stockbee Monitor</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-msub="ma">MA Breadth &amp; 10-DCR</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-msub="mbm">MBM 2.0 Velocity</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-msub="nh">Net New Highs</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-msub="sectors">Sectors (Weekly EMA)</button>
+    </div>
+    <div class="fii-tools">
+      <div class="search-wrap" style="flex:1;min-width:170px">
+        <input id="mon-search" type="search" placeholder="Filter date or sector…" aria-label="Filter monitor rows">
+        <button type="button" class="search-clear" id="mon-search-clear" aria-label="Clear search">&times;</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="mon-export-csv">Export CSV</button>
+    </div>
+  </div>
+  <div class="fii-scroll">
+    <table class="fii-table" id="mon-table">
+      <thead id="mon-thead"></thead>
+      <tbody id="mon-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<details>
+  <summary>Methodology, formulas &amp; Chartink parity notes (Market Monitor)</summary>
+  <p>Computed directly from official split/bonus-adjusted NSE Cash Bhavcopy EOD archives across all active EQ/BE stocks (universe ~2,770 stocks). Replaces and deduplicates 6 reference Chartink breadth dashboards (MBI 2.0, Stockbee MM, Atlas Stocksgeeks, Atlas MBM 2.0, Net New Highs, and Weekly Sectoral EMAs).</p>
+  <p><b>Decoded EM &amp; XP Regimes:</b> <code>EM</code> weights today's smoothed <code>4.5%+</code> momentum, <code>10SMA/20SMA</code> breadth ratios, rejection rate, and downside dampener; <code>XP</code> uses the open log-space recursion (<code>0.59*ln(prevXP) + 0.47*ln(z_state) + ...</code>). Readings <code>&gt;= 15</code> indicate a swing-friendly environment; <code>12–15</code> is neutral/selective; <code>&lt; 12</code> is risk-off.</p>
+  <p><b>Sectors (Weekly EMA):</b> Aggregates ~750 NSE Total Market equities across 20 broad NSE industries on Friday/latest-weekly closes against <code>10W, 20W, 50W, 100W, 150W, 200W</code> EMAs. <span id="mon-generated"></span></p>
+</details>
+</div>
 </main>
 
 <script>
@@ -749,6 +877,19 @@ details p{margin:8px 0}
     selDate: null,
     rows: []
   };
+  var monState = {
+    initialized: false,
+    meta: null,
+    days: [],
+    sectorsData: null,
+    range: '60',
+    chartMode: 'em',
+    subTab: 'mbi',
+    secSort: 'w10',
+    secDir: -1,
+    query: '',
+    selDate: null
+  };
 
   /* ---- Theme Toggle ---- */
   function updateThemeUI() {
@@ -780,7 +921,9 @@ details p{margin:8px 0}
         stock: p.get('stock'),
         yr: p.get('yr'),
         range: p.get('range'),
-        sub: p.get('sub')
+        sub: p.get('sub'),
+        mrange: p.get('mrange'),
+        msub: p.get('msub')
       };
     } catch (e) { return {}; }
   }
@@ -792,6 +935,10 @@ details p{margin:8px 0}
         if (fiiState.year) p.set('yr', String(fiiState.year));
         if (fiiState.range !== '60') p.set('range', fiiState.range);
         if (fiiState.subTab !== 'conclusion') p.set('sub', fiiState.subTab);
+      } else if (state.view === 'monitor') {
+        p.set('view', 'monitor');
+        if (monState.range !== '60') p.set('mrange', monState.range);
+        if (monState.subTab !== 'mbi') p.set('msub', monState.subTab);
       } else {
         if (state.month) p.set('month', state.month);
         if (state.tab !== 'main') p.set('tab', state.tab);
@@ -802,18 +949,30 @@ details p{margin:8px 0}
     } catch (e) {}
   }
   function setView(v, skipUrl) {
-    state.view = v === 'fii' ? 'fii' : 'gainers';
+    state.view = v === 'fii' ? 'fii' : v === 'monitor' ? 'monitor' : 'gainers';
     var isFii = state.view === 'fii';
-    $('nav-gainers').className = 'mode-btn' + (isFii ? '' : ' active');
+    var isMon = state.view === 'monitor';
+    var isGain = state.view === 'gainers';
+    $('nav-gainers').className = 'mode-btn' + (isGain ? ' active' : '');
     $('nav-fii').className = 'mode-btn' + (isFii ? ' active' : '');
-    $('nav-gainers').setAttribute('aria-selected', isFii ? 'false' : 'true');
+    $('nav-monitor').className = 'mode-btn' + (isMon ? ' active' : '');
+    $('nav-gainers').setAttribute('aria-selected', isGain ? 'true' : 'false');
     $('nav-fii').setAttribute('aria-selected', isFii ? 'true' : 'false');
-    $('view-gainers').hidden = isFii;
+    $('nav-monitor').setAttribute('aria-selected', isMon ? 'true' : 'false');
+    $('view-gainers').hidden = !isGain;
     $('view-fii').hidden = !isFii;
-    document.title = isFii ? 'FII / DII Data · NSE Participant OI & Flows' : 'Top 20 Monthly Gainers and Triggers';
+    $('view-monitor').hidden = !isMon;
+    document.title = isMon
+      ? 'Market Monitor · NSE Situational Awareness & Breadth'
+      : isFii
+      ? 'FII / DII Data · NSE Participant OI & Flows'
+      : 'Top 20 Monthly Gainers and Triggers';
     if (isFii) {
       if (!fiiState.initialized) initFii();
       else drawFiiChart();
+    } else if (isMon) {
+      if (!monState.initialized) initMonitor();
+      else drawMonChart();
     } else {
       if (!state.months.length) initGainers();
       else if (state.data) drawChart(current(getActiveList()));
@@ -822,6 +981,7 @@ details p{margin:8px 0}
   }
   $('nav-gainers').onclick = function () { setView('gainers'); };
   $('nav-fii').onclick = function () { setView('fii'); };
+  $('nav-monitor').onclick = function () { setView('monitor'); };
 
   function getActiveList() {
     if (!state.data) return [];
@@ -2643,6 +2803,632 @@ details p{margin:8px 0}
     });
   }
 
+  /* ======================================================================
+     MARKET MONITOR (Situational Awareness · Breadth & Thrust Engine)
+     ====================================================================== */
+  function getMonRangeRows() {
+    var all = monState.days || [];
+    if (monState.range === 'all') return all;
+    var n = Number(monState.range) || 60;
+    return all.slice(Math.max(0, all.length - n));
+  }
+
+  function monRegime(em) {
+    if (em == null) return {label: 'Neutral', cls: 'sel', note: 'Breadth warming up'};
+    if (em >= 20) return {label: 'Strong Bull · Risk-On', cls: 'bull', note: 'Broad thrust & trend expansion across the market'};
+    if (em >= 15) return {label: 'Swing-Friendly · Bullish', cls: 'bull', note: 'EM >= 15 favors swing breakouts & pyramiding'};
+    if (em >= 12) return {label: 'Neutral · Selective', cls: 'sel', note: 'Tight stops; wait for breadth follow-through above 15'};
+    return {label: 'Risk-Off · Caution', cls: 'bear', note: 'EM < 12 signals narrow leadership or corrective tape'};
+  }
+
+  function monHeatStyle(v) {
+    if (v == null || isNaN(v)) return '';
+    if (v >= 70) return 'background:rgba(15,118,110,.22);color:var(--ok)';
+    if (v >= 55) return 'background:rgba(15,118,110,.11);color:var(--ok)';
+    if (v >= 40) return 'background:rgba(161,98,7,.10);color:var(--ink)';
+    if (v >= 25) return 'background:rgba(185,28,28,.10);color:var(--neg)';
+    return 'background:rgba(185,28,28,.20);color:var(--neg)';
+  }
+
+  function renderMonSnapshot() {
+    var all = monState.days || [];
+    if (!all.length) return;
+    var idx = -1;
+    for (var i = 0; i < all.length; i++) if (all[i].d === monState.selDate) { idx = i; break; }
+    if (idx === -1) { idx = all.length - 1; monState.selDate = all[idx].d; }
+    var r = all[idx], prev = idx > 0 ? all[idx - 1] : null;
+    var reg = monRegime(r.mbi.em);
+
+    $('mon-day-title').textContent = day(r.d, true) + ' · ' + num(r.u, 0) + ' stocks';
+    var badge = $('mon-regime-badge');
+    badge.textContent = reg.label;
+    badge.className = 'mon-badge ' + reg.cls;
+    badge.title = reg.note;
+
+    var dp = $('mon-day-pick');
+    var revOpts = all.slice().reverse().map(function (x) {
+      return new Option(day(x.d, true) + ' (EM ' + (x.mbi.em != null ? num(x.mbi.em, 1) : '—') + ')', x.d);
+    });
+    dp.replaceChildren.apply(dp, revOpts);
+    dp.value = r.d;
+    $('mon-prev-day').disabled = idx <= 0;
+    $('mon-next-day').disabled = idx >= all.length - 1;
+
+    var emChg = (r.mbi.em != null && prev && prev.mbi.em != null) ? (r.mbi.em - prev.mbi.em) : null;
+    var kpis = [
+      {
+        lbl: 'EM / XP Score',
+        val: (r.mbi.em != null ? num(r.mbi.em, 2) : '—') + ' / ' + (r.mbi.xp != null ? num(r.mbi.xp, 2) : '—'),
+        cls: r.mbi.em >= 15 ? 'pos-text' : r.mbi.em >= 12 ? '' : 'neg-text',
+        sub: (emChg != null ? 'EM 1D: ' + snum(emChg, 2) + ' · ' : '') + 'Rej ' + num(r.mbi.rej, 1) + '%'
+      },
+      {
+        lbl: 'MA Breadth (%)',
+        val: num(r.ma[1], 1) + '% / ' + num(r.ma[2], 1) + '%',
+        cls: r.ma[1] >= 50 ? 'pos-text' : r.ma[1] < 35 ? 'neg-text' : '',
+        sub: '10M / 20M · 50M ' + num(r.ma[3], 1) + '% · 200M ' + num(r.ma[4], 1) + '%'
+      },
+      {
+        lbl: '4.5%+ Movers (%)',
+        val: num(r.mbi.p45p, 2) + '% / ' + num(r.mbi.p45m, 2) + '%',
+        cls: r.mbi.p45p >= r.mbi.p45m ? 'pos-text' : 'neg-text',
+        sub: 'Ratio ' + num(r.mbi.r45, 1) + '% · >4% Up ' + num(r.mbi.up4, 1) + '%'
+      },
+      {
+        lbl: 'Stockbee 4% B/S',
+        val: r.sb.b4 + ' / ' + r.sb.s4,
+        cls: r.sb.r5 >= 1 ? 'pos-text' : 'neg-text',
+        sub: '5D R ' + num(r.sb.r5, 2) + ' · 10D R ' + num(r.sb.r10, 2)
+      },
+      {
+        lbl: 'MBM 5D & ±10EMA',
+        val: num(r.vel.u15_5d, 2) + '% / ' + num(r.vel.d10_5d, 2) + '%',
+        cls: r.vel.u15_5d >= r.vel.d10_5d ? 'pos-text' : 'neg-text',
+        sub: '±10E ' + num(r.vel.ext10p, 1) + '% / ' + num(r.vel.ext10m, 1) + '% · NetBO ' + snum(r.vel.netb, 2) + '%'
+      },
+      {
+        lbl: 'Net New Highs (%)',
+        val: snum(r.nh.y_net, 2) + '%',
+        cls: r.nh.y_net >= 0 ? 'pos-text' : 'neg-text',
+        sub: '1Y (' + r.nh.yc_nh + '/' + r.nh.yc_nl + ') · 1Q ' + snum(r.nh.q_net, 1) + '% · 1M ' + snum(r.nh.m_net, 1) + '%'
+      }
+    ];
+
+    $('mon-kpi-grid').replaceChildren.apply($('mon-kpi-grid'), kpis.map(function (k) {
+      var card = el('div', 'mon-kpi');
+      card.appendChild(el('div', 'mon-kpi-lbl', k.lbl));
+      card.appendChild(el('div', 'mon-kpi-val ' + k.cls, k.val));
+      card.appendChild(el('div', 'mon-kpi-sub', k.sub));
+      return card;
+    }));
+
+    var fmtPct = function (x) { return num(x, 2) + '%'; };
+    var pairs = [
+      {lbl: '4.5% Movers (% Up vs Dn)', pos: r.mbi.p45p, neg: r.mbi.p45m, fmt: fmtPct},
+      {lbl: '10-SMA (% Above vs Below)', pos: r.mbi.p10p, neg: r.mbi.p10m, fmt: fmtPct},
+      {lbl: 'Q25% (65D Up vs Dn #)', pos: r.sb.q25b, neg: r.sb.q25s, fmt: function (x) { return String(x); }},
+      {lbl: 'Strong Close vs Red (%)', pos: r.vel.upc, neg: r.vel.dnc, fmt: fmtPct},
+      {lbl: '20D BO vs BD (% Univ)', pos: r.vel.bo20, neg: r.vel.bd20, fmt: fmtPct},
+      {lbl: '52W High vs Low (%)', pos: r.mbi.wh52, neg: r.mbi.wl52, fmt: fmtPct, extra: 'F50 ' + num(r.mbi.f50, 1) + '%'}
+    ];
+
+    $('mon-bars-grid').replaceChildren.apply($('mon-bars-grid'), pairs.map(function (p) {
+      var box = el('div', 'mon-bar-box');
+      var top = el('div', 'mon-bar-top');
+      top.appendChild(el('span', 'mon-bar-lbl', p.lbl));
+      var rightTxt = '+' + p.fmt(p.pos) + ' / -' + p.fmt(p.neg) + (p.extra ? ' (' + p.extra + ')' : '');
+      top.appendChild(el('span', 'mon-bar-nums', rightTxt));
+      var tot = (p.pos || 0) + (p.neg || 0);
+      var posW = tot ? (100 * p.pos / tot) : 50;
+      var track = el('div', 'mon-split-track');
+      var barP = el('div', 'mon-split-pos');
+      barP.style.width = posW.toFixed(1) + '%';
+      var barN = el('div', 'mon-split-neg');
+      barN.style.width = (100 - posW).toFixed(1) + '%';
+      track.append(barP, barN);
+      box.append(top, track);
+      return box;
+    }));
+  }
+
+  function drawMonChart() {
+    var box = $('mon-chart'), rows = getMonRangeRows();
+    box.replaceChildren();
+    if (!rows.length) return;
+    var mode = monState.chartMode;
+    $('mon-chart-range').textContent = day(rows[0].d, true) + ' → ' + day(rows[rows.length - 1].d, true) + ' (' + rows.length + ' sessions)';
+
+    var W = Math.max(300, box.clientWidth || 640), H = 285, mt = 20, mb = 28, mr = 16;
+    var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Market Monitor Breadth Chart'});
+    box.appendChild(svg);
+
+    // Define series descriptors per mode
+    var series = [], refLines = [], zeroBars = null, legend = '';
+    if (mode === 'em') {
+      series = [
+        {name: 'EM Score', color: 'var(--accent)', w: 2.2, get: function (r) { return r.mbi.em; }},
+        {name: 'XP Proxy', color: 'var(--warn)', w: 1.7, dash: '4 3', get: function (r) { return r.mbi.xp; }}
+      ];
+      refLines = [{v: 12, c: 'var(--neg)'}, {v: 15, c: 'var(--ok)'}, {v: 20, c: 'var(--accent)'}];
+      legend = 'Blue: Decoded EM · Amber dashed: XP Proxy · Ref lines at 12 (Risk-Off), 15 (Swing), 20 (Strong Bull)';
+    } else if (mode === 'mbi45') {
+      zeroBars = {
+        pos: function (r) { return r.mbi.p45p; },
+        neg: function (r) { return -r.mbi.p45m; },
+        posName: '4.5%+ Up', negName: '4.5%- Dn'
+      };
+      series = [
+        {name: 'Avg Rej % (x4)', color: 'var(--warn)', w: 1.8, dash: '3 3', get: function (r) { return r.mbi.rej; }}
+      ];
+      legend = 'Green bars: 4.5%+ Up · Red bars: 4.5%- Dn · Amber dashed: Avg Rejection % (right scale)';
+    } else if (mode === 'ma_pct') {
+      series = [
+        {name: '5 SMA %', color: '#7c3aed', w: 1.4, get: function (r) { return r.ma[0]; }},
+        {name: '10 SMA %', color: 'var(--accent)', w: 2.1, get: function (r) { return r.ma[1]; }},
+        {name: '20 SMA %', color: 'var(--ok)', w: 2.1, get: function (r) { return r.ma[2]; }},
+        {name: '50 SMA %', color: 'var(--warn)', w: 1.8, get: function (r) { return r.ma[3]; }},
+        {name: '200 SMA %', color: 'var(--neg)', w: 1.6, dash: '4 3', get: function (r) { return r.ma[4]; }}
+      ];
+      refLines = [{v: 50, c: 'var(--muted)'}, {v: 25, c: 'var(--neg)'}, {v: 75, c: 'var(--ok)'}];
+      legend = '% Above SMA: Purple 5 · Blue 10 · Green 20 · Amber 50 · Red dashed 200';
+    } else if (mode === 'ma_sm') {
+      series = [
+        {name: '5D Avg 5SMA', color: '#7c3aed', w: 1.5, get: function (r) { return r.mas[0]; }},
+        {name: '10D Avg 10SMA', color: 'var(--accent)', w: 2.0, get: function (r) { return r.mas[1]; }},
+        {name: '20D Avg 20SMA', color: 'var(--ok)', w: 2.0, get: function (r) { return r.mas[2]; }},
+        {name: '50D Avg 50SMA', color: 'var(--warn)', w: 1.8, get: function (r) { return r.mas[3]; }}
+      ];
+      legend = 'Smoothed Stock Counts Above N-SMA: 5 · 10 · 20 · 50';
+    } else if (mode === 'dcr') {
+      series = [
+        {name: '10-DCR 4% BO', color: 'var(--accent)', w: 1.8, get: function (r) { return r.dcr[0]; }},
+        {name: '10-DCR 20SMA', color: 'var(--ok)', w: 2.1, get: function (r) { return r.dcr[1]; }},
+        {name: '10-DCR 50SMA', color: 'var(--warn)', w: 1.9, get: function (r) { return r.dcr[2]; }}
+      ];
+      refLines = [{v: 1, c: 'var(--muted)'}];
+      legend = '10-Day Cumulative Up/Down Ratio: Blue 4% BO · Green 20SMA · Amber 50SMA (1.0 = neutral)';
+    } else if (mode === 'sb') {
+      series = [
+        {name: 'Q25 Up (65D)', color: 'var(--ok)', w: 2.0, get: function (r) { return r.sb.q25b; }},
+        {name: 'Q25 Dn (65D)', color: 'var(--neg)', w: 2.0, get: function (r) { return r.sb.q25s; }},
+        {name: '5D Ratio x50', color: 'var(--accent)', w: 1.6, dash: '3 3', get: function (r) { return r.sb.r5 != null ? r.sb.r5 * 50 : null; }}
+      ];
+      legend = 'Green: Up >=25% (65D) · Red: Dn >=25% (65D) · Blue dashed: Stockbee 5D Ratio (scaled x50)';
+    } else if (mode === 'vel') {
+      series = [
+        {name: '+15% 5D', color: 'var(--ok)', w: 2.0, get: function (r) { return r.vel.u15_5d; }},
+        {name: '-10% 5D', color: 'var(--neg)', w: 2.0, get: function (r) { return r.vel.d10_5d; }},
+        {name: '+10% 10EMA Ext', color: 'var(--accent)', w: 1.6, dash: '4 3', get: function (r) { return r.vel.ext10p; }},
+        {name: '-10% 10EMA Ext', color: 'var(--warn)', w: 1.6, dash: '4 3', get: function (r) { return r.vel.ext10m; }}
+      ];
+      legend = 'Solid: +15%/-10% 5D Velocity (Green/Red) · Dashed: ±10% Extension from 10EMA (Blue/Amber)';
+    } else if (mode === 'tape') {
+      zeroBars = {
+        pos: function (r) { return r.vel.netb >= 0 ? r.vel.netb : 0; },
+        neg: function (r) { return r.vel.netb < 0 ? r.vel.netb : 0; },
+        posName: 'Net BO+', negName: 'Net BO-'
+      };
+      series = [
+        {name: 'Vol Impulse %', color: 'var(--accent)', w: 1.8, get: function (r) { return r.vel.vol_imp; }},
+        {name: '3D Avg Rng % (x10)', color: 'var(--warn)', w: 1.7, dash: '3 3', get: function (r) { return r.vel.rng3 * 10; }}
+      ];
+      legend = 'Bars: Net Breakouts (20D BO-BD) · Blue: Vol Impulse % · Amber dashed: Avg 3D Range % (x10)';
+    } else {
+      series = [
+        {name: '1Y Net NH %', color: 'var(--accent)', w: 2.2, get: function (r) { return r.nh.y_net; }},
+        {name: '1Q Net NH %', color: 'var(--ok)', w: 1.8, get: function (r) { return r.nh.q_net; }},
+        {name: '1M Net NH %', color: 'var(--warn)', w: 1.6, dash: '3 3', get: function (r) { return r.nh.m_net; }}
+      ];
+      refLines = [{v: 0, c: 'var(--muted)'}];
+      legend = 'Net New Highs % (NH - NL): Blue 1-Year (250D) · Green 1-Quarter (63D) · Amber dashed 1-Month (21D)';
+    }
+    $('mon-chart-legend').textContent = legend;
+
+    var vals = [];
+    rows.forEach(function (r) {
+      series.forEach(function (s) { var v = s.get(r); if (v != null && isFinite(v)) vals.push(v); });
+      if (zeroBars) {
+        vals.push(zeroBars.pos(r));
+        vals.push(zeroBars.neg(r));
+      }
+    });
+    refLines.forEach(function (rl) { vals.push(rl.v); });
+    if (!vals.length) vals = [0, 1];
+    var vMin = Math.min.apply(null, vals), vMax = Math.max.apply(null, vals);
+    if (mode === 'ma_pct') { vMin = 0; vMax = 100; }
+    if (mode === 'em') { vMin = Math.min(vMin, 8); vMax = Math.max(vMax, 22); }
+    var ticks = niceTicks(vMin, vMax, 5);
+    var yLo = ticks[0], yHi = ticks[ticks.length - 1];
+    var plotBottom = H - mb;
+    var yP = function (v) { return plotBottom - (v - yLo) / (yHi - yLo || 1) * (plotBottom - mt); };
+
+    var labelsL = ticks.map(function (t) {
+      var e = svgEl('text', {'text-anchor': 'end', dy: '0.32em'});
+      e.textContent = mode === 'ma_pct' || mode === 'nh' ? (num(t, 0) + '%') : num(t, Math.abs(t) < 10 && t % 1 !== 0 ? 1 : 0);
+      svg.appendChild(e);
+      return e;
+    });
+    var widestL = Math.max.apply(null, labelsL.map(function (e) { return e.getComputedTextLength(); }));
+    var ml = Math.ceil(widestL) + 12;
+    var step = rows.length > 1 ? (W - mr - ml) / (rows.length - 1 + 0.8) : 0;
+    var xp = function (i) { return rows.length === 1 ? (ml + W - mr) / 2 : ml + step * (i + 0.4); };
+
+    ticks.forEach(function (t, i) {
+      labelsL[i].setAttribute('x', ml - 8);
+      labelsL[i].setAttribute('y', yP(t));
+      svg.appendChild(svgEl('line', {x1: ml, x2: W - mr, y1: yP(t), y2: yP(t), stroke: 'var(--grid)'}));
+    });
+    refLines.forEach(function (rl) {
+      if (rl.v >= yLo && rl.v <= yHi) {
+        svg.appendChild(svgEl('line', {x1: ml, x2: W - mr, y1: yP(rl.v), y2: yP(rl.v), stroke: rl.c, 'stroke-dasharray': '4 3', opacity: '0.65'}));
+      }
+    });
+
+    if (zeroBars) {
+      var zY = yP(0), bw = rows.length > 1 ? Math.max(2, Math.min(8, step * 0.65)) : 10;
+      rows.forEach(function (r, i) {
+        var pv = zeroBars.pos(r), nv = zeroBars.neg(r);
+        if (pv > 0) {
+          svg.appendChild(svgEl('rect', {
+            x: (xp(i) - bw / 2).toFixed(1), y: yP(pv).toFixed(1),
+            width: bw.toFixed(1), height: Math.max(1, zY - yP(pv)).toFixed(1),
+            fill: 'var(--ok)', opacity: '0.72'
+          }));
+        }
+        if (nv < 0) {
+          svg.appendChild(svgEl('rect', {
+            x: (xp(i) - bw / 2).toFixed(1), y: zY.toFixed(1),
+            width: bw.toFixed(1), height: Math.max(1, yP(nv) - zY).toFixed(1),
+            fill: 'var(--neg)', opacity: '0.72'
+          }));
+        }
+      });
+    }
+
+    series.forEach(function (s) {
+      var pts = [];
+      rows.forEach(function (r, i) {
+        var v = s.get(r);
+        if (v != null && isFinite(v)) pts.push((pts.length ? 'L' : 'M') + xp(i).toFixed(1) + ' ' + yP(v).toFixed(1));
+      });
+      if (pts.length) {
+        var attrs = {d: pts.join(' '), fill: 'none', stroke: s.color, 'stroke-width': s.w, 'stroke-linejoin': 'round'};
+        if (s.dash) attrs['stroke-dasharray'] = s.dash;
+        svg.appendChild(svgEl('path', attrs));
+      }
+    });
+
+    var every = Math.max(1, Math.ceil(58 / (step || 58)));
+    rows.forEach(function (r, i) {
+      if ((rows.length - 1 - i) % every) return;
+      var e = svgEl('text', {x: xp(i), y: H - 8, 'text-anchor': 'middle'});
+      e.textContent = day(r.d);
+      svg.appendChild(e);
+    });
+
+    var cross = svgEl('line', {y1: mt, y2: plotBottom, stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 1, display: 'none'});
+    svg.appendChild(cross);
+    var tip = el('div', 'tip'), tHead = el('b'), t1 = el('span'), t2 = el('span'), t3 = el('span');
+    tip.append(tHead, t1, t2, t3);
+    box.appendChild(tip);
+
+    var show = function (ev, selectDay) {
+      var rect = box.getBoundingClientRect(), scale = rect.width ? W / rect.width : 1, px = (ev.clientX - rect.left) * scale, near = 0;
+      rows.forEach(function (r, i) { if (Math.abs(xp(i) - px) < Math.abs(xp(near) - px)) near = i; });
+      var r = rows[near];
+      if (selectDay) {
+        monState.selDate = r.d;
+        renderMonSnapshot();
+        renderMonTable();
+      }
+      cross.setAttribute('display', ''); cross.setAttribute('x1', xp(near)); cross.setAttribute('x2', xp(near));
+      tHead.textContent = day(r.d, true) + ' · ' + num(r.u, 0) + ' stocks';
+      if (mode === 'em') {
+        t1.textContent = 'EM: ' + num(r.mbi.em, 2) + ' · XP: ' + num(r.mbi.xp, 2);
+        t2.textContent = '4.5% +/-: ' + r.mbi.p45p + ' / ' + r.mbi.p45m + ' (R ' + num(r.mbi.r45, 2) + ')';
+        t3.textContent = '10SMA: ' + num(r.ma[1], 1) + '% · 20SMA: ' + num(r.ma[2], 1) + '%';
+      } else if (mode === 'mbi45') {
+        t1.textContent = '4.5%+ Up: ' + r.mbi.p45p + ' · 4.5%- Dn: ' + r.mbi.p45m;
+        t2.textContent = 'Up/Dn Ratio: ' + num(r.mbi.r45, 2) + ' · >4% Up: ' + num(r.mbi.up4, 0);
+        t3.textContent = 'Avg Rejection: ' + num(r.mbi.rej, 1) + '% · EM ' + num(r.mbi.em, 2);
+      } else if (mode === 'ma_pct') {
+        t1.textContent = '5M: ' + num(r.ma[0], 1) + '% · 10M: ' + num(r.ma[1], 1) + '% · 20M: ' + num(r.ma[2], 1) + '%';
+        t2.textContent = '50M: ' + num(r.ma[3], 1) + '% · 200M: ' + num(r.ma[4], 1) + '% · 20EMA: ' + num(r.ma[5], 1) + '%';
+        t3.textContent = 'Counts 10/20/50M: ' + r.mac[1] + ' / ' + r.mac[2] + ' / ' + r.mac[3];
+      } else if (mode === 'ma_sm') {
+        t1.textContent = 'Smoothed 5/10SMA: ' + num(r.mas[0], 0) + ' / ' + num(r.mas[1], 0);
+        t2.textContent = 'Smoothed 20/50SMA: ' + num(r.mas[2], 0) + ' / ' + num(r.mas[3], 0);
+        t3.textContent = 'Raw Counts 10/20SMA: ' + r.mac[1] + ' / ' + r.mac[2];
+      } else if (mode === 'dcr') {
+        t1.textContent = '10-DCR 4% BO: ' + num(r.dcr[0], 2);
+        t2.textContent = '10-DCR 20SMA: ' + num(r.dcr[1], 2);
+        t3.textContent = '10-DCR 50SMA: ' + num(r.dcr[2], 2);
+      } else if (mode === 'sb') {
+        t1.textContent = 'Q25 (65D): ' + r.sb.q25b + ' Up / ' + r.sb.q25s + ' Dn (R ' + num(r.sb.q25r, 2) + ')';
+        t2.textContent = '4% Day: ' + r.sb.b4 + ' / ' + r.sb.s4 + ' · 5D R ' + num(r.sb.r5, 2) + ' · 10D R ' + num(r.sb.r10, 2);
+        t3.textContent = 'M25: ' + r.sb.m25b + '/' + r.sb.m25s + ' · 34EMA: ' + r.sb.b34 + '/' + r.sb.s34;
+      } else if (mode === 'vel') {
+        t1.textContent = '+15% 5D: ' + r.vel.u15_5d + ' · -10% 5D: ' + r.vel.d10_5d;
+        t2.textContent = '±10% 10EMA Ext: +' + r.vel.ext10p + ' / -' + r.vel.ext10m;
+        t3.textContent = '±15% H/L: ' + r.vel.p15h + '/' + r.vel.p15l + ' · ±30% H/L: ' + r.vel.p30h + '/' + r.vel.p30l;
+      } else if (mode === 'tape') {
+        t1.textContent = 'Net BO: ' + snum(r.vel.netb, 0) + ' (BO ' + r.vel.bo20 + ' / BD ' + r.vel.bd20 + ')';
+        t2.textContent = 'Vol Impulse: ' + num(r.vel.vol_imp, 1) + '% · 3D/5D Rng: ' + num(r.vel.rng3, 2) + '% / ' + num(r.vel.rng5, 2) + '%';
+        t3.textContent = 'Strong Close: ' + r.vel.upc + ' · Red: ' + r.vel.dnc + ' · Adv: ' + r.vel.adv;
+      } else {
+        t1.textContent = '1Y Net NH: ' + snum(r.nh.y_net, 2) + '% (' + num(r.nh.y_nh, 1) + '% - ' + num(r.nh.y_nl, 1) + '%)';
+        t2.textContent = '1Q Net NH: ' + snum(r.nh.q_net, 2) + '% · 1M Net: ' + snum(r.nh.m_net, 2) + '%';
+        t3.textContent = 'Weekly Net: ' + snum(r.nh.w_net, 2) + '% · 1Y Counts: +' + r.nh.yc_nh + ' / -' + r.nh.yc_nl;
+      }
+      tip.style.display = 'block';
+      var tipLeft = xp(near) / scale + 12;
+      if (tipLeft + tip.offsetWidth > rect.width) tipLeft = xp(near) / scale - tip.offsetWidth - 12;
+      tip.style.left = Math.max(0, Math.min(tipLeft, Math.max(0, rect.width - tip.offsetWidth))) + 'px';
+      tip.style.top = '12px';
+    };
+    var hide = function () { tip.style.display = 'none'; cross.setAttribute('display', 'none'); };
+    var hit = svgEl('rect', {x: 0, y: 0, width: W, height: H, fill: 'transparent'});
+    hit.addEventListener('pointermove', function (ev) { show(ev, false); });
+    hit.addEventListener('pointerdown', function (ev) { show(ev, true); });
+    hit.addEventListener('pointerleave', hide);
+    svg.appendChild(hit);
+  }
+
+  function makeMonNumTd(val, d, signed, clsOverride) {
+    var cls = clsOverride || (val == null ? 'num' : signed ? (val > 0 ? 'cell-pos' : val < 0 ? 'cell-neg' : 'num') : 'num');
+    var txt = val == null ? '—' : (signed ? snum(val, d) : num(val, d));
+    return el('td', cls, txt);
+  }
+
+  function renderMonTable() {
+    var sub = monState.subTab, q = monState.query.trim().toLowerCase();
+    var thead = $('mon-thead'), tbody = $('mon-tbody');
+    thead.replaceChildren();
+    tbody.replaceChildren();
+
+    if (sub === 'sectors') {
+      var secObj = monState.sectorsData;
+      var secs = (secObj && secObj.sectors ? secObj.sectors : []).slice();
+      if (q) secs = secs.filter(function (s) { return s.sector.toLowerCase().indexOf(q) !== -1; });
+      secs.sort(function (a, b) {
+        if (monState.secSort === 'sector') return monState.secDir * a.sector.localeCompare(b.sector);
+        return monState.secDir * ((a[monState.secSort] || 0) - (b[monState.secSort] || 0));
+      });
+      var secCols = [
+        ['sector', 'Sector (NSE Broad Industry)'],
+        ['count', 'Stocks'],
+        ['w10', '10W EMA %'],
+        ['w20', '20W EMA %'],
+        ['w50', '50W EMA %'],
+        ['w100', '100W EMA %'],
+        ['w150', '150W EMA %'],
+        ['w200', '200W EMA %']
+      ];
+      var trH = el('tr');
+      secCols.forEach(function (c) {
+        var th = el('th', c[0] === 'sector' ? 'sortable' : 'num sortable', c[1] + (monState.secSort === c[0] ? (monState.secDir > 0 ? ' ↑' : ' ↓') : ''));
+        th.onclick = function () {
+          if (monState.secSort === c[0]) monState.secDir = -monState.secDir;
+          else { monState.secSort = c[0]; monState.secDir = c[0] === 'sector' ? 1 : -1; }
+          renderMonTable();
+        };
+        trH.appendChild(th);
+      });
+      thead.appendChild(trH);
+      tbody.replaceChildren.apply(tbody, secs.map(function (s) {
+        var tr = el('tr');
+        tr.appendChild(el('td', null, s.sector));
+        tr.appendChild(el('td', 'num', num(s.count, 0)));
+        ['w10', 'w20', 'w50', 'w100', 'w150', 'w200'].forEach(function (k) {
+          var td = el('td', 'heat-cell', num(s[k], 1) + '%');
+          td.setAttribute('style', monHeatStyle(s[k]));
+          tr.appendChild(td);
+        });
+        return tr;
+      }));
+      return;
+    }
+
+    var rows = getMonRangeRows().slice().reverse();
+    if (q) rows = rows.filter(function (r) { return r.d.indexOf(q) !== -1 || day(r.d, true).toLowerCase().indexOf(q) !== -1; });
+
+    var headers = [];
+    if (sub === 'mbi') {
+      headers = ['Date', 'EM', 'XP', '4.5%+', '4.5%-', 'R', '10%+/-', '20%+/-', '50%+/-', '200%+/-', '52WH/L', 'F10%', 'F20%', 'F50%', 'Rej%', '>4%Up'];
+    } else if (sub === 'stockbee') {
+      headers = ['Date', 'Univ', '4% Up', '4% Dn', '5D R', '10D R', 'Q25 Up', 'Q25 Dn', 'Q25 R', 'M25 Up', 'M25 Dn', 'M50 Up', 'M50 Dn', '34EMA+', '34EMA-'];
+    } else if (sub === 'ma') {
+      headers = ['Date', '5SMA %', '10SMA %', '20SMA %', '20EMA %', '50SMA %', '200SMA %', 'Sm5', 'Sm10', 'Sm20', 'Sm50', 'DCR 4%', 'DCR 20M', 'DCR 50M'];
+    } else if (sub === 'mbm') {
+      headers = ['Date', 'Net BO', '+15% 5D', '-10% 5D', '+10% 10E', '-10% 10E', 'BO20', 'BD20', 'StrongCls', 'Cls<Opn', 'Adv', 'VolImp%', '3DRng%', '5DRng%', '±15% H/L'];
+    } else {
+      headers = ['Date', '1Y NH%', '1Y NL%', '1Y Net%', '1Y NH#', '1Y NL#', '1Q NH%', '1Q NL%', '1Q Net%', '1M NH%', '1M NL%', '1M Net%', '1W Net%'];
+    }
+    var hr = el('tr');
+    headers.forEach(function (h, hi) { hr.appendChild(el('th', hi === 0 ? null : 'num', h)); });
+    thead.appendChild(hr);
+
+    tbody.replaceChildren.apply(tbody, rows.map(function (r) {
+      var tr = el('tr', r.d === monState.selDate ? 'selected' : null);
+      tr.style.cursor = 'pointer';
+      tr.onclick = function () { monState.selDate = r.d; renderMonSnapshot(); renderMonTable(); };
+      tr.appendChild(el('td', null, day(r.d, true)));
+
+      if (sub === 'mbi') {
+        var m = r.mbi;
+        var emTd = makeMonNumTd(m.em, 2, false, m.em >= 15 ? 'cell-pos' : m.em < 12 ? 'cell-neg' : 'num');
+        tr.append(
+          emTd, makeMonNumTd(m.xp, 2, false),
+          makeMonNumTd(m.p45p, 0, false, 'cell-pos'), makeMonNumTd(m.p45m, 0, false, 'cell-neg'),
+          makeMonNumTd(m.r45, 2, false, m.r45 >= 1 ? 'cell-pos' : 'cell-neg'),
+          el('td', 'num', m.p10p + ' / ' + m.p10m),
+          el('td', 'num', m.p20p + ' / ' + m.p20m),
+          el('td', 'num', m.p50p + ' / ' + m.p50m),
+          el('td', 'num', m.p200p + ' / ' + m.p200m),
+          el('td', 'num', m.wh52 + ' / ' + m.wl52),
+          makeMonNumTd(m.f10, 1, false), makeMonNumTd(m.f20, 1, false), makeMonNumTd(m.f50, 1, false),
+          makeMonNumTd(m.rej, 1, false), makeMonNumTd(m.up4, 0, false)
+        );
+      } else if (sub === 'stockbee') {
+        var s = r.sb;
+        tr.append(
+          makeMonNumTd(r.u, 0, false),
+          makeMonNumTd(s.b4, 0, false, 'cell-pos'), makeMonNumTd(s.s4, 0, false, 'cell-neg'),
+          makeMonNumTd(s.r5, 2, false, s.r5 >= 1 ? 'cell-pos' : 'cell-neg'),
+          makeMonNumTd(s.r10, 2, false, s.r10 >= 1 ? 'cell-pos' : 'cell-neg'),
+          makeMonNumTd(s.q25b, 0, false, 'cell-pos'), makeMonNumTd(s.q25s, 0, false, 'cell-neg'),
+          makeMonNumTd(s.q25r, 2, false),
+          makeMonNumTd(s.m25b, 0, false), makeMonNumTd(s.m25s, 0, false),
+          makeMonNumTd(s.m50b, 0, false), makeMonNumTd(s.m50s, 0, false),
+          makeMonNumTd(s.b34, 0, false, 'cell-pos'), makeMonNumTd(s.s34, 0, false, 'cell-neg')
+        );
+      } else if (sub === 'ma') {
+        tr.append(
+          makeMonNumTd(r.ma[0], 1, false), makeMonNumTd(r.ma[1], 1, false, r.ma[1] >= 50 ? 'cell-pos' : r.ma[1] < 35 ? 'cell-neg' : 'num'),
+          makeMonNumTd(r.ma[2], 1, false, r.ma[2] >= 50 ? 'cell-pos' : r.ma[2] < 35 ? 'cell-neg' : 'num'),
+          makeMonNumTd(r.ma[5], 1, false), makeMonNumTd(r.ma[3], 1, false), makeMonNumTd(r.ma[4], 1, false),
+          makeMonNumTd(r.mas[0], 0, false), makeMonNumTd(r.mas[1], 0, false),
+          makeMonNumTd(r.mas[2], 0, false), makeMonNumTd(r.mas[3], 0, false),
+          makeMonNumTd(r.dcr[0], 2, false, r.dcr[0] >= 1 ? 'cell-pos' : 'cell-neg'),
+          makeMonNumTd(r.dcr[1], 2, false, r.dcr[1] >= 1 ? 'cell-pos' : 'cell-neg'),
+          makeMonNumTd(r.dcr[2], 2, false, r.dcr[2] >= 1 ? 'cell-pos' : 'cell-neg')
+        );
+      } else if (sub === 'mbm') {
+        var v = r.vel;
+        tr.append(
+          makeMonNumTd(v.netb, 0, true),
+          makeMonNumTd(v.u15_5d, 0, false, 'cell-pos'), makeMonNumTd(v.d10_5d, 0, false, 'cell-neg'),
+          makeMonNumTd(v.ext10p, 0, false), makeMonNumTd(v.ext10m, 0, false),
+          makeMonNumTd(v.bo20, 0, false, 'cell-pos'), makeMonNumTd(v.bd20, 0, false, 'cell-neg'),
+          makeMonNumTd(v.upc, 0, false), makeMonNumTd(v.dnc, 0, false), makeMonNumTd(v.adv, 0, false),
+          makeMonNumTd(v.vol_imp, 1, false), makeMonNumTd(v.rng3, 2, false), makeMonNumTd(v.rng5, 2, false),
+          el('td', 'num', v.p15h + ' / ' + v.p15l)
+        );
+      } else {
+        var n = r.nh;
+        tr.append(
+          makeMonNumTd(n.y_nh, 2, false, 'cell-pos'), makeMonNumTd(n.y_nl, 2, false, 'cell-neg'), makeMonNumTd(n.y_net, 2, true),
+          makeMonNumTd(n.yc_nh, 0, false), makeMonNumTd(n.yc_nl, 0, false),
+          makeMonNumTd(n.q_nh, 2, false), makeMonNumTd(n.q_nl, 2, false), makeMonNumTd(n.q_net, 2, true),
+          makeMonNumTd(n.m_nh, 2, false), makeMonNumTd(n.m_nl, 2, false), makeMonNumTd(n.m_net, 2, true),
+          makeMonNumTd(n.w_net, 2, true)
+        );
+      }
+      return tr;
+    }));
+  }
+
+  function renderMonitor() {
+    var all = monState.days || [];
+    if (!all.length) return;
+    var latest = all[all.length - 1], vis = getMonRangeRows();
+    var reg = monRegime(latest.mbi.em);
+    $('mon-takeaway').textContent = 'As of ' + day(latest.d, true) + ': EM stands at ' + (latest.mbi.em != null ? num(latest.mbi.em, 2) : '—') + ' (XP ' + (latest.mbi.xp != null ? num(latest.mbi.xp, 2) : '—') + ') — ' + reg.label + '. ' + num(latest.ma[1], 1) + '% of stocks trade above 10-SMA and ' + num(latest.ma[2], 1) + '% above 20-SMA; 5D Stockbee 4% ratio is ' + num(latest.sb.r5, 2) + '.';
+    $('mon-period').textContent = 'Showing ' + vis.length + ' of ' + all.length + ' trading days (' + day(vis[0].d, true) + ' → ' + day(vis[vis.length - 1].d, true) + ') across ~' + num(latest.u, 0) + ' active NSE equities.';
+    if (monState.meta && monState.meta.generated_at) {
+      $('mon-generated').textContent = 'Last updated ' + String(monState.meta.generated_at).slice(0, 10) + (monState.sectorsData && monState.sectorsData.date ? (' · Sectors as of ' + day(monState.sectorsData.date, true)) : '') + '.';
+    }
+    renderMonSnapshot();
+    drawMonChart();
+    renderMonTable();
+  }
+
+  function exportMonCsv() {
+    var sub = monState.subTab;
+    var lines = [];
+    if (sub === 'sectors') {
+      var secs = (monState.sectorsData && monState.sectorsData.sectors) || [];
+      if (!secs.length) return;
+      lines.push('Sector,Stocks,10W_EMA_Pct,20W_EMA_Pct,50W_EMA_Pct,100W_EMA_Pct,150W_EMA_Pct,200W_EMA_Pct');
+      secs.forEach(function (s) { lines.push(['"' + s.sector.replace(/"/g, '""') + '"', s.count, s.w10, s.w20, s.w50, s.w100, s.w150, s.w200].join(',')); });
+    } else {
+      var rows = getMonRangeRows().slice().reverse();
+      if (!rows.length) return;
+      lines.push('Date,Universe,EM,XP,4.5_Up,4.5_Dn,R45,MA5_Pct,MA10_Pct,MA20_Pct,MA50_Pct,MA200_Pct,SB_4_Up,SB_4_Dn,SB_5D_Ratio,SB_Q25_Up,SB_Q25_Dn,MBM_NetBO,MBM_U15_5D,MBM_D10_5D,1Y_NetNH_Pct,1Q_NetNH_Pct,1M_NetNH_Pct');
+      rows.forEach(function (r) {
+        lines.push([r.d, r.u, r.mbi.em, r.mbi.xp, r.mbi.p45p, r.mbi.p45m, r.mbi.r45, r.ma[0], r.ma[1], r.ma[2], r.ma[3], r.ma[4], r.sb.b4, r.sb.s4, r.sb.r5, r.sb.q25b, r.sb.q25s, r.vel.netb, r.vel.u15_5d, r.vel.d10_5d, r.nh.y_net, r.nh.q_net, r.nh.m_net].join(','));
+      });
+    }
+    var blob = new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'market-monitor-' + sub + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ---- Wire Market Monitor controls ---- */
+  $('mon-range').onchange = function () { monState.range = $('mon-range').value; renderMonitor(); writeParams(); };
+  $('mon-day-pick').onchange = function () { monState.selDate = $('mon-day-pick').value; renderMonSnapshot(); renderMonTable(); };
+  $('mon-prev-day').onclick = function () {
+    var all = monState.days || [];
+    for (var i = 0; i < all.length; i++) if (all[i].d === monState.selDate && i > 0) { monState.selDate = all[i - 1].d; renderMonSnapshot(); renderMonTable(); break; }
+  };
+  $('mon-next-day').onclick = function () {
+    var all = monState.days || [];
+    for (var i = 0; i < all.length; i++) if (all[i].d === monState.selDate && i < all.length - 1) { monState.selDate = all[i + 1].d; renderMonSnapshot(); renderMonTable(); break; }
+  };
+  $('mon-search').addEventListener('input', function () { monState.query = $('mon-search').value; renderMonTable(); });
+  $('mon-search-clear').onclick = function () { monState.query = ''; $('mon-search').value = ''; renderMonTable(); $('mon-search').focus(); };
+  $('mon-export-csv').onclick = exportMonCsv;
+  $('mon-retry-btn').onclick = function () { monState.initialized = false; initMonitor(); };
+
+  var mChartBtns = $('mon-chart-tabs').querySelectorAll('button[data-mchart]');
+  for (var mci = 0; mci < mChartBtns.length; mci++) {
+    (function (btn) {
+      btn.onclick = function () {
+        monState.chartMode = btn.getAttribute('data-mchart');
+        for (var j = 0; j < mChartBtns.length; j++) mChartBtns[j].classList.toggle('active', mChartBtns[j] === btn);
+        drawMonChart();
+      };
+    })(mChartBtns[mci]);
+  }
+  var mSubBtns = $('mon-subtabs').querySelectorAll('button[data-msub]');
+  for (var msi = 0; msi < mSubBtns.length; msi++) {
+    (function (btn) {
+      btn.onclick = function () {
+        monState.subTab = btn.getAttribute('data-msub');
+        for (var j = 0; j < mSubBtns.length; j++) {
+          var on = mSubBtns[j] === btn;
+          mSubBtns[j].classList.toggle('active', on);
+          mSubBtns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        renderMonTable();
+        writeParams();
+      };
+    })(mSubBtns[msi]);
+  }
+
+  function initMonitor() {
+    monState.initialized = true;
+    $('mon-error').hidden = true;
+    var params = readParams();
+    if (params.mrange && ['30', '60', '125', '250', 'all'].indexOf(params.mrange) !== -1) {
+      monState.range = params.mrange;
+      $('mon-range').value = params.mrange;
+    }
+    if (params.msub) {
+      for (var k = 0; k < mSubBtns.length; k++) {
+        var on = mSubBtns[k].getAttribute('data-msub') === params.msub;
+        mSubBtns[k].classList.toggle('active', on);
+        mSubBtns[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) monState.subTab = params.msub;
+      }
+    }
+    Promise.all([getJSON('data/monitor/daily.json'), getJSON('data/monitor/sectors.json')]).then(function (res) {
+      monState.meta = res[0];
+      monState.days = res[0].days || [];
+      monState.sectorsData = res[1];
+      monState.selDate = monState.days.length ? monState.days[monState.days.length - 1].d : null;
+      renderMonitor();
+    }).catch(function () {
+      $('mon-error').hidden = false;
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
     if (state.view !== 'gainers') return;
     var tag = (e.target && e.target.tagName) || '';
@@ -2660,6 +3446,8 @@ details p{margin:8px 0}
           drawFiiChart();
           if (fiiState.subTab === 'vol_analytics') renderVolAnalyticsPanel();
         }
+      } else if (state.view === 'monitor') {
+        if (monState.days.length) drawMonChart();
       } else if (state.data) {
         drawChart(current(getActiveList()));
       }
@@ -2685,6 +3473,7 @@ details p{margin:8px 0}
   function init() {
     var params = readParams();
     if (params.view === 'fii-dii') setView('fii', true);
+    else if (params.view === 'monitor') setView('monitor', true);
     else initGainers();
   }
   init();

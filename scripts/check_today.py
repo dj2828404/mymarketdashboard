@@ -38,6 +38,17 @@ def is_oi_done(today_str: str) -> bool:
         return False
 
 
+def is_monitor_done(target_str: str) -> bool:
+    mon_file = DATA_DIR / "monitor" / "daily.json"
+    if not mon_file.exists():
+        return False
+    try:
+        data = json.loads(mon_file.read_text(encoding="utf-8"))
+        return str(data.get("end_date") or "") >= target_str
+    except (OSError, ValueError):
+        return False
+
+
 def latest_expected_trading_day(now_ist: dt.datetime) -> dt.date:
     """Return the most recent expected trading weekday (prior weekday if before 15:30 IST close)."""
     day = now_ist.date()
@@ -55,11 +66,12 @@ def main() -> None:
 
     run_gainers = True if is_manual else not is_gainers_done(target_str)
     run_oi = True if is_manual else not is_oi_done(target_str)
-    need_any = run_gainers or run_oi
+    run_monitor = True if is_manual else not is_monitor_done(target_str)
+    need_any = run_gainers or run_oi or run_monitor
 
     print(
         f"IST now={now_ist.strftime('%Y-%m-%d %H:%M')}, target={target_str}, manual={is_manual} -> "
-        f"run_gainers={run_gainers}, run_oi={run_oi}, need_any={need_any}"
+        f"run_gainers={run_gainers}, run_oi={run_oi}, run_monitor={run_monitor}, need_any={need_any}"
     )
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
@@ -67,6 +79,7 @@ def main() -> None:
         with open(gh_out, "a", encoding="utf-8") as fh:
             fh.write(f"run_gainers={'true' if run_gainers else 'false'}\n")
             fh.write(f"run_oi={'true' if run_oi else 'false'}\n")
+            fh.write(f"run_monitor={'true' if run_monitor else 'false'}\n")
             fh.write(f"need_any={'true' if need_any else 'false'}\n")
 
 
