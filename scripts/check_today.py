@@ -73,16 +73,16 @@ def latest_expected_trading_day(now_ist: dt.datetime) -> dt.date:
 def main() -> None:
     now_ist = dt.datetime.now(IST)
     target_str = latest_expected_trading_day(now_ist).isoformat()
-    is_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    force_run = os.environ.get("FORCE_RUN", "").strip().lower() == "true"
 
-    run_gainers = True if is_manual else not is_gainers_done(target_str)
-    run_oi = True if is_manual else not is_oi_done(target_str)
-    run_monitor = True if is_manual else not is_monitor_done(target_str)
-    run_stockbee = True if is_manual else (run_monitor or not is_stockbee_done(target_str))
+    run_gainers = True if force_run else not is_gainers_done(target_str)
+    run_oi = True if force_run else not is_oi_done(target_str)
+    run_monitor = True if force_run else not is_monitor_done(target_str)
+    run_stockbee = True if force_run else (run_monitor or not is_stockbee_done(target_str))
     need_any = run_gainers or run_oi or run_monitor or run_stockbee
 
     print(
-        f"IST now={now_ist.strftime('%Y-%m-%d %H:%M')}, target={target_str}, manual={is_manual} -> "
+        f"IST now={now_ist.strftime('%Y-%m-%d %H:%M')}, target={target_str}, force={force_run} -> "
         f"run_gainers={run_gainers}, run_oi={run_oi}, run_monitor={run_monitor}, "
         f"run_stockbee={run_stockbee}, need_any={need_any}"
     )

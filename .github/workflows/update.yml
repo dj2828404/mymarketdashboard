@@ -2,6 +2,12 @@ name: Update gainers
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force re-run all feeds even if target date is already complete'
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Monday-Friday at 7:07, 8:07, 9:07, 10:07 PM IST (off-peak :37 UTC avoids :00/:30 queue spikes)
     - cron: '37 13 * * 1-5'
@@ -19,6 +25,8 @@ jobs:
 
       - name: Check if today's data already exists
         id: check
+        env:
+          FORCE_RUN: ${{ inputs.force == true && 'true' || 'false' }}
         run: python3 scripts/check_today.py
       
       - name: Set up Python
