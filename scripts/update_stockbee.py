@@ -16,10 +16,12 @@ CACHE_DIR = ROOT / "data_cache"
 STATE_PATH = CACHE_DIR / "monitor_state.npz"
 SECTORS_CACHE_PATH = CACHE_DIR / "nse_sectors.json"
 FNO_CACHE_PATH = CACHE_DIR / "fno_symbols.json"
+MCAP_CACHE_PATH = CACHE_DIR / "nse_mcap.json"
 MONITOR_DAILY_PATH = ROOT / "docs" / "data" / "monitor" / "daily.json"
 OUT_DIR = ROOT / "docs" / "data" / "stockbee"
 
 FNO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
+PR_ZIP_URL = "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip"
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -61,6 +63,55 @@ def load_fno_symbols() -> set[str]:
 def load_sector_map() -> dict[str, str]:
     if SECTORS_CACHE_PATH.exists():
         return json.loads(SECTORS_CACHE_PATH.read_text(encoding="utf-8"))
+    return {}
+
+
+def load_mcap_map(dates: list[str]) -> dict[str, float]:
+    """Fetch official NSE daily Market Cap (Rs Cr) from PR zip archive, with local cache fallback."""
+    import zipfile
+
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": UA, "Referer": "https://www.nseindia.com/"})
+    for ds in reversed(dates[-5:]):
+        try:
+            d_obj = dt.date.fromisoformat(ds)
+        except ValueError:
+            continue
+        url = PR_ZIP_URL.format(ddmmyy=d_obj.strftime("%d%m%y"))
+        mcap_csv = f"mcap{d_obj.strftime('%d%m%Y')}.csv"
+        try:
+            r = sess.get(url, timeout=20)
+            if r.status_code != 200:
+                continue
+            zf = zipfile.ZipFile(io.BytesIO(r.content))
+            target_name = next((n for n in zf.namelist() if n.lower() == mcap_csv), None)
+            if not target_name:
+                target_name = next((n for n in zf.namelist() if "mcap" in n.lower() and n.lower().endswith(".csv")), None)
+            if not target_name:
+                continue
+            out: dict[str, float] = {}
+            with zf.open(target_name) as fh:
+                reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8", errors="ignore"))
+                for raw in reader:
+                    row = {k.strip(): v for k, v in raw.items() if k}
+                    sym = (row.get("Symbol") or "").strip().upper()
+                    srs = (row.get("Series") or "").strip().upper()
+                    val = (row.get("Market Cap(Rs.)") or "").strip().replace(",", "")
+                    if sym and srs in {"EQ", "BE", "BZ", "SM", "ST"} and val:
+                        try:
+                            cr = round(float(val) / 1e7, 1)
+                            if cr > out.get(sym, 0.0):
+                                out[sym] = cr
+                        except ValueError:
+                            pass
+            if len(out) > 500:
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                MCAP_CACHE_PATH.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+                return out
+        except (requests.RequestException, zipfile.BadZipFile, OSError):
+            continue
+    if MCAP_CACHE_PATH.exists():
+        return json.loads(MCAP_CACHE_PATH.read_text(encoding="utf-8"))
     return {}
 
 
@@ -207,6 +258,7 @@ def build_stock_row(
     sym: str,
     sector_map: dict[str, str],
     fno_syms: set[str],
+    mcap_map: dict[str, float],
     O: np.ndarray,
     H: np.ndarray,
     L: np.ndarray,
@@ -257,6 +309,7 @@ def build_stock_row(
         "sym": sym,
         "sec": sector_map.get(sym, "—"),
         "fno": sym in fno_syms,
+        "mcap_cr": mcap_map.get(sym),
         "c": round(c_now, 2),
         "o": round(o_now, 2),
         "h": round(h_now, 2),
@@ -307,6 +360,7 @@ def run_scanners() -> dict:
 
     fno_syms = load_fno_symbols()
     sector_map = load_sector_map()
+    mcap_map = load_mcap_map(dates)
 
     # Split-adjusted share volume proxy: Turnover(Lacs)*100000 / AdjClose
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -392,6 +446,12 @@ def run_scanners() -> dict:
     ep_shock: list[dict] = []
     bear_bd: list[dict] = []
     bear_ant: list[dict] = []
+    fno_list: list[dict] = []
+    liq_500cr: list[dict] = []
+    fno_strong: list[dict] = []
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rpos_arr = np.where(hl_span > 0, (c_now - l_now) / hl_span * 100.0, 50.0)
 
     for i in np.flatnonzero(base):
         sym = symbols[i]
@@ -442,7 +502,7 @@ def run_scanners() -> dict:
                 ("Day move <= 8% & Risk <= 8%", (p_chg <= 8.0) and (day_stop_pct <= 8.0)),
             ]
             bull_mb.append(
-                build_stock_row(i, sym, sector_map, fno_syms, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks)
+                build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks)
             )
 
         # 2. Bullish Anticipation (+1% / -1% Coils on TI65 >= 1.05 or DT >= 1.8)
@@ -466,7 +526,7 @@ def run_scanners() -> dict:
                     ("Within 10% of 20SMA", float(c_now[i]) <= 1.10 * float(sma20[i])),
                 ]
                 bull_ant.append(
-                    build_stock_row(i, sym, sector_map, fno_syms, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks, trigger_price=trig_px)
+                    build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks, trigger_price=trig_px)
                 )
 
         # 3. Episodic Pivot / Volume Shock (EP / EP9 proxy)
@@ -489,7 +549,7 @@ def run_scanners() -> dict:
                 ("Not extended prior (no -4% 10D)", bool(min_ret_10_prev[i] > -4.0)),
             ]
             ep_shock.append(
-                build_stock_row(i, sym, sector_map, fno_syms, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks)
+                build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks)
             )
 
         # 4. Bearish Breakdown (-4% BD OR -Rupee/ATR BD)
@@ -517,7 +577,7 @@ def run_scanners() -> dict:
                 ("Day drop <= 8% & Risk <= 8%", (p_chg >= -8.0) and (day_stop_pct <= 8.0)),
             ]
             bear_bd.append(
-                build_stock_row(i, sym, sector_map, fno_syms, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "short", tags, checks)
+                build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "short", tags, checks)
             )
 
         # 5. Bearish Anticipation (TI65 <= 0.95, tight pause, prioritize F&O)
@@ -537,8 +597,78 @@ def run_scanners() -> dict:
                     ("F&O Shortable Overnight", sym in fno_syms),
                 ]
                 bear_ant.append(
-                    build_stock_row(i, sym, sector_map, fno_syms, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "short", tags, checks, trigger_price=trig_px)
+                    build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "short", tags, checks, trigger_price=trig_px)
                 )
+
+    # Broad & Custom Scanners:
+    # 1) Complete F&O Stock List
+    # 2) Stocks with 20D Avg Turnover >= Rs 5 Cr & Market Cap > Rs 500 Cr
+    # 3) F&O Stocks closing in top 30% of intraday range (rpos >= 70%)
+    broad_ok = (
+        np.isfinite(c_now)
+        & np.isfinite(c_prev)
+        & np.isfinite(o_now)
+        & (c_now > 0)
+        & (c_prev > 0)
+    )
+    for i in np.flatnonzero(broad_ok):
+        sym = symbols[i]
+        is_fno = sym in fno_syms
+        mcap_cr = mcap_map.get(sym, 0.0)
+        at20 = float(avg_turn20[i]) if np.isfinite(avg_turn20[i]) else 0.0
+        is_liq_500 = (at20 >= 500.0) and (mcap_cr > 500.0)
+        is_fno_strong = is_fno and (float(hl_span[i]) > 0) and (float(rpos_arr[i]) >= 70.0)
+
+        if not (is_fno or is_liq_500):
+            continue
+
+        a14 = float(atr14[i]) if np.isfinite(atr14[i]) else float(hl_span[i])
+        t65 = float(ti65[i]) if np.isfinite(ti65[i]) else 0.0
+        dtr = float(dt_ratio[i]) if np.isfinite(dt_ratio[i]) else 0.0
+        av20 = float(avgv20_prev[i]) if np.isfinite(avgv20_prev[i]) else 1.0
+        av50 = float(avgv50_prev[i]) if np.isfinite(avgv50_prev[i]) else 1.0
+        vn = float(v_now[i])
+        vp = float(v_prev[i])
+        rp = float(rpos_arr[i])
+        oc_p = float(oc_pct[i])
+        p_chg = float(pct_chg[i])
+        s20 = float(sma20[i]) if np.isfinite(sma20[i]) else 0.0
+        m10_prev = float(min_ret_10_prev[i]) if np.isfinite(min_ret_10_prev[i]) else -99.0
+
+        tags = []
+        if rp >= 80.0:
+            tags.append("Cls >=80%")
+        elif rp >= 70.0:
+            tags.append("Cls >=70%")
+        if p_chg >= 4.0 and vn > vp:
+            tags.append("4% BO")
+        elif p_chg <= -4.0 and vn > vp:
+            tags.append("4% BD")
+        if t65 >= 1.05:
+            tags.append("TI65+")
+        if dtr >= 1.8:
+            tags.append("DT")
+        if vn >= 1.5 * max(av20, 1.0):
+            tags.append("Vol >=1.5x")
+
+        checks = [
+            ("Close in Top 30% of Range (>=70%)", rp >= 70.0),
+            ("Strong Close >=80% of Range", rp >= 80.0),
+            ("Green Candle (Close >= Open)", oc_p >= 0),
+            ("Up Today (1D % > 0)", p_chg > 0),
+            ("Volume >= 1.2x 20D Avg", vn >= 1.2 * max(av20, 1.0)),
+            ("Above 20D SMA", s20 > 0 and float(c_now[i]) > s20),
+            ("TI65 >= 1.03 & No -4% BD 10D", (t65 >= 1.03) and (m10_prev > -4.0)),
+        ]
+        row_obj = build_stock_row(
+            i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks
+        )
+        if is_fno:
+            fno_list.append(row_obj)
+        if is_fno_strong:
+            fno_strong.append(row_obj)
+        if is_liq_500:
+            liq_500cr.append(row_obj)
 
     # Stockbee 2017 sorting:
     # Bullish MB sorted by A-score (which penalizes >8% extended candles), non-extended first, then C-O %
@@ -547,13 +677,17 @@ def run_scanners() -> dict:
     ep_shock.sort(key=lambda r: (-r["vx50"], -r["turn_cr"]))
     bear_bd.sort(key=lambda r: (-int(r["fno"]), -r["score"], r["oc_pct"]))
     bear_ant.sort(key=lambda r: (-int(r["fno"]), -r["score"], r["ti65"]))
+    fno_list.sort(key=lambda r: (-r["pct"], -r["rpos"], -r["turn_cr"]))
+    liq_500cr.sort(key=lambda r: (-r["pct"], -r["turn_cr"], -(r["mcap_cr"] or 0.0)))
+    fno_strong.sort(key=lambda r: (-r["rpos"], -r["pct"], -r["vx20"]))
 
-    # Cap each list at 120 rows so static JSON stays fast & lightweight
+    # Cap signal-burst lists at 120 rows; keep full broad lists (F&O, >=5Cr/>500Cr MCap, F&O Strong Close)
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "date": dates[-1],
         "universe_checked": int(np.sum(base)),
         "fno_count": len(fno_syms),
+        "mcap_count": len(mcap_map),
         "verdict": verdict,
         "counts": {
             "bull_mb": len(bull_mb),
@@ -561,6 +695,9 @@ def run_scanners() -> dict:
             "ep_shock": len(ep_shock),
             "bear_bd": len(bear_bd),
             "bear_ant": len(bear_ant),
+            "fno_list": len(fno_list),
+            "liq_500cr": len(liq_500cr),
+            "fno_strong": len(fno_strong),
         },
         "scans": {
             "bull_mb": bull_mb[:120],
@@ -568,6 +705,9 @@ def run_scanners() -> dict:
             "ep_shock": ep_shock[:120],
             "bear_bd": bear_bd[:120],
             "bear_ant": bear_ant[:120],
+            "fno_list": fno_list,
+            "liq_500cr": liq_500cr,
+            "fno_strong": fno_strong,
         },
     }
     return payload
@@ -584,7 +724,8 @@ def main() -> None:
         f"Stockbee EOD scan complete for {payload['date']} ({payload['universe_checked']} liquid stocks): "
         f"verdict='{payload['verdict']['verdict']}' | "
         f"bull_mb={c['bull_mb']}, bull_ant={c['bull_ant']}, ep={c['ep_shock']}, "
-        f"bear_bd={c['bear_bd']}, bear_ant={c['bear_ant']} | saved {sz_kb:.1f} KB"
+        f"bear_bd={c['bear_bd']}, bear_ant={c['bear_ant']}, "
+        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']} | saved {sz_kb:.1f} KB"
     )
 
 

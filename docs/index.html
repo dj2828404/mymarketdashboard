@@ -930,6 +930,9 @@ details p{margin:8px 0}
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="ep_shock">EP / Volume Shock</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="bear_bd">Bearish Breakdown</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="bear_ant">Anticipation (Short)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="fno_list">F&amp;O Stock List</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="liq_500cr">5Cr+ Vol &amp; &gt;500Cr MCap</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="fno_strong">F&amp;O Strong Close (&gt;=70%)</button>
   </div>
   <div class="fii-scroll" style="max-height:540px">
     <table class="fii-table" id="sb-table">
@@ -984,7 +987,12 @@ details p{margin:8px 0}
     <code>Bullish Burst (4% / ₹)</code> = Day-1 Momentum Burst breakouts.
     <code>Anticipation (Long / Short)</code> = tight <code>-1.5%..+1.5%</code> coils inside an active trend for pre-market triggers.
     <code>EP / Volume Shock</code> = Episodic Pivots (<code>&gt;= 5%</code> move or <code>&gt;= 4%</code> gap on <code>&gt;= 3x</code> 50D avg volume &amp; <code>&gt;= Rs 5 Cr</code> turnover).
+    <code>F&amp;O Stock List</code> = full active NSE Futures &amp; Options equity list.
+    <code>5Cr+ Vol &amp; &gt;500Cr MCap</code> = all NSE stocks with 20D average turnover <code>&gt;= Rs 5 Cr</code> and NSE Market Cap <code>&gt; Rs 500 Cr</code>.
+    <code>F&amp;O Strong Close (&gt;=70%)</code> = F&amp;O stocks closing in the top 30% of today's intraday High–Low range (<code>Cls Pos % = (Close - Low) / (High - Low) &gt;= 70%</code>).
     <code>F&amp;O</code> = NSE Futures &amp; Options eligible (required for overnight short swings in India without SLB).
+    <code>MCap (Cr)</code> = official NSE Market Capitalisation in Rs Crore.
+    <code>Cls Pos %</code> = intraday close position inside today's Low–High range (<code>100%</code> = closed at exact day High).
     <code>Open→Cls %</code> = intraday move from today's open to close.
     <code>TI65</code> = Trend Intensity (<code>7-DMA / 65-DMA</code>; <code>&gt;= 1.05</code> bullish, <code>&lt;= 0.95</code> bearish).
     <code>DT</code> = Double Trouble (<code>Close / 252D Low &gt;= 1.80</code>).
@@ -3800,7 +3808,10 @@ details p{margin:8px 0}
       bull_ant: 'Anticipation (Long)',
       ep_shock: 'EP / Volume Shock',
       bear_bd: 'Bearish Breakdown',
-      bear_ant: 'Anticipation (Short)'
+      bear_ant: 'Anticipation (Short)',
+      fno_list: 'F&O Stock List',
+      liq_500cr: '5Cr+ Vol & >500Cr MCap',
+      fno_strong: 'F&O Strong Close (>=70%)'
     };
     var btns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
     for (var i = 0; i < btns.length; i++) {
@@ -3809,6 +3820,24 @@ details p{margin:8px 0}
       btns[i].textContent = (labels[key] || key) + ' (' + raw + ')';
     }
   }
+  function isBroadSbScan(scan) {
+    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong';
+  }
+  function applySbTabFilterDefaults(scan) {
+    if (isBroadSbScan(scan)) {
+      sbState.liq = 'all';
+      sbState.minScore = 0;
+      sbState.sortKey = scan === 'fno_strong' ? 'rpos' : 'pct';
+      sbState.sortDir = -1;
+    } else {
+      sbState.liq = '5cr';
+      sbState.minScore = 5;
+      sbState.sortKey = 'score';
+      sbState.sortDir = -1;
+    }
+    $('sb-liq').value = sbState.liq;
+    $('sb-min-score').value = String(sbState.minScore);
+  }
   function renderSbInspector(row) {
     var box = $('sb-inspector');
     if (!row) { box.hidden = true; return; }
@@ -3816,7 +3845,7 @@ details p{margin:8px 0}
     var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
     var pos = sbCalcPos(row);
     $('sb-ins-title').textContent = row.sym + ' · Rs ' + num(row.c, 2) + ' (' + pct(row.pct) + ')' + (row.fno ? ' · F&O' : '');
-    $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + ' · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
+    $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '') + ' · Cls Pos ' + num(row.rpos, 1) + '% · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
     $('sb-ins-nse').href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(row.sym + '-EQ') + '&interval=1D';
     $('sb-ins-tv').href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + row.sym);
     $('sb-ins-scr').href = 'https://www.screener.in/company/' + encodeURIComponent(row.sym) + '/';
@@ -3848,9 +3877,11 @@ details p{margin:8px 0}
 
     var cols = [
       ['sym', 'Symbol / Sector'],
+      ['mcap_cr', 'MCap (Cr)'],
       ['c', 'Close'],
       ['pct', '1D %'],
       ['oc_pct', 'Open→Cls %'],
+      ['rpos', 'Cls Pos %'],
       [null, '15D Trend'],
       ['turn_cr', 'Turn (Cr)'],
       ['vx20', 'Vol ×20D'],
@@ -3927,11 +3958,14 @@ details p{margin:8px 0}
       tdTags.appendChild(tagWrap);
 
       var scoreCls = r.score >= 6 ? 'cell-pos' : r.score <= 3 ? 'cell-neg' : 'num';
+      var rposCls = r.rpos >= 70 ? 'cell-pos' : r.rpos <= 25 ? 'cell-neg' : 'num';
       tr.append(
         tdSym,
+        makeMonNumTd(r.mcap_cr, 0, false),
         makeMonNumTd(r.c, 2, false),
         makeMonNumTd(r.pct, 2, true),
         makeMonNumTd(r.oc_pct, 2, true),
+        el('td', rposCls, r.rpos != null ? (num(r.rpos, 1) + '%') : '—'),
         tdSpark,
         makeMonNumTd(r.turn_cr, 1, false),
         makeMonNumTd(r.vx20, 2, false),
@@ -3953,8 +3987,8 @@ details p{margin:8px 0}
     if (!d) return;
     var v = d.verdict || {};
     var c = d.counts || {};
-    $('sb-takeaway').textContent = 'As of ' + day(d.date, true) + ': Verdict is ' + (v.verdict || '—') + ' (' + (v.direction || '—') + ', suggested risk ' + (v.risk_pct || '—') + '). Found ' + (c.bull_mb || 0) + ' Bullish Bursts, ' + (c.bull_ant || 0) + ' Long Anticipation coils, ' + (c.ep_shock || 0) + ' EP Vol Shocks, and ' + (c.bear_bd || 0) + ' Breakdowns.';
-    $('sb-period').textContent = 'Scanned ' + num(d.universe_checked, 0) + ' liquid NSE EQ/BE stocks (>= Rs 1 Cr 20D avg turnover; ' + num(d.fno_count, 0) + ' active F&O underlyings; locked circuit ticks excluded).';
+    $('sb-takeaway').textContent = 'As of ' + day(d.date, true) + ': Verdict is ' + (v.verdict || '—') + ' (' + (v.direction || '—') + ', suggested risk ' + (v.risk_pct || '—') + '). Found ' + (c.bull_mb || 0) + ' Bullish Bursts, ' + (c.bull_ant || 0) + ' Long Anticipation coils, ' + (c.ep_shock || 0) + ' EP Vol Shocks, ' + (c.bear_bd || 0) + ' Breakdowns, and ' + (c.fno_strong || 0) + ' F&O Strong Close (>=70%) stocks.';
+    $('sb-period').textContent = 'Scanned ' + num(d.universe_checked, 0) + ' liquid NSE EQ/BE stocks (' + num(d.fno_count, 0) + ' F&O underlyings, ' + num(c.liq_500cr || 0, 0) + ' stocks >=5Cr 20D Turn & >500Cr MCap; locked H==L circuit ticks excluded in bursts).';
     if (d.generated_at) $('sb-generated').textContent = 'Last generated ' + String(d.generated_at).slice(0, 10) + '.';
     renderSbVerdict();
     renderSbSubtabsCounts();
@@ -3963,12 +3997,12 @@ details p{margin:8px 0}
   function exportSbCsv() {
     var rows = getSbFilteredRows();
     if (!rows.length) return;
-    var lines = ['Symbol,Sector,FnO,Close,Pct_1D,OpenToClose_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
+    var lines = ['Symbol,Sector,FnO,MCap_Cr,Close,Pct_1D,OpenToClose_Pct,Cls_Pos_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
     rows.forEach(function (r) {
       var pos = sbCalcPos(r);
       lines.push([
-        r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO',
-        r.c, r.pct, r.oc_pct, r.turn_cr, r.vx20, r.ti65, r.dt,
+        r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO', r.mcap_cr != null ? r.mcap_cr : '',
+        r.c, r.pct, r.oc_pct, r.rpos, r.turn_cr, r.vx20, r.ti65, r.dt,
         r.trig, r.stop, r.risk_pct, pos.qty, Math.round(pos.val), r.score + '/' + r.max_score,
         '"' + (r.tags || []).join('; ') + '"'
       ].join(','));
@@ -4018,8 +4052,11 @@ details p{margin:8px 0}
   for (var sbi = 0; sbi < sbSubBtns.length; sbi++) {
     (function (btn) {
       btn.onclick = function () {
+        var wasBroad = isBroadSbScan(sbState.scan);
         sbState.scan = btn.getAttribute('data-sbscan');
         sbState.selSym = null;
+        if (wasBroad !== isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
+        else if (isBroadSbScan(sbState.scan)) { sbState.sortKey = sbState.scan === 'fno_strong' ? 'rpos' : 'pct'; sbState.sortDir = -1; }
         for (var j = 0; j < sbSubBtns.length; j++) {
           var on = sbSubBtns[j] === btn;
           sbSubBtns[j].classList.toggle('active', on);
@@ -4034,8 +4071,9 @@ details p{margin:8px 0}
     sbState.initialized = true;
     $('sb-error').hidden = true;
     var params = readParams();
-    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant'].indexOf(params.sbscan) !== -1) {
+    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong'].indexOf(params.sbscan) !== -1) {
       sbState.scan = params.sbscan;
+      if (isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
     }
     getJSON('data/stockbee/latest.json').then(function (d) {
       sbState.data = d;
