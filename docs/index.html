@@ -346,6 +346,10 @@ details p{margin:8px 0}
 .sb-sym-link{font-weight:700;color:var(--fg);text-decoration:none}
 .sb-sym-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
 .sb-spark svg{width:76px;height:22px;display:block}
+.sb-tc-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sb-tc-batches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sb-tc-batch{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12.5px}
+.sb-tc-batch strong{font-variant-numeric:tabular-nums}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -914,7 +918,22 @@ details p{margin:8px 0}
         <button type="button" id="sb-search-clear" class="search-clear" aria-label="Clear Stockbee search" hidden>&times;</button>
       </div>
       <button type="button" class="btn btn-ghost" id="sb-export-csv">Export CSV</button>
+      <button type="button" class="btn" id="sb-tc-btn" aria-expanded="false">TradingCharts.co Import</button>
     </div>
+  </div>
+  <div id="sb-tc-box" class="sb-tc-box" hidden aria-label="TradingCharts.co Watchlist Import">
+    <div class="sb-verdict-row">
+      <div>
+        <strong style="font-size:14px">Import Watchlist to TradingCharts.co</strong>
+        <span class="note" id="sb-tc-summary" style="margin-left:8px"></span>
+      </div>
+      <div class="controls-top">
+        <a class="btn btn-ghost" href="https://tradingcharts.co/terminal" target="_blank" rel="noopener noreferrer">Open TradingCharts.co Terminal ↗</a>
+        <button type="button" class="btn btn-ghost" id="sb-tc-close" aria-label="Close TradingCharts import panel">&times;</button>
+      </div>
+    </div>
+    <p class="note">Format: <code>NSE:SYMBOL</code> (.txt, auto-split into 250-symbol batches for TradingCharts.co's watchlist limit). Inside TradingCharts.co → Watchlist menu → <b>Import a watchlist from a file</b> → click <b>Paste</b> (or upload the <code>.txt</code>).</p>
+    <div class="sb-tc-batches" id="sb-tc-batches"></div>
   </div>
 </section>
 
@@ -3981,6 +4000,68 @@ details p{margin:8px 0}
       return tr;
     }));
     renderSbInspector(selectedRow || rows[0]);
+    if (!$('sb-tc-box').hidden) renderSbTradingChartsBox(rows);
+  }
+  function sbTcBatches(rows) {
+    var out = [], step = 250;
+    for (var i = 0; i < rows.length; i += step) {
+      var chunk = rows.slice(i, i + step);
+      out.push({
+        part: Math.floor(i / step) + 1,
+        start: i + 1,
+        end: i + chunk.length,
+        text: chunk.map(function (r) { return 'NSE:' + r.sym; }).join('\n')
+      });
+    }
+    return out;
+  }
+  function renderSbTradingChartsBox(rows) {
+    var r = rows || getSbFilteredRows();
+    var box = $('sb-tc-batches');
+    if (!r.length) {
+      $('sb-tc-summary').textContent = '0 matching symbols';
+      box.replaceChildren(el('span', 'note', 'No symbols match your current filters.'));
+      return;
+    }
+    var batches = sbTcBatches(r);
+    $('sb-tc-summary').textContent = num(r.length, 0) + ' symbols (' + batches.length + (batches.length === 1 ? ' batch)' : ' batches of up to 250)');
+    box.replaceChildren.apply(box, batches.map(function (b) {
+      var wrap = el('div', 'sb-tc-batch');
+      var lbl = el('strong', null, batches.length > 1 ? ('Part ' + b.part + ' (' + b.start + '–' + b.end + ')') : (b.end + ' symbols'));
+      var copyBtn = el('button', 'btn btn-ghost', 'Copy');
+      copyBtn.type = 'button';
+      copyBtn.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(b.text).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+          }).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = b.text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); copyBtn.textContent = 'Copied!'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      };
+      var dlBtn = el('button', 'btn btn-ghost', '.txt');
+      dlBtn.type = 'button';
+      dlBtn.onclick = function () {
+        var blob = new Blob([b.text + '\n'], {type: 'text/plain;charset=utf-8;'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        var suffix = batches.length > 1 ? ('-part' + b.part) : '';
+        a.download = 'tradingcharts-' + sbState.scan + '-' + (sbState.data && sbState.data.date || 'latest') + suffix + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      };
+      wrap.append(lbl, copyBtn, dlBtn);
+      return wrap;
+    }));
   }
   function renderStockbee() {
     var d = sbState.data;
@@ -4047,6 +4128,17 @@ details p{margin:8px 0}
     $('sb-search').focus();
   };
   $('sb-export-csv').onclick = exportSbCsv;
+  $('sb-tc-btn').onclick = function () {
+    var box = $('sb-tc-box');
+    var nextHidden = !box.hidden;
+    box.hidden = nextHidden;
+    $('sb-tc-btn').setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+    if (!nextHidden) renderSbTradingChartsBox();
+  };
+  $('sb-tc-close').onclick = function () {
+    $('sb-tc-box').hidden = true;
+    $('sb-tc-btn').setAttribute('aria-expanded', 'false');
+  };
   $('sb-retry-btn').onclick = function () { sbState.initialized = false; initStockbee(); };
   var sbSubBtns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
   for (var sbi = 0; sbi < sbSubBtns.length; sbi++) {
