@@ -107,6 +107,8 @@ select:hover,.btn:hover,.search-input:hover{border-color:var(--muted)}
 .tiles .card:first-child{border-top-color:var(--ok)}
 .tiles .card:nth-child(2){border-top-color:var(--accent)}
 .tiles .card:nth-child(3){border-top-color:var(--accent-2)}
+.tiles .card:nth-child(4){border-top-color:var(--warn)}
+.tile-num.sec-val{font-size:20px;line-height:1.25;margin:8px 0 6px}
 .tile-label,.tile-sub{color:var(--muted);font-size:13px}
 .tile-num{font:700 28px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px;letter-spacing:-.02em}
 .tile-num.pos{color:var(--ok)}
@@ -115,19 +117,20 @@ select:hover,.btn:hover,.search-input:hover{border-color:var(--muted)}
 .section-head h2{margin:0}
 
 .types{display:flex;flex-direction:column;gap:6px}
+.types.scroll-bars{max-height:270px;overflow-y:auto;padding-right:6px}
 .type-row{
-  display:grid;grid-template-columns:minmax(140px,210px) 1fr 2.5em;gap:10px;align-items:center;
+  display:grid;grid-template-columns:minmax(140px,220px) 1fr auto;gap:10px;align-items:center;
   padding:5px 8px;margin:0 -8px;border-radius:8px;border:1px solid transparent;
-  background:transparent;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer;
+  background:transparent;color:inherit;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;
   transition:background .15s,border-color .15s;
 }
+.type-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);white-space:nowrap}
 .type-row:hover{background:var(--grid)}
 .type-row.active{background:var(--accent-soft);border-color:var(--accent)}
 .type-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .type-track{background:var(--grid);border-radius:4px;height:16px;overflow:hidden}
 .type-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));min-width:4px;transition:width .25s ease}
 .type-bar.unclear{background:var(--muted)}
-.type-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted)}
 .type-row.active .type-n{color:var(--accent)}
 
 .table-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
@@ -387,7 +390,7 @@ details p{margin:8px 0}
   .part-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .vol-grid-charts{grid-template-columns:repeat(3,minmax(0,1fr))}
   #view-gainers{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.92fr);gap:22px 24px;align-items:start}
-  #view-gainers > header,#view-gainers > .tabs,#view-gainers > details{grid-column:1 / -1}
+  #view-gainers > header,#view-gainers > .tabs,#view-gainers > .tiles,#view-gainers > details{grid-column:1 / -1}
   #view-gainers > #detail{position:sticky;top:76px}
   #panel-stocks th,#panel-stocks td{padding:9px 7px}
   #sb-table th,#sb-table td{padding:7px 6px;font-size:12.5px}
@@ -489,14 +492,27 @@ details p{margin:8px 0}
     <div class="tile-num" id="t-cutoff">&mdash;</div>
     <div class="tile-sub" id="t-cutoff-name">Return of the last stock on the list</div>
   </div>
+  <div class="card">
+    <div class="tile-label">Leading sector / industry</div>
+    <div class="tile-num sec-val" id="t-sector">&mdash;</div>
+    <div class="tile-sub" id="t-sector-sub">By count &amp; avg gain in top 20</div>
+  </div>
 </section>
 
-<section aria-labelledby="h-triggers">
+<section class="card" aria-labelledby="h-triggers">
   <div class="section-head">
     <h2 id="h-triggers">What kind of trigger moved each stock</h2>
     <span class="note">Click any bar to filter the table</span>
   </div>
   <div class="types" id="types"></div>
+</section>
+
+<section class="card" aria-labelledby="h-gainer-sectors">
+  <div class="section-head">
+    <h2 id="h-gainer-sectors">Leading sectors / industries</h2>
+    <span class="note">Ranked by stock count &amp; avg return · Click to filter</span>
+  </div>
+  <div class="types scroll-bars" id="sector-bars"></div>
 </section>
 
 <section id="panel-stocks" role="tabpanel" aria-labelledby="h-table">
@@ -513,6 +529,10 @@ details p{margin:8px 0}
       <span id="row-count"></span>
       <button type="button" id="clear-trigger" class="chip" hidden>
         <span id="clear-trigger-label"></span>
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <button type="button" id="clear-sector" class="chip" hidden>
+        <span id="clear-sector-label"></span>
         <span aria-hidden="true">&times;</span>
       </button>
     </div>
@@ -1158,6 +1178,7 @@ details p{margin:8px 0}
     tab: 'main',
     query: '',
     triggerFilter: null,
+    sectorFilter: null,
     sortKey: 'rank',
     sortDir: 1,
     loading: true
@@ -1326,6 +1347,9 @@ details p{margin:8px 0}
     if (state.triggerFilter) {
       list = list.filter(function (x) { return x.trigger_type === state.triggerFilter; });
     }
+    if (state.sectorFilter) {
+      list = list.filter(function (x) { return (x.sector || 'Unclassified') === state.sectorFilter; });
+    }
     if (q) {
       list = list.filter(function (x) {
         return String(x.name || '').toLowerCase().indexOf(q) !== -1 ||
@@ -1370,6 +1394,7 @@ details p{margin:8px 0}
     getJSON('data/' + m + '.json').then(function (d) {
       state.data = d;
       state.triggerFilter = null;
+      state.sectorFilter = null;
       var s = getActiveList();
       var match = preferredStock && s.some(function (x) { return x.symbol === preferredStock; });
       state.sel = match ? preferredStock : (s.length ? s[0].symbol : null);
@@ -1382,6 +1407,7 @@ details p{margin:8px 0}
     if (state.tab === tab) return;
     state.tab = tab;
     state.triggerFilter = null;
+    state.sectorFilter = null;
     var s = getActiveList();
     state.sel = s.length ? s[0].symbol : null;
     render();
@@ -1421,6 +1447,7 @@ details p{margin:8px 0}
     $('t-cutoff-name').textContent = s.length ? (s[s.length - 1].name + ' (#' + s[s.length - 1].rank + ')') : 'Return of the last stock on the list';
 
     renderTriggerBars(s);
+    renderSectorBars(s);
     $('pick').replaceChildren.apply($('pick'), s.map(function (x) { return new Option(x.rank + '. ' + x.name + ' (' + pct(x.return_pct) + ')', x.symbol); }));
     renderRows();
     renderDetail(s);
@@ -1445,6 +1472,51 @@ details p{margin:8px 0}
       btn.onclick = function () {
         state.triggerFilter = state.triggerFilter === t ? null : t;
         renderTriggerBars(s);
+        renderRows();
+      };
+      return btn;
+    }));
+  }
+
+  function renderSectorBars(s) {
+    var groups = {};
+    s.forEach(function (x) {
+      var sec = x.sector || 'Unclassified';
+      if (!groups[sec]) groups[sec] = {sec: sec, count: 0, sumRet: 0};
+      groups[sec].count += 1;
+      groups[sec].sumRet += Number(x.return_pct || 0);
+    });
+    var list = Object.keys(groups).map(function (k) {
+      var g = groups[k];
+      g.avgRet = g.sumRet / g.count;
+      return g;
+    }).sort(function (a, b) {
+      return (b.count - a.count) || (b.avgRet - a.avgRet);
+    });
+    if (list.length) {
+      var topSec = list[0];
+      $('t-sector').textContent = topSec.sec;
+      $('t-sector').title = topSec.sec;
+      $('t-sector-sub').textContent = topSec.count + (topSec.count === 1 ? ' stock' : ' stocks') + ' · avg ' + pct(topSec.avgRet) + ' (' + list.length + ' industries)';
+    } else {
+      $('t-sector').textContent = '—';
+      $('t-sector-sub').textContent = 'No qualifying stocks';
+    }
+    var max = Math.max.apply(null, list.map(function (g) { return g.count; }).concat([1]));
+    $('sector-bars').replaceChildren.apply($('sector-bars'), list.map(function (g) {
+      var btn = el('button', 'type-row' + (state.sectorFilter === g.sec ? ' active' : ''));
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', state.sectorFilter === g.sec ? 'true' : 'false');
+      var lbl = el('span', 'type-label', g.sec);
+      lbl.title = g.sec;
+      var track = el('div', 'type-track');
+      var bar = el('div', 'type-bar');
+      bar.style.width = (100 * g.count / max) + '%';
+      track.appendChild(bar);
+      btn.append(lbl, track, el('span', 'type-n', g.count + ' · ' + pct(g.avgRet)));
+      btn.onclick = function () {
+        state.sectorFilter = state.sectorFilter === g.sec ? null : g.sec;
+        renderSectorBars(s);
         renderRows();
       };
       return btn;
@@ -1498,6 +1570,8 @@ details p{margin:8px 0}
     $('search-clear').hidden = !state.query;
     $('clear-trigger').hidden = !state.triggerFilter;
     if (state.triggerFilter) $('clear-trigger-label').textContent = 'Trigger: ' + state.triggerFilter;
+    $('clear-sector').hidden = !state.sectorFilter;
+    if (state.sectorFilter) $('clear-sector-label').textContent = 'Sector: ' + state.sectorFilter;
     $('row-count').textContent = filtered.length === total
       ? (total + ' stocks')
       : ('Showing ' + filtered.length + ' of ' + total);
@@ -1802,6 +1876,11 @@ details p{margin:8px 0}
   $('clear-trigger').onclick = function () {
     state.triggerFilter = null;
     renderTriggerBars(getActiveList());
+    renderRows();
+  };
+  $('clear-sector').onclick = function () {
+    state.sectorFilter = null;
+    renderSectorBars(getActiveList());
     renderRows();
   };
 
