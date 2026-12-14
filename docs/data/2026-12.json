@@ -1,22 +1,22 @@
 {
  "month": "2026-12",
  "start_date": "2026-11-30",
- "end_date": "2026-12-11",
+ "end_date": "2026-12-14",
  "complete": false,
  "min_mcap_cr": 500,
  "min_sme_mcap_cr": 50,
- "generated_at": "2026-12-12T06:00:02Z",
+ "generated_at": "2026-12-14T14:29:17Z",
  "stocks": [
   {
    "rank": 1,
    "symbol": "QUICKHEAL",
    "name": "Quick Heal Technologies",
    "sector": "Software Products",
-   "mcap_cr": 1260.0,
+   "mcap_cr": 1386.0,
    "pe": null,
-   "return_pct": 86.0,
-   "close_start": 124.82,
-   "close_end": 232.21,
+   "return_pct": 111.5,
+   "close_start": 120.75,
+   "close_end": 255.43,
    "price_adjusted": true,
    "big_day": "2026-12-08",
    "big_day_pct": 20.0,
@@ -25,7 +25,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 124.82,
+     "close": 120.75,
      "change_pct": null,
      "turnover_cr": 0.9
     },
@@ -33,61 +33,73 @@
      "date": "2026-12-01",
      "change_pct": -0.7,
      "turnover_cr": 1.6,
-     "close": 123.99
+     "close": 119.95
     },
     {
      "date": "2026-12-02",
      "change_pct": 1.3,
      "turnover_cr": 3.7,
-     "close": 125.64
+     "close": 121.55
     },
     {
      "date": "2026-12-03",
      "change_pct": 2.9,
      "turnover_cr": 2.5,
-     "close": 129.34
+     "close": 125.13
     },
     {
      "date": "2026-12-04",
      "change_pct": 14.4,
      "turnover_cr": 222.0,
-     "close": 147.98
+     "close": 143.16
     },
     {
      "date": "2026-12-06",
      "change_pct": 14.4,
      "turnover_cr": 222.0,
-     "close": 169.31
+     "close": 163.8
     },
     {
      "date": "2026-12-07",
      "change_pct": -4.6,
      "turnover_cr": 49.1,
-     "close": 161.51
+     "close": 156.25
     },
     {
      "date": "2026-12-08",
      "change_pct": 20.0,
      "turnover_cr": 599.8,
-     "close": 193.81
+     "close": 187.5
     },
     {
      "date": "2026-12-09",
      "change_pct": 16.2,
      "turnover_cr": 1889.1,
-     "close": 225.14
+     "close": 217.81
     },
     {
      "date": "2026-12-10",
      "change_pct": -0.2,
      "turnover_cr": 1250.9,
-     "close": 224.65
+     "close": 217.34
     },
     {
      "date": "2026-12-11",
      "change_pct": 3.4,
      "turnover_cr": 712.1,
+     "close": 224.65
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 3.4,
+     "turnover_cr": 712.1,
      "close": 232.21
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 10.0,
+     "turnover_cr": 290.0,
+     "close": 255.43
     }
    ],
    "nse_series": "EQ",
@@ -115,11 +127,11 @@
    "symbol": "EMUDHRA",
    "name": "eMudhra",
    "sector": "IT Enabled Services",
-   "mcap_cr": 4620.0,
-   "pe": 37.7,
-   "return_pct": 76.2,
-   "close_start": 316.62,
-   "close_end": 557.95,
+   "mcap_cr": 4851.0,
+   "pe": 39.6,
+   "return_pct": 91.9,
+   "close_start": 305.25,
+   "close_end": 585.8,
    "price_adjusted": true,
    "big_day": "2026-12-04",
    "big_day_pct": 10.0,
@@ -128,7 +140,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 316.62,
+     "close": 305.25,
      "change_pct": null,
      "turnover_cr": 5.8
     },
@@ -136,61 +148,73 @@
      "date": "2026-12-01",
      "change_pct": 2.3,
      "turnover_cr": 4.5,
-     "close": 323.81
+     "close": 312.17
     },
     {
      "date": "2026-12-02",
      "change_pct": 4.5,
      "turnover_cr": 62.6,
-     "close": 338.44
+     "close": 326.28
     },
     {
      "date": "2026-12-03",
      "change_pct": 8.1,
      "turnover_cr": 51.2,
-     "close": 365.9
+     "close": 352.75
     },
     {
      "date": "2026-12-04",
      "change_pct": 10.0,
      "turnover_cr": 40.5,
-     "close": 402.45
+     "close": 387.99
     },
     {
      "date": "2026-12-06",
      "change_pct": 10.0,
      "turnover_cr": 40.5,
-     "close": 442.65
+     "close": 426.74
     },
     {
      "date": "2026-12-07",
      "change_pct": 5.0,
      "turnover_cr": 3.0,
-     "close": 464.75
+     "close": 448.05
     },
     {
      "date": "2026-12-08",
      "change_pct": 5.0,
      "turnover_cr": 1.5,
-     "close": 487.95
+     "close": 470.42
     },
     {
      "date": "2026-12-09",
      "change_pct": 5.0,
      "turnover_cr": 6.7,
-     "close": 512.3
+     "close": 493.89
     },
     {
      "date": "2026-12-10",
      "change_pct": 5.0,
      "turnover_cr": 81.3,
-     "close": 537.9
+     "close": 518.57
     },
     {
      "date": "2026-12-11",
      "change_pct": 3.7,
      "turnover_cr": 60.0,
+     "close": 537.9
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 3.7,
+     "turnover_cr": 60.0,
      "close": 557.95
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 5.0,
+     "turnover_cr": 19.0,
+     "close": 585.8
     }
    ],
    "nse_series": "EQ",
@@ -222,11 +246,11 @@
    "symbol": "SAKSOFT",
    "name": "Saksoft",
    "sector": "Computers - Software & Consulting",
-   "mcap_cr": 2191.0,
-   "pe": 16.8,
-   "return_pct": 69.0,
-   "close_start": 97.82,
-   "close_end": 165.28,
+   "mcap_cr": 2213.0,
+   "pe": 17.0,
+   "return_pct": 70.0,
+   "close_start": 98.17,
+   "close_end": 166.93,
    "price_adjusted": true,
    "big_day": "2026-12-04",
    "big_day_pct": 20.0,
@@ -235,7 +259,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 97.82,
+     "close": 98.17,
      "change_pct": null,
      "turnover_cr": 2.4
     },
@@ -243,61 +267,73 @@
      "date": "2026-12-01",
      "change_pct": 1.8,
      "turnover_cr": 2.6,
-     "close": 99.63
+     "close": 99.98
     },
     {
      "date": "2026-12-02",
      "change_pct": -2.1,
      "turnover_cr": 1.9,
-     "close": 97.56
+     "close": 97.91
     },
     {
      "date": "2026-12-03",
      "change_pct": 0.6,
      "turnover_cr": 2.1,
-     "close": 98.11
+     "close": 98.46
     },
     {
      "date": "2026-12-04",
      "change_pct": 20.0,
      "turnover_cr": 272.6,
-     "close": 117.73
+     "close": 118.15
     },
     {
      "date": "2026-12-06",
      "change_pct": 20.0,
      "turnover_cr": 272.6,
-     "close": 141.27
+     "close": 141.77
     },
     {
      "date": "2026-12-07",
      "change_pct": 9.2,
      "turnover_cr": 1743.5,
-     "close": 154.32
+     "close": 154.87
     },
     {
      "date": "2026-12-08",
      "change_pct": -3.3,
      "turnover_cr": 172.4,
-     "close": 149.3
+     "close": 149.83
     },
     {
      "date": "2026-12-09",
      "change_pct": 10.4,
      "turnover_cr": 937.7,
-     "close": 164.86
+     "close": 165.45
     },
     {
      "date": "2026-12-10",
      "change_pct": 0.6,
      "turnover_cr": 376.6,
-     "close": 165.87
+     "close": 166.46
     },
     {
      "date": "2026-12-11",
      "change_pct": -0.4,
      "turnover_cr": 120.4,
+     "close": 165.87
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -0.4,
+     "turnover_cr": 120.4,
      "close": 165.28
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 1.0,
+     "turnover_cr": 193.1,
+     "close": 166.93
     }
    ],
    "nse_series": "EQ",
@@ -325,11 +361,11 @@
    "symbol": "ENNATURE",
    "name": "Ennature Bio Pharma",
    "sector": "Biotechnology",
-   "mcap_cr": 625.0,
-   "pe": 82.2,
-   "return_pct": 67.3,
-   "close_start": 167.26,
-   "close_end": 279.76,
+   "mcap_cr": 596.0,
+   "pe": 78.4,
+   "return_pct": 57.4,
+   "close_start": 169.54,
+   "close_end": 266.84,
    "price_adjusted": true,
    "big_day": "2026-12-01",
    "big_day_pct": 20.0,
@@ -338,7 +374,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 167.26,
+     "close": 169.54,
      "change_pct": null,
      "turnover_cr": 2.0
     },
@@ -346,64 +382,76 @@
      "date": "2026-12-01",
      "change_pct": 20.0,
      "turnover_cr": 4.1,
-     "close": 200.72
+     "close": 203.45
     },
     {
      "date": "2026-12-02",
      "change_pct": 9.4,
      "turnover_cr": 19.7,
-     "close": 219.54
+     "close": 222.53
     },
     {
      "date": "2026-12-03",
      "change_pct": -2.2,
      "turnover_cr": 2.6,
-     "close": 214.77
+     "close": 217.7
     },
     {
      "date": "2026-12-04",
      "change_pct": -5.7,
      "turnover_cr": 0.9,
-     "close": 202.56
+     "close": 205.32
     },
     {
      "date": "2026-12-06",
      "change_pct": -5.7,
      "turnover_cr": 0.9,
-     "close": 191.04
+     "close": 193.64
     },
     {
      "date": "2026-12-07",
      "change_pct": 7.1,
      "turnover_cr": 12.2,
-     "close": 204.51
+     "close": 207.3
     },
     {
      "date": "2026-12-08",
      "change_pct": 20.0,
      "turnover_cr": 14.7,
-     "close": 245.41
+     "close": 248.75
     },
     {
      "date": "2026-12-09",
      "change_pct": 11.3,
      "turnover_cr": 25.5,
-     "close": 273.17
+     "close": 276.89
     },
     {
      "date": "2026-12-10",
      "change_pct": 3.8,
      "turnover_cr": 20.0,
-     "close": 283.57
+     "close": 287.43
     },
     {
      "date": "2026-12-11",
      "change_pct": -1.3,
      "turnover_cr": 5.4,
+     "close": 283.57
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -1.3,
+     "turnover_cr": 5.4,
      "close": 279.76
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -4.6,
+     "turnover_cr": 1.1,
+     "close": 266.84
     }
    ],
-   "nse_series": "EQ",
+   "nse_series": "BE",
    "evidence_hash": "2cd085a8fbf9db8c",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
@@ -428,20 +476,20 @@
    "symbol": "NINSYS",
    "name": "NINtec Systems",
    "sector": "Computers - Software & Consulting",
-   "mcap_cr": 2590.0,
-   "pe": 71.4,
-   "return_pct": 43.6,
-   "close_start": 971.13,
-   "close_end": 1394.5,
+   "mcap_cr": 2658.0,
+   "pe": 73.3,
+   "return_pct": 52.5,
+   "close_start": 938.47,
+   "close_end": 1430.7,
    "price_adjusted": true,
    "big_day": "2026-12-04",
    "big_day_pct": 4.9,
    "big_day_turnover_cr": 2.8,
-   "median_turnover_cr": 2.2,
+   "median_turnover_cr": 1.9,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 971.13,
+     "close": 938.47,
      "change_pct": null,
      "turnover_cr": 1.1
     },
@@ -449,61 +497,73 @@
      "date": "2026-12-01",
      "change_pct": 4.0,
      "turnover_cr": 1.6,
-     "close": 1009.81
+     "close": 975.84
     },
     {
      "date": "2026-12-02",
      "change_pct": 3.4,
      "turnover_cr": 1.9,
-     "close": 1043.85
+     "close": 1008.75
     },
     {
      "date": "2026-12-03",
      "change_pct": 4.5,
      "turnover_cr": 1.9,
-     "close": 1090.97
+     "close": 1054.28
     },
     {
      "date": "2026-12-04",
      "change_pct": 4.9,
      "turnover_cr": 2.8,
-     "close": 1143.9
+     "close": 1105.43
     },
     {
      "date": "2026-12-06",
      "change_pct": 4.9,
      "turnover_cr": 2.8,
-     "close": 1199.4
+     "close": 1159.06
     },
     {
      "date": "2026-12-07",
      "change_pct": 3.9,
      "turnover_cr": 2.7,
-     "close": 1246.7
+     "close": 1204.77
     },
     {
      "date": "2026-12-08",
      "change_pct": 1.5,
      "turnover_cr": 5.2,
-     "close": 1264.9
+     "close": 1222.36
     },
     {
      "date": "2026-12-09",
      "change_pct": 2.1,
      "turnover_cr": 2.2,
-     "close": 1291.4
+     "close": 1247.97
     },
     {
      "date": "2026-12-10",
      "change_pct": 4.4,
      "turnover_cr": 2.3,
-     "close": 1347.6
+     "close": 1302.28
     },
     {
      "date": "2026-12-11",
      "change_pct": 3.5,
      "turnover_cr": 1.0,
+     "close": 1347.6
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 3.5,
+     "turnover_cr": 1.0,
      "close": 1394.5
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.6,
+     "turnover_cr": 1.3,
+     "close": 1430.7
     }
    ],
    "nse_series": "BE",
@@ -532,629 +592,15 @@
   },
   {
    "rank": 6,
-   "symbol": "NEUEON",
-   "name": "Neueon Corporation",
-   "sector": "Heavy Electrical Equipment",
-   "mcap_cr": 732.0,
-   "pe": null,
-   "return_pct": 42.6,
-   "close_start": 9.08,
-   "close_end": 12.94,
-   "price_adjusted": true,
-   "big_day": "2026-12-02",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.0,
-   "median_turnover_cr": 0.0,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 9.08,
-     "change_pct": null,
-     "turnover_cr": 0.0
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 4.9,
-     "turnover_cr": 0.0,
-     "close": 9.52
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.0,
-     "turnover_cr": 0.0,
-     "close": 10.0
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 5.0,
-     "turnover_cr": 0.0,
-     "close": 10.5
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 5.0,
-     "turnover_cr": 0.0,
-     "close": 11.02
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 5.0,
-     "turnover_cr": 0.0,
-     "close": 11.57
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 4.9,
-     "turnover_cr": 0.1,
-     "close": 12.14
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 4.9,
-     "turnover_cr": 0.1,
-     "close": 12.74
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 4.9,
-     "turnover_cr": 0.0,
-     "close": 13.37
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 1.9,
-     "turnover_cr": 0.1,
-     "close": 13.62
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -5.0,
-     "turnover_cr": 0.0,
-     "close": 12.94
-    }
-   ],
-   "nse_series": "BE",
-   "evidence_hash": "650421758fa5a847",
-   "trigger_type": "Corporate action",
-   "confidence": "Medium",
-   "headline": "Consecutive upper circuits following property sale announcements in Telangana",
-   "business_summary": "Neueon Corporation is an Indian engineering and manufacturing firm operating in the heavy electrical equipment sector.",
-   "what": "Neueon Corporation rose 40.4% between November 30 and December 8, 2026, advancing by the 5% daily circuit limit in each session. The upward momentum coincided with property divestments, notably the December 5 announcement of selling 13,189 square yards of land in Sangareddy for Rs 6.59 crore to Aparna Enterprises, which followed a similar Rs 4.23 crore land sale on November 23. Despite the continuous daily gains, daily traded value was exceptionally thin at Rs 0.0 to Rs 0.1 crore.",
-   "numbers": "Property sale of 13,189 sq yd for Rs 6.59 crore on Dec 5, 2026, and 8,470 sq yd for Rs 4.23 crore on Nov 23, 2026.",
-   "caveat": "The stock moved entirely on circuit locks with negligible trading volume, and the company remains heavily loss-making, posting a net loss of Rs 166 crore in the quarter ended September 2026.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-05: Intimation For The Sale Of Property Of The Company By Executing The Sale Deed Dated…",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4a69c37c-b3ab-4b2e-a2cb-d81bc9e0571b.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-23: Intimation For The Sale Of Property Of The Company By Executing The Sale Deed Dated…",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=47642e47-d947-4c70-a115-1ccf5a0a21c8.pdf"
-    },
-    {
-     "label": "scanx.trade: Neueon Corporation sells Telangana land for ₹6.58 crore - scanx.trade",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUEZoemluakN3dUVyTjBacUtEMXpuVHlPTzl4NExlakVhRzc4ZW5EQTZvQ0l4QW9VWHA1SkMydVVPaXZjdFhCTG5raVNuUkY2ZE9QU0xWdGpfekRGZHJnalJLb2JzcHA3OVRMRERfVjBaNFJLb25fYmRra2Y3UFV3angwdmV4ck16MkFVMlJET2piQlZwZHNOb2lQRVhmZmRielV6cDU3UmxYclE?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 7,
-   "symbol": "CARRARO",
-   "name": "Carraro India",
-   "sector": "Auto Components & Equipments",
-   "mcap_cr": 3589.0,
-   "pe": 25.1,
-   "return_pct": 41.2,
-   "close_start": 447.19,
-   "close_end": 631.3,
-   "price_adjusted": true,
-   "big_day": "2026-12-07",
-   "big_day_pct": 13.0,
-   "big_day_turnover_cr": 574.0,
-   "median_turnover_cr": 26.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 447.19,
-     "change_pct": null,
-     "turnover_cr": 7.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 1.9,
-     "turnover_cr": 3.5,
-     "close": 455.85
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 3.5,
-     "turnover_cr": 14.2,
-     "close": 471.62
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": -0.2,
-     "turnover_cr": 16.7,
-     "close": 470.9
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 10.3,
-     "turnover_cr": 647.9,
-     "close": 519.4
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 10.3,
-     "turnover_cr": 647.9,
-     "close": 572.9
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 13.0,
-     "turnover_cr": 574.0,
-     "close": 647.2
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 4.8,
-     "turnover_cr": 369.5,
-     "close": 678.4
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": -3.5,
-     "turnover_cr": 68.1,
-     "close": 654.6
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -1.0,
-     "turnover_cr": 26.3,
-     "close": 647.8
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -2.5,
-     "turnover_cr": 19.4,
-     "close": 631.3
-    }
-   ],
-   "nse_series": "EQ",
-   "evidence_hash": "0cbe3d52c113cfc5",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Carraro India surges 46% amid massive trading volumes with no declared corporate trigger",
-   "business_summary": "Carraro India manufactures transmission systems, drive axles, and gear components primarily for agricultural tractors and construction equipment.",
-   "what": "Carraro India's stock rallied from Rs 447.19 on 30 November 2026 to peak at Rs 678.40 on 8 December 2026, posting a 46.4% gain over the period. The breakout began on 4 December with a 10.3% jump as daily traded value exploded from Rs 16.7 crore on 3 December to Rs 647.9 crore. Heavy trading continued with daily turnovers exceeding Rs 360 crore to Rs 640 crore through 8 December. Following the sharp price and volume movement, the stock exchanges issued a clarification request on 8 December, to which the company responded on 9 December, while no fundamental announcements were made during the rally.",
-   "numbers": "Q2 FY27 (Sep 2026): Revenue up 18.8% YoY to Rs 696 crore (vs Rs 586 crore), Net Profit up 9.4% YoY to Rs 35 crore (vs Rs 32 crore)",
-   "caveat": "The company issued no fresh fundamental announcements or order wins during the surge, and the exchange had to query management regarding the unusual price activity.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-09: Clarification On Price Movement 9 Dec",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6fe0b874-e225-470d-91b9-d01a06781f9a.pdf"
-    },
-    {
-     "label": "MarketsMojo: Broad-Based Technical Strength Lifts Carraro India Ltd to 52-Week High of Rs 676…",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMGdBR2IzdkRBdENfZDBSTHJ1cXh3XzlHd2FmSHZjUGRYV2Z4MlNlWVNPU3lBb09KaG9ObW5rUTY4M2FDQ253UU52MFBya3oyMkN4amp6QmFPMEtTTlVzLUEtQTFuel9Idzc2cTVXbzNHYlYtZmRyeWhZdzFZVzBfOTF6Yk1melZlTGhuV2djeWdLZy1HRVk1Uk1TRE9CWW96Mmt1MG9CMF9KZWVGdmVFNnAyTHlibnhzSThrZg?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 8,
-   "symbol": "HPL",
-   "name": "HPL Electric & Power",
-   "sector": "Industrial Products",
-   "mcap_cr": 2117.0,
-   "pe": 22.0,
-   "return_pct": 34.6,
-   "close_start": 244.54,
-   "close_end": 329.17,
-   "price_adjusted": false,
-   "big_day": "2026-12-10",
-   "big_day_pct": 20.0,
-   "big_day_turnover_cr": 108.6,
-   "median_turnover_cr": 1.2,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 244.54,
-     "change_pct": null,
-     "turnover_cr": 1.7
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 1.3,
-     "turnover_cr": 1.7,
-     "close": 247.74
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": -2.0,
-     "turnover_cr": 1.5,
-     "close": 242.67
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": -0.4,
-     "turnover_cr": 1.2,
-     "close": 241.64
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": -0.8,
-     "turnover_cr": 1.1,
-     "close": 239.83
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": -0.8,
-     "turnover_cr": 1.1,
-     "close": 238.03
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": -0.2,
-     "turnover_cr": 1.0,
-     "close": 237.45
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 1.1,
-     "turnover_cr": 0.9,
-     "close": 240.06
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 0.1,
-     "turnover_cr": 1.1,
-     "close": 240.34
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 20.0,
-     "turnover_cr": 108.6,
-     "close": 288.4
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 14.1,
-     "turnover_cr": 1442.9,
-     "close": 329.17
-    }
-   ],
-   "nse_series": "EQ",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/HPL/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 9,
-   "symbol": "CHEMPLASTS",
-   "name": "Chemplast Sanmar",
-   "sector": "Specialty Chemicals",
-   "mcap_cr": 5213.0,
-   "pe": null,
-   "return_pct": 33.8,
-   "close_start": 246.39,
-   "close_end": 329.7,
-   "price_adjusted": true,
-   "big_day": "2026-12-10",
-   "big_day_pct": 13.0,
-   "big_day_turnover_cr": 251.9,
-   "median_turnover_cr": 12.5,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 246.39,
-     "change_pct": null,
-     "turnover_cr": 8.5
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 1.5,
-     "turnover_cr": 7.3,
-     "close": 250.05
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 1.5,
-     "turnover_cr": 12.5,
-     "close": 253.78
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": -1.4,
-     "turnover_cr": 6.6,
-     "close": 250.28
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 4.4,
-     "turnover_cr": 10.9,
-     "close": 261.3
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 4.4,
-     "turnover_cr": 10.9,
-     "close": 272.8
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 9.8,
-     "turnover_cr": 79.2,
-     "close": 299.6
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 5.7,
-     "turnover_cr": 603.5,
-     "close": 316.55
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": -1.8,
-     "turnover_cr": 20.7,
-     "close": 310.9
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 13.0,
-     "turnover_cr": 251.9,
-     "close": 351.35
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -6.2,
-     "turnover_cr": 45.0,
-     "close": 329.7
-    }
-   ],
-   "nse_series": "EQ",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/CHEMPLASTS/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 10,
-   "symbol": "RELINFRA",
-   "name": "Reliance Infrastructure",
-   "sector": "Integrated Power Utilities",
-   "mcap_cr": 2627.0,
-   "pe": 1.51,
-   "return_pct": 31.8,
-   "close_start": 48.78,
-   "close_end": 64.28,
-   "price_adjusted": true,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.7,
-   "median_turnover_cr": 0.9,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 48.78,
-     "change_pct": null,
-     "turnover_cr": 0.4
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.0,
-     "turnover_cr": 0.7,
-     "close": 51.22
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.0,
-     "turnover_cr": 0.5,
-     "close": 53.77
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 5.0,
-     "turnover_cr": 5.1,
-     "close": 56.46
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 5.0,
-     "turnover_cr": 6.3,
-     "close": 59.28
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 5.0,
-     "turnover_cr": 6.3,
-     "close": 62.24
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 4.5,
-     "turnover_cr": 8.1,
-     "close": 65.04
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 5.0,
-     "turnover_cr": 7.6,
-     "close": 68.28
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": -2.0,
-     "turnover_cr": 0.9,
-     "close": 66.92
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -2.0,
-     "turnover_cr": 0.2,
-     "close": 65.59
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -2.0,
-     "turnover_cr": 0.1,
-     "close": 64.28
-    }
-   ],
-   "nse_series": "BE",
-   "evidence_hash": "5ceab03546f2bc7a",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock hits consecutive 5% upper circuits amid thin liquidity without fresh material announcements",
-   "business_summary": "Reliance Infrastructure Limited is an infrastructure and utility company engaged in power distribution and transmission, as well as the execution of transportation, metro rail, and defence manufacturing projects.",
-   "what": "Between December 1 and December 8, 2026, the stock gained over 40% as it repeatedly locked into 5% daily upper circuits, rising from Rs 48.78 to Rs 68.28. Traded turnover remained low at under Rs 1 crore in early sessions before rising to Rs 6 to 8 crore per day as buying pressure accumulated. The streak paused on December 9 with a 2.0% pullback to Rs 66.92 on low volume of Rs 0.9 crore. Available company disclosures during this period were limited to routine administrative notices, with no material fundamental or corporate development reported to justify the surge.",
-   "numbers": "",
-   "caveat": "The price move was driven by locked upper-circuit limits and thin trading liquidity rather than identifiable company news or fundamental events.",
-   "sources": [
-    {
-     "label": "MarketsMojo: Reliance Infrastructure Ltd Locks at Upper Circuit With 5% Gain Amid Delivery Drop and…",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUdyWHRCTlVZUnB4NEtDdGZiVDJKWjdHTEpFcTNUVDgzWHdnRU1qOEN1UmxZMDR1dnEwd3ZacFpRX29TTzBWQ1Q4cFFUZ3dDZERxVEJfSWZXNU9BWXhCdlZ4cXVGTHZIc0tSOTdiNU1RVHJNSTFIUHRNMU5HcUFyNjZwOWdZbk1uTl9NVXV5TFEzRVZzaTBYdUltd0htcXVSWWVmWWo2TWRGVzhKUS1fTl9vbWh6Q0VCT3BYc1hMdHBRTDRjSm9nRkdYWXA?oc=5"
-    },
-    {
-     "label": "MarketsMojo: Reliance Infrastructure Ltd Locks at Upper Circuit With 5.0% Gain — Buyers Queue, Sellers…",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNX3dDWHhDN2N3ZTlTS3VjYzVLT25GVlRyUWZBamc3MUN0dFV2VUpyZHhTLTg3d2VIVnJWbDNJeWVmOVJSNVh6ZExKUEdNRG9DNmhiT0g0MEpFZEhFMnp5aUIwVXU1V29wSTZ1UXhMd25lOE9jLTBtTTdTa3ctNWpkemx2QXBWVVFMajU3NFhUUmNJSEFmUnZXZ2JCV0pNaTVnT21pRmY1UkdQVHRPZ2RyZDBwT2lJUEsxRlBkelZySnduYjF6RHJJMThfZko?oc=5"
-    },
-    {
-     "label": "Exchange filing, 2026-11-30: Change In Corporate Office Address Of Registrar And Transfer Agent Of The Company 30 Nov",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=763161ef-cf42-4d28-b3b9-b5e105a4d054.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 11,
-   "symbol": "ARFIN",
-   "name": "Arfin India",
-   "sector": "Aluminium",
-   "mcap_cr": 2005.0,
-   "pe": 91.3,
-   "return_pct": 31.6,
-   "close_start": 90.26,
-   "close_end": 118.83,
-   "price_adjusted": true,
-   "big_day": "2026-12-03",
-   "big_day_pct": 7.7,
-   "big_day_turnover_cr": 43.3,
-   "median_turnover_cr": 29.0,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 90.26,
-     "change_pct": null,
-     "turnover_cr": 9.7
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 3.0,
-     "turnover_cr": 12.1,
-     "close": 92.96
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 4.3,
-     "turnover_cr": 20.5,
-     "close": 96.98
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 7.7,
-     "turnover_cr": 43.3,
-     "close": 104.44
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 4.4,
-     "turnover_cr": 55.9,
-     "close": 109.03
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 4.4,
-     "turnover_cr": 55.9,
-     "close": 113.82
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 1.6,
-     "turnover_cr": 32.6,
-     "close": 115.62
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 0.0,
-     "turnover_cr": 29.0,
-     "close": 115.64
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 1.1,
-     "turnover_cr": 41.3,
-     "close": 116.93
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 1.0,
-     "turnover_cr": 18.5,
-     "close": 118.05
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 0.7,
-     "turnover_cr": 27.2,
-     "close": 118.83
-    }
-   ],
-   "nse_series": "EQ",
-   "evidence_hash": "d576547a7f12b48e",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Arfin India surges 29.5% without fresh corporate disclosures or news",
-   "business_summary": "Arfin India Limited is an aluminium recycling and manufacturing company producing aluminium deox, alloy ingots, cored wire, wire rods, and master alloys for the steel and automotive sectors.",
-   "what": "Arfin India shares rallied 29.5% from Rs 90.26 on November 30 to Rs 116.93 on December 9, 2026. The sharpest gains occurred on December 3, when the stock gained 7.7% on traded turnover of Rs 43.3 crore, followed by back-to-back 4.4% advances on December 4 and December 6 with traded value of Rs 55.9 crore each day. However, no regulatory disclosures or media reports accompanied this sudden surge in price and trading volume.",
-   "numbers": "Sep 2026 quarter: Sales of Rs 283.18 crore (vs Rs 127.94 crore in Sep 2025) and Net Profit of Rs 5.97 crore (vs Rs 2.45 crore in Sep 2025)",
-   "caveat": "There were no company filings or news reports published during the rally period to justify the price movement. The company's September quarter financial results were announced nearly a month earlier on November 3, 2026.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-03: Approval Of Unaudited Financial Results For The Quarter And Half Year Ended September 30…",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=aa53b10a-6827-4e58-8f1d-27f59a78b7ca.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 12,
    "symbol": "IVALUE",
    "name": "Ivalue Infosolutions",
    "sector": "IT Enabled Services",
-   "mcap_cr": 1566.0,
-   "pe": 15.5,
-   "return_pct": 31.1,
-   "close_start": 218.18,
-   "close_end": 286.03,
-   "price_adjusted": true,
+   "mcap_cr": 1771.0,
+   "pe": 17.5,
+   "return_pct": 45.4,
+   "close_start": 222.4,
+   "close_end": 323.42,
+   "price_adjusted": false,
    "big_day": "2026-12-09",
    "big_day_pct": 18.2,
    "big_day_turnover_cr": 793.7,
@@ -1162,7 +608,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 218.18,
+     "close": 222.4,
      "change_pct": null,
      "turnover_cr": 4.0
     },
@@ -1170,61 +616,73 @@
      "date": "2026-12-01",
      "change_pct": -0.0,
      "turnover_cr": 1.1,
-     "close": 218.14
+     "close": 222.36
     },
     {
      "date": "2026-12-02",
      "change_pct": -1.4,
      "turnover_cr": 0.5,
-     "close": 215.18
+     "close": 219.35
     },
     {
      "date": "2026-12-03",
      "change_pct": 0.4,
      "turnover_cr": 1.0,
-     "close": 215.95
+     "close": 220.13
     },
     {
      "date": "2026-12-04",
      "change_pct": 5.3,
      "turnover_cr": 535.2,
-     "close": 227.49
+     "close": 231.9
     },
     {
      "date": "2026-12-06",
      "change_pct": 5.3,
      "turnover_cr": 535.2,
-     "close": 239.65
+     "close": 244.29
     },
     {
      "date": "2026-12-07",
      "change_pct": 7.6,
      "turnover_cr": 181.5,
-     "close": 257.91
+     "close": 262.91
     },
     {
      "date": "2026-12-08",
      "change_pct": 2.4,
      "turnover_cr": 64.5,
-     "close": 264.01
+     "close": 269.12
     },
     {
      "date": "2026-12-09",
      "change_pct": 18.2,
      "turnover_cr": 793.7,
-     "close": 312.1
+     "close": 318.14
     },
     {
      "date": "2026-12-10",
      "change_pct": -6.6,
      "turnover_cr": 279.3,
-     "close": 291.57
+     "close": 297.22
     },
     {
      "date": "2026-12-11",
      "change_pct": -1.9,
      "turnover_cr": 97.7,
+     "close": 291.57
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -1.9,
+     "turnover_cr": 97.7,
      "close": 286.03
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 13.1,
+     "turnover_cr": 528.6,
+     "close": 323.42
     }
    ],
    "nse_series": "EQ",
@@ -1252,15 +710,348 @@
    ]
   },
   {
-   "rank": 13,
+   "rank": 7,
+   "symbol": "STUDDS",
+   "name": "Studds Accessories",
+   "sector": "Auto Components & Equipments",
+   "mcap_cr": 2074.0,
+   "pe": 30.1,
+   "return_pct": 42.7,
+   "close_start": 369.33,
+   "close_end": 527.0,
+   "price_adjusted": true,
+   "big_day": "2026-12-14",
+   "big_day_pct": 12.1,
+   "big_day_turnover_cr": 240.5,
+   "median_turnover_cr": 5.4,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 369.33,
+     "change_pct": null,
+     "turnover_cr": 1.5
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 1.9,
+     "turnover_cr": 1.6,
+     "close": 376.3
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -0.1,
+     "turnover_cr": 1.1,
+     "close": 375.99
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 2.7,
+     "turnover_cr": 2.3,
+     "close": 385.95
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 8.3,
+     "turnover_cr": 113.6,
+     "close": 418.11
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 8.3,
+     "turnover_cr": 113.6,
+     "close": 452.96
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 2.8,
+     "turnover_cr": 28.1,
+     "close": 465.77
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": -2.9,
+     "turnover_cr": 7.0,
+     "close": 452.37
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 2.2,
+     "turnover_cr": 5.1,
+     "close": 462.13
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -2.0,
+     "turnover_cr": 2.1,
+     "close": 452.76
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 1.9,
+     "turnover_cr": 5.4,
+     "close": 461.3
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 1.9,
+     "turnover_cr": 5.4,
+     "close": 470.0
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 12.1,
+     "turnover_cr": 240.5,
+     "close": 527.0
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/STUDDS/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "symbol": "HPL",
+   "name": "HPL Electric & Power",
+   "sector": "Industrial Products",
+   "mcap_cr": 1960.0,
+   "pe": 20.4,
+   "return_pct": 42.3,
+   "close_start": 214.25,
+   "close_end": 304.8,
+   "price_adjusted": true,
+   "big_day": "2026-12-10",
+   "big_day_pct": 20.0,
+   "big_day_turnover_cr": 108.6,
+   "median_turnover_cr": 1.5,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 214.25,
+     "change_pct": null,
+     "turnover_cr": 1.7
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 1.3,
+     "turnover_cr": 1.7,
+     "close": 217.06
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -2.0,
+     "turnover_cr": 1.5,
+     "close": 212.61
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -0.4,
+     "turnover_cr": 1.2,
+     "close": 211.71
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": -0.8,
+     "turnover_cr": 1.1,
+     "close": 210.13
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": -0.8,
+     "turnover_cr": 1.1,
+     "close": 208.55
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": -0.2,
+     "turnover_cr": 1.0,
+     "close": 208.04
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 1.1,
+     "turnover_cr": 0.9,
+     "close": 210.33
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 0.1,
+     "turnover_cr": 1.1,
+     "close": 210.57
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 20.0,
+     "turnover_cr": 108.6,
+     "close": 252.68
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 14.1,
+     "turnover_cr": 1442.9,
+     "close": 288.4
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 14.1,
+     "turnover_cr": 1442.9,
+     "close": 329.17
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -7.4,
+     "turnover_cr": 132.8,
+     "close": 304.8
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/HPL/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "symbol": "SGRL",
+   "name": "Shree Ganesh Remedies",
+   "sector": "Pharmaceuticals",
+   "mcap_cr": 1082.0,
+   "pe": 89.3,
+   "return_pct": 41.6,
+   "close_start": 595.39,
+   "close_end": 842.8,
+   "price_adjusted": true,
+   "big_day": "2026-12-11",
+   "big_day_pct": 13.3,
+   "big_day_turnover_cr": 11.8,
+   "median_turnover_cr": 1.1,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 595.39,
+     "change_pct": null,
+     "turnover_cr": 0.7
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": -0.6,
+     "turnover_cr": 0.4,
+     "close": 591.53
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -0.8,
+     "turnover_cr": 0.4,
+     "close": 587.09
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 3.0,
+     "turnover_cr": 1.3,
+     "close": 604.93
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 0.4,
+     "turnover_cr": 0.6,
+     "close": 607.47
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 0.4,
+     "turnover_cr": 0.6,
+     "close": 610.03
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 0.2,
+     "turnover_cr": 0.4,
+     "close": 611.53
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 2.4,
+     "turnover_cr": 1.2,
+     "close": 626.35
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": -0.3,
+     "turnover_cr": 1.1,
+     "close": 624.68
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 5.2,
+     "turnover_cr": 2.9,
+     "close": 657.41
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 13.3,
+     "turnover_cr": 11.8,
+     "close": 745.15
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 13.3,
+     "turnover_cr": 11.8,
+     "close": 844.6
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -0.2,
+     "turnover_cr": 3.5,
+     "close": 842.8
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/SGRL/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 10,
    "symbol": "RATNAVEER",
    "name": "Ratnaveer Precision Engineering",
    "sector": "Iron & Steel Products",
-   "mcap_cr": 3988.0,
-   "pe": 52.3,
-   "return_pct": 29.6,
-   "close_start": 366.55,
-   "close_end": 475.2,
+   "mcap_cr": 4310.0,
+   "pe": 56.6,
+   "return_pct": 40.2,
+   "close_start": 366.36,
+   "close_end": 513.6,
    "price_adjusted": true,
    "big_day": "2026-12-01",
    "big_day_pct": 14.6,
@@ -1269,7 +1060,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 366.55,
+     "close": 366.36,
      "change_pct": null,
      "turnover_cr": 105.1
     },
@@ -1277,61 +1068,73 @@
      "date": "2026-12-01",
      "change_pct": 14.6,
      "turnover_cr": 1021.4,
-     "close": 420.06
+     "close": 419.84
     },
     {
      "date": "2026-12-02",
      "change_pct": 1.7,
      "turnover_cr": 216.6,
-     "close": 427.14
+     "close": 426.92
     },
     {
      "date": "2026-12-03",
      "change_pct": 0.3,
      "turnover_cr": 114.5,
-     "close": 428.23
+     "close": 428.0
     },
     {
      "date": "2026-12-04",
      "change_pct": 5.9,
      "turnover_cr": 257.5,
-     "close": 453.4
+     "close": 453.16
     },
     {
      "date": "2026-12-06",
      "change_pct": 5.9,
      "turnover_cr": 257.5,
-     "close": 480.05
+     "close": 479.8
     },
     {
      "date": "2026-12-07",
      "change_pct": -1.0,
      "turnover_cr": 144.9,
-     "close": 475.1
+     "close": 474.85
     },
     {
      "date": "2026-12-08",
      "change_pct": 0.1,
      "turnover_cr": 61.8,
-     "close": 475.35
+     "close": 475.1
     },
     {
      "date": "2026-12-09",
      "change_pct": -0.1,
      "turnover_cr": 45.5,
-     "close": 474.9
+     "close": 474.65
     },
     {
      "date": "2026-12-10",
      "change_pct": 0.0,
      "turnover_cr": 47.9,
-     "close": 474.95
+     "close": 474.7
     },
     {
      "date": "2026-12-11",
      "change_pct": 0.1,
      "turnover_cr": 33.8,
+     "close": 474.95
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 0.1,
+     "turnover_cr": 33.8,
      "close": 475.2
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 8.1,
+     "turnover_cr": 254.5,
+     "close": 513.6
     }
    ],
    "nse_series": "EQ",
@@ -1359,225 +1162,352 @@
    ]
   },
   {
-   "rank": 14,
-   "symbol": "HEGAM",
-   "name": "HEG Advanced Materials",
-   "sector": "Electrodes & Refractories",
-   "mcap_cr": 11947.0,
-   "pe": 33.0,
-   "return_pct": 28.5,
-   "close_start": 281.96,
-   "close_end": 362.25,
-   "price_adjusted": false,
-   "big_day": "2026-12-01",
-   "big_day_pct": 19.6,
-   "big_day_turnover_cr": 1407.8,
-   "median_turnover_cr": 259.5,
+   "rank": 11,
+   "symbol": "CARRARO",
+   "name": "Carraro India",
+   "sector": "Auto Components & Equipments",
+   "mcap_cr": 3601.0,
+   "pe": 25.2,
+   "return_pct": 38.0,
+   "close_start": 458.88,
+   "close_end": 633.35,
+   "price_adjusted": true,
+   "big_day": "2026-12-07",
+   "big_day_pct": 13.0,
+   "big_day_turnover_cr": 574.0,
+   "median_turnover_cr": 19.4,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 281.96,
+     "close": 458.88,
      "change_pct": null,
-     "turnover_cr": 111.9
+     "turnover_cr": 7.1
     },
     {
      "date": "2026-12-01",
-     "change_pct": 19.6,
-     "turnover_cr": 1407.8,
-     "close": 337.29
+     "change_pct": 1.9,
+     "turnover_cr": 3.5,
+     "close": 467.76
     },
     {
      "date": "2026-12-02",
-     "change_pct": 13.6,
-     "turnover_cr": 2768.7,
-     "close": 383.13
+     "change_pct": 3.5,
+     "turnover_cr": 14.2,
+     "close": 483.95
     },
     {
      "date": "2026-12-03",
-     "change_pct": -4.6,
-     "turnover_cr": 645.8,
-     "close": 365.6
+     "change_pct": -0.2,
+     "turnover_cr": 16.7,
+     "close": 483.2
     },
     {
      "date": "2026-12-04",
-     "change_pct": -1.6,
-     "turnover_cr": 382.8,
-     "close": 359.65
+     "change_pct": 10.3,
+     "turnover_cr": 647.9,
+     "close": 532.98
     },
     {
      "date": "2026-12-06",
-     "change_pct": -1.6,
-     "turnover_cr": 382.8,
-     "close": 353.8
+     "change_pct": 10.3,
+     "turnover_cr": 647.9,
+     "close": 587.87
     },
     {
      "date": "2026-12-07",
-     "change_pct": 3.5,
-     "turnover_cr": 259.5,
-     "close": 366.2
+     "change_pct": 13.0,
+     "turnover_cr": 574.0,
+     "close": 664.12
     },
     {
      "date": "2026-12-08",
-     "change_pct": 1.7,
-     "turnover_cr": 216.1,
-     "close": 372.3
+     "change_pct": 4.8,
+     "turnover_cr": 369.5,
+     "close": 696.13
     },
     {
      "date": "2026-12-09",
-     "change_pct": -0.8,
-     "turnover_cr": 88.9,
-     "close": 369.45
+     "change_pct": -3.5,
+     "turnover_cr": 68.1,
+     "close": 671.71
     },
     {
      "date": "2026-12-10",
-     "change_pct": -0.3,
-     "turnover_cr": 77.1,
-     "close": 368.5
+     "change_pct": -1.0,
+     "turnover_cr": 26.3,
+     "close": 664.73
     },
     {
      "date": "2026-12-11",
-     "change_pct": -1.7,
-     "turnover_cr": 61.0,
-     "close": 362.25
+     "change_pct": -2.5,
+     "turnover_cr": 19.4,
+     "close": 647.8
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -2.5,
+     "turnover_cr": 19.4,
+     "close": 631.3
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 0.3,
+     "turnover_cr": 7.0,
+     "close": 633.35
     }
    ],
    "nse_series": "EQ",
-   "evidence_hash": "04f17a8e7767019e",
-   "trigger_type": "Order win or contract",
-   "confidence": "High",
-   "headline": "Stock surges 31% after subsidiary Replus signs up to 3 GWh battery supply MoU with EKA Mobility",
-   "business_summary": "HEG Advanced Materials operates in the clean energy and advanced materials space, focusing on battery energy storage systems, EV solutions, battery anode materials, and green power generation.",
-   "what": "On December 1, 2026, the company announced that its subsidiary, Replus Engitech, signed a Memorandum of Understanding (MoU) with EKA Mobility. The pact entails supplying up to 3 GWh of battery solutions for approximately 9,000 electric buses and trucks during FY2027-28. The stock rallied sharply on the news, jumping 19.6% on December 1 with trading volume of Rs 1,407.8 crore, followed by another 13.6% surge on December 2 with Rs 2,768.7 crore in traded value.",
-   "numbers": "Under the MoU, Replus will supply up to 3 GWh of battery capacity for ~9,000 commercial EVs across FY2027-28. For Q2 FY27, continuing revenue was Rs 430 crore compared to Rs 176 crore in Q2 FY26.",
-   "caveat": "The agreement is currently an MoU rather than a firm, binding purchase contract, meaning final order size and revenues remain subject to execution and market demand.",
+   "evidence_hash": "0cbe3d52c113cfc5",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Carraro India surges 46% amid massive trading volumes with no declared corporate trigger",
+   "business_summary": "Carraro India manufactures transmission systems, drive axles, and gear components primarily for agricultural tractors and construction equipment.",
+   "what": "Carraro India's stock rallied from Rs 447.19 on 30 November 2026 to peak at Rs 678.40 on 8 December 2026, posting a 46.4% gain over the period. The breakout began on 4 December with a 10.3% jump as daily traded value exploded from Rs 16.7 crore on 3 December to Rs 647.9 crore. Heavy trading continued with daily turnovers exceeding Rs 360 crore to Rs 640 crore through 8 December. Following the sharp price and volume movement, the stock exchanges issued a clarification request on 8 December, to which the company responded on 9 December, while no fundamental announcements were made during the rally.",
+   "numbers": "Q2 FY27 (Sep 2026): Revenue up 18.8% YoY to Rs 696 crore (vs Rs 586 crore), Net Profit up 9.4% YoY to Rs 35 crore (vs Rs 32 crore)",
+   "caveat": "The company issued no fresh fundamental announcements or order wins during the surge, and the exchange had to query management regarding the unusual price activity.",
    "sources": [
     {
-     "label": "Exchange filing, 2026-12-01: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2298d183-c767-47ba-b687-81d77451f4ca.pdf"
+     "label": "Exchange filing, 2026-12-09: Clarification On Price Movement 9 Dec",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6fe0b874-e225-470d-91b9-d01a06781f9a.pdf"
     },
     {
-     "label": "CNBC TV18: HEG Advanced Materials shares surge 19% as arm Replus signs battery supply MoU with EKA…",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTEw2Z2xDaUIyWnQ1YV9GdVJFeVRpLUpHSkJTR3M1eHdKRnBjNEc4SXhnM1V6LWM0YXRfOU5PalNpamswTklISlk3a3lmYWFFSF9QVk5rOURTWVpoT3h4YlQ1WnJFaGdESGp5YmpTOUZGX0lRT0dCbTNoSlNvbXQyd1lhM2k0VXpzbmlsY1hQaFBGZU1QemNBNW1NZEdHT0VWNHJua1BweHgzTXQxSVBZOUxHZWllWHo2SXdVWVZ0STE5VlJRNjZER1phVjl2Y1JVM2VyeGZSa9IB3AFBVV95cUxOby1BSDRVOFdvWDFlM1VvbmdRNFZuQTZ2WjJuY25nQmJESFh3SnZ4SmYwNGRRbVo5Yi02czRLNnk1M25PS2Zqd2VLMVlmZTZvWTBodGlSb2huaVNOZ3pYVEMydmozaFBBUDBidUZmdGdPWC1vanVQc2x5YTJCZl9kWjUzVjJwY2xHOXdWWUt6dEhTMlRFU2tKekdyTG52OW1sSWo1c0N6bVhkbHZHVzJOdXN3UHBhMGVJbFNCeExPWi1rTk5Ca1llVDIwOU94b094TmRicnNBY21HUHhJ?oc=5"
-    },
-    {
-     "label": "BigGo Finance: HEG Advanced Materials Shares Lock at 20% Upper Circuit on 3 GWh EKA Mobility Battery…",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAwNzhua1k4QVAzcEtHY0ZSc0NVMTRzR3psWDI5ZkZTMjNkWHk2bERwX05FTDdMaXgtd1d2MHNSTG5kWmZxU3hKVUFDYVdrLV80czJnQ0RmYXRVYlA2bGhPcFpNNWJRODJWbXN1UUJTYUl2ZmVjOVE?oc=5"
+     "label": "MarketsMojo: Broad-Based Technical Strength Lifts Carraro India Ltd to 52-Week High of Rs 676…",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMGdBR2IzdkRBdENfZDBSTHJ1cXh3XzlHd2FmSHZjUGRYV2Z4MlNlWVNPU3lBb09KaG9ObW5rUTY4M2FDQ253UU52MFBya3oyMkN4amp6QmFPMEtTTlVzLUEtQTFuel9Idzc2cTVXbzNHYlYtZmRyeWhZdzFZVzBfOTF6Yk1melZlTGhuV2djeWdLZy1HRVk1Uk1TRE9CWW96Mmt1MG9CMF9KZWVGdmVFNnAyTHlibnhzSThrZg?oc=5"
     }
    ]
   },
   {
-   "rank": 15,
-   "symbol": "SBCL",
-   "name": "Shivalik Bimetal Controls",
-   "sector": "Iron & Steel Products",
-   "mcap_cr": 7277.0,
-   "pe": 62.3,
-   "return_pct": 28.3,
-   "close_start": 984.59,
-   "close_end": 1263.2,
+   "rank": 12,
+   "symbol": "ARFIN",
+   "name": "Arfin India",
+   "sector": "Aluminium",
+   "mcap_cr": 2056.0,
+   "pe": 93.6,
+   "return_pct": 35.9,
+   "close_start": 89.67,
+   "close_end": 121.84,
    "price_adjusted": true,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.9,
-   "big_day_turnover_cr": 21.9,
-   "median_turnover_cr": 31.0,
+   "big_day": "2026-12-03",
+   "big_day_pct": 7.7,
+   "big_day_turnover_cr": 43.3,
+   "median_turnover_cr": 29.0,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 984.59,
+     "close": 89.67,
      "change_pct": null,
-     "turnover_cr": 11.4
+     "turnover_cr": 9.7
     },
     {
      "date": "2026-12-01",
-     "change_pct": 5.9,
-     "turnover_cr": 21.9,
-     "close": 1042.57
+     "change_pct": 3.0,
+     "turnover_cr": 12.1,
+     "close": 92.35
     },
     {
      "date": "2026-12-02",
-     "change_pct": 5.2,
-     "turnover_cr": 57.0,
-     "close": 1096.56
+     "change_pct": 4.3,
+     "turnover_cr": 20.5,
+     "close": 96.34
     },
     {
      "date": "2026-12-03",
-     "change_pct": -2.7,
-     "turnover_cr": 31.0,
-     "close": 1067.29
+     "change_pct": 7.7,
+     "turnover_cr": 43.3,
+     "close": 103.76
     },
     {
      "date": "2026-12-04",
-     "change_pct": 5.2,
-     "turnover_cr": 42.6,
-     "close": 1122.8
+     "change_pct": 4.4,
+     "turnover_cr": 55.9,
+     "close": 108.31
     },
     {
      "date": "2026-12-06",
-     "change_pct": 5.2,
-     "turnover_cr": 42.6,
-     "close": 1181.2
+     "change_pct": 4.4,
+     "turnover_cr": 55.9,
+     "close": 113.07
     },
     {
      "date": "2026-12-07",
-     "change_pct": 5.2,
-     "turnover_cr": 109.2,
-     "close": 1242.8
+     "change_pct": 1.6,
+     "turnover_cr": 32.6,
+     "close": 114.86
     },
     {
      "date": "2026-12-08",
      "change_pct": 0.0,
-     "turnover_cr": 23.5,
-     "close": 1242.8
+     "turnover_cr": 29.0,
+     "close": 114.88
     },
     {
      "date": "2026-12-09",
-     "change_pct": 0.9,
-     "turnover_cr": 31.6,
-     "close": 1253.7
+     "change_pct": 1.1,
+     "turnover_cr": 41.3,
+     "close": 116.16
     },
     {
      "date": "2026-12-10",
-     "change_pct": 0.4,
-     "turnover_cr": 21.7,
-     "close": 1258.9
+     "change_pct": 1.0,
+     "turnover_cr": 18.5,
+     "close": 117.28
     },
     {
      "date": "2026-12-11",
-     "change_pct": 0.3,
-     "turnover_cr": 13.8,
-     "close": 1263.2
+     "change_pct": 0.7,
+     "turnover_cr": 27.2,
+     "close": 118.05
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 0.7,
+     "turnover_cr": 27.2,
+     "close": 118.83
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.5,
+     "turnover_cr": 35.3,
+     "close": 121.84
     }
    ],
    "nse_series": "EQ",
-   "evidence_hash": "d1bcbf93ace659b8",
+   "evidence_hash": "d576547a7f12b48e",
    "trigger_type": "No clear trigger",
    "confidence": "Low",
-   "headline": "Shivalik Bimetal climbs 27% in early December without any fresh corporate announcements",
-   "business_summary": "Shivalik Bimetal Controls manufactures thermostatic bimetal and trimetal strips, shunt resistors, and electrical contacts for the switchgear, automotive, and electronics sectors.",
-   "what": "Shivalik Bimetal's stock rallied from Rs 984.59 on November 30 to Rs 1,253.70 on December 9, 2026, delivering a 27.3% gain over seven trading sessions. The stock registered consistent gains of around 5% on multiple days, with traded value peaking at Rs 109.2 crore on December 7. However, the company released no material news or commercial updates during this timeframe. The only exchange disclosures during the period pertained to a routine appointment of a new Company Secretary.",
-   "numbers": "For Sep 2026, sales rose 44.5% year-on-year to Rs 198 crore (vs Rs 137 crore), and net profit rose 40.0% to Rs 35 crore (vs Rs 25 crore).",
-   "caveat": "Because there were no official operational or financial announcements during the period, the sharp price movement cannot be directly verified by disclosures and may be driven by general market momentum or earlier investor interactions.",
+   "headline": "Arfin India surges 29.5% without fresh corporate disclosures or news",
+   "business_summary": "Arfin India Limited is an aluminium recycling and manufacturing company producing aluminium deox, alloy ingots, cored wire, wire rods, and master alloys for the steel and automotive sectors.",
+   "what": "Arfin India shares rallied 29.5% from Rs 90.26 on November 30 to Rs 116.93 on December 9, 2026. The sharpest gains occurred on December 3, when the stock gained 7.7% on traded turnover of Rs 43.3 crore, followed by back-to-back 4.4% advances on December 4 and December 6 with traded value of Rs 55.9 crore each day. However, no regulatory disclosures or media reports accompanied this sudden surge in price and trading volume.",
+   "numbers": "Sep 2026 quarter: Sales of Rs 283.18 crore (vs Rs 127.94 crore in Sep 2025) and Net Profit of Rs 5.97 crore (vs Rs 2.45 crore in Sep 2025)",
+   "caveat": "There were no company filings or news reports published during the rally period to justify the price movement. The company's September quarter financial results were announced nearly a month earlier on November 3, 2026.",
    "sources": [
     {
-     "label": "Exchange filing, 2026-12-07: Appointment of Company Secretary and Compliance Officer",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a83f53a8-6e69-4080-87d7-138e24236363.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-20: Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f24e073c-2859-4ae4-8931-4cf325ba3c33.pdf"
+     "label": "Exchange filing, 2026-11-03: Approval Of Unaudited Financial Results For The Quarter And Half Year Ended September 30…",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=aa53b10a-6827-4e58-8f1d-27f59a78b7ca.pdf"
     }
    ]
   },
   {
-   "rank": 16,
+   "rank": 13,
+   "symbol": "VINYLINDIA",
+   "name": "Vinyl Chemicals (I)",
+   "sector": "Trading - Chemicals",
+   "mcap_cr": 581.0,
+   "pe": 21.3,
+   "return_pct": 35.5,
+   "close_start": 233.59,
+   "close_end": 316.6,
+   "price_adjusted": true,
+   "big_day": "2026-12-14",
+   "big_day_pct": 9.0,
+   "big_day_turnover_cr": 12.6,
+   "median_turnover_cr": 0.8,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 233.59,
+     "change_pct": null,
+     "turnover_cr": 0.3
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": -1.4,
+     "turnover_cr": 0.3,
+     "close": 230.4
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 1.2,
+     "turnover_cr": 0.4,
+     "close": 233.06
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -0.9,
+     "turnover_cr": 0.1,
+     "close": 230.87
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": -1.3,
+     "turnover_cr": 0.4,
+     "close": 227.96
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": -1.3,
+     "turnover_cr": 0.4,
+     "close": 225.08
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 4.3,
+     "turnover_cr": 0.8,
+     "close": 234.76
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 6.9,
+     "turnover_cr": 3.6,
+     "close": 250.98
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 5.4,
+     "turnover_cr": 4.5,
+     "close": 264.46
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -1.6,
+     "turnover_cr": 2.0,
+     "close": 260.3
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 5.6,
+     "turnover_cr": 8.5,
+     "close": 275.0
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 5.6,
+     "turnover_cr": 8.5,
+     "close": 290.53
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 9.0,
+     "turnover_cr": 12.6,
+     "close": 316.6
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/VINYLINDIA/"
+    }
+   ]
+  },
+  {
+   "rank": 14,
    "symbol": "NELCAST",
    "name": "Nelcast",
    "sector": "Castings & Forgings",
-   "mcap_cr": 1627.0,
-   "pe": 31.0,
-   "return_pct": 28.2,
-   "close_start": 145.82,
-   "close_end": 186.96,
+   "mcap_cr": 1742.0,
+   "pe": 33.2,
+   "return_pct": 33.3,
+   "close_start": 150.26,
+   "close_end": 200.28,
    "price_adjusted": false,
    "big_day": "2026-12-09",
    "big_day_pct": 14.1,
@@ -1586,7 +1516,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 145.82,
+     "close": 150.26,
      "change_pct": null,
      "turnover_cr": 1.7
     },
@@ -1594,61 +1524,73 @@
      "date": "2026-12-01",
      "change_pct": -1.5,
      "turnover_cr": 1.8,
-     "close": 143.66
+     "close": 148.04
     },
     {
      "date": "2026-12-02",
      "change_pct": 5.7,
      "turnover_cr": 135.8,
-     "close": 151.85
+     "close": 156.47
     },
     {
      "date": "2026-12-03",
      "change_pct": 5.2,
      "turnover_cr": 44.4,
-     "close": 159.67
+     "close": 164.53
     },
     {
      "date": "2026-12-04",
      "change_pct": 0.3,
      "turnover_cr": 67.0,
-     "close": 160.2
+     "close": 165.08
     },
     {
      "date": "2026-12-06",
      "change_pct": 0.3,
      "turnover_cr": 67.0,
-     "close": 160.73
+     "close": 165.62
     },
     {
      "date": "2026-12-07",
      "change_pct": 3.5,
      "turnover_cr": 15.0,
-     "close": 166.38
+     "close": 171.44
     },
     {
      "date": "2026-12-08",
      "change_pct": 3.1,
      "turnover_cr": 21.6,
-     "close": 171.55
+     "close": 176.77
     },
     {
      "date": "2026-12-09",
      "change_pct": 14.1,
      "turnover_cr": 273.4,
-     "close": 195.77
+     "close": 201.73
     },
     {
      "date": "2026-12-10",
      "change_pct": -1.6,
      "turnover_cr": 27.5,
-     "close": 192.65
+     "close": 198.51
     },
     {
      "date": "2026-12-11",
      "change_pct": -3.0,
      "turnover_cr": 21.4,
+     "close": 192.65
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -3.0,
+     "turnover_cr": 21.4,
      "close": 186.96
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 7.1,
+     "turnover_cr": 277.1,
+     "close": 200.28
     }
    ],
    "nse_series": "EQ",
@@ -1672,122 +1614,570 @@
    ]
   },
   {
-   "rank": 17,
-   "symbol": "NIITMTS",
-   "name": "NIIT Learning Systems",
-   "sector": "Education",
-   "mcap_cr": 2762.0,
-   "pe": 12.6,
-   "return_pct": 27.3,
-   "close_start": 157.05,
-   "close_end": 199.9,
+   "rank": 15,
+   "symbol": "ONEPOINT",
+   "name": "One Point One Solutions",
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "mcap_cr": 2480.0,
+   "pe": 45.4,
+   "return_pct": 33.0,
+   "close_start": 70.87,
+   "close_end": 94.26,
    "price_adjusted": true,
-   "big_day": "2026-12-09",
-   "big_day_pct": 20.0,
-   "big_day_turnover_cr": 315.8,
-   "median_turnover_cr": 5.2,
+   "big_day": "2026-12-11",
+   "big_day_pct": 5.7,
+   "big_day_turnover_cr": 53.6,
+   "median_turnover_cr": 29.6,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 157.05,
+     "close": 70.87,
      "change_pct": null,
-     "turnover_cr": 0.8
+     "turnover_cr": 39.7
     },
     {
      "date": "2026-12-01",
-     "change_pct": 6.6,
-     "turnover_cr": 5.2,
-     "close": 167.41
+     "change_pct": 2.7,
+     "turnover_cr": 12.3,
+     "close": 72.77
     },
     {
      "date": "2026-12-02",
-     "change_pct": -4.3,
-     "turnover_cr": 0.9,
-     "close": 160.24
+     "change_pct": 0.2,
+     "turnover_cr": 14.7,
+     "close": 72.89
     },
     {
      "date": "2026-12-03",
-     "change_pct": -0.1,
-     "turnover_cr": 0.5,
-     "close": 160.07
+     "change_pct": 2.6,
+     "turnover_cr": 17.0,
+     "close": 74.75
     },
     {
      "date": "2026-12-04",
-     "change_pct": 6.8,
-     "turnover_cr": 8.8,
-     "close": 170.99
+     "change_pct": 0.2,
+     "turnover_cr": 42.2,
+     "close": 74.91
     },
     {
      "date": "2026-12-06",
-     "change_pct": 6.8,
-     "turnover_cr": 8.8,
-     "close": 182.65
+     "change_pct": 0.2,
+     "turnover_cr": 42.2,
+     "close": 75.07
     },
     {
      "date": "2026-12-07",
-     "change_pct": -4.6,
-     "turnover_cr": 1.9,
-     "close": 174.32
+     "change_pct": 4.0,
+     "turnover_cr": 26.9,
+     "close": 78.08
     },
     {
      "date": "2026-12-08",
-     "change_pct": 0.3,
-     "turnover_cr": 0.8,
-     "close": 174.91
+     "change_pct": 0.4,
+     "turnover_cr": 12.6,
+     "close": 78.43
     },
     {
      "date": "2026-12-09",
-     "change_pct": 20.0,
-     "turnover_cr": 315.8,
-     "close": 209.89
+     "change_pct": 3.9,
+     "turnover_cr": 29.6,
+     "close": 81.48
     },
     {
      "date": "2026-12-10",
-     "change_pct": -1.4,
-     "turnover_cr": 196.2,
-     "close": 206.97
+     "change_pct": 0.8,
+     "turnover_cr": 12.3,
+     "close": 82.14
     },
     {
      "date": "2026-12-11",
-     "change_pct": -3.4,
-     "turnover_cr": 13.4,
-     "close": 199.9
+     "change_pct": 5.7,
+     "turnover_cr": 53.6,
+     "close": 86.79
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 5.7,
+     "turnover_cr": 53.6,
+     "close": 91.7
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.8,
+     "turnover_cr": 59.0,
+     "close": 94.26
     }
    ],
    "nse_series": "EQ",
-   "evidence_hash": "7afae3b7a83a67cb",
-   "trigger_type": "Corporate action",
-   "confidence": "High",
-   "headline": "Stock hits 20% upper circuit after company announces board meeting to consider share buyback",
-   "business_summary": "NIIT Learning Systems provides managed training services, including content development, learning administration, and corporate training technology solutions for global enterprise clients.",
-   "what": "On December 8, 2026, NIIT Learning Systems announced to exchanges that its Board of Directors would meet on December 11, 2026, to consider a proposal for a buyback of equity shares. The stock had already seen steady gains earlier in the month, but reacted sharply to the news on December 9, jumping 20.0% to lock into the upper circuit at Rs 209.89. Traded value expanded massively on December 9 to Rs 315.8 crore, compared to less than Rs 1 crore on the previous trading day. The company also announced on December 9 that it had won 33 Brandon Hall Technology Awards alongside its clients.",
-   "numbers": "For Q2 FY27 (ended September 2026): Revenue of Rs 529 crore (up 11% YoY from Rs 476 crore), operating profit of Rs 80 crore (down from Rs 93 crore YoY), and net profit of Rs 37 crore (down 21% YoY from Rs 47 crore).",
-   "caveat": "The board meeting was only called to consider the proposal; details on the buyback size, price, acceptance ratio, and execution mode remain subject to formal board approval.",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
    "sources": [
     {
-     "label": "Exchange filing, 2026-12-08: Board Meeting Intimation for Intimation Under Regulation 29 Of The SEBI (LODR)…",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=16720e79-03d6-47c7-8e2d-7900ec1d00c4.pdf"
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/ONEPOINT/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "symbol": "CHEMPLASTS",
+   "name": "Chemplast Sanmar",
+   "sector": "Specialty Chemicals",
+   "mcap_cr": 5508.0,
+   "pe": null,
+   "return_pct": 32.7,
+   "close_start": 262.57,
+   "close_end": 348.35,
+   "price_adjusted": false,
+   "big_day": "2026-12-10",
+   "big_day_pct": 13.0,
+   "big_day_turnover_cr": 251.9,
+   "median_turnover_cr": 20.7,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 262.57,
+     "change_pct": null,
+     "turnover_cr": 8.5
     },
     {
-     "label": "TradingView: NIIT Learning Systems hits 20% upper circuit as company to consider first-ever share…",
-     "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZ1A4WlMxWjhqVXRvUGdTYWZtRHJMMEtUSS10OXhJQkwxT21wUE1LYmo5NWVKaVFmallCQW54UmJyc3JVdk01ZW10UndPVVE2Y1lxalJ2VGpwR1Q3LThlbU1CNkMxVGJYMmtTVWRJaWRLaUszbW43NnM4eVBLRWFxUFlHWVZIeV8yMjJfTTFvMHV1cEU1UnViS3pINGlFVWdQZWg0elZ2ZEFBR0pKWkc4amc0X04yRm1JV1RDZlZBa1AwY0J6UTROdWloQUtSQlc1NXFxbVhUU2VTT2hXTlY2YWl1bmNIbkFQaV9yLUFfSjZLTktrWHloYTNnV3BVX25iMzRQVU44cXh2cjQ?oc=5"
+     "date": "2026-12-01",
+     "change_pct": 1.5,
+     "turnover_cr": 7.3,
+     "close": 266.46
     },
     {
-     "label": "Exchange filing, 2026-12-09: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=0be34f17-259e-4f91-9843-099c6d9dc0bf.pdf"
+     "date": "2026-12-02",
+     "change_pct": 1.5,
+     "turnover_cr": 12.5,
+     "close": 270.45
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -1.4,
+     "turnover_cr": 6.6,
+     "close": 266.72
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 4.4,
+     "turnover_cr": 10.9,
+     "close": 278.46
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 4.4,
+     "turnover_cr": 10.9,
+     "close": 290.71
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 9.8,
+     "turnover_cr": 79.2,
+     "close": 319.27
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 5.7,
+     "turnover_cr": 603.5,
+     "close": 337.34
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": -1.8,
+     "turnover_cr": 20.7,
+     "close": 331.32
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 13.0,
+     "turnover_cr": 251.9,
+     "close": 374.42
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": -6.2,
+     "turnover_cr": 45.0,
+     "close": 351.35
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -6.2,
+     "turnover_cr": 45.0,
+     "close": 329.7
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 5.7,
+     "turnover_cr": 196.3,
+     "close": 348.35
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/CHEMPLASTS/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "symbol": "STYLEBAAZA",
+   "name": "Baazar Style Retail",
+   "sector": "Speciality Retail",
+   "mcap_cr": 5009.0,
+   "pe": null,
+   "return_pct": 32.7,
+   "close_start": 489.58,
+   "close_end": 649.5,
+   "price_adjusted": true,
+   "big_day": "2026-12-07",
+   "big_day_pct": 6.2,
+   "big_day_turnover_cr": 92.6,
+   "median_turnover_cr": 120.6,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 489.58,
+     "change_pct": null,
+     "turnover_cr": 114.6
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 2.4,
+     "turnover_cr": 95.1,
+     "close": 501.45
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 3.4,
+     "turnover_cr": 120.6,
+     "close": 518.53
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -0.2,
+     "turnover_cr": 102.6,
+     "close": 517.45
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 0.7,
+     "turnover_cr": 146.6,
+     "close": 521.16
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 0.7,
+     "turnover_cr": 146.6,
+     "close": 524.89
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 6.2,
+     "turnover_cr": 92.6,
+     "close": 557.36
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": -1.1,
+     "turnover_cr": 71.0,
+     "close": 551.22
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 2.2,
+     "turnover_cr": 152.7,
+     "close": 563.22
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -1.8,
+     "turnover_cr": 71.0,
+     "close": 553.01
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 5.8,
+     "turnover_cr": 159.1,
+     "close": 585.1
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 5.8,
+     "turnover_cr": 159.1,
+     "close": 619.05
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 4.9,
+     "turnover_cr": 236.9,
+     "close": 649.5
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/STYLEBAAZA/consolidated/"
     }
    ]
   },
   {
    "rank": 18,
+   "symbol": "SWANCORP",
+   "name": "Swan Corp",
+   "sector": "Petrochemicals",
+   "mcap_cr": 8623.0,
+   "pe": 11.7,
+   "return_pct": 31.1,
+   "close_start": 209.78,
+   "close_end": 275.09,
+   "price_adjusted": true,
+   "big_day": "2026-12-07",
+   "big_day_pct": 6.8,
+   "big_day_turnover_cr": 230.2,
+   "median_turnover_cr": 44.7,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 209.78,
+     "change_pct": null,
+     "turnover_cr": 10.6
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 2.3,
+     "turnover_cr": 19.1,
+     "close": 214.57
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -1.9,
+     "turnover_cr": 3.6,
+     "close": 210.47
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -1.6,
+     "turnover_cr": 7.6,
+     "close": 207.16
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 5.9,
+     "turnover_cr": 185.3,
+     "close": 219.31
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 5.9,
+     "turnover_cr": 185.3,
+     "close": 232.17
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 6.8,
+     "turnover_cr": 230.2,
+     "close": 248.06
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 1.0,
+     "turnover_cr": 139.6,
+     "close": 250.54
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": -1.4,
+     "turnover_cr": 27.5,
+     "close": 247.05
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 2.1,
+     "turnover_cr": 72.6,
+     "close": 252.36
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 3.2,
+     "turnover_cr": 44.7,
+     "close": 260.55
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 3.2,
+     "turnover_cr": 44.7,
+     "close": 269.01
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.3,
+     "turnover_cr": 43.6,
+     "close": 275.09
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/SWANCORP/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "symbol": "ZETWERK",
+   "name": "Zetwerk Manufacturing Businesses",
+   "sector": "Industrial Products",
+   "mcap_cr": 38412.0,
+   "pe": null,
+   "return_pct": 30.9,
+   "close_start": 173.21,
+   "close_end": 226.72,
+   "price_adjusted": true,
+   "big_day": "2026-12-11",
+   "big_day_pct": 11.8,
+   "big_day_turnover_cr": 997.4,
+   "median_turnover_cr": 166.0,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 173.21,
+     "change_pct": null,
+     "turnover_cr": 362.2
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": -3.2,
+     "turnover_cr": 59.7,
+     "close": 167.62
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 0.5,
+     "turnover_cr": 62.2,
+     "close": 168.53
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 6.3,
+     "turnover_cr": 192.4,
+     "close": 179.09
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 0.3,
+     "turnover_cr": 166.0,
+     "close": 179.7
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 0.3,
+     "turnover_cr": 166.0,
+     "close": 180.31
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": -3.4,
+     "turnover_cr": 55.0,
+     "close": 174.2
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": -0.1,
+     "turnover_cr": 64.1,
+     "close": 174.03
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 0.9,
+     "turnover_cr": 65.9,
+     "close": 175.55
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 3.4,
+     "turnover_cr": 348.9,
+     "close": 181.61
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 11.8,
+     "turnover_cr": 997.4,
+     "close": 203.01
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 11.8,
+     "turnover_cr": 997.4,
+     "close": 226.93
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -0.1,
+     "turnover_cr": 337.6,
+     "close": 226.72
+    }
+   ],
+   "nse_series": "EQ",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/ZETWERK/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 20,
    "symbol": "SYNCOMF",
    "name": "Syncom Formulations (India)",
    "sector": "Pharmaceuticals",
-   "mcap_cr": 2585.0,
-   "pe": 27.0,
-   "return_pct": 26.6,
-   "close_start": 21.72,
-   "close_end": 27.5,
+   "mcap_cr": 2641.0,
+   "pe": 27.6,
+   "return_pct": 30.6,
+   "close_start": 21.51,
+   "close_end": 28.1,
    "price_adjusted": true,
    "big_day": "2026-12-01",
    "big_day_pct": 13.7,
@@ -1796,7 +2186,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 21.72,
+     "close": 21.51,
      "change_pct": null,
      "turnover_cr": 52.4
     },
@@ -1804,61 +2194,73 @@
      "date": "2026-12-01",
      "change_pct": 13.7,
      "turnover_cr": 368.9,
-     "close": 24.7
+     "close": 24.46
     },
     {
      "date": "2026-12-02",
      "change_pct": 3.4,
      "turnover_cr": 334.1,
-     "close": 25.55
+     "close": 25.3
     },
     {
      "date": "2026-12-03",
      "change_pct": -6.3,
      "turnover_cr": 137.5,
-     "close": 23.93
+     "close": 23.7
     },
     {
      "date": "2026-12-04",
      "change_pct": 11.9,
      "turnover_cr": 434.5,
-     "close": 26.77
+     "close": 26.52
     },
     {
      "date": "2026-12-06",
      "change_pct": 11.9,
      "turnover_cr": 434.5,
-     "close": 29.95
+     "close": 29.67
     },
     {
      "date": "2026-12-07",
      "change_pct": 1.9,
      "turnover_cr": 289.1,
-     "close": 30.53
+     "close": 30.24
     },
     {
      "date": "2026-12-08",
      "change_pct": -4.5,
      "turnover_cr": 99.1,
-     "close": 29.16
+     "close": 28.88
     },
     {
      "date": "2026-12-09",
      "change_pct": -2.9,
      "turnover_cr": 61.1,
-     "close": 28.31
+     "close": 28.04
     },
     {
      "date": "2026-12-10",
      "change_pct": -3.8,
      "turnover_cr": 49.8,
-     "close": 27.24
+     "close": 26.98
     },
     {
      "date": "2026-12-11",
      "change_pct": 1.0,
      "turnover_cr": 64.3,
+     "close": 27.24
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 1.0,
+     "turnover_cr": 64.3,
      "close": 27.5
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.2,
+     "turnover_cr": 159.6,
+     "close": 28.1
     }
    ],
    "nse_series": "EQ",
@@ -1884,208 +2286,6 @@
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=66e4734c-3337-4f8b-8668-6f70c4389c60.pdf"
     }
    ]
-  },
-  {
-   "rank": 19,
-   "symbol": "MAWANASUG",
-   "name": "Mawana Sugars",
-   "sector": "Sugar",
-   "mcap_cr": 694.0,
-   "pe": 20.5,
-   "return_pct": 26.1,
-   "close_start": 140.74,
-   "close_end": 177.49,
-   "price_adjusted": true,
-   "big_day": "2026-12-04",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 2.2,
-   "median_turnover_cr": 1.8,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 140.74,
-     "change_pct": null,
-     "turnover_cr": 0.6
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 4.1,
-     "turnover_cr": 2.0,
-     "close": 146.49
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 0.9,
-     "turnover_cr": 0.9,
-     "close": 147.84
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": -1.0,
-     "turnover_cr": 1.5,
-     "close": 146.39
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 5.0,
-     "turnover_cr": 2.2,
-     "close": 153.68
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 5.0,
-     "turnover_cr": 2.2,
-     "close": 161.33
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 5.0,
-     "turnover_cr": 3.2,
-     "close": 169.39
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 1.0,
-     "turnover_cr": 2.3,
-     "close": 171.0
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": -2.7,
-     "turnover_cr": 1.0,
-     "close": 166.42
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 4.6,
-     "turnover_cr": 1.8,
-     "close": 174.11
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 1.9,
-     "turnover_cr": 1.5,
-     "close": 177.49
-    }
-   ],
-   "nse_series": "BE",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/MAWANASUG/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 20,
-   "symbol": "ACI",
-   "name": "Archean Chemical Industries",
-   "sector": "Specialty Chemicals",
-   "mcap_cr": 6533.0,
-   "pe": 65.5,
-   "return_pct": 25.2,
-   "close_start": 422.5,
-   "close_end": 529.1,
-   "price_adjusted": false,
-   "big_day": "2026-12-08",
-   "big_day_pct": 14.3,
-   "big_day_turnover_cr": 452.0,
-   "median_turnover_cr": 14.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 422.5,
-     "change_pct": null,
-     "turnover_cr": 13.4
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 0.6,
-     "turnover_cr": 3.9,
-     "close": 424.91
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 0.3,
-     "turnover_cr": 4.2,
-     "close": 426.02
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 4.8,
-     "turnover_cr": 14.3,
-     "close": 446.37
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 3.7,
-     "turnover_cr": 26.7,
-     "close": 462.95
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 3.7,
-     "turnover_cr": 26.7,
-     "close": 480.15
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": -2.3,
-     "turnover_cr": 8.2,
-     "close": 469.3
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 14.3,
-     "turnover_cr": 452.0,
-     "close": 536.25
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 1.5,
-     "turnover_cr": 62.4,
-     "close": 544.05
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -0.5,
-     "turnover_cr": 80.1,
-     "close": 541.2
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -2.2,
-     "turnover_cr": 11.3,
-     "close": 529.1
-    }
-   ],
-   "nse_series": "EQ",
-   "evidence_hash": "c41d0adda7a0d91b",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Shares surge nearly 29% led by massive trading volume spike without company announcements",
-   "business_summary": "Archean Chemical Industries is an Indian specialty marine chemicals manufacturer, primarily producing and exporting industrial salt, bromine, and sulphate of potash.",
-   "what": "Archean Chemical's stock rose steadily through early December before surging 14.3% on December 8, 2026, on an extraordinarily high traded value of Rs 452.0 crore compared to its typical sub-Rs 30 crore daily activity. The stock gained a cumulative 28.8% over the period to close at Rs 544.05 on December 9. The sudden trading frenzy prompted the stock exchange to formally seek clarification regarding the unusual volume movement on December 9, to which the company provided a clarification response. The available evidence contains no fresh corporate actions, contract wins, or financial results during this period to account for the rally.",
-   "numbers": "",
-   "caveat": "The absence of fundamental news or official company disclosures indicates that the sharp volume and price surge could be driven by institutional trading or market speculation.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-09: Clarification On Increase In The Volume Movement Of Security Across Exchanges 9 Dec",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a90ecee8-04c7-4c24-8535-efd9d80f8373.pdf"
-    },
-    {
-     "label": "Traders Union: NSE Seeks Clarification on Unusual Price and Volume Activity in Several Companies…",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONk54UlBXbUo2SWZ2X3JDZERBVm9xR2RnS0JMTTkwUld3YkJjM3JFUHVMQUVBVlBDd1lzdkhZeWxLS0l2RThMVE16SzhQOUlDNzNnUlZ3ZGgxblNNa01uQi0wS0FvYzR3X1hHektJZldleGNOc2REa3BrSktET3RnWk9ZaXpuWnNGVEpmbm5xcDQ?oc=5"
-    }
-   ]
   }
  ],
  "sme_stocks": [
@@ -2094,20 +2294,20 @@
    "symbol": "C2C",
    "name": "C2C Advanced Systems",
    "sector": "Aerospace & Defense",
-   "mcap_cr": 349.0,
+   "mcap_cr": 379.0,
    "pe": null,
-   "return_pct": 73.0,
-   "close_start": 118.7,
-   "close_end": 205.4,
+   "return_pct": 102.5,
+   "close_start": 110.18,
+   "close_end": 223.1,
    "price_adjusted": true,
    "big_day": "2026-12-07",
    "big_day_pct": 19.6,
    "big_day_turnover_cr": 8.6,
-   "median_turnover_cr": 3.4,
+   "median_turnover_cr": 3.6,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 118.7,
+     "close": 110.18,
      "change_pct": null,
      "turnover_cr": 2.7
     },
@@ -2115,61 +2315,73 @@
      "date": "2026-12-01",
      "change_pct": 0.6,
      "turnover_cr": 1.0,
-     "close": 119.42
+     "close": 110.84
     },
     {
      "date": "2026-12-02",
      "change_pct": 2.3,
      "turnover_cr": 0.7,
-     "close": 122.18
+     "close": 113.41
     },
     {
      "date": "2026-12-03",
      "change_pct": 9.9,
      "turnover_cr": 3.4,
-     "close": 134.23
+     "close": 124.59
     },
     {
      "date": "2026-12-04",
      "change_pct": 5.0,
      "turnover_cr": 2.5,
-     "close": 140.9
+     "close": 130.78
     },
     {
      "date": "2026-12-06",
      "change_pct": 5.0,
      "turnover_cr": 2.5,
-     "close": 147.9
+     "close": 137.28
     },
     {
      "date": "2026-12-07",
      "change_pct": 19.6,
      "turnover_cr": 8.6,
-     "close": 176.95
+     "close": 164.24
     },
     {
      "date": "2026-12-08",
      "change_pct": 10.0,
      "turnover_cr": 7.1,
-     "close": 194.6
+     "close": 180.63
     },
     {
      "date": "2026-12-09",
      "change_pct": 1.4,
      "turnover_cr": 9.0,
-     "close": 197.3
+     "close": 183.13
     },
     {
      "date": "2026-12-10",
      "change_pct": -3.4,
      "turnover_cr": 3.6,
-     "close": 190.65
+     "close": 176.96
     },
     {
      "date": "2026-12-11",
      "change_pct": 7.7,
      "turnover_cr": 3.8,
+     "close": 190.65
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 7.7,
+     "turnover_cr": 3.8,
      "close": 205.4
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 8.6,
+     "turnover_cr": 6.1,
+     "close": 223.1
     }
    ],
    "nse_series": "SM",
@@ -2198,19 +2410,463 @@
   },
   {
    "rank": 2,
+   "symbol": "TECHD",
+   "name": "TechD Cybersecurity",
+   "sector": "IT Enabled Services",
+   "mcap_cr": 575.0,
+   "pe": 33.1,
+   "return_pct": 66.1,
+   "close_start": 462.48,
+   "close_end": 768.15,
+   "price_adjusted": true,
+   "big_day": "2026-12-14",
+   "big_day_pct": 20.0,
+   "big_day_turnover_cr": 22.1,
+   "median_turnover_cr": 1.7,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 462.48,
+     "change_pct": null,
+     "turnover_cr": 1.5
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 4.8,
+     "turnover_cr": 1.7,
+     "close": 484.75
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 0.2,
+     "turnover_cr": 0.8,
+     "close": 485.59
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 0.8,
+     "turnover_cr": 1.1,
+     "close": 489.52
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": -0.5,
+     "turnover_cr": 0.7,
+     "close": 487.23
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": -0.5,
+     "turnover_cr": 0.7,
+     "close": 484.95
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": -2.5,
+     "turnover_cr": 1.5,
+     "close": 472.96
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 2.2,
+     "turnover_cr": 1.7,
+     "close": 483.56
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 13.9,
+     "turnover_cr": 14.5,
+     "close": 550.8
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 0.4,
+     "turnover_cr": 8.0,
+     "close": 553.03
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 7.6,
+     "turnover_cr": 6.5,
+     "close": 595.0
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 7.6,
+     "turnover_cr": 6.5,
+     "close": 640.15
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 20.0,
+     "turnover_cr": 22.1,
+     "close": 768.15
+    }
+   ],
+   "nse_series": "SM",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/TECHD/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "symbol": "GOLDSTAR",
+   "name": "Goldstar Power",
+   "sector": "Auto Components & Equipments",
+   "mcap_cr": 405.0,
+   "pe": 6.95,
+   "return_pct": 55.4,
+   "close_start": 9.11,
+   "close_end": 14.15,
+   "price_adjusted": true,
+   "big_day": "2026-12-08",
+   "big_day_pct": 4.9,
+   "big_day_turnover_cr": 0.0,
+   "median_turnover_cr": 0.2,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 9.11,
+     "change_pct": null,
+     "turnover_cr": 0.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": -3.6,
+     "turnover_cr": 0.0,
+     "close": 8.78
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 4.7,
+     "turnover_cr": 0.4,
+     "close": 9.2
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 4.5,
+     "turnover_cr": 0.2,
+     "close": 9.62
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 3.4,
+     "turnover_cr": 0.0,
+     "close": 9.94
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 3.4,
+     "turnover_cr": 0.0,
+     "close": 10.27
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 4.7,
+     "turnover_cr": 0.0,
+     "close": 10.75
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 4.9,
+     "turnover_cr": 0.0,
+     "close": 11.28
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 4.7,
+     "turnover_cr": 0.3,
+     "close": 11.8
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 4.9,
+     "turnover_cr": 1.5,
+     "close": 12.38
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 4.6,
+     "turnover_cr": 0.5,
+     "close": 12.95
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 4.6,
+     "turnover_cr": 0.5,
+     "close": 13.55
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 4.4,
+     "turnover_cr": 0.6,
+     "close": 14.15
+    }
+   ],
+   "nse_series": "ST",
+   "evidence_hash": "2118ef47f482ca2d",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Stock gains nearly 30% with no fresh corporate announcements amid very low traded volumes",
+   "business_summary": "Goldstar Power Limited manufactures lead-acid batteries and related accessories used in automotive, industrial, and solar power applications.",
+   "what": "Goldstar Power surged 29.6% between November 30 and December 9, 2026, rising from Rs 9.53 to Rs 12.35. The stock climbed consistently between 3.4% and 4.9% across seven consecutive sessions starting December 2. However, the company released no new material exchange filings or corporate updates during this period to explain the rally. Additionally, the move took place on negligible turnover, with daily traded value frequently below Rs 0.1 crore.",
+   "numbers": "In Q2 FY27 (quarter ended September 2026), sales stood at Rs 252 crore versus Rs 127 crore a year earlier, while net profit rose to Rs 16 crore from Rs 1 crore.",
+   "caveat": "Trading turnover was extremely low throughout the rally, indicating poor liquidity where small retail order flows can cause sharp percentage price moves without any underlying fundamental trigger.",
+   "sources": [
+    {
+     "label": "Exchange filing, 2026-11-06: Outcome of Board Meeting",
+     "url": "https://nsearchives.nseindia.com/corporate/GOLDSTAR_06112026143508_Outcome_Goldstar_Sep_26.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "symbol": "ABHAPOWER",
+   "name": "Abha Power and Steel",
+   "sector": "Castings & Forgings",
+   "mcap_cr": 50.6,
+   "pe": null,
+   "return_pct": 47.5,
+   "close_start": 18.44,
+   "close_end": 27.2,
+   "price_adjusted": true,
+   "big_day": "2026-12-03",
+   "big_day_pct": 20.0,
+   "big_day_turnover_cr": 0.2,
+   "median_turnover_cr": 0.1,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 18.44,
+     "change_pct": null,
+     "turnover_cr": 0.0
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.7,
+     "turnover_cr": 0.0,
+     "close": 18.58
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -0.7,
+     "turnover_cr": 0.0,
+     "close": 18.44
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 20.0,
+     "turnover_cr": 0.2,
+     "close": 22.12
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 20.0,
+     "turnover_cr": 0.5,
+     "close": 26.55
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 20.0,
+     "turnover_cr": 0.5,
+     "close": 31.86
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": -7.6,
+     "turnover_cr": 0.3,
+     "close": 29.44
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 10.0,
+     "turnover_cr": 0.4,
+     "close": 32.38
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": -5.7,
+     "turnover_cr": 0.1,
+     "close": 30.54
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -5.0,
+     "turnover_cr": 0.0,
+     "close": 29.02
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": -4.9,
+     "turnover_cr": 0.1,
+     "close": 27.6
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -4.9,
+     "turnover_cr": 0.1,
+     "close": 26.25
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 3.6,
+     "turnover_cr": 0.0,
+     "close": 27.2
+    }
+   ],
+   "nse_series": "ST",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/ABHAPOWER/"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "symbol": "KKJEWELS",
+   "name": "Kabra Jewels",
+   "sector": "Gems, Jewellery And Watches",
+   "mcap_cr": 328.0,
+   "pe": null,
+   "return_pct": 43.6,
+   "close_start": 217.86,
+   "close_end": 312.9,
+   "price_adjusted": true,
+   "big_day": "2026-12-01",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.5,
+   "median_turnover_cr": 0.8,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 217.86,
+     "change_pct": null,
+     "turnover_cr": 0.6
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 5.0,
+     "turnover_cr": 0.5,
+     "close": 228.74
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 1.3,
+     "close": 240.14
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 0.9,
+     "close": 252.12
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 5.0,
+     "turnover_cr": 0.8,
+     "close": 264.72
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 5.0,
+     "turnover_cr": 0.8,
+     "close": 277.95
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 5.0,
+     "turnover_cr": 4.4,
+     "close": 291.83
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": -1.1,
+     "turnover_cr": 2.3,
+     "close": 288.62
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 2.4,
+     "turnover_cr": 1.7,
+     "close": 295.59
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 1.9,
+     "turnover_cr": 0.5,
+     "close": 301.3
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": -0.2,
+     "turnover_cr": 0.7,
+     "close": 300.65
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -0.2,
+     "turnover_cr": 0.7,
+     "close": 300.0
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 4.3,
+     "turnover_cr": 0.9,
+     "close": 312.9
+    }
+   ],
+   "nse_series": "ST",
+   "evidence_hash": "b20776217dff09a7",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "Kabra Jewels climbs 34% via consecutive 5% upper circuits without fresh corporate news",
+   "business_summary": "Kabra Jewels Limited is a retail jewellery company based in Gujarat, specializing in gold, silver, and diamond jewellery.",
+   "what": "Between November 30 and December 7, 2026, the company's stock jumped 34.0%, advancing by the 5.0% upper circuit limit in six consecutive trading sessions from Rs 217.39 to Rs 291.20. Daily traded value was subdued between Rs 0.5 crore and Rs 1.3 crore before climbing to Rs 4.4 crore on December 7. No corporate disclosures, quarterly releases, or media reports were issued during this period to account for the sharp upward movement.",
+   "numbers": "",
+   "caveat": "The absence of any company disclosures or news suggests the move was driven by trading momentum or limited liquidity rather than business fundamentals.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/KKJEWELS/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 6,
    "symbol": "PHANTOMFX",
    "name": "Phantom Digital Effects",
    "sector": "Media & Entertainment",
-   "mcap_cr": 187.0,
-   "pe": 5.75,
-   "return_pct": 58.1,
+   "mcap_cr": 169.0,
+   "pe": 5.17,
+   "return_pct": 42.3,
    "close_start": 74.47,
-   "close_end": 117.75,
+   "close_end": 106.0,
    "price_adjusted": false,
    "big_day": "2026-12-07",
    "big_day_pct": 20.0,
    "big_day_turnover_cr": 1.5,
-   "median_turnover_cr": 0.1,
+   "median_turnover_cr": 1.5,
    "series": [
     {
      "date": "2026-11-30",
@@ -2277,6 +2933,18 @@
      "change_pct": 0.0,
      "turnover_cr": 1.9,
      "close": 117.75
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 0.0,
+     "turnover_cr": 1.9,
+     "close": 117.75
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -10.0,
+     "turnover_cr": 1.9,
+     "close": 106.0
     }
    ],
    "nse_series": "SM",
@@ -2304,221 +2972,231 @@
    ]
   },
   {
-   "rank": 3,
-   "symbol": "GOLDSTAR",
-   "name": "Goldstar Power",
-   "sector": "Auto Components & Equipments",
-   "mcap_cr": 388.0,
-   "pe": 6.65,
-   "return_pct": 42.2,
-   "close_start": 9.53,
-   "close_end": 13.55,
-   "price_adjusted": false,
-   "big_day": "2026-12-08",
-   "big_day_pct": 4.9,
-   "big_day_turnover_cr": 0.0,
+   "rank": 7,
+   "symbol": "SHKSIL",
+   "name": "Shri Hare-Krishna Sponge Iron",
+   "sector": "Sponge Iron",
+   "mcap_cr": 65.2,
+   "pe": 13.7,
+   "return_pct": 36.7,
+   "close_start": 24.88,
+   "close_end": 34.0,
+   "price_adjusted": true,
+   "big_day": "2026-12-11",
+   "big_day_pct": 12.5,
+   "big_day_turnover_cr": 0.3,
    "median_turnover_cr": 0.1,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 9.53,
+     "close": 24.88,
      "change_pct": null,
      "turnover_cr": 0.1
     },
     {
-     "date": "2026-12-01",
-     "change_pct": -3.6,
-     "turnover_cr": 0.0,
-     "close": 9.19
-    },
-    {
      "date": "2026-12-02",
-     "change_pct": 4.7,
-     "turnover_cr": 0.4,
-     "close": 9.63
+     "change_pct": 5.4,
+     "turnover_cr": 0.0,
+     "close": 26.21
     },
     {
      "date": "2026-12-03",
-     "change_pct": 4.5,
-     "turnover_cr": 0.2,
-     "close": 10.06
+     "change_pct": 3.4,
+     "turnover_cr": 0.1,
+     "close": 27.1
     },
     {
      "date": "2026-12-04",
-     "change_pct": 3.4,
+     "change_pct": 0.0,
      "turnover_cr": 0.0,
-     "close": 10.4
+     "close": 27.1
     },
     {
      "date": "2026-12-06",
-     "change_pct": 3.4,
+     "change_pct": 0.0,
      "turnover_cr": 0.0,
-     "close": 10.75
+     "close": 27.1
     },
     {
      "date": "2026-12-07",
-     "change_pct": 4.7,
-     "turnover_cr": 0.0,
-     "close": 11.25
+     "change_pct": -3.3,
+     "turnover_cr": 0.1,
+     "close": 26.21
     },
     {
      "date": "2026-12-08",
-     "change_pct": 4.9,
+     "change_pct": -0.8,
      "turnover_cr": 0.0,
-     "close": 11.8
+     "close": 25.99
     },
     {
      "date": "2026-12-09",
-     "change_pct": 4.7,
+     "change_pct": -5.6,
+     "turnover_cr": 0.0,
+     "close": 24.52
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -1.8,
+     "turnover_cr": 0.1,
+     "close": 24.08
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 12.5,
      "turnover_cr": 0.3,
-     "close": 12.35
+     "close": 27.1
     },
     {
-     "date": "2026-12-10",
-     "change_pct": 4.9,
-     "turnover_cr": 1.5,
-     "close": 12.95
+     "date": "2026-12-13",
+     "change_pct": 12.5,
+     "turnover_cr": 0.3,
+     "close": 30.5
     },
     {
-     "date": "2026-12-11",
-     "change_pct": 4.6,
-     "turnover_cr": 0.5,
-     "close": 13.55
-    }
-   ],
-   "nse_series": "ST",
-   "evidence_hash": "2118ef47f482ca2d",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Stock gains nearly 30% with no fresh corporate announcements amid very low traded volumes",
-   "business_summary": "Goldstar Power Limited manufactures lead-acid batteries and related accessories used in automotive, industrial, and solar power applications.",
-   "what": "Goldstar Power surged 29.6% between November 30 and December 9, 2026, rising from Rs 9.53 to Rs 12.35. The stock climbed consistently between 3.4% and 4.9% across seven consecutive sessions starting December 2. However, the company released no new material exchange filings or corporate updates during this period to explain the rally. Additionally, the move took place on negligible turnover, with daily traded value frequently below Rs 0.1 crore.",
-   "numbers": "In Q2 FY27 (quarter ended September 2026), sales stood at Rs 252 crore versus Rs 127 crore a year earlier, while net profit rose to Rs 16 crore from Rs 1 crore.",
-   "caveat": "Trading turnover was extremely low throughout the rally, indicating poor liquidity where small retail order flows can cause sharp percentage price moves without any underlying fundamental trigger.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-06: Outcome of Board Meeting",
-     "url": "https://nsearchives.nseindia.com/corporate/GOLDSTAR_06112026143508_Outcome_Goldstar_Sep_26.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 4,
-   "symbol": "MAXENGS",
-   "name": "Maxwell Engineering Solutions",
-   "sector": "Industrial Products",
-   "mcap_cr": 492.0,
-   "pe": 40.2,
-   "return_pct": 42.0,
-   "close_start": 252.95,
-   "close_end": 359.2,
-   "price_adjusted": true,
-   "big_day": "2026-12-04",
-   "big_day_pct": 12.8,
-   "big_day_turnover_cr": 10.4,
-   "median_turnover_cr": 6.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 252.95,
-     "change_pct": null,
-     "turnover_cr": 6.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 3.3,
-     "turnover_cr": 6.9,
-     "close": 261.41
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 1.9,
-     "turnover_cr": 4.3,
-     "close": 266.46
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 1.4,
-     "turnover_cr": 4.3,
-     "close": 270.1
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 12.8,
-     "turnover_cr": 10.4,
-     "close": 304.75
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 12.8,
-     "turnover_cr": 10.4,
-     "close": 343.85
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 9.4,
-     "turnover_cr": 12.4,
-     "close": 376.3
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": -4.0,
-     "turnover_cr": 8.0,
-     "close": 361.15
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 3.7,
-     "turnover_cr": 4.2,
-     "close": 374.45
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -1.2,
-     "turnover_cr": 1.3,
-     "close": 370.05
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -2.9,
-     "turnover_cr": 2.6,
-     "close": 359.2
+     "date": "2026-12-14",
+     "change_pct": 11.5,
+     "turnover_cr": 0.2,
+     "close": 34.0
     }
    ],
    "nse_series": "SM",
-   "evidence_hash": "d7fc74abbefdb1a1",
-   "trigger_type": "Earnings plus other news",
-   "confidence": "High",
-   "headline": "Earnings call transcript detailing high-value product entry and capacity expansion drove a 48% surge",
-   "business_summary": "Maxwell Engineering Solutions manufactures precision engineering equipment and components, primarily specialized die plates and related tooling for the polymer processing and recycling industries.",
-   "what": "After trading quietly following its November 30 earnings call, the stock broke out sharply on December 4, 2026, gaining 12.8% to Rs 304.75 on Rs 10.4 crore turnover after the company filed its detailed earnings call transcript. The transcript and accompanying reports highlighted plans for a 50% to 55% capacity expansion, expanding into premium 1.6-metre die heads, and stable operating margins of over 37%. Strong momentum continued over the following trading sessions, with the stock advancing another 12.8% on December 6 and 9.4% on December 7 on elevated traded values above Rs 10 crore each day. Overall, the share price rose 48% between November 30 and December 9.",
-   "numbers": "For H1 FY27, revenue from operations grew 30.2% YoY to Rs 17.46 crore, EBITDA increased 30.4% YoY to Rs 6.5 crore with an EBITDA margin of 37.3%, and profit after tax grew 9.2% YoY to Rs 4.5 crore.",
-   "caveat": "The company has a relatively small market capitalization of around Rs 503 crore, meaning stock moves can be exaggerated by concentrated buying on low floating volume. In addition, the newly expanded capacity will take time to deliver projected volume gains.",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
    "sources": [
     {
-     "label": "Exchange filing, 2026-12-04: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/MAXWELL2022_04122026112554_Transcript_of_Earnings_Call_H1_FY27_s.pdf"
-    },
-    {
-     "label": "Multibagg AI: Maxwell Plans 50%-55% Capacity Increase in Two Phases - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOc0Y3MjBwYmNpV2podHhYaWEtbDZZa2YxWEJYOWIxdVY4UGRmTGhjaGd6YnRLeVVlZFpjdGl2V3ZHekVjNGVSX0NTdkR2S0NveXdKNVFIODlTVFFwZ0xfc0J3UjZBMXprS3J4dkhrOFJWVV9DcmlBN3dnTllWbHp3MTkxM2NnNE5TN00yRW90dWRkbzluNHUwOTZXVzh5ZldQYndiYjhvNEMxeFotank0bkstQmFPekNn?oc=5"
-    },
-    {
-     "label": "Multibagg AI: Maxwell targets Rs 50 lakh to Rs 2.5 crore die plate prices - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOakZnY2NlRFJ4R0c2VmdTYWVCaGJVYUkzdERNM0NCQnhUazUwdDZ1ek51R3g2NUJwQjNfV3h1bkxEWWxrY0hVOXR3elVGMlNhcS1iUkd1cUpLRk00ZFpjYzF3MUJPQWFmcFNLTWZlcjRQS2lpNTVDY2NpUThld25UV1d4dUlkZmhQZnlwNkxnUDNWandLTHZPUlFhTjZVYTJwZlc0dTFaZjhuVEhGejB4WEVTbF8?oc=5"
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/SHKSIL/"
     }
    ]
   },
   {
-   "rank": 5,
+   "rank": 8,
+   "symbol": "ATMASTCO",
+   "name": "Atmastco",
+   "sector": "Civil Construction",
+   "mcap_cr": 313.0,
+   "pe": 11.5,
+   "return_pct": 36.6,
+   "close_start": 87.59,
+   "close_end": 119.65,
+   "price_adjusted": false,
+   "big_day": "2026-12-07",
+   "big_day_pct": 11.2,
+   "big_day_turnover_cr": 0.3,
+   "median_turnover_cr": 0.3,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 87.59,
+     "change_pct": null,
+     "turnover_cr": 0.7
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 3.6,
+     "turnover_cr": 0.2,
+     "close": 90.77
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": -1.9,
+     "turnover_cr": 0.5,
+     "close": 89.06
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 3.0,
+     "turnover_cr": 0.3,
+     "close": 91.7
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 1.2,
+     "turnover_cr": 0.4,
+     "close": 92.83
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 1.2,
+     "turnover_cr": 0.4,
+     "close": 93.97
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 11.2,
+     "turnover_cr": 0.3,
+     "close": 104.46
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 5.4,
+     "turnover_cr": 0.2,
+     "close": 110.11
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 6.4,
+     "turnover_cr": 0.5,
+     "close": 117.19
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -2.2,
+     "turnover_cr": 0.3,
+     "close": 114.66
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 1.0,
+     "turnover_cr": 0.2,
+     "close": 115.8
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 1.0,
+     "turnover_cr": 0.2,
+     "close": 116.95
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.3,
+     "turnover_cr": 0.5,
+     "close": 119.65
+    }
+   ],
+   "nse_series": "SM",
+   "evidence_hash": "5ee898896caa50bf",
+   "trigger_type": "No clear trigger",
+   "confidence": "Low",
+   "headline": "No clear company-specific trigger as stock surges 25.7% on thin trading volumes",
+   "business_summary": "Atmastco is engaged in the fabrication and erection of heavy steel structures, industrial equipment, and civil construction projects for industrial sectors.",
+   "what": "Atmastco shares rose 25.7% from Rs 88.46 on November 30 to Rs 111.20 on December 8, 2026. The bulk of the climb occurred on December 7, when the stock jumped 11.2%, followed by a 5.4% rise on December 8. Daily trading values remained modest throughout, ranging between Rs 0.2 crore and Rs 0.5 crore. There were no material corporate announcements or news releases published during this period to explain the rally.",
+   "numbers": "",
+   "caveat": "Daily traded value was very small at under Rs 50 lakh per day, indicating that the move may have been driven by illiquidity rather than business fundamentals.",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/ATMASTCO/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 9,
    "symbol": "WOMANCART",
    "name": "Womancart",
    "sector": "E-Retail/ E-Commerce",
-   "mcap_cr": 119.0,
-   "pe": 12.8,
-   "return_pct": 41.7,
-   "close_start": 93.14,
-   "close_end": 131.95,
+   "mcap_cr": 111.0,
+   "pe": 12.0,
+   "return_pct": 36.6,
+   "close_start": 90.14,
+   "close_end": 123.1,
    "price_adjusted": false,
    "big_day": "2026-12-02",
    "big_day_pct": 17.6,
@@ -2527,7 +3205,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 93.14,
+     "close": 90.14,
      "change_pct": null,
      "turnover_cr": 0.6
     },
@@ -2535,61 +3213,73 @@
      "date": "2026-12-01",
      "change_pct": -0.3,
      "turnover_cr": 0.4,
-     "close": 92.88
+     "close": 89.89
     },
     {
      "date": "2026-12-02",
      "change_pct": 17.6,
      "turnover_cr": 1.4,
-     "close": 109.26
+     "close": 105.74
     },
     {
      "date": "2026-12-03",
      "change_pct": 6.0,
      "turnover_cr": 0.7,
-     "close": 115.82
+     "close": 112.09
     },
     {
      "date": "2026-12-04",
      "change_pct": -3.2,
      "turnover_cr": 0.7,
-     "close": 112.1
+     "close": 108.49
     },
     {
      "date": "2026-12-06",
      "change_pct": -3.2,
      "turnover_cr": 0.7,
-     "close": 108.5
+     "close": 105.01
     },
     {
      "date": "2026-12-07",
      "change_pct": -2.2,
      "turnover_cr": 0.1,
-     "close": 106.1
+     "close": 102.68
     },
     {
      "date": "2026-12-08",
      "change_pct": 0.0,
      "turnover_cr": 0.2,
-     "close": 106.15
+     "close": 102.73
     },
     {
      "date": "2026-12-09",
      "change_pct": 9.9,
      "turnover_cr": 1.1,
-     "close": 116.65
+     "close": 112.89
     },
     {
      "date": "2026-12-10",
      "change_pct": 9.5,
      "turnover_cr": 2.1,
-     "close": 127.7
+     "close": 123.59
     },
     {
      "date": "2026-12-11",
      "change_pct": 3.3,
      "turnover_cr": 1.6,
+     "close": 127.7
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 3.3,
+     "turnover_cr": 1.6,
      "close": 131.95
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -6.7,
+     "turnover_cr": 0.8,
+     "close": 123.1
     }
    ],
    "nse_series": "SM",
@@ -2617,213 +3307,134 @@
    ]
   },
   {
-   "rank": 6,
-   "symbol": "KKJEWELS",
-   "name": "Kabra Jewels",
-   "sector": "Gems, Jewellery And Watches",
-   "mcap_cr": 315.0,
-   "pe": null,
-   "return_pct": 38.0,
-   "close_start": 217.39,
-   "close_end": 300.0,
+   "rank": 10,
+   "symbol": "MAXENGS",
+   "name": "Maxwell Engineering Solutions",
+   "sector": "Industrial Products",
+   "mcap_cr": 484.0,
+   "pe": 39.5,
+   "return_pct": 35.5,
+   "close_start": 260.59,
+   "close_end": 353.0,
    "price_adjusted": true,
-   "big_day": "2026-12-01",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 0.5,
-   "median_turnover_cr": 0.8,
+   "big_day": "2026-12-04",
+   "big_day_pct": 12.8,
+   "big_day_turnover_cr": 10.4,
+   "median_turnover_cr": 4.3,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 217.39,
+     "close": 260.59,
      "change_pct": null,
-     "turnover_cr": 0.6
+     "turnover_cr": 6.3
     },
     {
      "date": "2026-12-01",
-     "change_pct": 5.0,
-     "turnover_cr": 0.5,
-     "close": 228.24
+     "change_pct": 3.3,
+     "turnover_cr": 6.9,
+     "close": 269.31
     },
     {
      "date": "2026-12-02",
-     "change_pct": 5.0,
-     "turnover_cr": 1.3,
-     "close": 239.63
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 5.0,
-     "turnover_cr": 0.9,
-     "close": 251.58
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 5.0,
-     "turnover_cr": 0.8,
-     "close": 264.15
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 5.0,
-     "turnover_cr": 0.8,
-     "close": 277.35
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 5.0,
-     "turnover_cr": 4.4,
-     "close": 291.2
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": -1.1,
-     "turnover_cr": 2.3,
-     "close": 288.0
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 2.4,
-     "turnover_cr": 1.7,
-     "close": 294.95
-    },
-    {
-     "date": "2026-12-10",
      "change_pct": 1.9,
-     "turnover_cr": 0.5,
-     "close": 300.65
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -0.2,
-     "turnover_cr": 0.7,
-     "close": 300.0
-    }
-   ],
-   "nse_series": "ST",
-   "evidence_hash": "b20776217dff09a7",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "Kabra Jewels climbs 34% via consecutive 5% upper circuits without fresh corporate news",
-   "business_summary": "Kabra Jewels Limited is a retail jewellery company based in Gujarat, specializing in gold, silver, and diamond jewellery.",
-   "what": "Between November 30 and December 7, 2026, the company's stock jumped 34.0%, advancing by the 5.0% upper circuit limit in six consecutive trading sessions from Rs 217.39 to Rs 291.20. Daily traded value was subdued between Rs 0.5 crore and Rs 1.3 crore before climbing to Rs 4.4 crore on December 7. No corporate disclosures, quarterly releases, or media reports were issued during this period to account for the sharp upward movement.",
-   "numbers": "",
-   "caveat": "The absence of any company disclosures or news suggests the move was driven by trading momentum or limited liquidity rather than business fundamentals.",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/KKJEWELS/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 7,
-   "symbol": "ATMASTCO",
-   "name": "Atmastco",
-   "sector": "Civil Construction",
-   "mcap_cr": 306.0,
-   "pe": 11.2,
-   "return_pct": 32.2,
-   "close_start": 88.46,
-   "close_end": 116.95,
-   "price_adjusted": false,
-   "big_day": "2026-12-07",
-   "big_day_pct": 11.2,
-   "big_day_turnover_cr": 0.3,
-   "median_turnover_cr": 0.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 88.46,
-     "change_pct": null,
-     "turnover_cr": 0.7
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 3.6,
-     "turnover_cr": 0.2,
-     "close": 91.68
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": -1.9,
-     "turnover_cr": 0.5,
-     "close": 89.95
+     "turnover_cr": 4.3,
+     "close": 274.51
     },
     {
      "date": "2026-12-03",
-     "change_pct": 3.0,
-     "turnover_cr": 0.3,
-     "close": 92.61
+     "change_pct": 1.4,
+     "turnover_cr": 4.3,
+     "close": 278.25
     },
     {
      "date": "2026-12-04",
-     "change_pct": 1.2,
-     "turnover_cr": 0.4,
-     "close": 93.75
+     "change_pct": 12.8,
+     "turnover_cr": 10.4,
+     "close": 313.96
     },
     {
      "date": "2026-12-06",
-     "change_pct": 1.2,
-     "turnover_cr": 0.4,
-     "close": 94.9
+     "change_pct": 12.8,
+     "turnover_cr": 10.4,
+     "close": 354.24
     },
     {
      "date": "2026-12-07",
-     "change_pct": 11.2,
-     "turnover_cr": 0.3,
-     "close": 105.5
+     "change_pct": 9.4,
+     "turnover_cr": 12.4,
+     "close": 387.67
     },
     {
      "date": "2026-12-08",
-     "change_pct": 5.4,
-     "turnover_cr": 0.2,
-     "close": 111.2
+     "change_pct": -4.0,
+     "turnover_cr": 8.0,
+     "close": 372.06
     },
     {
      "date": "2026-12-09",
-     "change_pct": 6.4,
-     "turnover_cr": 0.5,
-     "close": 118.35
+     "change_pct": 3.7,
+     "turnover_cr": 4.2,
+     "close": 385.76
     },
     {
      "date": "2026-12-10",
-     "change_pct": -2.2,
-     "turnover_cr": 0.3,
-     "close": 115.8
+     "change_pct": -1.2,
+     "turnover_cr": 1.3,
+     "close": 381.23
     },
     {
      "date": "2026-12-11",
-     "change_pct": 1.0,
-     "turnover_cr": 0.2,
-     "close": 116.95
+     "change_pct": -2.9,
+     "turnover_cr": 2.6,
+     "close": 370.05
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -2.9,
+     "turnover_cr": 2.6,
+     "close": 359.2
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -1.7,
+     "turnover_cr": 4.1,
+     "close": 353.0
     }
    ],
    "nse_series": "SM",
-   "evidence_hash": "5ee898896caa50bf",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "No clear company-specific trigger as stock surges 25.7% on thin trading volumes",
-   "business_summary": "Atmastco is engaged in the fabrication and erection of heavy steel structures, industrial equipment, and civil construction projects for industrial sectors.",
-   "what": "Atmastco shares rose 25.7% from Rs 88.46 on November 30 to Rs 111.20 on December 8, 2026. The bulk of the climb occurred on December 7, when the stock jumped 11.2%, followed by a 5.4% rise on December 8. Daily trading values remained modest throughout, ranging between Rs 0.2 crore and Rs 0.5 crore. There were no material corporate announcements or news releases published during this period to explain the rally.",
-   "numbers": "",
-   "caveat": "Daily traded value was very small at under Rs 50 lakh per day, indicating that the move may have been driven by illiquidity rather than business fundamentals.",
+   "evidence_hash": "d7fc74abbefdb1a1",
+   "trigger_type": "Earnings plus other news",
+   "confidence": "High",
+   "headline": "Earnings call transcript detailing high-value product entry and capacity expansion drove a 48% surge",
+   "business_summary": "Maxwell Engineering Solutions manufactures precision engineering equipment and components, primarily specialized die plates and related tooling for the polymer processing and recycling industries.",
+   "what": "After trading quietly following its November 30 earnings call, the stock broke out sharply on December 4, 2026, gaining 12.8% to Rs 304.75 on Rs 10.4 crore turnover after the company filed its detailed earnings call transcript. The transcript and accompanying reports highlighted plans for a 50% to 55% capacity expansion, expanding into premium 1.6-metre die heads, and stable operating margins of over 37%. Strong momentum continued over the following trading sessions, with the stock advancing another 12.8% on December 6 and 9.4% on December 7 on elevated traded values above Rs 10 crore each day. Overall, the share price rose 48% between November 30 and December 9.",
+   "numbers": "For H1 FY27, revenue from operations grew 30.2% YoY to Rs 17.46 crore, EBITDA increased 30.4% YoY to Rs 6.5 crore with an EBITDA margin of 37.3%, and profit after tax grew 9.2% YoY to Rs 4.5 crore.",
+   "caveat": "The company has a relatively small market capitalization of around Rs 503 crore, meaning stock moves can be exaggerated by concentrated buying on low floating volume. In addition, the newly expanded capacity will take time to deliver projected volume gains.",
    "sources": [
     {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/ATMASTCO/consolidated/"
+     "label": "Exchange filing, 2026-12-04: Analysts/Institutional Investor Meet/Con. Call Updates",
+     "url": "https://nsearchives.nseindia.in/corporate/MAXWELL2022_04122026112554_Transcript_of_Earnings_Call_H1_FY27_s.pdf"
+    },
+    {
+     "label": "Multibagg AI: Maxwell Plans 50%-55% Capacity Increase in Two Phases - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOc0Y3MjBwYmNpV2podHhYaWEtbDZZa2YxWEJYOWIxdVY4UGRmTGhjaGd6YnRLeVVlZFpjdGl2V3ZHekVjNGVSX0NTdkR2S0NveXdKNVFIODlTVFFwZ0xfc0J3UjZBMXprS3J4dkhrOFJWVV9DcmlBN3dnTllWbHp3MTkxM2NnNE5TN00yRW90dWRkbzluNHUwOTZXVzh5ZldQYndiYjhvNEMxeFotank0bkstQmFPekNn?oc=5"
+    },
+    {
+     "label": "Multibagg AI: Maxwell targets Rs 50 lakh to Rs 2.5 crore die plate prices - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOakZnY2NlRFJ4R0c2VmdTYWVCaGJVYUkzdERNM0NCQnhUazUwdDZ1ek51R3g2NUJwQjNfV3h1bkxEWWxrY0hVOXR3elVGMlNhcS1iUkd1cUpLRk00ZFpjYzF3MUJPQWFmcFNLTWZlcjRQS2lpNTVDY2NpUThld25UV1d4dUlkZmhQZnlwNkxnUDNWandLTHZPUlFhTjZVYTJwZlc0dTFaZjhuVEhGejB4WEVTbF8?oc=5"
     }
    ]
   },
   {
-   "rank": 8,
+   "rank": 11,
    "symbol": "TEAMTECH",
    "name": "Teamtech Formwork Solutions",
    "sector": "Other Construction Materials",
-   "mcap_cr": 574.0,
-   "pe": 30.9,
-   "return_pct": 30.7,
-   "close_start": 146.56,
-   "close_end": 191.6,
+   "mcap_cr": 557.0,
+   "pe": 30.0,
+   "return_pct": 34.3,
+   "close_start": 138.42,
+   "close_end": 185.9,
    "price_adjusted": true,
    "big_day": "2026-12-03",
    "big_day_pct": 10.0,
@@ -2832,7 +3443,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 146.56,
+     "close": 138.42,
      "change_pct": null,
      "turnover_cr": 0.1
     },
@@ -2840,61 +3451,73 @@
      "date": "2026-12-01",
      "change_pct": -2.3,
      "turnover_cr": 0.2,
-     "close": 143.25
+     "close": 135.29
     },
     {
      "date": "2026-12-02",
      "change_pct": -1.0,
      "turnover_cr": 0.2,
-     "close": 141.83
+     "close": 133.95
     },
     {
      "date": "2026-12-03",
      "change_pct": 10.0,
      "turnover_cr": 0.6,
-     "close": 156.02
+     "close": 147.35
     },
     {
      "date": "2026-12-04",
      "change_pct": 5.8,
      "turnover_cr": 2.2,
-     "close": 165.0
+     "close": 155.83
     },
     {
      "date": "2026-12-06",
      "change_pct": 5.8,
      "turnover_cr": 2.2,
-     "close": 174.5
+     "close": 164.8
     },
     {
      "date": "2026-12-07",
      "change_pct": 6.0,
      "turnover_cr": 2.8,
-     "close": 184.95
+     "close": 174.67
     },
     {
      "date": "2026-12-08",
      "change_pct": -2.2,
      "turnover_cr": 0.6,
-     "close": 180.85
+     "close": 170.8
     },
     {
      "date": "2026-12-09",
      "change_pct": 3.2,
      "turnover_cr": 0.4,
-     "close": 186.65
+     "close": 176.28
     },
     {
      "date": "2026-12-10",
      "change_pct": -3.1,
      "turnover_cr": 0.2,
-     "close": 180.95
+     "close": 170.89
     },
     {
      "date": "2026-12-11",
      "change_pct": 5.9,
      "turnover_cr": 1.5,
+     "close": 180.95
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 5.9,
+     "turnover_cr": 1.5,
      "close": 191.6
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -3.0,
+     "turnover_cr": 0.6,
+     "close": 185.9
     }
    ],
    "nse_series": "SM",
@@ -2914,16 +3537,349 @@
    ]
   },
   {
-   "rank": 9,
+   "rank": 12,
+   "symbol": "ARABIAN",
+   "name": "Arabian Petroleum",
+   "sector": "Lubricants",
+   "mcap_cr": 167.0,
+   "pe": 8.45,
+   "return_pct": 32.1,
+   "close_start": 115.86,
+   "close_end": 153.0,
+   "price_adjusted": false,
+   "big_day": "2026-12-09",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 1.1,
+   "median_turnover_cr": 0.2,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 115.86,
+     "change_pct": null,
+     "turnover_cr": 0.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.0,
+     "turnover_cr": 0.0,
+     "close": 115.86
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 0.0,
+     "turnover_cr": 0.0,
+     "close": 115.86
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 0.8,
+     "turnover_cr": 0.2,
+     "close": 116.83
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 0.8,
+     "turnover_cr": 0.1,
+     "close": 117.79
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 0.8,
+     "turnover_cr": 0.1,
+     "close": 118.77
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 4.5,
+     "turnover_cr": 0.4,
+     "close": 124.12
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 3.2,
+     "turnover_cr": 0.1,
+     "close": 128.11
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 5.0,
+     "turnover_cr": 1.1,
+     "close": 134.49
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 5.0,
+     "turnover_cr": 1.0,
+     "close": 141.2
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 2.7,
+     "turnover_cr": 1.6,
+     "close": 145.05
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 2.7,
+     "turnover_cr": 1.6,
+     "close": 149.0
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 2.7,
+     "turnover_cr": 0.9,
+     "close": 153.0
+    }
+   ],
+   "nse_series": "ST",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/ARABIAN/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "symbol": "SHRIAHIMSA",
+   "name": "Shri Ahimsa Naturals",
+   "sector": "Other Food Products",
+   "mcap_cr": 1187.0,
+   "pe": 39.0,
+   "return_pct": 30.5,
+   "close_start": 381.96,
+   "close_end": 498.4,
+   "price_adjusted": true,
+   "big_day": "2026-12-02",
+   "big_day_pct": 7.2,
+   "big_day_turnover_cr": 1.5,
+   "median_turnover_cr": 1.6,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 381.96,
+     "change_pct": null,
+     "turnover_cr": 0.3
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.4,
+     "turnover_cr": 5.5,
+     "close": 383.4
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 7.2,
+     "turnover_cr": 1.5,
+     "close": 411.14
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": -0.2,
+     "turnover_cr": 0.5,
+     "close": 410.28
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 2.2,
+     "turnover_cr": 1.6,
+     "close": 419.25
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 2.2,
+     "turnover_cr": 1.6,
+     "close": 428.42
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 1.3,
+     "turnover_cr": 1.6,
+     "close": 434.11
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": -1.7,
+     "turnover_cr": 0.5,
+     "close": 426.6
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 3.9,
+     "turnover_cr": 1.1,
+     "close": 443.28
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 4.0,
+     "turnover_cr": 2.2,
+     "close": 460.93
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 2.0,
+     "turnover_cr": 3.1,
+     "close": 470.0
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 2.0,
+     "turnover_cr": 3.1,
+     "close": 479.25
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 4.0,
+     "turnover_cr": 5.5,
+     "close": 498.4
+    }
+   ],
+   "nse_series": "SM",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/SHRIAHIMSA/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "symbol": "CELLECOR",
+   "name": "Cellecor Gadgets",
+   "sector": "Consumer Electronics",
+   "mcap_cr": 773.0,
+   "pe": 20.4,
+   "return_pct": 28.8,
+   "close_start": 25.31,
+   "close_end": 32.6,
+   "price_adjusted": true,
+   "big_day": "2026-12-10",
+   "big_day_pct": 6.1,
+   "big_day_turnover_cr": 0.4,
+   "median_turnover_cr": 0.5,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 25.31,
+     "change_pct": null,
+     "turnover_cr": 0.1
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": -0.4,
+     "turnover_cr": 0.1,
+     "close": 25.22
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 1.5,
+     "turnover_cr": 0.1,
+     "close": 25.6
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 2.6,
+     "turnover_cr": 0.5,
+     "close": 26.27
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 0.0,
+     "turnover_cr": 0.6,
+     "close": 26.27
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 0.0,
+     "turnover_cr": 0.6,
+     "close": 26.27
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 1.5,
+     "turnover_cr": 0.2,
+     "close": 26.65
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 3.0,
+     "turnover_cr": 0.7,
+     "close": 27.46
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": -3.0,
+     "turnover_cr": 0.3,
+     "close": 26.65
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 6.1,
+     "turnover_cr": 0.4,
+     "close": 28.27
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 4.9,
+     "turnover_cr": 1.3,
+     "close": 29.65
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 4.9,
+     "turnover_cr": 1.3,
+     "close": 31.1
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 4.8,
+     "turnover_cr": 2.9,
+     "close": 32.6
+    }
+   ],
+   "nse_series": "SM",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/CELLECOR/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 15,
    "symbol": "MASTER",
    "name": "Master Components",
    "sector": "Plastic Products - Industrial",
    "mcap_cr": 202.0,
    "pe": 20.8,
-   "return_pct": 29.7,
-   "close_start": 388.73,
-   "close_end": 504.0,
-   "price_adjusted": true,
+   "return_pct": 28.4,
+   "close_start": 393.28,
+   "close_end": 504.95,
+   "price_adjusted": false,
    "big_day": "2026-12-07",
    "big_day_pct": 9.5,
    "big_day_turnover_cr": 1.5,
@@ -2931,7 +3887,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 388.73,
+     "close": 393.28,
      "change_pct": null,
      "turnover_cr": 0.0
     },
@@ -2939,61 +3895,73 @@
      "date": "2026-12-01",
      "change_pct": 0.9,
      "turnover_cr": 0.1,
-     "close": 392.35
+     "close": 396.94
     },
     {
      "date": "2026-12-02",
      "change_pct": 2.6,
      "turnover_cr": 0.1,
-     "close": 402.45
+     "close": 407.16
     },
     {
      "date": "2026-12-03",
      "change_pct": 4.9,
      "turnover_cr": 0.2,
-     "close": 422.3
+     "close": 427.25
     },
     {
      "date": "2026-12-04",
      "change_pct": 5.0,
      "turnover_cr": 1.1,
-     "close": 443.4
+     "close": 448.59
     },
     {
      "date": "2026-12-06",
      "change_pct": 5.0,
      "turnover_cr": 1.1,
-     "close": 465.55
+     "close": 471.0
     },
     {
      "date": "2026-12-07",
      "change_pct": 9.5,
      "turnover_cr": 1.5,
-     "close": 509.6
+     "close": 515.57
     },
     {
      "date": "2026-12-08",
      "change_pct": 3.6,
      "turnover_cr": 1.0,
-     "close": 527.8
+     "close": 533.98
     },
     {
      "date": "2026-12-09",
      "change_pct": 0.9,
      "turnover_cr": 0.5,
-     "close": 532.75
+     "close": 538.99
     },
     {
      "date": "2026-12-10",
      "change_pct": -4.3,
      "turnover_cr": 0.1,
-     "close": 509.9
+     "close": 515.87
     },
     {
      "date": "2026-12-11",
      "change_pct": -1.2,
      "turnover_cr": 0.3,
+     "close": 509.9
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -1.2,
+     "turnover_cr": 0.3,
      "close": 504.0
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 0.2,
+     "turnover_cr": 0.2,
+     "close": 504.95
     }
    ],
    "nse_series": "SM",
@@ -3017,193 +3985,80 @@
    ]
   },
   {
-   "rank": 10,
-   "symbol": "APEXECO",
-   "name": "Apex Ecotech",
-   "sector": "Water Supply & Management",
-   "mcap_cr": 281.0,
-   "pe": 15.2,
-   "return_pct": 29.4,
-   "close_start": 164.66,
-   "close_end": 213.1,
-   "price_adjusted": true,
-   "big_day": "2026-12-10",
-   "big_day_pct": 5.1,
-   "big_day_turnover_cr": 0.1,
-   "median_turnover_cr": 0.2,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 164.66,
-     "change_pct": null,
-     "turnover_cr": 0.5
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 4.4,
-     "turnover_cr": 0.1,
-     "close": 171.94
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 5.0,
-     "turnover_cr": 0.2,
-     "close": 180.52
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 5.0,
-     "turnover_cr": 0.2,
-     "close": 189.52
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 5.0,
-     "turnover_cr": 0.4,
-     "close": 198.95
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 5.0,
-     "turnover_cr": 0.4,
-     "close": 208.85
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": -5.0,
-     "turnover_cr": 0.3,
-     "close": 198.5
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": -0.4,
-     "turnover_cr": 0.3,
-     "close": 197.7
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 2.6,
-     "turnover_cr": 0.1,
-     "close": 202.8
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 5.1,
-     "turnover_cr": 0.1,
-     "close": 213.05
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 0.0,
-     "turnover_cr": 0.0,
-     "close": 213.1
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "bf9bb0453f1d3159",
-   "trigger_type": "No clear trigger",
-   "confidence": "Low",
-   "headline": "No fresh triggers as stock surges 23% on thin trading volumes following late-November concall",
-   "business_summary": "Apex Ecotech Limited designs, engineers, and executes turnkey water and wastewater treatment solutions, including effluent recycling and zero liquid discharge systems for diverse industrial clients.",
-   "what": "Apex Ecotech gained 23.2% between November 30 and December 9, 2026, climbing from Rs 164.66 to Rs 202.80. The stock experienced consecutive daily gains, hitting 5.0% upper circuits across four sessions between December 2 and December 6 to peak at Rs 208.85 before a 5.0% decline on December 7. The company made no fresh disclosures or corporate announcements during this period. The run-up followed disclosures from late November, including an earnings call transcript filed on November 24 where management highlighted an improved margin outlook for H2 FY27.",
-   "numbers": "H1 FY27 (Sep 2026): Revenue Rs 94.27 crore (up ~189% YoY vs Rs 32.57 crore), EBITDA Rs 5.25 crore (up ~75% YoY), PAT Rs 4.00 crore (up ~55% YoY vs Rs 2.57 crore).",
-   "caveat": "Daily traded value remained extremely low between Rs 0.1 crore and Rs 0.4 crore throughout the period. Because the rally occurred days after the earnings disclosures without fresh news, it cannot be conclusively attributed to company developments.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-24: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/APEXECO_24112026134914_Transcript.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-18: Investor Presentation",
-     "url": "https://nsearchives.nseindia.in/corporate/APEXECO_18112026134516_InvestorPresentationsigned.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-13: Press Release",
-     "url": "https://nsearchives.nseindia.in/corporate/APEXECO_13112026115810_pressRelease_.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 11,
-   "symbol": "TECHD",
-   "name": "TechD Cybersecurity",
-   "sector": "IT Enabled Services",
-   "mcap_cr": 479.0,
-   "pe": 27.6,
-   "return_pct": 28.7,
-   "close_start": 497.58,
-   "close_end": 640.15,
+   "rank": 16,
+   "symbol": "INM",
+   "name": "Interiors & More",
+   "sector": "Furniture, Home Furnishing",
+   "mcap_cr": 217.0,
+   "pe": 14.7,
+   "return_pct": 28.4,
+   "close_start": 120.74,
+   "close_end": 155.0,
    "price_adjusted": false,
-   "big_day": "2026-12-09",
-   "big_day_pct": 13.9,
-   "big_day_turnover_cr": 14.5,
-   "median_turnover_cr": 1.5,
+   "big_day": "2026-12-03",
+   "big_day_pct": 16.8,
+   "big_day_turnover_cr": 0.2,
+   "median_turnover_cr": 0.1,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 497.58,
+     "close": 120.74,
      "change_pct": null,
-     "turnover_cr": 1.5
+     "turnover_cr": 0.0
     },
     {
      "date": "2026-12-01",
      "change_pct": 4.8,
-     "turnover_cr": 1.7,
-     "close": 521.54
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 0.2,
-     "turnover_cr": 0.8,
-     "close": 522.44
+     "turnover_cr": 0.0,
+     "close": 126.58
     },
     {
      "date": "2026-12-03",
-     "change_pct": 0.8,
-     "turnover_cr": 1.1,
-     "close": 526.66
+     "change_pct": 16.8,
+     "turnover_cr": 0.2,
+     "close": 147.91
     },
     {
      "date": "2026-12-04",
-     "change_pct": -0.5,
-     "turnover_cr": 0.7,
-     "close": 524.2
+     "change_pct": 2.7,
+     "turnover_cr": 0.2,
+     "close": 151.9
     },
     {
      "date": "2026-12-06",
-     "change_pct": -0.5,
-     "turnover_cr": 0.7,
-     "close": 521.75
+     "change_pct": 2.7,
+     "turnover_cr": 0.2,
+     "close": 156.0
     },
     {
      "date": "2026-12-07",
-     "change_pct": -2.5,
-     "turnover_cr": 1.5,
-     "close": 508.85
+     "change_pct": -3.8,
+     "turnover_cr": 0.1,
+     "close": 150.0
     },
     {
      "date": "2026-12-08",
-     "change_pct": 2.2,
-     "turnover_cr": 1.7,
-     "close": 520.25
+     "change_pct": -1.3,
+     "turnover_cr": 0.1,
+     "close": 148.0
     },
     {
      "date": "2026-12-09",
-     "change_pct": 13.9,
-     "turnover_cr": 14.5,
-     "close": 592.6
+     "change_pct": 0.0,
+     "turnover_cr": 0.1,
+     "close": 148.0
     },
     {
      "date": "2026-12-10",
-     "change_pct": 0.4,
-     "turnover_cr": 8.0,
-     "close": 595.0
+     "change_pct": 4.7,
+     "turnover_cr": 0.1,
+     "close": 155.0
     },
     {
-     "date": "2026-12-11",
-     "change_pct": 7.6,
-     "turnover_cr": 6.5,
-     "close": 640.15
+     "date": "2026-12-14",
+     "change_pct": 0.0,
+     "turnover_cr": 0.0,
+     "close": 155.0
     }
    ],
    "nse_series": "SM",
@@ -3218,29 +4073,140 @@
    "sources": [
     {
      "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/TECHD/consolidated/"
+     "url": "https://www.screener.in/company/INM/consolidated/"
     }
    ]
   },
   {
-   "rank": 12,
+   "rank": 17,
+   "symbol": "KODYTECH",
+   "name": "Kody Technolab",
+   "sector": "Computers - Software & Consulting",
+   "mcap_cr": 2845.0,
+   "pe": 163.0,
+   "return_pct": 26.3,
+   "close_start": 1547.34,
+   "close_end": 1954.55,
+   "price_adjusted": true,
+   "big_day": "2026-12-08",
+   "big_day_pct": 4.8,
+   "big_day_turnover_cr": 5.1,
+   "median_turnover_cr": 2.3,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 1547.34,
+     "change_pct": null,
+     "turnover_cr": 2.3
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 0.9,
+     "turnover_cr": 1.9,
+     "close": 1560.5
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 0.0,
+     "turnover_cr": 0.5,
+     "close": 1560.96
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 0.5,
+     "turnover_cr": 0.6,
+     "close": 1568.55
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 4.3,
+     "turnover_cr": 2.3,
+     "close": 1636.13
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 4.3,
+     "turnover_cr": 2.3,
+     "close": 1706.63
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": 2.8,
+     "turnover_cr": 1.3,
+     "close": 1753.9
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 4.8,
+     "turnover_cr": 5.1,
+     "close": 1838.6
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": 1.2,
+     "turnover_cr": 3.2,
+     "close": 1860.67
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": 0.3,
+     "turnover_cr": 1.7,
+     "close": 1866.53
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 4.2,
+     "turnover_cr": 19.3,
+     "close": 1944.75
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 4.2,
+     "turnover_cr": 19.3,
+     "close": 2026.25
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -3.5,
+     "turnover_cr": 1.4,
+     "close": 1954.55
+    }
+   ],
+   "nse_series": "SM",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/KODYTECH/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 18,
    "symbol": "UTSSAV",
    "name": "Utssav CZ Gold Jewels",
    "sector": "Gems, Jewellery And Watches",
-   "mcap_cr": 1802.0,
+   "mcap_cr": 1812.0,
    "pe": null,
-   "return_pct": 26.8,
-   "close_start": 568.75,
-   "close_end": 721.0,
+   "return_pct": 26.1,
+   "close_start": 574.79,
+   "close_end": 725.0,
    "price_adjusted": false,
    "big_day": "2026-12-08",
    "big_day_pct": 5.0,
    "big_day_turnover_cr": 2.9,
-   "median_turnover_cr": 4.1,
+   "median_turnover_cr": 3.9,
    "series": [
     {
      "date": "2026-11-30",
-     "close": 568.75,
+     "close": 574.79,
      "change_pct": null,
      "turnover_cr": 3.2
     },
@@ -3248,61 +4214,73 @@
      "date": "2026-12-01",
      "change_pct": -4.6,
      "turnover_cr": 7.3,
-     "close": 542.31
+     "close": 548.06
     },
     {
      "date": "2026-12-02",
      "change_pct": 2.9,
      "turnover_cr": 6.3,
-     "close": 557.86
+     "close": 563.78
     },
     {
      "date": "2026-12-03",
      "change_pct": 4.7,
      "turnover_cr": 5.4,
-     "close": 583.87
+     "close": 590.07
     },
     {
      "date": "2026-12-04",
      "change_pct": 2.8,
      "turnover_cr": 2.3,
-     "close": 600.5
+     "close": 606.87
     },
     {
      "date": "2026-12-06",
      "change_pct": 2.8,
      "turnover_cr": 2.3,
-     "close": 617.6
+     "close": 624.15
     },
     {
      "date": "2026-12-07",
      "change_pct": 4.7,
      "turnover_cr": 4.3,
-     "close": 646.5
+     "close": 653.36
     },
     {
      "date": "2026-12-08",
      "change_pct": 5.0,
      "turnover_cr": 2.9,
-     "close": 678.8
+     "close": 686.0
     },
     {
      "date": "2026-12-09",
      "change_pct": 5.0,
      "turnover_cr": 4.1,
-     "close": 712.7
+     "close": 720.26
     },
     {
      "date": "2026-12-10",
      "change_pct": 2.2,
      "turnover_cr": 4.3,
-     "close": 728.65
+     "close": 736.38
     },
     {
      "date": "2026-12-11",
      "change_pct": -1.0,
      "turnover_cr": 3.9,
+     "close": 728.65
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -1.0,
+     "turnover_cr": 3.9,
      "close": 721.0
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": 0.6,
+     "turnover_cr": 1.7,
+     "close": 725.0
     }
    ],
    "nse_series": "ST",
@@ -3326,16 +4304,127 @@
    ]
   },
   {
-   "rank": 13,
+   "rank": 19,
+   "symbol": "BIKEWO",
+   "name": "Bikewo Green Tech",
+   "sector": "Auto Dealer",
+   "mcap_cr": 222.0,
+   "pe": 27.2,
+   "return_pct": 24.4,
+   "close_start": 136.68,
+   "close_end": 170.0,
+   "price_adjusted": true,
+   "big_day": "2026-12-01",
+   "big_day_pct": 5.0,
+   "big_day_turnover_cr": 0.5,
+   "median_turnover_cr": 1.3,
+   "series": [
+    {
+     "date": "2026-11-30",
+     "close": 136.68,
+     "change_pct": null,
+     "turnover_cr": 1.9
+    },
+    {
+     "date": "2026-12-01",
+     "change_pct": 5.0,
+     "turnover_cr": 0.5,
+     "close": 143.48
+    },
+    {
+     "date": "2026-12-02",
+     "change_pct": 5.0,
+     "turnover_cr": 0.4,
+     "close": 150.65
+    },
+    {
+     "date": "2026-12-03",
+     "change_pct": 5.0,
+     "turnover_cr": 1.3,
+     "close": 158.18
+    },
+    {
+     "date": "2026-12-04",
+     "change_pct": 5.0,
+     "turnover_cr": 5.4,
+     "close": 166.07
+    },
+    {
+     "date": "2026-12-06",
+     "change_pct": 5.0,
+     "turnover_cr": 5.4,
+     "close": 174.36
+    },
+    {
+     "date": "2026-12-07",
+     "change_pct": -2.9,
+     "turnover_cr": 4.3,
+     "close": 169.26
+    },
+    {
+     "date": "2026-12-08",
+     "change_pct": 1.3,
+     "turnover_cr": 1.5,
+     "close": 171.45
+    },
+    {
+     "date": "2026-12-09",
+     "change_pct": -5.0,
+     "turnover_cr": 1.1,
+     "close": 162.88
+    },
+    {
+     "date": "2026-12-10",
+     "change_pct": -5.0,
+     "turnover_cr": 1.9,
+     "close": 154.73
+    },
+    {
+     "date": "2026-12-11",
+     "change_pct": 5.0,
+     "turnover_cr": 0.7,
+     "close": 162.45
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": 5.0,
+     "turnover_cr": 0.7,
+     "close": 170.55
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -0.3,
+     "turnover_cr": 0.5,
+     "close": 170.0
+    }
+   ],
+   "nse_series": "ST",
+   "evidence_hash": "",
+   "trigger_type": "Not researched yet",
+   "confidence": "",
+   "headline": "Trigger research has not run for this stock",
+   "business_summary": "Business details not yet generated.",
+   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
+   "numbers": "",
+   "caveat": "",
+   "sources": [
+    {
+     "label": "Screener.in company page",
+     "url": "https://www.screener.in/company/BIKEWO/consolidated/"
+    }
+   ]
+  },
+  {
+   "rank": 20,
    "symbol": "SPCON",
    "name": "Srinibas Pradhan Constructions",
    "sector": "Civil Construction",
-   "mcap_cr": 215.0,
-   "pe": 22.4,
-   "return_pct": 26.6,
-   "close_start": 215.69,
-   "close_end": 273.0,
-   "price_adjusted": true,
+   "mcap_cr": 211.0,
+   "pe": 22.0,
+   "return_pct": 24.0,
+   "close_start": 216.09,
+   "close_end": 268.0,
+   "price_adjusted": false,
    "big_day": "2026-12-03",
    "big_day_pct": 4.9,
    "big_day_turnover_cr": 0.3,
@@ -3343,7 +4432,7 @@
    "series": [
     {
      "date": "2026-11-30",
-     "close": 215.69,
+     "close": 216.09,
      "change_pct": null,
      "turnover_cr": 0.2
     },
@@ -3351,61 +4440,73 @@
      "date": "2026-12-01",
      "change_pct": -5.0,
      "turnover_cr": 0.0,
-     "close": 204.91
+     "close": 205.28
     },
     {
      "date": "2026-12-02",
      "change_pct": 3.4,
      "turnover_cr": 0.2,
-     "close": 211.86
+     "close": 212.25
     },
     {
      "date": "2026-12-03",
      "change_pct": 4.9,
      "turnover_cr": 0.3,
-     "close": 222.16
+     "close": 222.57
     },
     {
      "date": "2026-12-04",
      "change_pct": 4.3,
      "turnover_cr": 0.3,
-     "close": 231.75
+     "close": 232.17
     },
     {
      "date": "2026-12-06",
      "change_pct": 4.3,
      "turnover_cr": 0.3,
-     "close": 241.75
+     "close": 242.19
     },
     {
      "date": "2026-12-07",
      "change_pct": 4.2,
      "turnover_cr": 0.7,
-     "close": 252.0
+     "close": 252.46
     },
     {
      "date": "2026-12-08",
      "change_pct": 4.5,
      "turnover_cr": 0.9,
-     "close": 263.4
+     "close": 263.88
     },
     {
      "date": "2026-12-09",
      "change_pct": 4.8,
      "turnover_cr": 0.7,
-     "close": 276.0
+     "close": 276.51
     },
     {
      "date": "2026-12-10",
      "change_pct": -0.9,
      "turnover_cr": 0.8,
-     "close": 273.5
+     "close": 274.0
     },
     {
      "date": "2026-12-11",
      "change_pct": -0.2,
      "turnover_cr": 0.2,
+     "close": 273.5
+    },
+    {
+     "date": "2026-12-13",
+     "change_pct": -0.2,
+     "turnover_cr": 0.2,
      "close": 273.0
+    },
+    {
+     "date": "2026-12-14",
+     "change_pct": -1.8,
+     "turnover_cr": 0.1,
+     "close": 268.0
     }
    ],
    "nse_series": "ST",
@@ -3425,687 +4526,6 @@
     {
      "label": "Exchange filing, 2026-11-14: Press Release",
      "url": "https://nsearchives.nseindia.in/corporate/SPCL_14112026145614_Press_Release_Signed.pdf"
-    }
-   ]
-  },
-  {
-   "rank": 14,
-   "symbol": "KODYTECH",
-   "name": "Kody Technolab",
-   "sector": "Computers - Software & Consulting",
-   "mcap_cr": 2950.0,
-   "pe": 169.0,
-   "return_pct": 25.7,
-   "close_start": 1612.19,
-   "close_end": 2026.25,
-   "price_adjusted": true,
-   "big_day": "2026-12-08",
-   "big_day_pct": 4.8,
-   "big_day_turnover_cr": 5.1,
-   "median_turnover_cr": 2.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 1612.19,
-     "change_pct": null,
-     "turnover_cr": 2.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 0.9,
-     "turnover_cr": 1.9,
-     "close": 1625.9
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 0.0,
-     "turnover_cr": 0.5,
-     "close": 1626.37
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 0.5,
-     "turnover_cr": 0.6,
-     "close": 1634.28
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 4.3,
-     "turnover_cr": 2.3,
-     "close": 1704.7
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 4.3,
-     "turnover_cr": 2.3,
-     "close": 1778.15
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 2.8,
-     "turnover_cr": 1.3,
-     "close": 1827.4
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 4.8,
-     "turnover_cr": 5.1,
-     "close": 1915.65
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 1.2,
-     "turnover_cr": 3.2,
-     "close": 1938.65
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 0.3,
-     "turnover_cr": 1.7,
-     "close": 1944.75
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 4.2,
-     "turnover_cr": 19.3,
-     "close": 2026.25
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/KODYTECH/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 15,
-   "symbol": "ARABIAN",
-   "name": "Arabian Petroleum",
-   "sector": "Lubricants",
-   "mcap_cr": 162.0,
-   "pe": 8.23,
-   "return_pct": 25.2,
-   "close_start": 119.02,
-   "close_end": 149.0,
-   "price_adjusted": false,
-   "big_day": "2026-12-09",
-   "big_day_pct": 5.0,
-   "big_day_turnover_cr": 1.1,
-   "median_turnover_cr": 0.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 119.02,
-     "change_pct": null,
-     "turnover_cr": 0.1
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 0.0,
-     "turnover_cr": 0.0,
-     "close": 119.02
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 0.0,
-     "turnover_cr": 0.0,
-     "close": 119.02
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 0.8,
-     "turnover_cr": 0.2,
-     "close": 120.01
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 0.8,
-     "turnover_cr": 0.1,
-     "close": 121.0
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 0.8,
-     "turnover_cr": 0.1,
-     "close": 122.0
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 4.5,
-     "turnover_cr": 0.4,
-     "close": 127.5
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 3.2,
-     "turnover_cr": 0.1,
-     "close": 131.6
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 5.0,
-     "turnover_cr": 1.1,
-     "close": 138.15
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 5.0,
-     "turnover_cr": 1.0,
-     "close": 145.05
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 2.7,
-     "turnover_cr": 1.6,
-     "close": 149.0
-    }
-   ],
-   "nse_series": "ST",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/ARABIAN/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 16,
-   "symbol": "SHRIAHIMSA",
-   "name": "Shri Ahimsa Naturals",
-   "sector": "Other Food Products",
-   "mcap_cr": 1141.0,
-   "pe": 37.6,
-   "return_pct": 23.0,
-   "close_start": 389.48,
-   "close_end": 479.25,
-   "price_adjusted": false,
-   "big_day": "2026-12-02",
-   "big_day_pct": 7.2,
-   "big_day_turnover_cr": 1.5,
-   "median_turnover_cr": 1.6,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 389.48,
-     "change_pct": null,
-     "turnover_cr": 0.3
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 0.4,
-     "turnover_cr": 5.5,
-     "close": 390.95
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 7.2,
-     "turnover_cr": 1.5,
-     "close": 419.23
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": -0.2,
-     "turnover_cr": 0.5,
-     "close": 418.35
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 2.2,
-     "turnover_cr": 1.6,
-     "close": 427.5
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 2.2,
-     "turnover_cr": 1.6,
-     "close": 436.85
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 1.3,
-     "turnover_cr": 1.6,
-     "close": 442.65
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": -1.7,
-     "turnover_cr": 0.5,
-     "close": 435.0
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 3.9,
-     "turnover_cr": 1.1,
-     "close": 452.0
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 4.0,
-     "turnover_cr": 2.2,
-     "close": 470.0
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 2.0,
-     "turnover_cr": 3.1,
-     "close": 479.25
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/SHRIAHIMSA/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 17,
-   "symbol": "EXIMROUTES",
-   "name": "Exim Routes",
-   "sector": "Paper & Paper Products",
-   "mcap_cr": 149.0,
-   "pe": 11.8,
-   "return_pct": 22.8,
-   "close_start": 64.7,
-   "close_end": 79.45,
-   "price_adjusted": true,
-   "big_day": "2026-12-04",
-   "big_day_pct": 8.2,
-   "big_day_turnover_cr": 0.0,
-   "median_turnover_cr": 0.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 64.7,
-     "change_pct": null,
-     "turnover_cr": 0.2
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 5.6,
-     "turnover_cr": 0.1,
-     "close": 68.31
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": -3.7,
-     "turnover_cr": 0.2,
-     "close": 65.76
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 3.0,
-     "turnover_cr": 0.1,
-     "close": 67.7
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 8.2,
-     "turnover_cr": 0.0,
-     "close": 73.25
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 8.2,
-     "turnover_cr": 0.0,
-     "close": 79.25
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": -1.6,
-     "turnover_cr": 0.2,
-     "close": 78.0
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": -3.8,
-     "turnover_cr": 0.1,
-     "close": 75.0
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 0.8,
-     "turnover_cr": 0.1,
-     "close": 75.6
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": 3.7,
-     "turnover_cr": 0.0,
-     "close": 78.4
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 1.3,
-     "turnover_cr": 0.1,
-     "close": 79.45
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/EXIMROUTES/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 18,
-   "symbol": "COOLCAPS",
-   "name": "Cool Caps Industries",
-   "sector": "Packaging",
-   "mcap_cr": 338.0,
-   "pe": 47.7,
-   "return_pct": 21.0,
-   "close_start": 23.72,
-   "close_end": 28.7,
-   "price_adjusted": false,
-   "big_day": "2026-12-08",
-   "big_day_pct": 5.9,
-   "big_day_turnover_cr": 1.3,
-   "median_turnover_cr": 0.3,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 23.72,
-     "change_pct": null,
-     "turnover_cr": 0.2
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": 1.5,
-     "turnover_cr": 0.4,
-     "close": 24.06
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 3.5,
-     "turnover_cr": 0.7,
-     "close": 24.91
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 1.6,
-     "turnover_cr": 0.9,
-     "close": 25.3
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 1.0,
-     "turnover_cr": 0.3,
-     "close": 25.55
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 1.0,
-     "turnover_cr": 0.3,
-     "close": 25.8
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 1.2,
-     "turnover_cr": 0.2,
-     "close": 26.1
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 5.9,
-     "turnover_cr": 1.3,
-     "close": 27.65
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 3.6,
-     "turnover_cr": 0.6,
-     "close": 28.65
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -0.2,
-     "turnover_cr": 0.2,
-     "close": 28.6
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": 0.3,
-     "turnover_cr": 0.3,
-     "close": 28.7
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "",
-   "trigger_type": "Not researched yet",
-   "confidence": "",
-   "headline": "Trigger research has not run for this stock",
-   "business_summary": "Business details not yet generated.",
-   "what": "The price data is current, but the trigger write-up could not be produced on this run. Check your API limits.",
-   "numbers": "",
-   "caveat": "",
-   "sources": [
-    {
-     "label": "Screener.in company page",
-     "url": "https://www.screener.in/company/COOLCAPS/consolidated/"
-    }
-   ]
-  },
-  {
-   "rank": 19,
-   "symbol": "VISAMAN",
-   "name": "Visaman Global Sales",
-   "sector": "Iron & Steel Products",
-   "mcap_cr": 50.1,
-   "pe": 9.98,
-   "return_pct": 20.5,
-   "close_start": 20.75,
-   "close_end": 25.0,
-   "price_adjusted": false,
-   "big_day": "2026-12-07",
-   "big_day_pct": 10.0,
-   "big_day_turnover_cr": 0.3,
-   "median_turnover_cr": 0.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 20.75,
-     "change_pct": null,
-     "turnover_cr": 0.0
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 1.2,
-     "turnover_cr": 0.0,
-     "close": 21.0
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 10.0,
-     "turnover_cr": 0.3,
-     "close": 23.1
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": 10.0,
-     "turnover_cr": 0.1,
-     "close": 25.4
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 8.1,
-     "turnover_cr": 0.2,
-     "close": 27.45
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -4.9,
-     "turnover_cr": 0.1,
-     "close": 26.1
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -4.2,
-     "turnover_cr": 0.0,
-     "close": 25.0
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "7846a2309bf88ba8",
-   "trigger_type": "Earnings",
-   "confidence": "Medium",
-   "headline": "Visaman Global Sales surges 32% following H1 FY27 results highlighting 38.6% revenue growth",
-   "business_summary": "Visaman Global Sales is engaged in the trading and distribution of iron and steel products, including structural steel, pipes, tubes, and related metal items.",
-   "what": "On December 3, 2026, the company shared an update regarding its H1 FY27 performance, posting revenue of Rs 152.81 crore alongside the deployment of Rs 64.12 crore of funds. Following the announcement, the stock rallied sharply over three consecutive sessions, locking into 10% gains on both December 7 and December 8, followed by an 8.1% gain on December 9. Traded value remained modest at Rs 0.1 to Rs 0.3 crore per day, typical for a micro-cap counter.",
-   "numbers": "H1 FY27 revenue grew 38.6% year-on-year to Rs 152.81 crore (versus Rs 109 crore in Sep 2025), while net profit fell approximately 35% to Rs 1.85 crore (versus Rs 3 crore in the year-ago period).",
-   "caveat": "While revenue expanded solidly, profitability declined due to higher operating expenses, and the stock's low liquidity and Rs 52 crore market cap make it prone to sharp price swings on small traded volumes.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-12-03: Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/VISAMAN2019_03122026172728_Outcome.pdf"
-    },
-    {
-     "label": "Multibagg AI: Visaman Global Sales Reports 38.6% H1 FY27 Revenue Growth - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTDFFcDJTcm1rNXlmV0MxcTY5VFNZYWdId1RIckdxanY2aDVDN1U1Q1ZmSXJ2V283N19Cd0ZPQmJWWXAtMFJsWDVjWi1Ua0w3MVI3Y3dhX3JGemhoSjNObVhFdVlXdV9iRVBkTHpmajNkM3RjTmJ3QXpCSmFyWDZ1dUtxWGFXMFpoeXpyY0E4dVVacFIwa3czd1d2ODloeUx4V0dDRWt3?oc=5"
-    },
-    {
-     "label": "Multibagg AI: Visaman Global Sales H1 profit falls 35% as expenses outpace revenue - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORzNtMFh2MkZyUHVFd0p5ZG5TMjE1ZmE1UUhLRkw2NjVEUFVmV3ZIdm9LaWlya1ZVS2Y4M3U5VWlJQmY3NkFUemRXWVpnX25GZ0tLbEdfRFVvU1RzZTd4V2ZGWlRLRVdHSHlUOGJRcWVoSFZNcW1vUVhwcnVEb213WkVoOGtmcWJSeFZDa1dESFp4TTd2VDg2MExWQXlpcFZzUENCSW9zU3U3TGZCaU1sSEdaOGxWaVE?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 20,
-   "symbol": "NEWJAISA",
-   "name": "Newjaisa Technologies",
-   "sector": "Computers Hardware & Equipments",
-   "mcap_cr": 66.2,
-   "pe": null,
-   "return_pct": 19.2,
-   "close_start": 15.52,
-   "close_end": 18.5,
-   "price_adjusted": true,
-   "big_day": "2026-12-07",
-   "big_day_pct": 7.0,
-   "big_day_turnover_cr": 0.1,
-   "median_turnover_cr": 0.1,
-   "series": [
-    {
-     "date": "2026-11-30",
-     "close": 15.52,
-     "change_pct": null,
-     "turnover_cr": 0.0
-    },
-    {
-     "date": "2026-12-01",
-     "change_pct": -3.4,
-     "turnover_cr": 0.0,
-     "close": 14.99
-    },
-    {
-     "date": "2026-12-02",
-     "change_pct": 4.8,
-     "turnover_cr": 0.1,
-     "close": 15.71
-    },
-    {
-     "date": "2026-12-03",
-     "change_pct": 3.0,
-     "turnover_cr": 0.0,
-     "close": 16.19
-    },
-    {
-     "date": "2026-12-04",
-     "change_pct": 4.7,
-     "turnover_cr": 0.0,
-     "close": 16.95
-    },
-    {
-     "date": "2026-12-06",
-     "change_pct": 4.7,
-     "turnover_cr": 0.0,
-     "close": 17.75
-    },
-    {
-     "date": "2026-12-07",
-     "change_pct": 7.0,
-     "turnover_cr": 0.1,
-     "close": 19.0
-    },
-    {
-     "date": "2026-12-08",
-     "change_pct": -0.3,
-     "turnover_cr": 0.3,
-     "close": 18.95
-    },
-    {
-     "date": "2026-12-09",
-     "change_pct": 4.2,
-     "turnover_cr": 0.1,
-     "close": 19.75
-    },
-    {
-     "date": "2026-12-10",
-     "change_pct": -4.6,
-     "turnover_cr": 0.1,
-     "close": 18.85
-    },
-    {
-     "date": "2026-12-11",
-     "change_pct": -1.9,
-     "turnover_cr": 0.1,
-     "close": 18.5
-    }
-   ],
-   "nse_series": "SM",
-   "evidence_hash": "a6c3ee705c55164b",
-   "trigger_type": "Earnings",
-   "confidence": "Low",
-   "headline": "Shares gain 22% following H1 concall highlighting EBITDA turnaround and debt-free status",
-   "business_summary": "Newjaisa Technologies refurbishes and sells pre-owned IT hardware and electronics, including laptops, desktops, and computer peripherals, serving direct consumers, enterprises, and educational institutions.",
-   "what": "Newjaisa Technologies rallied 22.4% between 30 November and 7 December 2026, climbing from Rs 15.52 to Rs 19.0. After a 3.4% dip on 1 December, the stock gained steadily over the next five trading sessions, ending with a 7.0% rise on 7 December. The upward move followed management commentary from its late November H1 FY27 earnings call detailing an operating turnaround, positive cash generation, and a pivot toward higher-value products. Traded turnover remained low throughout the rally at Rs 0.0 to 0.1 crore per day.",
-   "numbers": "H1 FY27: EBITDA turned positive at Rs 0.80 crore (compared to negative EBITDA of approximately Rs 3.7 crore in H1 FY26); net loss was Rs 1.07 crore on revenue of Rs 21.35 crore.",
-   "caveat": "There were no fresh exchange filings or news announcements during the actual week of the price rally. The stock is a microcap with very thin trading volume, meaning modest retail orders can drive significant percentage moves.",
-   "sources": [
-    {
-     "label": "Exchange filing, 2026-11-24: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/NEWJAISA2020_24112026160021_Earning_Call_Transcript.pdf"
-    },
-    {
-     "label": "Exchange filing, 2026-11-18: Investor Presentation",
-     "url": "https://nsearchives.nseindia.in/corporate/NEWJAISA2020_18112026102929_Earning_Call_Presentation.pdf"
     }
    ]
   }
