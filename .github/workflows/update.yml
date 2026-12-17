@@ -15,6 +15,10 @@ on:
     - cron: '37 15 * * 1-5'
     - cron: '37 16 * * 1-5'
 
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -64,4 +68,5 @@ jobs:
           git config --local user.name "GitHub Action"
           git add docs/data/ data_cache/
           git commit -m "Update monthly gainers data" || echo "No changes to commit"
+          git pull --rebase origin main || true
           git push

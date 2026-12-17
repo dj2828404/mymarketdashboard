@@ -23,7 +23,9 @@ MIN_MCAP_MAIN_CR = 500
 MIN_MCAP_SME_CR = 50
 TOP_N = 20
 MAX_CANDIDATES = 250            
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash")
+_SKIP_MODELS = set()
 DATA_DIR = Path(__file__).resolve().parent.parent / "docs" / "data"
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data_cache"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
@@ -450,31 +452,36 @@ def research_trigger(api_key, stock, period):
         "generationConfig": {"responseMimeType": "application/json"}
     }
 
-    models = [MODEL] if MODEL == "gemini-2.5-flash" else [MODEL, "gemini-2.5-flash"]
+    models = [m for m in dict.fromkeys([MODEL, *FALLBACK_MODELS]) if m not in _SKIP_MODELS]
+    if not models:
+        models = [MODEL]
     response_data = None
-    last_err = None
+    errs = []
     for m_name in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent?key={api_key}"
         for attempt, wait_s in enumerate((5, 12, 25)):
             try:
                 r = requests.post(url, json=payload, timeout=150)
             except requests.RequestException as ex:
-                last_err = str(ex)
+                errs.append(f"{m_name}: {ex}")
                 time.sleep(wait_s)
                 continue
             if r.status_code == 200:
                 response_data = r.json()
                 break
-            last_err = f"HTTP {r.status_code} ({m_name}): {r.text[:240]}"
+            errs.append(f"HTTP {r.status_code} ({m_name}): {r.text[:220]}")
+            if r.status_code in (400, 402, 403, 404):
+                _SKIP_MODELS.add(m_name)
+                break
             if r.status_code in (429, 500, 502, 503, 504):
                 time.sleep(wait_s)
                 continue
-            break  # 400/404 -> move to fallback model
+            break
         if response_data is not None:
             break
 
     if response_data is None:
-        raise RuntimeError(last_err or "Gemini API failed")
+        raise RuntimeError(" | ".join(errs[-2:]) if errs else "Gemini API failed")
 
     try:
         text = response_data["candidates"][0]["content"]["parts"][0]["text"]
