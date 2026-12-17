@@ -43,12 +43,6 @@ jobs:
         if: steps.check.outputs.need_any == 'true'
         run: pip install -r requirements.txt
         
-      - name: Run update script
-        if: steps.check.outputs.run_gainers == 'true'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/update.py
-
       - name: Run FII / DII OI update script
         if: steps.check.outputs.run_oi == 'true'
         run: python scripts/update_oi.py
@@ -60,9 +54,25 @@ jobs:
       - name: Run Stockbee EOD Scanner script
         if: steps.check.outputs.run_stockbee == 'true'
         run: python scripts/update_stockbee.py
+
+      - name: Commit and push fast market feeds
+        if: steps.check.outputs.run_oi == 'true' || steps.check.outputs.run_monitor == 'true' || steps.check.outputs.run_stockbee == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add docs/data/ data_cache/
+          git commit -m "Update FII/DII, Market Monitor & Stockbee data" || echo "No changes to commit"
+          git pull --rebase origin main || true
+          git push
+
+      - name: Run update script
+        if: steps.check.outputs.run_gainers == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/update.py
         
       - name: Commit and push changes
-        if: steps.check.outputs.need_any == 'true'
+        if: steps.check.outputs.run_gainers == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"

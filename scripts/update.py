@@ -341,12 +341,23 @@ def fetch_nse_deals(month_tag):
 
 def _rss_news(query_str):
     q = urllib.parse.quote(query_str)
-    try:
-        r = session.get(f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en", timeout=30)
-        root = ET.fromstring(r.content)
-    except Exception as e:
-        log(f"  news lookup failed for {query_str}: {e}")
-        return []
+    url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+    for attempt in range(2):
+        try:
+            r = session.get(url, timeout=30)
+            if r.status_code != 200 or b"<rss" not in r.content[:600].lower():
+                if attempt == 0:
+                    time.sleep(2.0)
+                    continue
+                return []
+            root = ET.fromstring(r.content)
+            break
+        except Exception as e:
+            if attempt == 0:
+                time.sleep(2.0)
+                continue
+            log(f"  news lookup failed for {query_str}: {e}")
+            return []
     out = []
     for it in root.iter("item"):
         src = it.find("source")
@@ -459,7 +470,7 @@ def research_trigger(api_key, stock, period):
     errs = []
     for m_name in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent?key={api_key}"
-        for attempt, wait_s in enumerate((5, 12, 25)):
+        for attempt, wait_s in enumerate((4, 10)):
             try:
                 r = requests.post(url, json=payload, timeout=150)
             except requests.RequestException as ex:
@@ -471,6 +482,9 @@ def research_trigger(api_key, stock, period):
                 break
             errs.append(f"HTTP {r.status_code} ({m_name}): {r.text[:220]}")
             if r.status_code in (400, 402, 403, 404):
+                _SKIP_MODELS.add(m_name)
+                break
+            if r.status_code == 429 and ("per day" in r.text.lower() or "rpd" in r.text.lower()):
                 _SKIP_MODELS.add(m_name)
                 break
             if r.status_code in (429, 500, 502, 503, 504):
