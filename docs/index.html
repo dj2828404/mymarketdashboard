@@ -1247,7 +1247,7 @@ details p{margin:8px 0}
         <div class="sb-field">
           <label for="live-liq">Universe / Liquidity</label>
           <select id="live-liq">
-            <option value="all" selected>All NSE Universe (1,254)</option>
+            <option value="all" selected>All NSE Universe</option>
             <option value="5cr">Turn &gt;= 5 Cr &amp; MCap &gt; 500 Cr</option>
             <option value="fno">F&amp;O Stocks Only</option>
           </select>
@@ -1287,6 +1287,10 @@ details p{margin:8px 0}
       </div>
       <p class="note">Format: <code>NSE:SYMBOL</code> (.txt, split into 250-symbol batches for TradingCharts.co). Click <b>Copy</b> and paste inside TradingCharts.co Watchlist Import, or download <code>.txt</code>.</p>
       <div class="sb-tc-batches" id="live-tc-batches"></div>
+      <div style="margin-top:8px;padding-top:10px;border-top:1px solid var(--grid)">
+        <div class="note" style="margin-bottom:6px"><b>Sector-Wise Watchlists (NSE:SYMBOL)</b> — every NSE sector fits cleanly in 1 TradingCharts watchlist (&lt;= 250 symbols):</div>
+        <div class="sb-tc-batches" id="live-tc-sectors"></div>
+      </div>
     </div>
   </div>
   <div class="tabs" id="live-subtabs" role="tablist" aria-label="Live Scanner Presets" style="margin-bottom:12px">
@@ -4407,6 +4411,39 @@ details p{margin:8px 0}
     renderSbInspector(selectedRow || rows[0]);
     if (!$('sb-tc-box').hidden) renderSbTradingChartsBox(rows);
   }
+  function copyTcText(text, btn) {
+    var flash = function () {
+      if (!btn) return;
+      var orig = btn.getAttribute('data-lbl') || btn.textContent;
+      btn.setAttribute('data-lbl', orig);
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); flash(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+  function dlTcFile(filename, text) {
+    var blob = new Blob([text + '\n'], {type: 'text/plain;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function tcFormatRows(rows) {
+    return (rows || []).map(function (r) { return 'NSE:' + r.sym; }).join('\n');
+  }
   function sbTcBatches(rows) {
     var out = [], step = 250;
     for (var i = 0; i < rows.length; i += step) {
@@ -4415,7 +4452,7 @@ details p{margin:8px 0}
         part: Math.floor(i / step) + 1,
         start: i + 1,
         end: i + chunk.length,
-        text: chunk.map(function (r) { return 'NSE:' + r.sym; }).join('\n')
+        text: tcFormatRows(chunk)
       });
     }
     return out;
@@ -4435,34 +4472,12 @@ details p{margin:8px 0}
       var lbl = el('strong', null, batches.length > 1 ? ('Part ' + b.part + ' (' + b.start + '–' + b.end + ')') : (b.end + ' symbols'));
       var copyBtn = el('button', 'btn btn-ghost', 'Copy');
       copyBtn.type = 'button';
-      copyBtn.onclick = function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(b.text).then(function () {
-            copyBtn.textContent = 'Copied!';
-            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
-          }).catch(function () {});
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = b.text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); copyBtn.textContent = 'Copied!'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500); } catch (e) {}
-          document.body.removeChild(ta);
-        }
-      };
+      copyBtn.onclick = function () { copyTcText(b.text, copyBtn); };
       var dlBtn = el('button', 'btn btn-ghost', '.txt');
       dlBtn.type = 'button';
       dlBtn.onclick = function () {
-        var blob = new Blob([b.text + '\n'], {type: 'text/plain;charset=utf-8;'});
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
         var suffix = batches.length > 1 ? ('-part' + b.part) : '';
-        a.download = 'tradingcharts-' + sbState.scan + '-' + (sbState.data && sbState.data.date || 'latest') + suffix + '.txt';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        dlTcFile('tradingcharts-' + sbState.scan + '-' + (sbState.data && sbState.data.date || 'latest') + suffix + '.txt', b.text);
       };
       wrap.append(lbl, copyBtn, dlBtn);
       return wrap;
@@ -4812,13 +4827,13 @@ details p{margin:8px 0}
       return box;
     }));
   }
-  function renderLiveSectors() {
-    var rows = liveState.rows || [];
+  function groupLiveSectors(rows) {
     var bySec = {};
-    rows.forEach(function (r) {
+    (rows || []).forEach(function (r) {
       var s = r.sec || 'Other';
-      if (!bySec[s]) bySec[s] = {sec: s, n: 0, qn: 0, sumPct: 0, adv: 0, dec: 0, c10: 0, c20: 0, c50: 0, strong: 0, rvol2: 0, top: null};
+      if (!bySec[s]) bySec[s] = {sec: s, items: [], n: 0, qn: 0, sumPct: 0, adv: 0, dec: 0, c10: 0, c20: 0, c50: 0, strong: 0, rvol2: 0, top: null};
       var g = bySec[s];
+      g.items.push(r);
       g.n++;
       if (r.hasQ) {
         g.qn++;
@@ -4837,10 +4852,11 @@ details p{margin:8px 0}
       if (r.abv20) g.c20++;
       if (r.abv50) g.c50++;
     });
-    var list = Object.keys(bySec).map(function (k) {
+    return Object.keys(bySec).map(function (k) {
       var g = bySec[k];
       return {
         sec: g.sec,
+        items: g.items,
         n: g.n,
         avgPct: g.qn ? (g.sumPct / g.qn) : null,
         adv: g.adv,
@@ -4854,6 +4870,12 @@ details p{margin:8px 0}
         top: g.top
       };
     });
+  }
+  function liveSecSlug(name) {
+    return String(name || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function renderLiveSectors() {
+    var list = groupLiveSectors(liveState.rows || []);
     var sk = liveState.secSort, sd = liveState.secDir;
     list.sort(function (a, b) {
       var av = a[sk], bv = b[sk];
@@ -4875,7 +4897,8 @@ details p{margin:8px 0}
       ['p50', '% > 50SMA'],
       ['strong', 'Strong >=70%'],
       ['rvol2', 'RVOL >=2x'],
-      [null, 'Top Stock']
+      [null, 'Top Stock'],
+      [null, 'TradingCharts']
     ];
     var thead = $('live-sec-thead'), tbody = $('live-sec-tbody');
     var hr = el('tr');
@@ -4912,6 +4935,34 @@ details p{margin:8px 0}
       } else {
         tdTop.textContent = '—';
       }
+      var tdTc = el('td', 'left');
+      tdTc.style.cssText = 'display:flex;gap:5px;align-items:center';
+      tdTc.onclick = function (e) { e.stopPropagation(); };
+      if (g.n <= 250) {
+        var copyB = el('button', 'btn btn-ghost', 'Copy');
+        copyB.type = 'button';
+        copyB.style.cssText = 'padding:3px 8px;font-size:12px';
+        copyB.onclick = function (e) { e.stopPropagation(); copyTcText(tcFormatRows(g.items), copyB); };
+        var dlB = el('button', 'btn btn-ghost', '.txt');
+        dlB.type = 'button';
+        dlB.style.cssText = 'padding:3px 8px;font-size:12px';
+        dlB.onclick = function (e) { e.stopPropagation(); dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + '.txt', tcFormatRows(g.items)); };
+        tdTc.append(copyB, dlB);
+      } else {
+        var batchB = el('button', 'btn btn-ghost', 'Batches');
+        batchB.type = 'button';
+        batchB.style.cssText = 'padding:3px 8px;font-size:12px';
+        batchB.onclick = function (e) {
+          e.stopPropagation();
+          liveState.sectorFilter = g.sec;
+          $('live-tc-box').hidden = false;
+          $('live-tc-btn').setAttribute('aria-expanded', 'true');
+          renderLiveSectors();
+          renderLiveScanners();
+          $('live-tc-box').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+        };
+        tdTc.append(batchB);
+      }
       var tdP10 = el('td', 'heat-cell', num(g.p10, 1) + '%'); tdP10.style.cssText = monHeatStyle(g.p10);
       var tdP20 = el('td', 'heat-cell', num(g.p20, 1) + '%'); tdP20.style.cssText = monHeatStyle(g.p20);
       var tdP50 = el('td', 'heat-cell', num(g.p50, 1) + '%'); tdP50.style.cssText = monHeatStyle(g.p50);
@@ -4928,7 +4979,8 @@ details p{margin:8px 0}
         tdP50,
         makeMonNumTd(liveState.connected ? g.strong : null, 0, false),
         makeMonNumTd(liveState.connected ? g.rvol2 : null, 0, false),
-        tdTop
+        tdTop,
+        tdTc
       );
       tr.onclick = function () {
         liveState.sectorFilter = liveState.sectorFilter === g.sec ? null : g.sec;
@@ -4989,39 +5041,41 @@ details p{margin:8px 0}
     if (!r.length) {
       $('live-tc-summary').textContent = '0 matching symbols';
       box.replaceChildren(el('span', 'note', 'No symbols match your current Live Pulse filters.'));
-      return;
+    } else {
+      var batches = sbTcBatches(r);
+      $('live-tc-summary').textContent = num(r.length, 0) + ' symbols (' + batches.length + (batches.length === 1 ? ' batch)' : ' batches of up to 250)');
+      box.replaceChildren.apply(box, batches.map(function (b) {
+        var wrap = el('div', 'sb-tc-batch');
+        var lbl = el('strong', null, batches.length > 1 ? ('Part ' + b.part + ' (' + b.start + '–' + b.end + ')') : (b.end + ' symbols'));
+        var copyBtn = el('button', 'btn btn-ghost', 'Copy');
+        copyBtn.type = 'button';
+        copyBtn.onclick = function () { copyTcText(b.text, copyBtn); };
+        var dlBtn = el('button', 'btn btn-ghost', '.txt');
+        dlBtn.type = 'button';
+        dlBtn.onclick = function () {
+          dlTcFile('live-' + liveState.scan + (batches.length > 1 ? ('-part' + b.part) : '') + '.txt', b.text);
+        };
+        wrap.append(lbl, copyBtn, dlBtn);
+        return wrap;
+      }));
     }
-    var batches = sbTcBatches(r);
-    $('live-tc-summary').textContent = num(r.length, 0) + ' symbols (' + batches.length + (batches.length === 1 ? ' batch)' : ' batches of up to 250)');
-    box.replaceChildren.apply(box, batches.map(function (b) {
-      var wrap = el('div', 'sb-tc-batch');
-      var lbl = el('strong', null, batches.length > 1 ? ('Part ' + b.part + ' (' + b.start + '–' + b.end + ')') : (b.end + ' symbols'));
-      var copyBtn = el('button', 'btn btn-ghost', 'Copy');
-      copyBtn.type = 'button';
-      copyBtn.onclick = function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(b.text).then(function () {
-            copyBtn.textContent = 'Copied!';
-            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
-          }).catch(function () {});
-        }
-      };
-      var dlBtn = el('button', 'btn btn-ghost', '.txt');
-      dlBtn.type = 'button';
-      dlBtn.onclick = function () {
-        var blob = new Blob([b.text + '\n'], {type: 'text/plain;charset=utf-8;'});
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'live-' + liveState.scan + (batches.length > 1 ? ('-part' + b.part) : '') + '.txt';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      };
-      wrap.append(lbl, copyBtn, dlBtn);
-      return wrap;
-    }));
+    var secBox = $('live-tc-sectors');
+    if (secBox) {
+      var secs = groupLiveSectors(liveState.rows || []).filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
+      secs.sort(function (a, b) { return a.sec.localeCompare(b.sec); });
+      secBox.replaceChildren.apply(secBox, secs.map(function (g) {
+        var wrap = el('div', 'sb-tc-batch');
+        var lbl = el('strong', null, g.sec + ' (' + g.n + ')');
+        var copyBtn = el('button', 'btn btn-ghost', 'Copy');
+        copyBtn.type = 'button';
+        copyBtn.onclick = function () { copyTcText(tcFormatRows(g.items), copyBtn); };
+        var dlBtn = el('button', 'btn btn-ghost', '.txt');
+        dlBtn.type = 'button';
+        dlBtn.onclick = function () { dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + '.txt', tcFormatRows(g.items)); };
+        wrap.append(lbl, copyBtn, dlBtn);
+        return wrap;
+      }));
+    }
   }
   function renderLiveScanners() {
     var rows = getLiveFilteredRows();
@@ -5294,6 +5348,9 @@ details p{margin:8px 0}
     }
     getJSON('data/live/universe.json').then(function (u) {
       liveState.universe = u;
+      if ($('live-liq') && $('live-liq').options[0]) {
+        $('live-liq').options[0].textContent = 'All NSE Universe (' + num(u.count, 0) + ')';
+      }
       if (!liveState.connected) { liveState.sortKey = 'vs20'; liveState.sortDir = -1; }
       renderAllLive();
       fetchLiveQuotes();

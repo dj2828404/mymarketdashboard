@@ -159,8 +159,6 @@ def build_universe() -> dict:
         is_fno = sym in fno_syms
         is_liq500 = (at20_cr >= 5.0) and (mc > 500.0)
         sec = sectors.get(sym, "")
-        if not (is_liq500 or is_fno or sec):
-            continue
 
         e20_val = float(ema20_arr[i]) if (ema20_arr is not None and np.isfinite(ema20_arr[i])) else None
         ti65_val = round(float(sma7[i] / sma65[i]), 3) if (np.isfinite(sma7[i]) and np.isfinite(sma65[i]) and sma65[i] > 0) else None
