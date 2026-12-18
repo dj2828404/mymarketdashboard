@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mymarketdashboard-live",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-18",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "UNIVERSE_URL": "https://dj2828404.github.io/mymarketdashboard/data/live/universe.json"
+  }
+}

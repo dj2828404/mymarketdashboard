@@ -60,6 +60,17 @@ def is_stockbee_done(target_str: str) -> bool:
         return False
 
 
+def is_live_done(target_str: str) -> bool:
+    live_file = DATA_DIR / "live" / "universe.json"
+    if not live_file.exists():
+        return False
+    try:
+        data = json.loads(live_file.read_text(encoding="utf-8"))
+        return str(data.get("base_date") or "") >= target_str
+    except (OSError, ValueError):
+        return False
+
+
 def latest_expected_trading_day(now_ist: dt.datetime) -> dt.date:
     """Return the most recent expected trading weekday (prior weekday if before 15:30 IST close)."""
     day = now_ist.date()
@@ -79,12 +90,13 @@ def main() -> None:
     run_oi = True if force_run else not is_oi_done(target_str)
     run_monitor = True if force_run else not is_monitor_done(target_str)
     run_stockbee = True if force_run else (run_monitor or not is_stockbee_done(target_str))
-    need_any = run_gainers or run_oi or run_monitor or run_stockbee
+    run_live = True if force_run else (run_monitor or not is_live_done(target_str))
+    need_any = run_gainers or run_oi or run_monitor or run_stockbee or run_live
 
     print(
         f"IST now={now_ist.strftime('%Y-%m-%d %H:%M')}, target={target_str}, force={force_run} -> "
         f"run_gainers={run_gainers}, run_oi={run_oi}, run_monitor={run_monitor}, "
-        f"run_stockbee={run_stockbee}, need_any={need_any}"
+        f"run_stockbee={run_stockbee}, run_live={run_live}, need_any={need_any}"
     )
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
@@ -94,6 +106,7 @@ def main() -> None:
             fh.write(f"run_oi={'true' if run_oi else 'false'}\n")
             fh.write(f"run_monitor={'true' if run_monitor else 'false'}\n")
             fh.write(f"run_stockbee={'true' if run_stockbee else 'false'}\n")
+            fh.write(f"run_live={'true' if run_live else 'false'}\n")
             fh.write(f"need_any={'true' if need_any else 'false'}\n")
 
 

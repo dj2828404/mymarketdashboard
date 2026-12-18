@@ -427,6 +427,22 @@ details p{margin:8px 0}
 .sb-tc-batches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sb-tc-batch{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12.5px}
 .sb-tc-batch strong{font-variant-numeric:tabular-nums}
+/* ---- Live Pulse (DhanHQ v2) Specific Styles ---- */
+.live-dot-nav{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:livePulse 2.2s infinite}
+.live-dot-nav.off{background:var(--muted);box-shadow:none;animation:none}
+.mode-btn.active .live-dot-nav{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.5)}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.live-pill.online{background:var(--pos-bg);color:var(--ok);border-color:rgba(16,185,129,.4)}
+.live-pill.preview{background:var(--warn-bg);color:var(--warn);border-color:rgba(245,158,11,.4)}
+.live-pill.err{background:var(--neg-bg);color:var(--neg);border-color:rgba(244,63,94,.4)}
+.live-setup-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.live-setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+#live-sec-table tbody tr,#live-scan-table tbody tr{cursor:pointer}
+#live-sec-table tbody tr.selected td{background:var(--accent-soft)}
+@media (min-width:1280px){
+  #live-sec-table th,#live-sec-table td,#live-scan-table th,#live-scan-table td{padding:7px 7px;font-size:12.5px}
+}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -449,6 +465,7 @@ details p{margin:8px 0}
     <button type="button" id="nav-fii" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-fii">FII / DII Data</button>
     <button type="button" id="nav-monitor" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-monitor">Market Monitor</button>
     <button type="button" id="nav-stockbee" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-stockbee">Stockbee Scanner</button>
+    <button type="button" id="nav-live" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-live"><span id="live-nav-dot" class="live-dot-nav off" aria-hidden="true"></span>Live Pulse</button>
   </div>
   <div class="controls-top">
     <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark theme">Theme: Auto</button>
@@ -1129,6 +1146,172 @@ details p{margin:8px 0}
   </p>
 </details>
 </div>
+
+<!-- ==================== VIEW 5: LIVE PULSE (DHANHQ V2) ==================== -->
+<div id="view-live" class="view-panel" hidden aria-label="Live Pulse Intraday Breadth and Scanners">
+<section class="header">
+  <div class="bar-top">
+    <div>
+      <div class="kicker">DhanHQ v2 Intraday · NSE Equity Universe</div>
+      <h1>Live Pulse — Sector Watchlist, Breadth &amp; Scanners</h1>
+    </div>
+  </div>
+  <p class="lede" id="live-takeaway">Loading NSE baseline universe…</p>
+  <div id="live-error" class="error-banner" hidden>
+    <span id="live-error-msg">Could not load baseline universe data.</span>
+    <button type="button" class="btn" id="live-retry-btn">Retry</button>
+  </div>
+</section>
+
+<!-- 1. Connection & Settings Bar -->
+<section class="card" aria-label="Live Feed Connection Controls">
+  <div class="sb-toolbar">
+    <div class="controls-top">
+      <span class="live-pill preview" id="live-status-pill">EOD Baseline Preview</span>
+      <span class="note" id="live-meta-time">—</span>
+    </div>
+    <div class="controls-top">
+      <div class="sb-field">
+        <label for="live-url">Live Feed URL (Local Proxy or Worker)</label>
+        <input type="url" id="live-url" value="http://127.0.0.1:8765" style="min-width:230px" placeholder="http://127.0.0.1:8765">
+      </div>
+      <div class="sb-field">
+        <label for="live-interval">Auto-Refresh</label>
+        <select id="live-interval">
+          <option value="15000">Every 15s</option>
+          <option value="30000" selected>Every 30s</option>
+          <option value="60000">Every 60s</option>
+          <option value="0">Manual Only</option>
+        </select>
+      </div>
+      <button type="button" class="btn" id="live-refresh-btn" style="align-self:flex-end">Refresh Now</button>
+      <button type="button" class="btn btn-ghost" id="live-setup-toggle" aria-expanded="false" style="align-self:flex-end">Dhan Token Setup</button>
+    </div>
+  </div>
+  <div id="live-setup-box" class="live-setup-box" hidden>
+    <p class="note">
+      <b>Option A (Local, Zero Cost):</b> Run <code>python scripts/live_server.py</code> in your repo folder, paste your Dhan Client ID &amp; daily Access Token below, and click <b>Connect &amp; Save</b> (stored locally in gitignored <code>data_cache/.dhan_auth.json</code>).<br>
+      <b>Option B (Anywhere / Mobile):</b> Deploy <code>cloudflare-worker/</code> with <code>DHAN_CLIENT_ID</code> + <code>DHAN_ACCESS_TOKEN</code> secrets and paste your <code>https://...workers.dev</code> URL in <b>Live Feed URL</b> above.
+    </p>
+    <div class="live-setup-grid">
+      <div class="sb-field">
+        <label for="live-cid">Dhan Client ID</label>
+        <input type="text" id="live-cid" placeholder="110xxxxxxx" autocomplete="off">
+      </div>
+      <div class="sb-field">
+        <label for="live-tok">Dhan Access Token (24h JWT)</label>
+        <input type="password" id="live-tok" placeholder="eyJ0eXAiOiJKV1Qi..." autocomplete="off">
+      </div>
+      <div class="controls-top">
+        <button type="button" class="btn" id="live-save-auth">Connect &amp; Save</button>
+        <button type="button" class="btn btn-ghost" id="live-renew-btn">Renew 24h Token</button>
+      </div>
+    </div>
+    <p class="note" id="live-auth-msg">Your Dhan token stays strictly in local proxy storage or Cloudflare Secrets — never in GitHub.</p>
+  </div>
+</section>
+
+<!-- 2. Intraday Breadth & Index KPIs -->
+<section class="fii-day-card" aria-labelledby="h-live-breadth">
+  <div class="fii-day-top">
+    <h2 id="h-live-breadth">Intraday Market Breadth</h2>
+    <span class="mon-badge sel" id="live-regime-badge">EOD Baseline Preview</span>
+  </div>
+  <div class="mon-kpi-grid" id="live-kpi-grid"></div>
+  <div class="mon-bars-grid" id="live-bars-grid"></div>
+</section>
+
+<!-- 3. Sector-Wise Live Watchlist -->
+<section aria-labelledby="h-live-sectors">
+  <div class="section-head">
+    <h2 id="h-live-sectors">Sector-Wise Live Watchlist</h2>
+    <span class="note" id="live-sec-note">Click any sector row to filter the Live Scanner below (click again to clear)</span>
+  </div>
+  <div class="fii-scroll" style="max-height:400px">
+    <table class="fii-table" id="live-sec-table">
+      <thead id="live-sec-thead"></thead>
+      <tbody id="live-sec-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Live Scanners & Filtered Watchlist -->
+<section aria-labelledby="h-live-scans">
+  <div class="section-head">
+    <h2 id="h-live-scans">Live Scanners &amp; Stock Watchlist</h2>
+    <span class="note" id="live-scan-count">Loading…</span>
+  </div>
+  <div class="card" style="padding:14px 16px;margin-bottom:12px">
+    <div class="sb-toolbar">
+      <div class="controls-top">
+        <div class="sb-field">
+          <label for="live-liq">Universe / Liquidity</label>
+          <select id="live-liq">
+            <option value="all" selected>All NSE Universe (1,254)</option>
+            <option value="5cr">Turn &gt;= 5 Cr &amp; MCap &gt; 500 Cr</option>
+            <option value="fno">F&amp;O Stocks Only</option>
+          </select>
+        </div>
+        <div class="sb-field">
+          <label for="live-min-rvol">Min Live RVOL</label>
+          <select id="live-min-rvol">
+            <option value="0" selected>All RVOL</option>
+            <option value="1.5">1.5x+ Pace</option>
+            <option value="2">2.0x+ Pace</option>
+            <option value="3">3.0x+ Surge</option>
+          </select>
+        </div>
+        <button type="button" id="live-clear-sec" class="filter-chip" hidden style="align-self:flex-end">
+          <span id="live-clear-sec-label"></span> <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="controls-top">
+        <div class="search-wrap" style="min-width:200px">
+          <input type="search" id="live-search" class="search-input" placeholder="Search symbol or sector…" aria-label="Search live scanner stocks">
+          <button type="button" id="live-search-clear" class="search-clear" aria-label="Clear live search" hidden>&times;</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="live-export-csv">Export CSV</button>
+        <button type="button" class="btn" id="live-tc-btn" aria-expanded="false">TradingCharts.co Import</button>
+      </div>
+    </div>
+    <div id="live-tc-box" class="sb-tc-box" hidden aria-label="Live TradingCharts.co Watchlist Import">
+      <div class="sb-verdict-row">
+        <div>
+          <strong style="font-size:14px">Import Live Scan to TradingCharts.co</strong>
+          <span class="note" id="live-tc-summary" style="margin-left:8px"></span>
+        </div>
+        <div class="controls-top">
+          <a class="btn btn-ghost" href="https://tradingcharts.co/terminal" target="_blank" rel="noopener noreferrer">Open TradingCharts.co Terminal ↗</a>
+          <button type="button" class="btn btn-ghost" id="live-tc-close" aria-label="Close Live TradingCharts import panel">&times;</button>
+        </div>
+      </div>
+      <p class="note">Format: <code>NSE:SYMBOL</code> (.txt, split into 250-symbol batches for TradingCharts.co). Click <b>Copy</b> and paste inside TradingCharts.co Watchlist Import, or download <code>.txt</code>.</p>
+      <div class="sb-tc-batches" id="live-tc-batches"></div>
+    </div>
+  </div>
+  <div class="tabs" id="live-subtabs" role="tablist" aria-label="Live Scanner Presets" style="margin-bottom:12px">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-livescan="all">Sector Watchlist (All)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="burst4">Live 4%+ Burst</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="fno_strong">F&amp;O Strong Close (&gt;=70%)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="liq_500cr">5Cr+ &amp; &gt;500Cr Live</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="fno">F&amp;O Live</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="vol_shock">Volume Shockers (RVOL &gt;=2.5x)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="bd3">Breakdowns (-3%+)</button>
+  </div>
+  <div class="fii-scroll" style="max-height:560px">
+    <table class="fii-table" id="live-scan-table">
+      <thead id="live-scan-thead"></thead>
+      <tbody id="live-scan-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<details>
+  <summary>How Live Pulse Works (DhanHQ v2 Engine)</summary>
+  <p><b>Architecture:</b> Pre-computed NSE rolling baselines (<code>10/20/50/200 SMA</code> sums, <code>20 EMA</code>, <code>20D Avg Vol</code>, <code>52W High/Low</code>, <code>TI65</code>) are committed nightly to <code>data/live/universe.json</code>. During market hours, Live Pulse fetches batched DhanHQ v2 Market Quotes (<code>POST /v2/marketfeed/quote</code>, 2 batches @ 1 req/sec) every 15–60s via your local Python bridge (<code>scripts/live_server.py</code>) or private Cloudflare Worker.</p>
+  <p><b>Intraday Math:</b> Live moving averages update tick-by-tick using <code>Live SMA_N = (PrevSum_{N-1} + LTP) / N</code> and <code>Live EMA20 = LTP * (2/21) + PrevEMA20 * (19/21)</code>. Pace-adjusted relative volume compares traded volume so far against expected 20D average volume at the current IST minute (<code>09:15–15:30 IST</code>).</p>
+</details>
+</div>
 </main>
 
 <script>
@@ -1230,6 +1413,30 @@ details p{margin:8px 0}
     sortDir: -1,
     selSym: null
   };
+  var liveState = {
+    initialized: false,
+    universe: null,
+    quotes: {},
+    indices: {},
+    rows: [],
+    connected: false,
+    marketOpen: false,
+    elapsedFrac: 1,
+    ist: '',
+    lastSyncTs: 0,
+    lastErr: '',
+    scan: 'all',
+    sectorFilter: null,
+    liq: 'all',
+    minRvol: 0,
+    query: '',
+    secSort: 'avgPct',
+    secDir: -1,
+    sortKey: 'pct',
+    sortDir: -1,
+    pollMs: 30000,
+    timerId: null
+  };
 
   /* ---- Theme Toggle ---- */
   function updateThemeUI() {
@@ -1264,7 +1471,9 @@ details p{margin:8px 0}
         sub: p.get('sub'),
         mrange: p.get('mrange'),
         msub: p.get('msub'),
-        sbscan: p.get('sbscan')
+        sbscan: p.get('sbscan'),
+        lscan: p.get('lscan'),
+        lsec: p.get('lsec')
       };
     } catch (e) { return {}; }
   }
@@ -1283,6 +1492,10 @@ details p{margin:8px 0}
       } else if (state.view === 'stockbee') {
         p.set('view', 'stockbee');
         if (sbState.scan !== 'bull_mb') p.set('sbscan', sbState.scan);
+      } else if (state.view === 'live') {
+        p.set('view', 'live');
+        if (liveState.scan !== 'all') p.set('lscan', liveState.scan);
+        if (liveState.sectorFilter) p.set('lsec', liveState.sectorFilter);
       } else {
         if (state.month) p.set('month', state.month);
         if (state.tab !== 'main') p.set('tab', state.tab);
@@ -1293,41 +1506,53 @@ details p{margin:8px 0}
     } catch (e) {}
   }
   function setView(v, skipUrl) {
-    state.view = v === 'fii' ? 'fii' : v === 'monitor' ? 'monitor' : v === 'stockbee' ? 'stockbee' : 'gainers';
+    state.view = v === 'fii' ? 'fii' : v === 'monitor' ? 'monitor' : v === 'stockbee' ? 'stockbee' : v === 'live' ? 'live' : 'gainers';
     var isFii = state.view === 'fii';
     var isMon = state.view === 'monitor';
     var isSb = state.view === 'stockbee';
+    var isLive = state.view === 'live';
     var isGain = state.view === 'gainers';
     $('nav-gainers').className = 'mode-btn' + (isGain ? ' active' : '');
     $('nav-fii').className = 'mode-btn' + (isFii ? ' active' : '');
     $('nav-monitor').className = 'mode-btn' + (isMon ? ' active' : '');
     $('nav-stockbee').className = 'mode-btn' + (isSb ? ' active' : '');
+    $('nav-live').className = 'mode-btn' + (isLive ? ' active' : '');
     $('nav-gainers').setAttribute('aria-selected', isGain ? 'true' : 'false');
     $('nav-fii').setAttribute('aria-selected', isFii ? 'true' : 'false');
     $('nav-monitor').setAttribute('aria-selected', isMon ? 'true' : 'false');
     $('nav-stockbee').setAttribute('aria-selected', isSb ? 'true' : 'false');
+    $('nav-live').setAttribute('aria-selected', isLive ? 'true' : 'false');
     $('view-gainers').hidden = !isGain;
     $('view-fii').hidden = !isFii;
     $('view-monitor').hidden = !isMon;
     $('view-stockbee').hidden = !isSb;
-    document.title = isSb
+    $('view-live').hidden = !isLive;
+    document.title = isLive
+      ? 'Live Pulse · My Market Dashboard'
+      : isSb
       ? 'Stockbee Scanner · My Market Dashboard'
       : isMon
       ? 'Market Monitor · My Market Dashboard'
       : isFii
       ? 'FII / DII Data · My Market Dashboard'
       : 'Monthly Gainers · My Market Dashboard';
-    if (isFii) {
-      if (!fiiState.initialized) initFii();
-      else drawFiiChart();
-    } else if (isMon) {
-      if (!monState.initialized) initMonitor();
-      else drawMonChart();
-    } else if (isSb) {
-      if (!sbState.initialized) initStockbee();
+    if (isLive) {
+      if (!liveState.initialized) initLive();
+      else startLiveTimer();
     } else {
-      if (!state.months.length) initGainers();
-      else if (state.data) drawChart(current(getActiveList()));
+      stopLiveTimer();
+      if (isFii) {
+        if (!fiiState.initialized) initFii();
+        else drawFiiChart();
+      } else if (isMon) {
+        if (!monState.initialized) initMonitor();
+        else drawMonChart();
+      } else if (isSb) {
+        if (!sbState.initialized) initStockbee();
+      } else {
+        if (!state.months.length) initGainers();
+        else if (state.data) drawChart(current(getActiveList()));
+      }
     }
     if (!skipUrl) writeParams();
   }
@@ -1335,6 +1560,7 @@ details p{margin:8px 0}
   $('nav-fii').onclick = function () { setView('fii'); };
   $('nav-monitor').onclick = function () { setView('monitor'); };
   $('nav-stockbee').onclick = function () { setView('stockbee'); };
+  $('nav-live').onclick = function () { setView('live'); };
 
   function getActiveList() {
     if (!state.data) return [];
@@ -4363,11 +4589,726 @@ details p{margin:8px 0}
     });
   }
 
+  /* ======================================================================
+     LIVE PULSE (DHANHQ V2 INTRADAY BREADTH, SECTORS & SCANNERS)
+     ====================================================================== */
+  function liveFeedBase() {
+    var raw = ($('live-url') && $('live-url').value || 'http://127.0.0.1:8765').trim();
+    return raw.replace(/\/+$/, '');
+  }
+  function liveBuildRows() {
+    var u = liveState.universe;
+    if (!u || !u.stocks) { liveState.rows = []; return; }
+    var qMap = liveState.quotes || {};
+    var pace = liveState.connected
+      ? Math.max(0.05, Math.min(1, liveState.marketOpen ? (liveState.elapsedFrac || 1) : 1))
+      : 1;
+    var hasLive = liveState.connected && Object.keys(qMap).length > 0;
+    liveState.rows = u.stocks.map(function (st) {
+      var q = hasLive ? qMap[String(st.id)] : null;
+      var hasQ = Array.isArray(q) && q[0] > 0;
+      var pc = (hasQ && q[4] > 0) ? q[4] : (st.pc || 0);
+      var ltp = hasQ ? q[0] : pc;
+      var open = (hasQ && q[1] > 0) ? q[1] : ltp;
+      var high = (hasQ && q[2] > 0) ? q[2] : ltp;
+      var low = (hasQ && q[3] > 0) ? q[3] : ltp;
+      var vol = hasQ ? (q[5] || 0) : 0;
+      var avgPx = (hasQ && q[6] > 0) ? q[6] : ltp;
+      var pct1d = hasQ && pc > 0 ? ((ltp - pc) / pc * 100) : null;
+      var ocPct = hasQ && open > 0 ? ((ltp - open) / open * 100) : null;
+      var rpos = hasQ && high > low ? ((ltp - low) / (high - low) * 100) : null;
+      var turnCr = hasQ ? ((vol * avgPx) / 1e7) : (st.at20 || 0);
+      var rvol = (hasQ && st.av20 > 0 && vol > 0) ? (vol / (st.av20 * pace)) : null;
+      var sma10 = st.s10 != null ? ((st.s10 + ltp) / 10) : null;
+      var sma20 = st.s20 != null ? ((st.s20 + ltp) / 20) : null;
+      var sma50 = st.s50 != null ? ((st.s50 + ltp) / 50) : null;
+      var sma200 = (st.s200 != null && st.s200 > 0) ? ((st.s200 + ltp) / 200) : null;
+      var ema20 = st.e20 != null ? (hasQ ? (ltp * (2 / 21) + st.e20 * (19 / 21)) : st.e20) : null;
+      var abv10 = sma10 != null ? (ltp > sma10) : false;
+      var abv20 = sma20 != null ? (ltp > sma20) : false;
+      var abv50 = sma50 != null ? (ltp > sma50) : false;
+      var abv200 = sma200 != null ? (ltp > sma200) : null;
+      var abvE20 = ema20 != null ? (ltp > ema20) : false;
+      var vs20 = sma20 ? ((ltp - sma20) / sma20 * 100) : null;
+      var vs200 = sma200 ? ((ltp - sma200) / sma200 * 100) : null;
+      var h52Dist = st.h52 ? ((ltp - st.h52) / st.h52 * 100) : null;
+      var hi52Break = hasQ && st.h52 ? (high >= st.h52 * 0.995 || ltp >= st.h52) : false;
+      return {
+        sym: st.s,
+        id: st.id,
+        sec: st.sec || 'Other',
+        fno: !!st.f,
+        l5: !!st.l5,
+        mcap_cr: st.mc,
+        ltp: ltp,
+        pc: pc,
+        open: open,
+        high: high,
+        low: low,
+        pct: pct1d,
+        oc_pct: ocPct,
+        rpos: rpos,
+        turn_cr: turnCr,
+        rvol: rvol,
+        abv10: abv10,
+        abv20: abv20,
+        abv50: abv50,
+        abv200: abv200,
+        abvE20: abvE20,
+        vs20: vs20,
+        vs200: vs200,
+        h52Dist: h52Dist,
+        hi52Break: hi52Break,
+        ti65: st.ti65,
+        hasQ: hasQ
+      };
+    });
+  }
+  function renderLiveStatus() {
+    var pill = $('live-status-pill');
+    var navDot = $('live-nav-dot');
+    var baseTxt = liveState.universe ? ('Baseline: ' + day(liveState.universe.base_date, true)) : 'Baseline loading';
+    if (liveState.connected) {
+      pill.textContent = liveState.marketOpen ? 'LIVE · DhanHQ Connected' : 'Connected · Market Closed';
+      pill.className = 'live-pill online';
+      navDot.classList.remove('off');
+      $('live-meta-time').textContent = (liveState.ist || '') + ' · Pace ' + Math.round((liveState.elapsedFrac || 1) * 100) + '% · ' + baseTxt;
+    } else if (liveState.lastErr) {
+      pill.textContent = 'Offline · EOD Baseline Preview';
+      pill.className = 'live-pill preview';
+      navDot.classList.add('off');
+      $('live-meta-time').textContent = baseTxt + ' · ' + liveState.lastErr;
+    } else {
+      pill.textContent = 'EOD Baseline Preview';
+      pill.className = 'live-pill preview';
+      navDot.classList.add('off');
+      $('live-meta-time').textContent = baseTxt + ' · Run scripts/live_server.py for tick-by-tick quotes';
+    }
+  }
+  function renderLiveBreadth() {
+    var rows = liveState.rows || [];
+    var u = rows.length || 1;
+    var qRows = rows.filter(function (r) { return r.hasQ; });
+    var hasLive = liveState.connected && qRows.length > 0;
+    var src = hasLive ? qRows : rows;
+    var su = src.length || 1;
+
+    var adv = 0, dec = 0, up4 = 0, dn4 = 0, strongCls = 0, rvol25 = 0, turn5 = 0, hi52 = 0;
+    var c10 = 0, c20 = 0, c50 = 0, c200 = 0, tot200 = 0, ce20 = 0;
+    src.forEach(function (r) {
+      if (r.pct != null) {
+        if (r.pct > 0) adv++;
+        else if (r.pct < 0) dec++;
+        if (r.pct >= 4) up4++;
+        if (r.pct <= -4) dn4++;
+      }
+      if (r.rpos != null && r.rpos >= 70 && r.pct != null && r.pct > 0) strongCls++;
+      if (r.rvol != null && r.rvol >= 2.5) rvol25++;
+      if (r.turn_cr >= 5) turn5++;
+      if (r.hi52Break) hi52++;
+      if (r.abv10) c10++;
+      if (r.abv20) c20++;
+      if (r.abv50) c50++;
+      if (r.abv200 != null) { tot200++; if (r.abv200) c200++; }
+      if (r.abvE20) ce20++;
+    });
+
+    var p10 = c10 / su * 100, p20 = c20 / su * 100, p50 = c50 / su * 100;
+    var p200 = tot200 ? (c200 / tot200 * 100) : 0, pe20 = ce20 / su * 100;
+    var greenPct = (adv + dec) ? (adv / (adv + dec) * 100) : 50;
+
+    var ix = liveState.indices || {};
+    var nif = ix.NIFTY, bnk = ix.BANKNIFTY, vix = ix['INDIA VIX'];
+    var fmtIx = function (arr) {
+      if (!arr || !arr[0]) return {val: '—', chg: null, sub: 'Proxy offline'};
+      var chg = arr[4] > 0 ? (arr[0] - arr[4]) : null;
+      var chgPct = (chg != null && arr[4] > 0) ? (chg / arr[4] * 100) : null;
+      return {
+        val: num(arr[0], 1),
+        chg: chgPct,
+        sub: (chg != null ? (snum(chg, 1) + ' (' + pct(chgPct) + ')') : 'Prev ' + num(arr[4], 1))
+      };
+    };
+    var nInfo = fmtIx(nif), bInfo = fmtIx(bnk), vInfo = fmtIx(vix);
+
+    var badge = $('live-regime-badge');
+    if (hasLive) {
+      var bullTape = greenPct >= 55 && up4 > dn4;
+      var bearTape = greenPct < 42 && dn4 > up4;
+      badge.textContent = bullTape ? 'Intraday Risk-On · Broad Strength' : bearTape ? 'Intraday Risk-Off · Supply Heavy' : 'Intraday Selective / Mixed';
+      badge.className = 'mon-badge ' + (bullTape ? 'bull' : bearTape ? 'bear' : 'sel');
+      $('live-takeaway').textContent = (liveState.ist || 'Live') + ': ' + qRows.length + ' quotes streaming · Nifty ' + nInfo.val + ' (' + nInfo.sub + ') · Adv/Dec ' + adv + ' / ' + dec + ' (' + num(greenPct, 1) + '% green) · 4%+ Up/Dn: ' + up4 + ' / ' + dn4 + ' · ' + rvol25 + ' Volume Shockers.';
+    } else {
+      badge.textContent = 'EOD Baseline Preview (' + u + ' Stocks)';
+      badge.className = 'mon-badge sel';
+      $('live-takeaway').textContent = 'Showing EOD baseline (' + day(liveState.universe && liveState.universe.base_date, true) + ', ' + u + ' NSE stocks · ' + num(p20, 1) + '% above 20SMA). Start local Python bridge (scripts/live_server.py) or add Cloudflare Worker URL to stream live DhanHQ ticks.';
+    }
+
+    var kpis = [
+      {
+        lbl: 'Nifty 50 Live',
+        val: nInfo.val,
+        cls: nInfo.chg == null ? '' : nInfo.chg >= 0 ? 'pos-text' : 'neg-text',
+        sub: nInfo.sub
+      },
+      {
+        lbl: 'Bank Nifty · VIX',
+        val: bInfo.val + (vInfo.val !== '—' ? ' · ' + vInfo.val : ''),
+        cls: bInfo.chg == null ? '' : bInfo.chg >= 0 ? 'pos-text' : 'neg-text',
+        sub: 'BNK ' + bInfo.sub + (vInfo.chg != null ? ' · VIX ' + pct(vInfo.chg) : '')
+      },
+      {
+        lbl: hasLive ? 'Live Adv / Dec' : 'Baseline Universe',
+        val: hasLive ? (adv + ' / ' + dec) : (num(u, 0) + ' stocks'),
+        cls: hasLive ? (greenPct >= 52 ? 'pos-text' : 'neg-text') : '',
+        sub: hasLive ? (num(greenPct, 1) + '% green · ' + strongCls + ' Strong Cls') : (rows.filter(function (r) { return r.fno; }).length + ' F&O · ' + turn5 + ' >5Cr 20D')
+      },
+      {
+        lbl: 'Live 4%+ Movers',
+        val: hasLive ? (up4 + ' / ' + dn4) : 'Offline',
+        cls: hasLive ? (up4 >= dn4 ? 'pos-text' : 'neg-text') : '',
+        sub: hasLive ? ('Ratio ' + (dn4 ? num(up4 / dn4, 2) + 'x' : (up4 + ':0')) + ' · ' + hi52 + ' near 52W Hi') : 'Needs live quote feed'
+      },
+      {
+        lbl: 'MA Breadth (10/20/50)',
+        val: num(p10, 1) + '% / ' + num(p20, 1) + '%',
+        cls: p20 >= 50 ? 'pos-text' : p20 < 35 ? 'neg-text' : '',
+        sub: '50SMA ' + num(p50, 1) + '% · 200SMA ' + num(p200, 1) + '% · 20EMA ' + num(pe20, 1) + '%'
+      },
+      {
+        lbl: 'RVOL >=2.5x · >5Cr',
+        val: hasLive ? (rvol25 + ' · ' + turn5) : ('— · ' + turn5),
+        cls: hasLive && rvol25 >= 20 ? 'pos-text' : '',
+        sub: hasLive ? ('Active intraday turn >= Rs 5 Cr') : ('Stocks with 20D avg turn >= Rs 5 Cr')
+      }
+    ];
+    $('live-kpi-grid').replaceChildren.apply($('live-kpi-grid'), kpis.map(function (k) {
+      var box = el('div', 'mon-kpi');
+      box.appendChild(el('div', 'mon-kpi-lbl', k.lbl));
+      box.appendChild(el('div', 'mon-kpi-val' + (k.cls ? ' ' + k.cls : ''), k.val));
+      box.appendChild(el('div', 'mon-kpi-sub', k.sub));
+      return box;
+    }));
+
+    var bars = [
+      {lbl: hasLive ? 'Intraday Adv / Dec' : 'Baseline Turnover Tier (>=5Cr vs <5Cr)', pos: hasLive ? adv : turn5, neg: hasLive ? dec : Math.max(0, su - turn5), unit: ''},
+      {lbl: '4%+ Burst vs -4% Breakdown', pos: up4, neg: dn4, unit: ''},
+      {lbl: 'Stocks Above vs Below 20SMA', pos: c20, neg: Math.max(0, su - c20), unit: ''}
+    ];
+    $('live-bars-grid').replaceChildren.apply($('live-bars-grid'), bars.map(function (b) {
+      var tot = (b.pos + b.neg) || 1;
+      var posW = Math.max(0, Math.min(100, b.pos / tot * 100));
+      var box = el('div', 'mon-bar-box');
+      var top = el('div', 'mon-bar-top');
+      top.appendChild(el('span', 'mon-bar-lbl', b.lbl));
+      top.appendChild(el('span', 'mon-bar-nums', b.pos + ' vs ' + b.neg));
+      var track = el('div', 'mon-split-track');
+      var barP = el('div', 'mon-split-pos');
+      barP.style.width = posW.toFixed(1) + '%';
+      var barN = el('div', 'mon-split-neg');
+      barN.style.width = (100 - posW).toFixed(1) + '%';
+      track.append(barP, barN);
+      box.append(top, track);
+      return box;
+    }));
+  }
+  function renderLiveSectors() {
+    var rows = liveState.rows || [];
+    var bySec = {};
+    rows.forEach(function (r) {
+      var s = r.sec || 'Other';
+      if (!bySec[s]) bySec[s] = {sec: s, n: 0, qn: 0, sumPct: 0, adv: 0, dec: 0, c10: 0, c20: 0, c50: 0, strong: 0, rvol2: 0, top: null};
+      var g = bySec[s];
+      g.n++;
+      if (r.hasQ) {
+        g.qn++;
+        if (r.pct != null) {
+          g.sumPct += r.pct;
+          if (r.pct > 0) g.adv++;
+          else if (r.pct < 0) g.dec++;
+          if (!g.top || r.pct > g.top.pct) g.top = r;
+        }
+        if (r.rpos != null && r.rpos >= 70 && r.pct != null && r.pct > 0) g.strong++;
+        if (r.rvol != null && r.rvol >= 2.0) g.rvol2++;
+      } else if (!g.top || (r.vs20 != null && (g.top.vs20 == null || r.vs20 > g.top.vs20))) {
+        g.top = r;
+      }
+      if (r.abv10) g.c10++;
+      if (r.abv20) g.c20++;
+      if (r.abv50) g.c50++;
+    });
+    var list = Object.keys(bySec).map(function (k) {
+      var g = bySec[k];
+      return {
+        sec: g.sec,
+        n: g.n,
+        avgPct: g.qn ? (g.sumPct / g.qn) : null,
+        adv: g.adv,
+        dec: g.dec,
+        pctGreen: (g.adv + g.dec) ? (g.adv / (g.adv + g.dec) * 100) : null,
+        p10: g.c10 / g.n * 100,
+        p20: g.c20 / g.n * 100,
+        p50: g.c50 / g.n * 100,
+        strong: g.strong,
+        rvol2: g.rvol2,
+        top: g.top
+      };
+    });
+    var sk = liveState.secSort, sd = liveState.secDir;
+    list.sort(function (a, b) {
+      var av = a[sk], bv = b[sk];
+      if (sk === 'sec') return String(av).localeCompare(String(bv)) * sd;
+      if (av == null && bv == null) return (a.p20 - b.p20) * sd;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av - bv) * sd;
+    });
+
+    var cols = [
+      ['sec', 'Sector / Industry'],
+      ['n', 'Stocks'],
+      ['avgPct', 'Avg 1D %'],
+      ['adv', 'Adv / Dec'],
+      ['pctGreen', '% Green'],
+      ['p10', '% > 10SMA'],
+      ['p20', '% > 20SMA'],
+      ['p50', '% > 50SMA'],
+      ['strong', 'Strong >=70%'],
+      ['rvol2', 'RVOL >=2x'],
+      [null, 'Top Stock']
+    ];
+    var thead = $('live-sec-thead'), tbody = $('live-sec-tbody');
+    var hr = el('tr');
+    cols.forEach(function (c, i) {
+      var txt = c[1] + (c[0] && sk === c[0] ? (sd > 0 ? ' ↑' : ' ↓') : '');
+      var th = el('th', i === 0 || c[0] == null ? 'left' : null, txt);
+      if (i === 0) th.classList.add('sticky-col');
+      if (c[0]) {
+        th.style.cursor = 'pointer';
+        th.onclick = function () {
+          if (liveState.secSort === c[0]) liveState.secDir *= -1;
+          else { liveState.secSort = c[0]; liveState.secDir = c[0] === 'sec' ? 1 : -1; }
+          renderLiveSectors();
+        };
+      }
+      hr.appendChild(th);
+    });
+    thead.replaceChildren(hr);
+
+    tbody.replaceChildren.apply(tbody, list.map(function (g) {
+      var tr = el('tr', liveState.sectorFilter === g.sec ? 'selected' : null);
+      var tdSec = el('td', 'left sticky-col');
+      tdSec.style.fontWeight = '600';
+      tdSec.textContent = g.sec;
+      var tdTop = el('td', 'left');
+      if (g.top) {
+        var lnk = el('a', 'sb-sym-link', g.top.sym);
+        lnk.href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(g.top.sym + '-EQ') + '&interval=1D';
+        lnk.target = '_blank';
+        lnk.rel = 'noopener noreferrer';
+        lnk.onclick = function (e) { e.stopPropagation(); };
+        tdTop.appendChild(lnk);
+        tdTop.appendChild(el('span', 'note', g.top.pct != null ? (' ' + pct(g.top.pct)) : (' ' + pct(g.top.vs20) + ' vs 20M')));
+      } else {
+        tdTop.textContent = '—';
+      }
+      var tdP10 = el('td', 'heat-cell', num(g.p10, 1) + '%'); tdP10.style.cssText = monHeatStyle(g.p10);
+      var tdP20 = el('td', 'heat-cell', num(g.p20, 1) + '%'); tdP20.style.cssText = monHeatStyle(g.p20);
+      var tdP50 = el('td', 'heat-cell', num(g.p50, 1) + '%'); tdP50.style.cssText = monHeatStyle(g.p50);
+      var tdGrn = el('td', g.pctGreen == null ? 'num' : 'heat-cell', g.pctGreen == null ? '—' : num(g.pctGreen, 0) + '%');
+      if (g.pctGreen != null) tdGrn.style.cssText = monHeatStyle(g.pctGreen);
+      tr.append(
+        tdSec,
+        makeMonNumTd(g.n, 0, false),
+        makeMonNumTd(g.avgPct, 2, true),
+        el('td', 'num', liveState.connected ? (g.adv + ' / ' + g.dec) : '—'),
+        tdGrn,
+        tdP10,
+        tdP20,
+        tdP50,
+        makeMonNumTd(liveState.connected ? g.strong : null, 0, false),
+        makeMonNumTd(liveState.connected ? g.rvol2 : null, 0, false),
+        tdTop
+      );
+      tr.onclick = function () {
+        liveState.sectorFilter = liveState.sectorFilter === g.sec ? null : g.sec;
+        renderLiveSectors();
+        renderLiveScanners();
+        writeParams();
+      };
+      return tr;
+    }));
+  }
+  function getLiveFilteredRows() {
+    var rows = (liveState.rows || []).slice();
+    var scan = liveState.scan;
+    var hasLive = liveState.connected && rows.some(function (r) { return r.hasQ; });
+
+    rows = rows.filter(function (r) {
+      if (scan === 'burst4') return hasLive ? (r.pct != null && r.pct >= 4 && (r.rvol == null || r.rvol >= 1)) : false;
+      if (scan === 'fno_strong') return r.fno && (hasLive ? (r.rpos != null && r.rpos >= 70) : true);
+      if (scan === 'liq_500cr') return (r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500);
+      if (scan === 'fno') return r.fno;
+      if (scan === 'vol_shock') return hasLive ? (r.rvol != null && r.rvol >= 2.5 && r.turn_cr >= 2) : false;
+      if (scan === 'bd3') return hasLive ? (r.pct != null && r.pct <= -3) : false;
+      return true;
+    });
+
+    if (liveState.sectorFilter) {
+      rows = rows.filter(function (r) { return r.sec === liveState.sectorFilter; });
+    }
+    if (liveState.liq === '5cr') {
+      rows = rows.filter(function (r) { return r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500; });
+    } else if (liveState.liq === 'fno') {
+      rows = rows.filter(function (r) { return r.fno; });
+    }
+    if (liveState.minRvol > 0 && hasLive) {
+      rows = rows.filter(function (r) { return r.rvol != null && r.rvol >= liveState.minRvol; });
+    }
+    var q = liveState.query.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter(function (r) {
+        return r.sym.toLowerCase().indexOf(q) !== -1 || r.sec.toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    var sk = liveState.sortKey, sd = liveState.sortDir;
+    rows.sort(function (a, b) {
+      var av = a[sk], bv = b[sk];
+      if (sk === 'sym') return String(av).localeCompare(String(bv)) * sd;
+      if (av == null && bv == null) return (a.mcap_cr || 0) < (b.mcap_cr || 0) ? 1 : -1;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av - bv) * sd;
+    });
+    return rows;
+  }
+  function renderLiveTcBox(rows) {
+    var r = rows || getLiveFilteredRows();
+    var box = $('live-tc-batches');
+    if (!r.length) {
+      $('live-tc-summary').textContent = '0 matching symbols';
+      box.replaceChildren(el('span', 'note', 'No symbols match your current Live Pulse filters.'));
+      return;
+    }
+    var batches = sbTcBatches(r);
+    $('live-tc-summary').textContent = num(r.length, 0) + ' symbols (' + batches.length + (batches.length === 1 ? ' batch)' : ' batches of up to 250)');
+    box.replaceChildren.apply(box, batches.map(function (b) {
+      var wrap = el('div', 'sb-tc-batch');
+      var lbl = el('strong', null, batches.length > 1 ? ('Part ' + b.part + ' (' + b.start + '–' + b.end + ')') : (b.end + ' symbols'));
+      var copyBtn = el('button', 'btn btn-ghost', 'Copy');
+      copyBtn.type = 'button';
+      copyBtn.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(b.text).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+          }).catch(function () {});
+        }
+      };
+      var dlBtn = el('button', 'btn btn-ghost', '.txt');
+      dlBtn.type = 'button';
+      dlBtn.onclick = function () {
+        var blob = new Blob([b.text + '\n'], {type: 'text/plain;charset=utf-8;'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'live-' + liveState.scan + (batches.length > 1 ? ('-part' + b.part) : '') + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      };
+      wrap.append(lbl, copyBtn, dlBtn);
+      return wrap;
+    }));
+  }
+  function renderLiveScanners() {
+    var rows = getLiveFilteredRows();
+    var hasLive = liveState.connected && rows.some(function (r) { return r.hasQ; });
+    $('live-clear-sec').hidden = !liveState.sectorFilter;
+    if (liveState.sectorFilter) $('live-clear-sec-label').textContent = 'Sector: ' + liveState.sectorFilter;
+    $('live-scan-count').textContent = 'Showing ' + num(rows.length, 0) + ' stocks' + (liveState.sectorFilter ? (' in ' + liveState.sectorFilter) : '') + (hasLive ? ' · Live quotes' : ' · Baseline preview (sort by vs 20SMA / MCap / TI65)');
+
+    var cols = [
+      ['sym', 'Symbol / Sector'],
+      ['mcap_cr', 'MCap (Cr)'],
+      ['ltp', hasLive ? 'LTP' : 'Prev Cls'],
+      ['pct', '1D %'],
+      ['oc_pct', 'Open→LTP %'],
+      ['rpos', 'Cls Pos %'],
+      ['turn_cr', hasLive ? 'Live Turn (Cr)' : '20D Turn (Cr)'],
+      ['rvol', 'Pace RVOL'],
+      ['vs20', 'vs 20SMA %'],
+      ['vs200', 'vs 200SMA %'],
+      ['h52Dist', 'From 52W Hi'],
+      ['ti65', 'TI65']
+    ];
+    var thead = $('live-scan-thead'), tbody = $('live-scan-tbody');
+    var hr = el('tr');
+    cols.forEach(function (c, i) {
+      var txt = c[1] + (liveState.sortKey === c[0] ? (liveState.sortDir > 0 ? ' ↑' : ' ↓') : '');
+      var th = el('th', i === 0 ? 'left' : null, txt);
+      if (i === 0) th.classList.add('sticky-col');
+      th.style.cursor = 'pointer';
+      th.onclick = function () {
+        if (liveState.sortKey === c[0]) liveState.sortDir *= -1;
+        else { liveState.sortKey = c[0]; liveState.sortDir = c[0] === 'sym' ? 1 : -1; }
+        renderLiveScanners();
+      };
+      hr.appendChild(th);
+    });
+    thead.replaceChildren(hr);
+
+    var showRows = rows.slice(0, 250);
+    if (!showRows.length) {
+      var emptyTr = el('tr');
+      var emptyTd = el('td', 'left', hasLive ? 'No stocks match your current Live Pulse filters.' : 'Start local proxy (scripts/live_server.py) or switch to All / F&O / 5Cr+ tabs for EOD baseline preview.');
+      emptyTd.colSpan = cols.length;
+      emptyTr.appendChild(emptyTd);
+      tbody.replaceChildren(emptyTr);
+    } else {
+      tbody.replaceChildren.apply(tbody, showRows.map(function (r) {
+        var tr = el('tr');
+        var tdSym = el('td', 'left sticky-col');
+        var topRow = el('div');
+        topRow.style.cssText = 'display:flex;align-items:center;gap:6px';
+        var aNse = el('a', 'sb-sym-link', r.sym);
+        aNse.href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(r.sym + '-EQ') + '&interval=1D';
+        aNse.target = '_blank';
+        aNse.rel = 'noopener noreferrer';
+        aNse.title = 'Open NSE Chart (1D)';
+        topRow.appendChild(aNse);
+        if (r.fno) topRow.appendChild(el('span', 'sb-tag fno', 'F&O'));
+        var aTv = el('a', 'note', 'TV↗');
+        aTv.href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + r.sym);
+        aTv.target = '_blank';
+        aTv.rel = 'noopener noreferrer';
+        aTv.style.fontSize = '11px';
+        topRow.appendChild(aTv);
+        tdSym.appendChild(topRow);
+        tdSym.appendChild(el('div', 'sb-sym-sub', r.sec));
+
+        var rposCls = r.rpos == null ? 'num' : r.rpos >= 70 ? 'cell-pos' : r.rpos <= 30 ? 'cell-neg' : 'num';
+        var rvolCls = r.rvol == null ? 'num' : r.rvol >= 2.5 ? 'cell-pos' : 'num';
+        tr.append(
+          tdSym,
+          makeMonNumTd(r.mcap_cr, 0, false),
+          makeMonNumTd(r.ltp, 2, false),
+          makeMonNumTd(r.pct, 2, true),
+          makeMonNumTd(r.oc_pct, 2, true),
+          el('td', rposCls, r.rpos != null ? (num(r.rpos, 1) + '%') : '—'),
+          makeMonNumTd(r.turn_cr, 1, false),
+          el('td', rvolCls, r.rvol != null ? (num(r.rvol, 2) + 'x') : '—'),
+          makeMonNumTd(r.vs20, 2, true),
+          makeMonNumTd(r.vs200, 2, true),
+          makeMonNumTd(r.h52Dist, 1, true),
+          makeMonNumTd(r.ti65, 3, false)
+        );
+        tr.onclick = function (e) {
+          if (e.target.tagName !== 'A') window.open(aNse.href, '_blank', 'noopener');
+        };
+        return tr;
+      }));
+    }
+    if (!$('live-tc-box').hidden) renderLiveTcBox(rows);
+  }
+  function exportLiveCsv() {
+    var rows = getLiveFilteredRows();
+    if (!rows.length) return;
+    var lines = ['Symbol,Sector,FnO,MCap_Cr,LTP,PrevClose,Pct_1D,OpenToLTP_Pct,ClsPos_Pct,Turn_Cr,Pace_RVOL,Vs_20SMA_Pct,Vs_200SMA_Pct,From_52WH_Pct,TI65'];
+    rows.forEach(function (r) {
+      lines.push([
+        r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO',
+        r.mcap_cr != null ? r.mcap_cr : '', r.ltp, r.pc,
+        r.pct != null ? r.pct.toFixed(2) : '', r.oc_pct != null ? r.oc_pct.toFixed(2) : '',
+        r.rpos != null ? r.rpos.toFixed(1) : '', r.turn_cr != null ? r.turn_cr.toFixed(2) : '',
+        r.rvol != null ? r.rvol.toFixed(2) : '', r.vs20 != null ? r.vs20.toFixed(2) : '',
+        r.vs200 != null ? r.vs200.toFixed(2) : '', r.h52Dist != null ? r.h52Dist.toFixed(2) : '',
+        r.ti65 != null ? r.ti65 : ''
+      ].join(','));
+    });
+    var blob = new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'live-pulse-' + liveState.scan + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function renderAllLive() {
+    liveBuildRows();
+    renderLiveStatus();
+    renderLiveBreadth();
+    renderLiveSectors();
+    renderLiveScanners();
+  }
+  function fetchLiveQuotes() {
+    var base = liveFeedBase();
+    if (!base) return Promise.resolve();
+    return getJSON(base + '/quotes').then(function (d) {
+      if (d && d.ok) {
+        liveState.connected = true;
+        liveState.quotes = d.quotes || {};
+        liveState.indices = d.indices || {};
+        liveState.marketOpen = !!d.market_open;
+        liveState.elapsedFrac = d.elapsed_frac || 1;
+        liveState.ist = d.ist || '';
+        liveState.lastSyncTs = Date.now();
+        liveState.lastErr = '';
+        if (liveState.sortKey === 'vs20' && !liveState._userSorted) liveState.sortKey = 'pct';
+      } else {
+        liveState.connected = false;
+        liveState.lastErr = (d && d.error) || 'Feed returned offline';
+      }
+      renderAllLive();
+    }).catch(function (err) {
+      liveState.connected = false;
+      liveState.lastErr = String(err && err.message || 'Proxy not running');
+      renderAllLive();
+    });
+  }
+  function stopLiveTimer() {
+    if (liveState.timerId) {
+      clearInterval(liveState.timerId);
+      liveState.timerId = null;
+    }
+  }
+  function startLiveTimer() {
+    stopLiveTimer();
+    if (state.view !== 'live' || !liveState.pollMs || liveState.pollMs <= 0) return;
+    liveState.timerId = setInterval(function () {
+      if (document.visibilityState === 'visible' && state.view === 'live') fetchLiveQuotes();
+    }, liveState.pollMs);
+  }
+  try {
+    var savedLiveUrl = localStorage.getItem('live_feed_url');
+    if (savedLiveUrl) $('live-url').value = savedLiveUrl;
+    var savedLiveMs = localStorage.getItem('live_poll_ms');
+    if (savedLiveMs != null) { $('live-interval').value = savedLiveMs; liveState.pollMs = Number(savedLiveMs) || 0; }
+  } catch (e) {}
+  $('live-url').addEventListener('change', function () {
+    try { localStorage.setItem('live_feed_url', liveFeedBase()); } catch (e) {}
+    fetchLiveQuotes();
+  });
+  $('live-interval').onchange = function () {
+    liveState.pollMs = Number($('live-interval').value) || 0;
+    try { localStorage.setItem('live_poll_ms', String(liveState.pollMs)); } catch (e) {}
+    startLiveTimer();
+  };
+  $('live-refresh-btn').onclick = fetchLiveQuotes;
+  $('live-setup-toggle').onclick = function () {
+    var box = $('live-setup-box');
+    box.hidden = !box.hidden;
+    $('live-setup-toggle').setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+  };
+  $('live-save-auth').onclick = function () {
+    var cid = $('live-cid').value.trim();
+    var tok = $('live-tok').value.trim();
+    if (!cid || !tok) { $('live-auth-msg').textContent = 'Enter both Client ID and Access Token first.'; return; }
+    $('live-auth-msg').textContent = 'Verifying Dhan token…';
+    fetch(liveFeedBase() + '/auth', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({client_id: cid, access_token: tok})
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res && res.ok) {
+        $('live-auth-msg').textContent = 'Connected & saved! Client ID ' + (res.client_id || cid) + ' verified against DhanHQ.';
+        $('live-tok').value = '';
+        fetchLiveQuotes();
+      } else {
+        $('live-auth-msg').textContent = 'Auth failed: ' + ((res && res.error) || 'Check Client ID / Token / live_server.py');
+      }
+    }).catch(function () {
+      $('live-auth-msg').textContent = 'Could not reach ' + liveFeedBase() + ' — start python scripts/live_server.py first.';
+    });
+  };
+  $('live-renew-btn').onclick = function () {
+    $('live-auth-msg').textContent = 'Renewing 24h Dhan token…';
+    fetch(liveFeedBase() + '/renew', {method: 'POST'}).then(function (r) { return r.json(); }).then(function (res) {
+      $('live-auth-msg').textContent = (res && res.ok) ? ('Token renewed! Expiry: ' + (res.expiry || '24h extended')) : ('Renew failed: ' + ((res && res.error) || 'error'));
+    }).catch(function () {
+      $('live-auth-msg').textContent = 'Could not reach ' + liveFeedBase();
+    });
+  };
+  $('live-liq').onchange = function () { liveState.liq = $('live-liq').value; renderLiveScanners(); };
+  $('live-min-rvol').onchange = function () { liveState.minRvol = Number($('live-min-rvol').value) || 0; renderLiveScanners(); };
+  $('live-clear-sec').onclick = function () { liveState.sectorFilter = null; renderLiveSectors(); renderLiveScanners(); writeParams(); };
+  $('live-search').addEventListener('input', function () {
+    liveState.query = $('live-search').value;
+    $('live-search-clear').hidden = !liveState.query;
+    renderLiveScanners();
+  });
+  $('live-search-clear').onclick = function () {
+    liveState.query = '';
+    $('live-search').value = '';
+    $('live-search-clear').hidden = true;
+    renderLiveScanners();
+    $('live-search').focus();
+  };
+  $('live-export-csv').onclick = exportLiveCsv;
+  $('live-tc-btn').onclick = function () {
+    var box = $('live-tc-box');
+    box.hidden = !box.hidden;
+    $('live-tc-btn').setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+    if (!box.hidden) renderLiveTcBox();
+  };
+  $('live-tc-close').onclick = function () {
+    $('live-tc-box').hidden = true;
+    $('live-tc-btn').setAttribute('aria-expanded', 'false');
+  };
+  $('live-retry-btn').onclick = function () { liveState.initialized = false; initLive(); };
+  var liveSubBtns = $('live-subtabs').querySelectorAll('button[data-livescan]');
+  for (var lsi = 0; lsi < liveSubBtns.length; lsi++) {
+    (function (btn) {
+      btn.onclick = function () {
+        liveState.scan = btn.getAttribute('data-livescan');
+        if (liveState.scan === 'fno_strong') { liveState.sortKey = 'rpos'; liveState.sortDir = -1; }
+        else if (liveState.scan === 'vol_shock') { liveState.sortKey = 'rvol'; liveState.sortDir = -1; }
+        else if (liveState.scan === 'bd3') { liveState.sortKey = 'pct'; liveState.sortDir = 1; }
+        else { liveState.sortKey = liveState.connected ? 'pct' : 'vs20'; liveState.sortDir = -1; }
+        for (var j = 0; j < liveSubBtns.length; j++) {
+          var on = liveSubBtns[j] === btn;
+          liveSubBtns[j].classList.toggle('active', on);
+          liveSubBtns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        renderLiveScanners();
+        writeParams();
+      };
+    })(liveSubBtns[lsi]);
+  }
+  function initLive() {
+    liveState.initialized = true;
+    $('live-error').hidden = true;
+    var params = readParams();
+    if (params.lscan && ['all', 'burst4', 'fno_strong', 'liq_500cr', 'fno', 'vol_shock', 'bd3'].indexOf(params.lscan) !== -1) {
+      liveState.scan = params.lscan;
+    }
+    if (params.lsec) liveState.sectorFilter = params.lsec;
+    for (var k = 0; k < liveSubBtns.length; k++) {
+      var on = liveSubBtns[k].getAttribute('data-livescan') === liveState.scan;
+      liveSubBtns[k].classList.toggle('active', on);
+      liveSubBtns[k].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    getJSON('data/live/universe.json').then(function (u) {
+      liveState.universe = u;
+      if (!liveState.connected) { liveState.sortKey = 'vs20'; liveState.sortDir = -1; }
+      renderAllLive();
+      fetchLiveQuotes();
+      startLiveTimer();
+    }).catch(function () {
+      $('live-error').hidden = false;
+    });
+  }
+
   function init() {
     var params = readParams();
     if (params.view === 'fii-dii') setView('fii', true);
     else if (params.view === 'monitor') setView('monitor', true);
     else if (params.view === 'stockbee') setView('stockbee', true);
+    else if (params.view === 'live') setView('live', true);
     else initGainers();
   }
   init();

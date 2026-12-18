@@ -55,8 +55,12 @@ jobs:
         if: steps.check.outputs.run_stockbee == 'true'
         run: python scripts/update_stockbee.py
 
+      - name: Run Live Universe baseline script
+        if: steps.check.outputs.run_live == 'true'
+        run: python scripts/update_live_universe.py
+
       - name: Commit and push fast market feeds
-        if: steps.check.outputs.run_oi == 'true' || steps.check.outputs.run_monitor == 'true' || steps.check.outputs.run_stockbee == 'true'
+        if: steps.check.outputs.run_oi == 'true' || steps.check.outputs.run_monitor == 'true' || steps.check.outputs.run_stockbee == 'true' || steps.check.outputs.run_live == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"

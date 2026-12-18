@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+data_cache/.dhan_auth.json
+cloudflare-worker/.dev.vars
+cloudflare-worker/.wrangler/
+cloudflare-worker/node_modules/
