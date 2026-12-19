@@ -471,6 +471,7 @@ details p{margin:8px 0}
 .live-secbar-btn:hover{background:var(--bg);border-color:var(--line)}
 .live-secbar-btn.active{background:var(--accent-soft);border-color:var(--accent)}
 .live-secbar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.live-copy-ta{width:100%;min-height:110px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
 @media (max-width:960px){.live-charts-grid,.live-secbar-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.live-gl-split{grid-template-columns:1fr}}
 @media (min-width:1280px){
@@ -1300,8 +1301,26 @@ details p{margin:8px 0}
 <!-- 3. Sector-Wise Live Watchlist -->
 <section aria-labelledby="h-live-sectors">
   <div class="section-head">
-    <h2 id="h-live-sectors">Sector-Wise Live Watchlist</h2>
-    <span class="note" id="live-sec-note">Click any sector row to filter the Live Scanner below (click again to clear)</span>
+    <div>
+      <h2 id="h-live-sectors">Sector-Wise Live Watchlist</h2>
+      <span class="note" id="live-sec-note">Click any sector row to filter the Live Scanner below (click again to clear)</span>
+    </div>
+    <div class="controls-top">
+      <button type="button" class="btn btn-ghost" id="live-sec-copy-tbl">Copy Sector Table</button>
+      <button type="button" class="btn" id="live-sec-copy-panel-btn" aria-expanded="false">Copy / View Sector Watchlist</button>
+    </div>
+  </div>
+  <div id="live-sec-copy-box" class="card" hidden style="padding:14px 16px;margin-bottom:12px">
+    <div class="sb-verdict-row" style="margin-bottom:8px">
+      <div class="controls-top">
+        <label for="live-sec-copy-pick" class="note" style="font-weight:600;color:var(--fg)">Sector List:</label>
+        <select id="live-sec-copy-pick" aria-label="Choose sector watchlist to copy"></select>
+        <button type="button" class="btn" id="live-sec-copy-do">Copy Symbols</button>
+        <button type="button" class="btn btn-ghost" id="live-sec-copy-dl">.txt</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="live-sec-copy-close" aria-label="Close sector copy panel">&times;</button>
+    </div>
+    <textarea id="live-sec-copy-text" class="live-copy-ta" readonly aria-label="Sector watchlist symbols text"></textarea>
   </div>
   <div class="fii-scroll" style="max-height:400px">
     <table class="fii-table" id="live-sec-table">
@@ -4504,15 +4523,25 @@ details p{margin:8px 0}
       btn.textContent = 'Copied!';
       setTimeout(function () { btn.textContent = orig; }, 1500);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(flash).catch(function () {});
-    } else {
+    var fallback = function () {
       var ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      try { document.execCommand('copy'); flash(); } catch (e) {}
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
+      if (ok) flash();
+      return ok;
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(fallback);
+    } else {
+      fallback();
     }
   }
   function dlTcFile(filename, text) {
@@ -4959,6 +4988,27 @@ details p{margin:8px 0}
   function liveSecSlug(name) {
     return String(name || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
+  function renderLiveSecCopyBox() {
+    var secs = groupLiveSectors(liveState.rows || []).filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
+    secs.sort(function (a, b) { return a.sec.localeCompare(b.sec); });
+    var pick = $('live-sec-copy-pick');
+    var prev = pick.value || '__ALL__';
+    var opts = [new Option('All ' + secs.length + ' Sectors (###Grouped)', '__ALL__')];
+    secs.forEach(function (g) {
+      opts.push(new Option(g.sec + ' (' + g.n + ' stocks)', g.sec));
+    });
+    pick.replaceChildren.apply(pick, opts);
+    pick.value = (prev === '__ALL__' || secs.some(function (g) { return g.sec === prev; })) ? prev : '__ALL__';
+    var val = pick.value;
+    if (val === '__ALL__') {
+      $('live-sec-copy-text').value = secs.map(function (g) {
+        return '###' + g.sec + '\n' + tcFormatRows(g.items);
+      }).join('\n');
+    } else {
+      var hit = secs.filter(function (g) { return g.sec === val; })[0];
+      $('live-sec-copy-text').value = hit ? tcFormatRows(hit.items) : '';
+    }
+  }
   function renderLiveSectors() {
     var list = groupLiveSectors(liveState.rows || []);
     var sk = liveState.secSort, sd = liveState.secDir;
@@ -5077,6 +5127,7 @@ details p{margin:8px 0}
       };
       return tr;
     }));
+    if ($('live-sec-copy-box') && !$('live-sec-copy-box').hidden) renderLiveSecCopyBox();
   }
   function getLiveFilteredRows() {
     var rows = (liveState.rows || []).slice();
@@ -5576,6 +5627,46 @@ details p{margin:8px 0}
     $('live-search').focus();
   };
   $('live-export-csv').onclick = exportLiveCsv;
+  $('live-sec-copy-tbl').onclick = function () {
+    var list = groupLiveSectors(liveState.rows || []);
+    list.sort(function (a, b) {
+      return liveState.connected ? ((b.avgPct || -999) - (a.avgPct || -999)) : (b.p20 - a.p20);
+    });
+    var lines = ['Sector\tStocks\tAvg 1D %\tAdv/Dec\t% Green\t%>10SMA\t%>20SMA\t%>50SMA\tTop Stock'];
+    list.forEach(function (g) {
+      lines.push([
+        g.sec, g.n,
+        g.avgPct != null ? g.avgPct.toFixed(2) + '%' : '—',
+        liveState.connected ? (g.adv + '/' + g.dec) : '—',
+        g.pctGreen != null ? Math.round(g.pctGreen) + '%' : '—',
+        g.p10.toFixed(1) + '%', g.p20.toFixed(1) + '%', g.p50.toFixed(1) + '%',
+        g.top ? g.top.sym : '—'
+      ].join('\t'));
+    });
+    copyTcText(lines.join('\n'), $('live-sec-copy-tbl'));
+  };
+  $('live-sec-copy-panel-btn').onclick = function () {
+    var box = $('live-sec-copy-box');
+    box.hidden = !box.hidden;
+    $('live-sec-copy-panel-btn').setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+    if (!box.hidden) renderLiveSecCopyBox();
+  };
+  $('live-sec-copy-close').onclick = function () {
+    $('live-sec-copy-box').hidden = true;
+    $('live-sec-copy-panel-btn').setAttribute('aria-expanded', 'false');
+  };
+  $('live-sec-copy-pick').onchange = renderLiveSecCopyBox;
+  $('live-sec-copy-do').onclick = function () {
+    var txt = $('live-sec-copy-text').value;
+    $('live-sec-copy-text').focus();
+    $('live-sec-copy-text').select();
+    copyTcText(txt, $('live-sec-copy-do'));
+  };
+  $('live-sec-copy-dl').onclick = function () {
+    var pick = $('live-sec-copy-pick').value;
+    var fname = pick === '__ALL__' ? 'tradingcharts-all-sectors-grouped.txt' : ('tradingcharts-' + liveSecSlug(pick) + '.txt');
+    dlTcFile(fname, $('live-sec-copy-text').value);
+  };
   $('live-tc-btn').onclick = function () {
     var box = $('live-tc-box');
     box.hidden = !box.hidden;
