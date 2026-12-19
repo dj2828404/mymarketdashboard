@@ -105,14 +105,18 @@ def fetch_dhan_quotes(force: bool = False) -> dict:
         quotes_out: dict[str, list] = {}
         indices_out: dict[str, list] = {}
 
-        chunks = [sids[i : i + 1000] for i in range(0, len(sids), 1000)]
+        first_cap = max(1, 1000 - len(idx_ids))
+        chunks = [sids[:first_cap]] + [sids[i : i + 1000] for i in range(first_cap, len(sids), 1000)]
         for ci, chunk in enumerate(chunks):
             if ci > 0:
-                time.sleep(1.05)  # DhanHQ rate limit: 1 market-quote request/sec
+                time.sleep(1.15)  # DhanHQ rate limit: 1 market-quote request/sec
             body: dict[str, list[int]] = {"NSE_EQ": chunk}
             if ci == 0 and idx_ids:
                 body["IDX_I"] = idx_ids
             r = sess.post(DHAN_QUOTE_URL, headers=headers, json=body, timeout=20)
+            if r.status_code == 429:
+                time.sleep(1.2)
+                r = sess.post(DHAN_QUOTE_URL, headers=headers, json=body, timeout=20)
             if r.status_code != 200:
                 raise RuntimeError(f"DhanHQ HTTP {r.status_code}: {r.text[:260]}")
             res_json = r.json()

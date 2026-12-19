@@ -124,11 +124,14 @@ async function fetchLiveQuotes(env) {
     'access-token': tok
   };
 
-  for (let i = 0; i < sids.length; i += 1000) {
-    if (i > 0) await new Promise(res => setTimeout(res, 1150));
-    const chunk = sids.slice(i, i + 1000);
+  const firstCap = Math.max(1, 1000 - idxIds.length);
+  for (let i = 0; i < sids.length; ) {
+    const isFirst = i === 0;
+    const cap = isFirst ? firstCap : 1000;
+    if (!isFirst) await new Promise(res => setTimeout(res, 1150));
+    const chunk = sids.slice(i, i + cap);
     const body = { NSE_EQ: chunk };
-    if (i === 0 && idxIds.length) body.IDX_I = idxIds;
+    if (isFirst && idxIds.length) body.IDX_I = idxIds;
     let r = await fetch(DHAN_QUOTE_URL, { method: 'POST', headers, body: JSON.stringify(body) });
     if (r.status === 429) {
       await new Promise(res => setTimeout(res, 1200));
@@ -143,12 +146,13 @@ async function fetchLiveQuotes(env) {
     for (const [sidStr, q] of Object.entries(data.NSE_EQ || {})) {
       quotes[sidStr] = packQuote(q);
     }
-    if (i === 0) {
+    if (isFirst) {
       const idxData = data.IDX_I || {};
       for (const [nm, sid] of Object.entries(idxMap)) {
         if (idxData[String(sid)]) indices[nm] = packQuote(idxData[String(sid)]);
       }
     }
+    i += cap;
   }
 
   const clock = istInfo();
