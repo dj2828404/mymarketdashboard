@@ -103,9 +103,9 @@ def load_dhan_ids(force_refresh: bool = False) -> tuple[dict[str, int], dict[str
     raise RuntimeError("Could not load Dhan scrip master SecurityIds")
 
 
-def load_tv_sectors() -> dict[str, list[str]]:
+def load_tv_sectors(force_refresh: bool = False) -> dict[str, list[str]]:
     """Return {NSE_SYMBOL: [tv_sector, tv_industry]}, cached 7 days locally."""
-    if TV_SECTORS_CACHE.exists() and (time.time() - TV_SECTORS_CACHE.stat().st_mtime) < 7 * 86400:
+    if not force_refresh and TV_SECTORS_CACHE.exists() and (time.time() - TV_SECTORS_CACHE.stat().st_mtime) < 7 * 86400:
         try:
             cached = json.loads(TV_SECTORS_CACHE.read_text(encoding="utf-8"))
             if len(cached) > 1000:
@@ -159,7 +159,20 @@ def build_universe() -> dict:
         ema20_arr = ema
 
     sectors = json.loads(SECTORS_PATH.read_text(encoding="utf-8")) if SECTORS_PATH.exists() else {}
+    fno_syms = set(json.loads(FNO_PATH.read_text(encoding="utf-8"))) if FNO_PATH.exists() else set()
+    mcap_map = json.loads(MCAP_PATH.read_text(encoding="utf-8")) if MCAP_PATH.exists() else {}
+    eq_ids, idx_ids = load_dhan_ids()
     tv_sectors = load_tv_sectors()
+
+    c_now = C[-1]
+    active_syms = {symbols[i] for i in range(len(symbols)) if np.isfinite(c_now[i]) and c_now[i] > 0}
+    missing_eq = [s for s in active_syms if s not in eq_ids]
+    cache_stale_18h = not DHAN_IDS_CACHE.exists() or (time.time() - DHAN_IDS_CACHE.stat().st_mtime) > 64800
+    if missing_eq and cache_stale_18h:
+        log(f"Detected {len(missing_eq)} newly active symbol(s) missing from Dhan ID cache; refreshing IDs & sectors...")
+        eq_ids, idx_ids = load_dhan_ids(force_refresh=True)
+        tv_sectors = load_tv_sectors(force_refresh=True)
+
     ind_votes: dict[str, dict[str, int]] = {}
     sec_votes: dict[str, dict[str, int]] = {}
     for sym, nse_ind in sectors.items():
@@ -172,12 +185,6 @@ def build_universe() -> dict:
         sec_votes.setdefault(ts, {})[nse_ind] = sec_votes.get(ts, {}).get(nse_ind, 0) + 1
     ind_map = {k: max(v.items(), key=lambda kv: kv[1])[0] for k, v in ind_votes.items()}
     sec_map = {k: max(v.items(), key=lambda kv: kv[1])[0] for k, v in sec_votes.items()}
-
-    fno_syms = set(json.loads(FNO_PATH.read_text(encoding="utf-8"))) if FNO_PATH.exists() else set()
-    mcap_map = json.loads(MCAP_PATH.read_text(encoding="utf-8")) if MCAP_PATH.exists() else {}
-    eq_ids, idx_ids = load_dhan_ids()
-
-    c_now = C[-1]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         avg_t20 = np.nanmean(T[-20:], axis=0)
