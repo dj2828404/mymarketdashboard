@@ -1261,6 +1261,7 @@ details p{margin:8px 0}
     <h2 id="h-live-charts">Live Breadth, Gainers &amp; Losers Charts</h2>
     <div class="pill-bar" id="live-chart-scope" role="group" aria-label="Chart universe scope">
       <button type="button" class="pill-btn active" data-lcscope="all">All NSE</button>
+      <button type="button" class="pill-btn" data-lcscope="5cr_20d">&gt;= 5 Cr 20D</button>
       <button type="button" class="pill-btn" data-lcscope="5cr">&gt;= 5 Cr &amp; &gt;500 Cr</button>
       <button type="button" class="pill-btn" data-lcscope="fno">F&amp;O Only</button>
     </div>
@@ -1306,6 +1307,11 @@ details p{margin:8px 0}
       <span class="note" id="live-sec-note">Click any sector row to filter the Live Scanner below (click again to clear)</span>
     </div>
     <div class="controls-top">
+      <div class="pill-bar" id="live-sec-scope" role="group" aria-label="Sector liquidity filter">
+        <button type="button" class="pill-btn active" data-lsecscope="5cr_20d">&gt;= 5 Cr 20D</button>
+        <button type="button" class="pill-btn" data-lsecscope="all">All NSE</button>
+        <button type="button" class="pill-btn" data-lsecscope="fno">F&amp;O Only</button>
+      </div>
       <button type="button" class="btn btn-ghost" id="live-sec-copy-tbl">Copy Sector Table</button>
       <button type="button" class="btn" id="live-sec-copy-panel-btn" aria-expanded="false">Copy / View Sector Watchlist</button>
     </div>
@@ -1343,6 +1349,7 @@ details p{margin:8px 0}
           <label for="live-liq">Universe / Liquidity</label>
           <select id="live-liq">
             <option value="all" selected>All NSE Universe</option>
+            <option value="5cr_20d">20D Avg Turn &gt;= 5 Cr</option>
             <option value="5cr">Turn &gt;= 5 Cr &amp; MCap &gt; 500 Cr</option>
             <option value="fno">F&amp;O Stocks Only</option>
           </select>
@@ -1526,6 +1533,7 @@ details p{margin:8px 0}
     lastErr: '',
     scan: 'all',
     chartScope: 'all',
+    secScope: '5cr_20d',
     sectorFilter: null,
     liq: 'all',
     minRvol: 0,
@@ -4778,6 +4786,7 @@ details p{margin:8px 0}
         oc_pct: ocPct,
         rpos: rpos,
         turn_cr: turnCr,
+        at20: st.at20 || 0,
         rvol: rvol,
         abv10: abv10,
         abv20: abv20,
@@ -4985,32 +4994,62 @@ details p{margin:8px 0}
       };
     });
   }
+  function liveFilterScope(rows, scope) {
+    var list = rows || [];
+    if (scope === '5cr_20d') return list.filter(function (r) { return (r.at20 || 0) >= 5; });
+    if (scope === '5cr') return list.filter(function (r) { return r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500; });
+    if (scope === 'fno') return list.filter(function (r) { return r.fno; });
+    return list;
+  }
   function liveSecSlug(name) {
     return String(name || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
+  function liveSecGroups(scope) {
+    return groupLiveSectors(liveFilterScope(liveState.rows || [], scope != null ? scope : liveState.secScope));
+  }
   function renderLiveSecCopyBox() {
-    var secs = groupLiveSectors(liveState.rows || []).filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
+    var secs = liveSecGroups().filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
     secs.sort(function (a, b) { return a.sec.localeCompare(b.sec); });
     var pick = $('live-sec-copy-pick');
     var prev = pick.value || '__ALL__';
-    var opts = [new Option('All ' + secs.length + ' Sectors (###Grouped)', '__ALL__')];
+    var totNamed = secs.reduce(function (acc, g) { return acc + g.n; }, 0);
+    var opts = [new Option('All ' + secs.length + ' Sectors (' + num(totNamed, 0) + ' stocks · ###Grouped)', '__ALL__')];
     secs.forEach(function (g) {
-      opts.push(new Option(g.sec + ' (' + g.n + ' stocks)', g.sec));
+      if (g.n <= 250) {
+        opts.push(new Option(g.sec + ' (' + g.n + ')', g.sec));
+      } else {
+        var batches = sbTcBatches(g.items);
+        opts.push(new Option(g.sec + ' (All ' + g.n + ')', g.sec));
+        batches.forEach(function (b) {
+          opts.push(new Option('  ↳ ' + g.sec + ' Part ' + b.part + ' (' + b.start + '–' + b.end + ')', g.sec + '::' + b.part));
+        });
+      }
     });
     pick.replaceChildren.apply(pick, opts);
-    pick.value = (prev === '__ALL__' || secs.some(function (g) { return g.sec === prev; })) ? prev : '__ALL__';
+    var valid = false;
+    for (var i = 0; i < opts.length; i++) if (opts[i].value === prev) { valid = true; break; }
+    pick.value = valid ? prev : '__ALL__';
     var val = pick.value;
     if (val === '__ALL__') {
       $('live-sec-copy-text').value = secs.map(function (g) {
         return '###' + g.sec + '\n' + tcFormatRows(g.items);
       }).join('\n');
+    } else if (val.indexOf('::') !== -1) {
+      var parts = val.split('::');
+      var secHit = secs.filter(function (g) { return g.sec === parts[0]; })[0];
+      var partNo = Number(parts[1]) || 1;
+      var bHit = secHit ? sbTcBatches(secHit.items)[partNo - 1] : null;
+      $('live-sec-copy-text').value = bHit ? bHit.text : '';
     } else {
       var hit = secs.filter(function (g) { return g.sec === val; })[0];
       $('live-sec-copy-text').value = hit ? tcFormatRows(hit.items) : '';
     }
   }
   function renderLiveSectors() {
-    var list = groupLiveSectors(liveState.rows || []);
+    var scopedRows = liveFilterScope(liveState.rows || [], liveState.secScope);
+    var list = groupLiveSectors(scopedRows);
+    var scopeTag = liveState.secScope === '5cr_20d' ? '20D Avg >= 5 Cr' : liveState.secScope === 'fno' ? 'F&O Only' : 'All NSE';
+    $('live-sec-note').textContent = scopeTag + ' · ' + num(scopedRows.length, 0) + ' stocks across ' + list.length + ' groups · Click a row to filter scanners';
     var sk = liveState.secSort, sd = liveState.secDir;
     list.sort(function (a, b) {
       var av = a[sk], bv = b[sk];
@@ -5071,23 +5110,32 @@ details p{margin:8px 0}
         tdTop.textContent = '—';
       }
       var tdTc = el('td', 'left');
-      tdTc.style.cssText = 'display:flex;gap:5px;align-items:center';
+      tdTc.style.cssText = 'display:flex;gap:4px;align-items:center;flex-wrap:nowrap';
       tdTc.onclick = function (e) { e.stopPropagation(); };
-      if (g.n <= 250) {
+      var batches = sbTcBatches(g.items);
+      if (batches.length === 1) {
         var copyB = el('button', 'btn btn-ghost', 'Copy');
         copyB.type = 'button';
         copyB.style.cssText = 'padding:3px 8px;font-size:12px';
-        copyB.onclick = function (e) { e.stopPropagation(); copyTcText(tcFormatRows(g.items), copyB); };
+        copyB.onclick = function (e) { e.stopPropagation(); copyTcText(batches[0].text, copyB); };
         var dlB = el('button', 'btn btn-ghost', '.txt');
         dlB.type = 'button';
         dlB.style.cssText = 'padding:3px 8px;font-size:12px';
-        dlB.onclick = function (e) { e.stopPropagation(); dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + '.txt', tcFormatRows(g.items)); };
+        dlB.onclick = function (e) { e.stopPropagation(); dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + '.txt', batches[0].text); };
         tdTc.append(copyB, dlB);
       } else {
-        var batchB = el('button', 'btn btn-ghost', 'Batches');
-        batchB.type = 'button';
-        batchB.style.cssText = 'padding:3px 8px;font-size:12px';
-        batchB.onclick = function (e) {
+        batches.forEach(function (b) {
+          var pCopy = el('button', 'btn btn-ghost', 'P' + b.part);
+          pCopy.type = 'button';
+          pCopy.title = 'Copy ' + g.sec + ' Part ' + b.part + ' (' + b.start + '–' + b.end + ')';
+          pCopy.style.cssText = 'padding:3px 7px;font-size:12px';
+          pCopy.onclick = function (e) { e.stopPropagation(); copyTcText(b.text, pCopy); };
+          tdTc.appendChild(pCopy);
+        });
+        var pDl = el('button', 'btn btn-ghost', 'Batches');
+        pDl.type = 'button';
+        pDl.style.cssText = 'padding:3px 7px;font-size:12px';
+        pDl.onclick = function (e) {
           e.stopPropagation();
           liveState.sectorFilter = g.sec;
           $('live-tc-box').hidden = false;
@@ -5097,7 +5145,7 @@ details p{margin:8px 0}
           renderLiveScanners();
           $('live-tc-box').scrollIntoView({block: 'nearest', behavior: 'smooth'});
         };
-        tdTc.append(batchB);
+        tdTc.appendChild(pDl);
       }
       var tdP10 = el('td', 'heat-cell', num(g.p10, 1) + '%'); tdP10.style.cssText = monHeatStyle(g.p10);
       var tdP20 = el('td', 'heat-cell', num(g.p20, 1) + '%'); tdP20.style.cssText = monHeatStyle(g.p20);
@@ -5147,11 +5195,7 @@ details p{margin:8px 0}
     if (liveState.sectorFilter) {
       rows = rows.filter(function (r) { return r.sec === liveState.sectorFilter; });
     }
-    if (liveState.liq === '5cr') {
-      rows = rows.filter(function (r) { return r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500; });
-    } else if (liveState.liq === 'fno') {
-      rows = rows.filter(function (r) { return r.fno; });
-    }
+    rows = liveFilterScope(rows, liveState.liq);
     if (liveState.minRvol > 0 && hasLive) {
       rows = rows.filter(function (r) { return r.rvol != null && r.rvol >= liveState.minRvol; });
     }
@@ -5199,20 +5243,29 @@ details p{margin:8px 0}
     }
     var secBox = $('live-tc-sectors');
     if (secBox) {
-      var secs = groupLiveSectors(liveState.rows || []).filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
+      var secs = liveSecGroups().filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
       secs.sort(function (a, b) { return a.sec.localeCompare(b.sec); });
-      secBox.replaceChildren.apply(secBox, secs.map(function (g) {
-        var wrap = el('div', 'sb-tc-batch');
-        var lbl = el('strong', null, g.sec + ' (' + g.n + ')');
-        var copyBtn = el('button', 'btn btn-ghost', 'Copy');
-        copyBtn.type = 'button';
-        copyBtn.onclick = function () { copyTcText(tcFormatRows(g.items), copyBtn); };
-        var dlBtn = el('button', 'btn btn-ghost', '.txt');
-        dlBtn.type = 'button';
-        dlBtn.onclick = function () { dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + '.txt', tcFormatRows(g.items)); };
-        wrap.append(lbl, copyBtn, dlBtn);
-        return wrap;
-      }));
+      var nodes = [];
+      secs.forEach(function (g) {
+        var batches = sbTcBatches(g.items);
+        batches.forEach(function (b) {
+          var wrap = el('div', 'sb-tc-batch');
+          var lblTxt = batches.length === 1 ? (g.sec + ' (' + g.n + ')') : (g.sec + ' P' + b.part + ' (' + b.start + '–' + b.end + ')');
+          var lbl = el('strong', null, lblTxt);
+          var copyBtn = el('button', 'btn btn-ghost', 'Copy');
+          copyBtn.type = 'button';
+          copyBtn.onclick = function () { copyTcText(b.text, copyBtn); };
+          var dlBtn = el('button', 'btn btn-ghost', '.txt');
+          dlBtn.type = 'button';
+          dlBtn.onclick = function () {
+            var sfx = batches.length > 1 ? ('-part' + b.part) : '';
+            dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + sfx + '.txt', b.text);
+          };
+          wrap.append(lbl, copyBtn, dlBtn);
+          nodes.push(wrap);
+        });
+      });
+      secBox.replaceChildren.apply(secBox, nodes);
     }
   }
   function renderLiveScanners() {
@@ -5331,14 +5384,7 @@ details p{margin:8px 0}
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
   function getLiveChartRows() {
-    var rows = liveState.rows || [];
-    if (liveState.chartScope === '5cr') {
-      return rows.filter(function (r) { return r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500; });
-    }
-    if (liveState.chartScope === 'fno') {
-      return rows.filter(function (r) { return r.fno; });
-    }
-    return rows;
+    return liveFilterScope(liveState.rows || [], liveState.chartScope);
   }
   function renderLiveCharts() {
     var rows = getLiveChartRows();
@@ -5346,7 +5392,7 @@ details p{margin:8px 0}
     var hasLive = liveState.connected && qRows.length > 0;
     var src = hasLive ? qRows : rows.filter(function (r) { return r.vs20 != null; });
     var metricKey = hasLive ? 'pct' : 'vs20';
-    var scopeLbl = liveState.chartScope === 'fno' ? 'F&O' : liveState.chartScope === '5cr' ? '5Cr+ & >500Cr' : 'All NSE';
+    var scopeLbl = liveState.chartScope === 'fno' ? 'F&O' : liveState.chartScope === '5cr_20d' ? '>=5Cr 20D' : liveState.chartScope === '5cr' ? '5Cr+ & >500Cr' : 'All NSE';
 
     // 1. Top 12 Gainers vs Top 12 Losers
     $('live-gl-title').textContent = hasLive ? 'Top 12 Gainers vs Losers (1D %)' : 'Top 12 Leaders vs Laggards (vs 20SMA)';
@@ -5627,8 +5673,21 @@ details p{margin:8px 0}
     $('live-search').focus();
   };
   $('live-export-csv').onclick = exportLiveCsv;
+  var liveSecScopeBtns = $('live-sec-scope').querySelectorAll('button[data-lsecscope]');
+  for (var lsi2 = 0; lsi2 < liveSecScopeBtns.length; lsi2++) {
+    (function (btn) {
+      btn.onclick = function () {
+        liveState.secScope = btn.getAttribute('data-lsecscope');
+        for (var j = 0; j < liveSecScopeBtns.length; j++) {
+          liveSecScopeBtns[j].classList.toggle('active', liveSecScopeBtns[j] === btn);
+        }
+        renderLiveSectors();
+        if (!$('live-tc-box').hidden) renderLiveTcBox();
+      };
+    })(liveSecScopeBtns[lsi2]);
+  }
   $('live-sec-copy-tbl').onclick = function () {
-    var list = groupLiveSectors(liveState.rows || []);
+    var list = liveSecGroups();
     list.sort(function (a, b) {
       return liveState.connected ? ((b.avgPct || -999) - (a.avgPct || -999)) : (b.p20 - a.p20);
     });
@@ -5712,8 +5771,10 @@ details p{margin:8px 0}
     }
     getJSON('data/live/universe.json').then(function (u) {
       liveState.universe = u;
-      if ($('live-liq') && $('live-liq').options[0]) {
+      var c5d = (u.stocks || []).filter(function (x) { return (x.at20 || 0) >= 5; }).length;
+      if ($('live-liq') && $('live-liq').options.length >= 2) {
         $('live-liq').options[0].textContent = 'All NSE Universe (' + num(u.count, 0) + ')';
+        $('live-liq').options[1].textContent = '20D Avg Turn >= 5 Cr (' + num(c5d, 0) + ')';
       }
       if (!liveState.connected) { liveState.sortKey = 'vs20'; liveState.sortDir = -1; }
       renderAllLive();

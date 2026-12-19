@@ -19,9 +19,22 @@ SECTORS_PATH = CACHE_DIR / "nse_sectors.json"
 FNO_PATH = CACHE_DIR / "fno_symbols.json"
 MCAP_PATH = CACHE_DIR / "nse_mcap.json"
 DHAN_IDS_CACHE = CACHE_DIR / "dhan_eq_ids.json"
+TV_SECTORS_CACHE = CACHE_DIR / "tv_sectors.json"
 OUT_PATH = ROOT / "docs" / "data" / "live" / "universe.json"
 
 DHAN_SCRIP_URL = "https://images.dhan.co/api-data/api-scrip-master.csv"
+TV_SCANNER_URL = "https://scanner.tradingview.com/india/scan"
+TV_IND_OVERRIDES = {
+    "Food Distributors": "Fast Moving Consumer Goods",
+    "Cable/Satellite TV": "Media Entertainment & Publication",
+    "Publishing: Books/Magazines": "Media Entertainment & Publication",
+    "Publishing: Newspapers": "Media Entertainment & Publication",
+    "Advertising/Marketing Services": "Media Entertainment & Publication",
+    "Contract Drilling": "Oil Gas & Consumable Fuels",
+    "Oilfield Services/Equipment": "Oil Gas & Consumable Fuels",
+    "Tools & Hardware": "Capital Goods",
+    "Recreational Products": "Consumer Durables",
+}
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -90,6 +103,39 @@ def load_dhan_ids(force_refresh: bool = False) -> tuple[dict[str, int], dict[str
     raise RuntimeError("Could not load Dhan scrip master SecurityIds")
 
 
+def load_tv_sectors() -> dict[str, list[str]]:
+    """Return {NSE_SYMBOL: [tv_sector, tv_industry]}, cached 7 days locally."""
+    if TV_SECTORS_CACHE.exists() and (time.time() - TV_SECTORS_CACHE.stat().st_mtime) < 7 * 86400:
+        try:
+            cached = json.loads(TV_SECTORS_CACHE.read_text(encoding="utf-8"))
+            if len(cached) > 1000:
+                return cached
+        except (OSError, ValueError):
+            pass
+    try:
+        r = requests.post(
+            TV_SCANNER_URL,
+            json={"filter": [{"left": "exchange", "operation": "equal", "right": "NSE"}], "columns": ["name", "sector", "industry"], "range": [0, 5000]},
+            headers={"User-Agent": UA},
+            timeout=25,
+        )
+        if r.status_code == 200:
+            rows = (r.json() or {}).get("data") or []
+            out = {str(x["d"][0]).strip().upper(): [x["d"][1] or "", x["d"][2] or ""] for x in rows if x.get("d") and x["d"][0] and x["d"][1]}
+            if len(out) > 1000:
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                TV_SECTORS_CACHE.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+                return out
+    except (requests.RequestException, OSError, ValueError):
+        pass
+    if TV_SECTORS_CACHE.exists():
+        try:
+            return json.loads(TV_SECTORS_CACHE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    return {}
+
+
 def build_universe() -> dict:
     if not STATE_PATH.exists():
         raise FileNotFoundError(f"Missing {STATE_PATH}. Run scripts/update_monitor.py first.")
@@ -113,6 +159,20 @@ def build_universe() -> dict:
         ema20_arr = ema
 
     sectors = json.loads(SECTORS_PATH.read_text(encoding="utf-8")) if SECTORS_PATH.exists() else {}
+    tv_sectors = load_tv_sectors()
+    ind_votes: dict[str, dict[str, int]] = {}
+    sec_votes: dict[str, dict[str, int]] = {}
+    for sym, nse_ind in sectors.items():
+        pair = tv_sectors.get(sym)
+        if not pair or not pair[0]:
+            continue
+        ts, ti = pair[0], pair[1]
+        if ti:
+            ind_votes.setdefault(ti, {})[nse_ind] = ind_votes.get(ti, {}).get(nse_ind, 0) + 1
+        sec_votes.setdefault(ts, {})[nse_ind] = sec_votes.get(ts, {}).get(nse_ind, 0) + 1
+    ind_map = {k: max(v.items(), key=lambda kv: kv[1])[0] for k, v in ind_votes.items()}
+    sec_map = {k: max(v.items(), key=lambda kv: kv[1])[0] for k, v in sec_votes.items()}
+
     fno_syms = set(json.loads(FNO_PATH.read_text(encoding="utf-8"))) if FNO_PATH.exists() else set()
     mcap_map = json.loads(MCAP_PATH.read_text(encoding="utf-8")) if MCAP_PATH.exists() else {}
     eq_ids, idx_ids = load_dhan_ids()
@@ -159,6 +219,9 @@ def build_universe() -> dict:
         is_fno = sym in fno_syms
         is_liq500 = (at20_cr >= 5.0) and (mc > 500.0)
         sec = sectors.get(sym, "")
+        if not sec and sym in tv_sectors:
+            ts, ti = tv_sectors[sym][0], tv_sectors[sym][1]
+            sec = TV_IND_OVERRIDES.get(ti) or ind_map.get(ti) or sec_map.get(ts) or ""
 
         e20_val = float(ema20_arr[i]) if (ema20_arr is not None and np.isfinite(ema20_arr[i])) else None
         ti65_val = round(float(sma7[i] / sma65[i]), 3) if (np.isfinite(sma7[i]) and np.isfinite(sma65[i]) and sma65[i] > 0) else None
