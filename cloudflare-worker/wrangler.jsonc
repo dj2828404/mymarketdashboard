@@ -2,14 +2,19 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mymarketdashboard-live",
   "main": "worker.js",
-  "compatibility_date": "2026-12-18",
+  "compatibility_date": "2026-12-19",
   "observability": {
     "enabled": true,
     "traces": {
       "enabled": true
     }
   },
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
   "vars": {
     "UNIVERSE_URL": "https://dj2828404.github.io/mymarketdashboard/data/live/universe.json"
   }
+  // Bind KV namespace named LIVE_KV (via Cloudflare Dashboard -> Bindings or uncomment below):
+  // , "kv_namespaces": [{ "binding": "LIVE_KV", "id": "<YOUR_KV_NAMESPACE_ID>" }]
 }

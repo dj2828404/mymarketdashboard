@@ -147,7 +147,7 @@ class LiveHandler(BaseHTTPRequestHandler):
     def _send_cors(self) -> None:
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Dashboard-Pin")
         self.send_header("Access-Control-Allow-Private-Network", "true")
 
     def _json(self, code: int, obj: dict) -> None:
@@ -210,6 +210,8 @@ class LiveHandler(BaseHTTPRequestHandler):
         if self.path == "/auth":
             cid = str(body.get("client_id") or "").strip()
             tok = str(body.get("access_token") or "").strip()
+            if tok.lower().startswith("bearer "):
+                tok = tok[7:].strip()
             if not cid or not tok:
                 self._json(400, {"ok": False, "error": "Both client_id and access_token are required"})
                 return
@@ -217,7 +219,7 @@ class LiveHandler(BaseHTTPRequestHandler):
             try:
                 r = requests.post(
                     DHAN_QUOTE_URL,
-                    headers={"Content-Type": "application/json", "client-id": cid, "access-token": tok},
+                    headers={"Content-Type": "application/json", "Accept": "application/json", "client-id": cid, "access-token": tok},
                     json={"IDX_I": [13]},
                     timeout=15,
                 )

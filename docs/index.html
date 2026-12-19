@@ -1229,6 +1229,10 @@ details p{margin:8px 0}
     </p>
     <div class="live-setup-grid">
       <div class="sb-field">
+        <label for="live-pin">Worker PIN (if set)</label>
+        <input type="password" id="live-pin" placeholder="Optional DASHBOARD_PIN" autocomplete="off">
+      </div>
+      <div class="sb-field">
         <label for="live-cid">Dhan Client ID</label>
         <input type="text" id="live-cid" placeholder="110xxxxxxx" autocomplete="off">
       </div>
@@ -5557,10 +5561,26 @@ details p{margin:8px 0}
     renderLiveSectors();
     renderLiveScanners();
   }
+  function liveFetchJson(path, opts) {
+    var base = liveFeedBase();
+    if (!base) return Promise.reject(new Error('No feed URL'));
+    var o = opts ? Object.assign({}, opts) : {};
+    var headers = Object.assign({}, o.headers || {});
+    var pin = ($('live-pin') && $('live-pin').value || '').trim();
+    if (pin) headers['X-Dashboard-Pin'] = pin;
+    o.headers = headers;
+    o.cache = 'no-store';
+    return fetch(base + path, o).then(function (r) {
+      return r.json().catch(function () { return {ok: false, error: 'HTTP ' + r.status}; }).then(function (d) {
+        if (!d || typeof d !== 'object') d = {ok: false, error: 'HTTP ' + r.status};
+        return d;
+      });
+    });
+  }
   function fetchLiveQuotes() {
     var base = liveFeedBase();
     if (!base) return Promise.resolve();
-    return getJSON(base + '/quotes').then(function (d) {
+    return liveFetchJson('/quotes').then(function (d) {
       if (d && d.ok) {
         liveState.connected = true;
         liveState.quotes = d.quotes || {};
@@ -5574,6 +5594,11 @@ details p{margin:8px 0}
       } else {
         liveState.connected = false;
         liveState.lastErr = (d && d.error) || 'Feed returned offline';
+        if (d && d.needs_pin) {
+          $('live-setup-box').hidden = false;
+          $('live-setup-toggle').setAttribute('aria-expanded', 'true');
+          $('live-auth-msg').textContent = 'Worker requires your Dashboard PIN — enter Worker PIN above, then Refresh Now.';
+        }
       }
       renderAllLive();
     }).catch(function (err) {
@@ -5598,12 +5623,17 @@ details p{margin:8px 0}
   try {
     var savedLiveUrl = localStorage.getItem('live_feed_url');
     if (savedLiveUrl) $('live-url').value = savedLiveUrl;
+    var savedLivePin = localStorage.getItem('live_feed_pin');
+    if (savedLivePin && $('live-pin')) $('live-pin').value = savedLivePin;
     var savedLiveMs = localStorage.getItem('live_poll_ms');
     if (savedLiveMs != null) { $('live-interval').value = savedLiveMs; liveState.pollMs = Number(savedLiveMs) || 0; }
   } catch (e) {}
   $('live-url').addEventListener('change', function () {
     try { localStorage.setItem('live_feed_url', liveFeedBase()); } catch (e) {}
     fetchLiveQuotes();
+  });
+  $('live-pin').addEventListener('change', function () {
+    try { localStorage.setItem('live_feed_pin', $('live-pin').value.trim()); } catch (e) {}
   });
   $('live-interval').onchange = function () {
     liveState.pollMs = Number($('live-interval').value) || 0;
@@ -5618,28 +5648,29 @@ details p{margin:8px 0}
   };
   $('live-save-auth').onclick = function () {
     var cid = $('live-cid').value.trim();
-    var tok = $('live-tok').value.trim();
+    var tok = $('live-tok').value.trim().replace(/^Bearer\s+/i, '');
     if (!cid || !tok) { $('live-auth-msg').textContent = 'Enter both Client ID and Access Token first.'; return; }
+    try { localStorage.setItem('live_feed_pin', $('live-pin').value.trim()); } catch (e) {}
     $('live-auth-msg').textContent = 'Verifying Dhan token…';
-    fetch(liveFeedBase() + '/auth', {
+    liveFetchJson('/auth', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({client_id: cid, access_token: tok})
-    }).then(function (r) { return r.json(); }).then(function (res) {
+    }).then(function (res) {
       if (res && res.ok) {
         $('live-auth-msg').textContent = 'Connected & saved! Client ID ' + (res.client_id || cid) + ' verified against DhanHQ.';
         $('live-tok').value = '';
         fetchLiveQuotes();
       } else {
-        $('live-auth-msg').textContent = 'Auth failed: ' + ((res && res.error) || 'Check Client ID / Token / live_server.py');
+        $('live-auth-msg').textContent = 'Auth failed: ' + ((res && res.error) || 'Check Client ID / Token / PIN');
       }
     }).catch(function () {
-      $('live-auth-msg').textContent = 'Could not reach ' + liveFeedBase() + ' — start python scripts/live_server.py first.';
+      $('live-auth-msg').textContent = 'Could not reach ' + liveFeedBase() + ' — check Worker URL or start python scripts/live_server.py.';
     });
   };
   $('live-renew-btn').onclick = function () {
     $('live-auth-msg').textContent = 'Renewing 24h Dhan token…';
-    fetch(liveFeedBase() + '/renew', {method: 'POST'}).then(function (r) { return r.json(); }).then(function (res) {
+    liveFetchJson('/renew', {method: 'POST'}).then(function (res) {
       $('live-auth-msg').textContent = (res && res.ok) ? ('Token renewed! Expiry: ' + (res.expiry || '24h extended')) : ('Renew failed: ' + ((res && res.error) || 'error'));
     }).catch(function () {
       $('live-auth-msg').textContent = 'Could not reach ' + liveFeedBase();

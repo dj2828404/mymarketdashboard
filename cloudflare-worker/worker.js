@@ -1,9 +1,16 @@
 /**
  * Cloudflare Worker live quote proxy for MyMarketDashboard (DhanHQ v2).
- * Secrets (set via `npx wrangler secret put`):
- *   DHAN_CLIENT_ID
- *   DHAN_ACCESS_TOKEN
- * Optional KV namespace binding named `LIVE_KV` caches quotes (10s) and renewed tokens.
+ *
+ * Encrypted Secrets (Cloudflare Workers -> Settings -> Variables and Secrets):
+ *   DASHBOARD_PIN     (strongly recommended) Passcode sent via X-Dashboard-Pin header
+ *   DHAN_CLIENT_ID    Optional initial/locked Dhan Client ID
+ *   DHAN_ACCESS_TOKEN Optional initial Dhan JWT token
+ *
+ * KV Binding (Settings -> Bindings):
+ *   LIVE_KV           Stores updated 24h Dhan tokens & 10s cached quotes
+ *
+ * Cron Trigger (Settings -> Trigger Events):
+ *   0 3 * * *         Daily 08:30 IST automatic token renewal via /v2/RenewToken
  */
 const DHAN_QUOTE_URL = 'https://api.dhan.co/v2/marketfeed/quote';
 const DHAN_RENEW_URL = 'https://api.dhan.co/v2/RenewToken';
@@ -11,7 +18,7 @@ const DHAN_RENEW_URL = 'https://api.dhan.co/v2/RenewToken';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Dashboard-Pin',
   'Cache-Control': 'no-store'
 };
 
@@ -22,10 +29,30 @@ function jsonResp(code, obj) {
   });
 }
 
+function cleanToken(raw) {
+  return String(raw || '').trim().replace(/^Bearer\s+/i, '');
+}
+
+async function timingSafeMatch(provided, expected) {
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(String(provided || ''))),
+    crypto.subtle.digest('SHA-256', enc.encode(String(expected || '')))
+  ]);
+  return crypto.subtle.timingSafeEqual(a, b);
+}
+
+async function verifyPin(request, env) {
+  const expected = String(env.DASHBOARD_PIN || '').trim();
+  if (!expected) return true;
+  const provided = String(request.headers.get('X-Dashboard-Pin') || '').trim();
+  if (!provided) return false;
+  return timingSafeMatch(provided, expected);
+}
+
 function istInfo() {
   const now = new Date();
-  const istMs = now.getTime() + 5.5 * 3600 * 1000;
-  const ist = new Date(istMs);
+  const ist = new Date(now.getTime() + 5.5 * 3600 * 1000);
   const day = ist.getUTCDay();
   const mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   const isWd = day >= 1 && day <= 5;
@@ -52,11 +79,16 @@ function packQuote(q) {
 
 async function getAuth(env) {
   if (env.LIVE_KV) {
-    const kvCid = await env.LIVE_KV.get('dhan_client_id');
-    const kvTok = await env.LIVE_KV.get('dhan_access_token');
-    if (kvCid && kvTok) return { cid: kvCid, tok: kvTok };
+    const [kvCid, kvTok] = await Promise.all([
+      env.LIVE_KV.get('dhan_client_id'),
+      env.LIVE_KV.get('dhan_access_token')
+    ]);
+    if (kvCid && kvTok) return { cid: kvCid.trim(), tok: cleanToken(kvTok) };
   }
-  return { cid: (env.DHAN_CLIENT_ID || '').trim(), tok: (env.DHAN_ACCESS_TOKEN || '').trim() };
+  return {
+    cid: String(env.DHAN_CLIENT_ID || '').trim(),
+    tok: cleanToken(env.DHAN_ACCESS_TOKEN)
+  };
 }
 
 async function fetchUniverse(env) {
@@ -74,7 +106,9 @@ async function fetchLiveQuotes(env) {
     }
   }
   const { cid, tok } = await getAuth(env);
-  if (!cid || !tok) throw new Error('Missing DHAN_CLIENT_ID or DHAN_ACCESS_TOKEN secret');
+  if (!cid || !tok) {
+    return { ok: false, needs_auth: true, error: 'Dhan token not configured yet. Open Dhan Token Setup to connect.' };
+  }
 
   const univ = await fetchUniverse(env);
   const sids = (univ.stocks || []).map(x => Number(x.id)).filter(Boolean);
@@ -128,6 +162,76 @@ async function fetchLiveQuotes(env) {
   return payload;
 }
 
+async function handleSaveAuth(request, env) {
+  if (!env.LIVE_KV) {
+    return jsonResp(400, { ok: false, error: 'Bind a Cloudflare KV namespace named LIVE_KV first (Worker Settings -> Bindings).' });
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResp(400, { ok: false, error: 'Invalid JSON body' });
+  }
+  const cid = String((body && body.client_id) || '').trim();
+  const tok = cleanToken(body && body.access_token);
+  if (!cid || !tok) {
+    return jsonResp(400, { ok: false, error: 'Both client_id and access_token are required' });
+  }
+  const lockedCid = String(env.DHAN_CLIENT_ID || '').trim();
+  if (lockedCid && !(await timingSafeMatch(cid, lockedCid))) {
+    return jsonResp(403, { ok: false, error: 'Client ID does not match Worker DHAN_CLIENT_ID secret' });
+  }
+
+  const r = await fetch(DHAN_QUOTE_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'client-id': cid,
+      'access-token': tok
+    },
+    body: JSON.stringify({ IDX_I: [13] })
+  });
+  if (!r.ok) {
+    const msg = await r.text();
+    return jsonResp(401, { ok: false, error: `DhanHQ rejected token (HTTP ${r.status}): ${msg.slice(0, 180)}` });
+  }
+
+  await Promise.all([
+    env.LIVE_KV.put('dhan_client_id', cid),
+    env.LIVE_KV.put('dhan_access_token', tok),
+    env.LIVE_KV.delete('latest_quotes')
+  ]);
+  console.log(JSON.stringify({ event: 'auth_saved', ok: true }));
+  return jsonResp(200, { ok: true, client_id: cid, message: 'Verified and saved to Cloudflare KV.' });
+}
+
+async function renewDhanToken(env) {
+  const { cid, tok } = await getAuth(env);
+  if (!cid || !tok) {
+    return { ok: false, status: 400, error: 'No Dhan credentials configured to renew' };
+  }
+  const r = await fetch(DHAN_RENEW_URL, {
+    headers: { 'Accept': 'application/json', 'access-token': tok, dhanClientId: cid }
+  });
+  if (!r.ok) {
+    const msg = await r.text();
+    return { ok: false, status: 400, error: `Renew HTTP ${r.status}: ${msg.slice(0, 160)}` };
+  }
+  const out = await r.json();
+  const newTok = cleanToken(out && out.accessToken);
+  if (!newTok) {
+    return { ok: false, status: 400, error: 'No accessToken returned by DhanHQ RenewToken' };
+  }
+  if (env.LIVE_KV) {
+    await Promise.all([
+      env.LIVE_KV.put('dhan_client_id', cid),
+      env.LIVE_KV.put('dhan_access_token', newTok)
+    ]);
+  }
+  return { ok: true, status: 200, expiry: out.expiryTime || '' };
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -135,28 +239,47 @@ export default {
     }
     const url = new URL(request.url);
     try {
+      if (!(await verifyPin(request, env))) {
+        return jsonResp(401, { ok: false, needs_pin: true, error: 'Invalid or missing Dashboard PIN' });
+      }
       if (url.pathname === '/' || url.pathname === '/health') {
         const { cid, tok } = await getAuth(env);
-        return jsonResp(200, { ok: true, has_auth: Boolean(cid && tok), ...istInfo() });
+        return jsonResp(200, {
+          ok: true,
+          has_auth: Boolean(cid && tok),
+          pin_protected: Boolean(String(env.DASHBOARD_PIN || '').trim()),
+          kv_bound: Boolean(env.LIVE_KV),
+          ...istInfo()
+        });
       }
       if (url.pathname === '/quotes') {
         const data = await fetchLiveQuotes(env);
         return jsonResp(200, data);
       }
+      if (request.method === 'POST' && url.pathname === '/auth') {
+        return await handleSaveAuth(request, env);
+      }
       if (request.method === 'POST' && url.pathname === '/renew') {
-        const { cid, tok } = await getAuth(env);
-        const r = await fetch(DHAN_RENEW_URL, { headers: { 'access-token': tok, dhanClientId: cid } });
-        if (!r.ok) return jsonResp(400, { ok: false, error: `Renew HTTP ${r.status}` });
-        const out = await r.json();
-        if (env.LIVE_KV && out.accessToken) {
-          await env.LIVE_KV.put('dhan_client_id', cid);
-          await env.LIVE_KV.put('dhan_access_token', out.accessToken);
-        }
-        return jsonResp(200, { ok: true, expiry: out.expiryTime || '' });
+        const res = await renewDhanToken(env);
+        console.log(JSON.stringify({ event: 'manual_renew', ok: res.ok, expiry: res.expiry || null }));
+        return jsonResp(res.status, res.ok ? { ok: true, expiry: res.expiry } : { ok: false, error: res.error });
       }
       return jsonResp(404, { ok: false, error: 'Not found' });
     } catch (err) {
-      return jsonResp(502, { ok: false, error: String(err && err.message ? err.message : err) });
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(JSON.stringify({ event: 'worker_error', path: url.pathname, error: msg }));
+      return jsonResp(502, { ok: false, error: msg });
     }
+  },
+
+  async scheduled(_controller, env, ctx) {
+    ctx.waitUntil((async () => {
+      try {
+        const res = await renewDhanToken(env);
+        console.log(JSON.stringify({ event: 'cron_renew', ok: res.ok, expiry: res.expiry || null, error: res.error || null }));
+      } catch (err) {
+        console.error(JSON.stringify({ event: 'cron_renew_error', error: err instanceof Error ? err.message : String(err) }));
+      }
+    })());
   }
 };
