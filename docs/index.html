@@ -1915,9 +1915,17 @@ details p{margin:8px 0}
     $('s-mcap').textContent = 'Rs ' + num(x.mcap_cr, 0) + ' Cr';
     $('s-pe').textContent = x.pe ? num(x.pe, 1) + 'x' : 'N/A';
 
-    $('s-range').textContent = (x.close_start != null && x.close_end != null)
+    var rangeTxt = (x.close_start != null && x.close_end != null)
       ? ('Close: Rs ' + num(x.close_start, 2) + ' → Rs ' + num(x.close_end, 2))
       : '';
+    if (x.yahoo_return_pct != null) {
+      var partial = x.yahoo_end_date && state.data && x.yahoo_end_date !== state.data.end_date;
+      var yTag = x.verified === false
+        ? ('⚠ Diff vs Yahoo (' + pct(x.yahoo_return_pct) + ')')
+        : ('✓ Cross-checked' + (partial ? (' thru ' + day(x.yahoo_end_date)) : '') + ' (Yahoo ' + pct(x.yahoo_return_pct) + ')');
+      rangeTxt += (rangeTxt ? ' · ' : '') + yTag;
+    }
+    $('s-range').textContent = rangeTxt;
     $('s-bigday').textContent = day(x.big_day);
     $('s-bigpct').textContent = pct(x.big_day_pct);
     $('s-bigturn').textContent = num(x.big_day_turnover_cr);

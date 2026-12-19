@@ -124,11 +124,29 @@ def fetch_bse_bhavcopy(day):
             continue
     return None
 
+def _is_duplicate_bhavcopy(cur_rows, prev_rows):
+    """Detect stale or DR-mock bhavcopy files that repeat the previous trading day."""
+    if not cur_rows or not prev_rows:
+        return False
+    shared = [sym for sym in cur_rows if sym in prev_rows]
+    if len(shared) < 40:
+        return False
+    sample = shared[:200]
+    same = sum(
+        1
+        for sym in sample
+        if abs(cur_rows[sym]["close"] - prev_rows[sym]["close"]) < 1e-4
+        and abs(cur_rows[sym]["prev"] - prev_rows[sym]["prev"]) < 1e-4
+        and abs(cur_rows[sym]["turnover_cr"] - prev_rows[sym]["turnover_cr"]) < 1e-3
+    )
+    return (same / len(sample)) >= 0.75
+
 def load_month_prices(year, month, today):
     first = dt.date(year, month, 1)
     last = (dt.date(year + (month == 12), month % 12 + 1, 1) - dt.timedelta(days=1))
     end = min(last, today)
     days = {}
+    last_valid = None
     d = first - dt.timedelta(days=10)
     while d <= end:
         nse = fetch_nse_bhavcopy(d)
@@ -137,7 +155,11 @@ def load_month_prices(year, month, today):
             combined = {}
             if bse: combined.update(bse)
             if nse: combined.update(nse)
-            days[d] = combined
+            if last_valid is not None and _is_duplicate_bhavcopy(combined, days[last_valid]):
+                log(f"  Skipping duplicate/stale bhavcopy for {d} (matches {last_valid})")
+            else:
+                days[d] = combined
+                last_valid = d
         d += dt.timedelta(days=1)
         time.sleep(0.4)
     before = sorted(x for x in days if x < first)
@@ -153,28 +175,84 @@ def rank_returns(start, month_dates, days):
         if sym not in base or base[sym]["close"] <= 0:
             continue
         cum, series = 1.0, []
+        last_close = base[sym]["close"]
+        has_corp_action = False
         for d in month_dates:
             row = days[d].get(sym)
             if not row or row["prev"] <= 0:
                 continue
+            if abs(row["prev"] / last_close - 1) > 0.05:
+                has_corp_action = True
             day_change = row["close"] / row["prev"] - 1
             cum *= 1 + day_change
+            last_close = row["close"]
             series.append({"date": d.isoformat(), "cum": cum, "change_pct": round(day_change * 100, 1),
                            "turnover_cr": round(row["turnover_cr"], 1)})
         if not series or series[-1]["date"] != month_dates[-1].isoformat():
             continue
         close_end = latest[sym]["close"]
+        raw = close_end / base[sym]["close"] - 1
+        if not has_corp_action:
+            cum = close_end / base[sym]["close"]
         for p in series:
             p["close"] = round(close_end * p.pop("cum") / cum, 2)
         start_point = {"date": start.isoformat(), "close": round(close_end / cum, 2), "change_pct": None,
                        "turnover_cr": round(base[sym]["turnover_cr"], 1)}
-        raw = close_end / base[sym]["close"] - 1
         out.append({"symbol": sym, "ret": (cum - 1) * 100, "is_sme": base[sym]["is_sme"],
                     "nse_series": latest[sym].get("nse_series", ""),
                     "series": [start_point] + series, "close_start": start_point["close"],
-                    "close_end": close_end, "adjusted": abs(raw - (cum - 1)) > 0.05})
+                    "close_end": close_end, "adjusted": has_corp_action and abs(raw - (cum - 1)) > 0.05})
     out.sort(key=lambda r: -r["ret"])
     return out
+
+def verify_return_yahoo(cand, start_date, end_date, is_bse=False):
+    """Cross-check return against Yahoo Finance on matched trading dates."""
+    symbol = cand["symbol"]
+    series_map = {p["date"]: p["close"] for p in (cand.get("series") or []) if p.get("close")}
+    suffixes = (".BO", ".NS") if is_bse else (".NS", ".BO")
+    p1 = int(dt.datetime.combine(start_date - dt.timedelta(days=5), dt.time.min, tzinfo=dt.timezone.utc).timestamp())
+    p2 = int(dt.datetime.combine(end_date + dt.timedelta(days=2), dt.time.min, tzinfo=dt.timezone.utc).timestamp())
+    ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    for sfx in suffixes:
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol + sfx)}?period1={p1}&period2={p2}&interval=1d"
+        try:
+            r = session.get(url, timeout=10)
+            if r.status_code != 200:
+                continue
+            res = (r.json().get("chart") or {}).get("result") or []
+            if not res:
+                continue
+            ts = res[0].get("timestamp") or []
+            closes = ((res[0].get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+            pts = []
+            for t, c in zip(ts, closes):
+                if c is None or c <= 0:
+                    continue
+                pts.append((dt.datetime.fromtimestamp(t, ist_tz).date(), float(c)))
+            if not pts:
+                continue
+            matched = [p for p in pts if p[0].isoformat() in series_map]
+            start_pts = [p for p in matched if p[0] <= start_date] or [p for p in pts if p[0] <= start_date]
+            end_pts = [p for p in matched if p[0] <= end_date] or [p for p in pts if p[0] <= end_date]
+            if not start_pts or not end_pts:
+                continue
+            y_start_d, y_start = start_pts[-1]
+            y_end_d, y_end = end_pts[-1]
+            if (start_date - y_start_d).days > 5 or (end_date - y_end_d).days > 5 or y_start <= 0 or y_end_d <= y_start_d:
+                continue
+            y_ret = round((y_end / y_start - 1.0) * 100.0, 1)
+            s_c = series_map.get(y_start_d.isoformat())
+            e_c = series_map.get(y_end_d.isoformat())
+            bhav_cmp = round((e_c / s_c - 1.0) * 100.0, 1) if (s_c and e_c) else round(cand["ret"], 1)
+            return {
+                "yahoo_return_pct": y_ret,
+                "yahoo_end_date": y_end_d.isoformat(),
+                "verified": abs(bhav_cmp - y_ret) <= 3.0,
+                "bhav_cmp": bhav_cmp,
+            }
+        except Exception:
+            continue
+    return None
 
 # ----------------------------- Filings Parser -----------------------------
 def fetch_document_text(url, max_chars=12000):
@@ -590,6 +668,13 @@ def build_month(year, month, today, api_key):
             stock["nse_series"] = cand["nse_series"]
         elif info.get("bse_id"):
             stock["bse_id"] = info["bse_id"]
+        v_res = verify_return_yahoo(cand, start, month_dates[-1], is_bse=cand["symbol"].isdigit())
+        if v_res is not None:
+            stock["yahoo_return_pct"] = v_res["yahoo_return_pct"]
+            stock["yahoo_end_date"] = v_res["yahoo_end_date"]
+            stock["verified"] = v_res["verified"]
+            if not v_res["verified"]:
+                log(f"  VERIFY MISMATCH {stock['symbol']} ({v_res['yahoo_end_date']}): bhavcopy {v_res['bhav_cmp']:+.1f}% vs Yahoo {v_res['yahoo_return_pct']:+.1f}%")
         days_back = (today - start).days + 2
         stock["_ev"] = {"quarters": info["quarters"], "announcements": info["announcements"],
                         "deals": deals_map.get(cand["symbol"], []),
