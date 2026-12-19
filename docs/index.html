@@ -440,6 +440,39 @@ details p{margin:8px 0}
 .live-setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
 #live-sec-table tbody tr,#live-scan-table tbody tr{cursor:pointer}
 #live-sec-table tbody tr.selected td{background:var(--accent-soft)}
+.live-charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.live-chart-card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.live-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.live-chart-head h3{font-size:15.5px;margin:0}
+.live-gl-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live-gl-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.live-gl-list{display:flex;flex-direction:column;gap:5px}
+.live-gl-row{display:grid;grid-template-columns:minmax(0,78px) 1fr auto;align-items:center;gap:6px;font-size:12px;text-decoration:none;color:var(--fg);padding:2px 4px;border-radius:5px;transition:background .12s}
+.live-gl-row:hover{background:var(--bg);opacity:1}
+.live-gl-sym{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-gl-track{height:10px;border-radius:999px;background:var(--chip);overflow:hidden}
+.live-gl-bar{height:100%;border-radius:999px;transition:width .25s ease}
+.live-gl-bar.pos{background:linear-gradient(90deg,var(--ok),#10b981)}
+.live-gl-bar.neg{background:linear-gradient(90deg,#fb7185,var(--neg))}
+.live-gl-val{font-variant-numeric:tabular-nums;font-weight:700;font-size:11.5px;min-width:46px;text-align:right}
+.live-hist{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end;height:180px;padding:18px 4px 4px;border-bottom:1px solid var(--line)}
+.live-hist-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.live-hist-n{font-size:11px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.live-hist-bar{width:100%;max-width:42px;min-height:4px;border-radius:6px 6px 2px 2px;transition:height .25s ease}
+.live-hist-lbls{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding-top:4px;text-align:center;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.live-ma-list{display:flex;flex-direction:column;gap:8px}
+.live-ma-row{display:grid;grid-template-columns:108px 1fr 86px;align-items:center;gap:8px;font-size:12px}
+.live-ma-lbl{font-weight:600;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-ma-track{height:11px;border-radius:999px;background:var(--chip);overflow:hidden}
+.live-ma-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.live-ma-num{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);font-size:11.5px;font-weight:600}
+.live-secbar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;max-height:260px;overflow-y:auto;padding-right:4px}
+.live-secbar-btn{display:grid;grid-template-columns:minmax(0,115px) 1fr 56px;align-items:center;gap:6px;width:100%;border:1px solid transparent;border-radius:6px;padding:4px 6px;background:transparent;color:var(--fg);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.live-secbar-btn:hover{background:var(--bg);border-color:var(--line)}
+.live-secbar-btn.active{background:var(--accent-soft);border-color:var(--accent)}
+.live-secbar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+@media (max-width:960px){.live-charts-grid,.live-secbar-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.live-gl-split{grid-template-columns:1fr}}
 @media (min-width:1280px){
   #live-sec-table th,#live-sec-table td,#live-scan-table th,#live-scan-table td{padding:7px 7px;font-size:12.5px}
 }
@@ -1221,6 +1254,49 @@ details p{margin:8px 0}
   <div class="mon-bars-grid" id="live-bars-grid"></div>
 </section>
 
+<!-- 2b. Live Visual Charts: Gainers vs Losers, Distribution, MA Ladder & Sector Breadth -->
+<section aria-labelledby="h-live-charts">
+  <div class="section-head">
+    <h2 id="h-live-charts">Live Breadth, Gainers &amp; Losers Charts</h2>
+    <div class="pill-bar" id="live-chart-scope" role="group" aria-label="Chart universe scope">
+      <button type="button" class="pill-btn active" data-lcscope="all">All NSE</button>
+      <button type="button" class="pill-btn" data-lcscope="5cr">&gt;= 5 Cr &amp; &gt;500 Cr</button>
+      <button type="button" class="pill-btn" data-lcscope="fno">F&amp;O Only</button>
+    </div>
+  </div>
+  <div class="live-charts-grid">
+    <div class="live-chart-card">
+      <div class="live-chart-head">
+        <h3 id="live-gl-title">Top Gainers vs Top Losers</h3>
+        <span class="note" id="live-gl-sub">—</span>
+      </div>
+      <div class="live-gl-split" id="live-chart-gl"></div>
+    </div>
+    <div class="live-chart-card">
+      <div class="live-chart-head">
+        <h3 id="live-dist-title">Move Distribution Histogram</h3>
+        <span class="note" id="live-dist-sub">—</span>
+      </div>
+      <div class="live-hist" id="live-chart-dist"></div>
+      <div class="live-hist-lbls" id="live-chart-dist-lbls"></div>
+    </div>
+    <div class="live-chart-card">
+      <div class="live-chart-head">
+        <h3>MA &amp; Trend Breadth Ladder</h3>
+        <span class="note" id="live-ma-sub">—</span>
+      </div>
+      <div class="live-ma-list" id="live-chart-ma"></div>
+    </div>
+    <div class="live-chart-card">
+      <div class="live-chart-head">
+        <h3 id="live-secbar-title">Sector Breadth &amp; Leaders</h3>
+        <span class="note" id="live-secbar-sub">Click a sector bar to filter</span>
+      </div>
+      <div class="live-secbar-grid" id="live-chart-sec"></div>
+    </div>
+  </div>
+</section>
+
 <!-- 3. Sector-Wise Live Watchlist -->
 <section aria-labelledby="h-live-sectors">
   <div class="section-head">
@@ -1430,6 +1506,7 @@ details p{margin:8px 0}
     lastSyncTs: 0,
     lastErr: '',
     scan: 'all',
+    chartScope: 'all',
     sectorFilter: null,
     liq: 'all',
     minRvol: 0,
@@ -4965,6 +5042,7 @@ details p{margin:8px 0}
           liveState.sectorFilter = g.sec;
           $('live-tc-box').hidden = false;
           $('live-tc-btn').setAttribute('aria-expanded', 'true');
+          renderLiveCharts();
           renderLiveSectors();
           renderLiveScanners();
           $('live-tc-box').scrollIntoView({block: 'nearest', behavior: 'smooth'});
@@ -4992,6 +5070,7 @@ details p{margin:8px 0}
       );
       tr.onclick = function () {
         liveState.sectorFilter = liveState.sectorFilter === g.sec ? null : g.sec;
+        renderLiveCharts();
         renderLiveSectors();
         renderLiveScanners();
         writeParams();
@@ -5200,10 +5279,184 @@ details p{margin:8px 0}
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
+  function getLiveChartRows() {
+    var rows = liveState.rows || [];
+    if (liveState.chartScope === '5cr') {
+      return rows.filter(function (r) { return r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500; });
+    }
+    if (liveState.chartScope === 'fno') {
+      return rows.filter(function (r) { return r.fno; });
+    }
+    return rows;
+  }
+  function renderLiveCharts() {
+    var rows = getLiveChartRows();
+    var qRows = rows.filter(function (r) { return r.hasQ && r.pct != null; });
+    var hasLive = liveState.connected && qRows.length > 0;
+    var src = hasLive ? qRows : rows.filter(function (r) { return r.vs20 != null; });
+    var metricKey = hasLive ? 'pct' : 'vs20';
+    var scopeLbl = liveState.chartScope === 'fno' ? 'F&O' : liveState.chartScope === '5cr' ? '5Cr+ & >500Cr' : 'All NSE';
+
+    // 1. Top 12 Gainers vs Top 12 Losers
+    $('live-gl-title').textContent = hasLive ? 'Top 12 Gainers vs Losers (1D %)' : 'Top 12 Leaders vs Laggards (vs 20SMA)';
+    $('live-gl-sub').textContent = scopeLbl + ' (' + num(src.length, 0) + ' stocks · click to open chart)';
+    var sortedPos = src.filter(function (r) { return r[metricKey] > 0; }).sort(function (a, b) { return b[metricKey] - a[metricKey]; }).slice(0, 12);
+    var sortedNeg = src.filter(function (r) { return r[metricKey] < 0; }).sort(function (a, b) { return a[metricKey] - b[metricKey]; }).slice(0, 12);
+    var maxPos = Math.max.apply(null, sortedPos.map(function (r) { return r[metricKey]; }).concat([1]));
+    var maxNeg = Math.max.apply(null, sortedNeg.map(function (r) { return Math.abs(r[metricKey]); }).concat([1]));
+
+    var mkGlCol = function (title, cls, list, maxV) {
+      var wrap = el('div');
+      var hdr = el('div', 'live-gl-col-title ' + (cls === 'pos' ? 'pos-text' : 'neg-text'), title);
+      var ul = el('div', 'live-gl-list');
+      if (!list.length) {
+        ul.appendChild(el('span', 'note', 'None'));
+      } else {
+        list.forEach(function (r) {
+          var v = r[metricKey];
+          var a = el('a', 'live-gl-row');
+          a.href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(r.sym + '-EQ') + '&interval=1D';
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.title = r.sym + ' (' + r.sec + ') · Rs ' + num(r.ltp, 2) + ' · ' + pct(v);
+          a.appendChild(el('span', 'live-gl-sym', r.sym));
+          var trk = el('div', 'live-gl-track');
+          var bar = el('div', 'live-gl-bar ' + cls);
+          bar.style.width = Math.max(4, Math.min(100, Math.abs(v) / maxV * 100)).toFixed(1) + '%';
+          trk.appendChild(bar);
+          a.appendChild(trk);
+          a.appendChild(el('span', 'live-gl-val ' + (cls === 'pos' ? 'pos-text' : 'neg-text'), pct(v)));
+          ul.appendChild(a);
+        });
+      }
+      wrap.append(hdr, ul);
+      return wrap;
+    };
+    $('live-chart-gl').replaceChildren(
+      mkGlCol(hasLive ? 'Top Gainers' : 'Strongest >20SMA', 'pos', sortedPos, maxPos),
+      mkGlCol(hasLive ? 'Top Losers' : 'Weakest <20SMA', 'neg', sortedNeg, maxNeg)
+    );
+
+    // 2. Return / Distance Distribution Histogram
+    $('live-dist-title').textContent = hasLive ? 'Live Return Distribution (1D %)' : '20SMA Distance Distribution (Baseline)';
+    $('live-dist-sub').textContent = num(src.length, 0) + ' stocks across buckets';
+    var buckets = hasLive ? [
+      {lbl: '<=-5%', neg: true, fn: function (v) { return v <= -5; }},
+      {lbl: '-5..-3', neg: true, fn: function (v) { return v > -5 && v <= -3; }},
+      {lbl: '-3..-1', neg: true, fn: function (v) { return v > -3 && v <= -1; }},
+      {lbl: '-1..0', neg: true, fn: function (v) { return v > -1 && v < 0; }},
+      {lbl: '0..+1', neg: false, fn: function (v) { return v >= 0 && v < 1; }},
+      {lbl: '+1..+3', neg: false, fn: function (v) { return v >= 1 && v < 3; }},
+      {lbl: '+3..+5', neg: false, fn: function (v) { return v >= 3 && v < 5; }},
+      {lbl: '>=+5%', neg: false, fn: function (v) { return v >= 5; }}
+    ] : [
+      {lbl: '<=-10%', neg: true, fn: function (v) { return v <= -10; }},
+      {lbl: '-10..-5', neg: true, fn: function (v) { return v > -10 && v <= -5; }},
+      {lbl: '-5..0', neg: true, fn: function (v) { return v > -5 && v < 0; }},
+      {lbl: '0..+5', neg: false, fn: function (v) { return v >= 0 && v < 5; }},
+      {lbl: '+5..+10', neg: false, fn: function (v) { return v >= 5 && v < 10; }},
+      {lbl: '>=+10%', neg: false, fn: function (v) { return v >= 10; }}
+    ];
+    var counts = buckets.map(function (b) {
+      var n = 0;
+      src.forEach(function (r) { if (b.fn(r[metricKey])) n++; });
+      return n;
+    });
+    var maxB = Math.max.apply(null, counts.concat([1]));
+    $('live-chart-dist').replaceChildren.apply($('live-chart-dist'), buckets.map(function (b, idx) {
+      var n = counts[idx];
+      var col = el('div', 'live-hist-col');
+      col.title = b.lbl + ': ' + n + ' stocks (' + num(n / (src.length || 1) * 100, 1) + '%)';
+      col.appendChild(el('span', 'live-hist-n', String(n)));
+      var bar = el('div', 'live-hist-bar');
+      bar.style.height = Math.max(3, Math.round(n / maxB * 130)) + 'px';
+      bar.style.background = b.neg ? 'linear-gradient(180deg,#fb7185,var(--neg))' : 'linear-gradient(180deg,#10b981,var(--ok))';
+      col.appendChild(bar);
+      return col;
+    }));
+    $('live-chart-dist-lbls').replaceChildren.apply($('live-chart-dist-lbls'), buckets.map(function (b) {
+      return el('span', null, b.lbl);
+    }));
+
+    // 3. MA & Trend Breadth Ladder
+    var maTot = rows.length || 1;
+    var c10 = 0, c20 = 0, ce20 = 0, c50 = 0, c200 = 0, t200 = 0, cTi = 0, cGrn = 0, cStr = 0, cRv = 0;
+    rows.forEach(function (r) {
+      if (r.abv10) c10++;
+      if (r.abv20) c20++;
+      if (r.abvE20) ce20++;
+      if (r.abv50) c50++;
+      if (r.abv200 != null) { t200++; if (r.abv200) c200++; }
+      if (r.ti65 != null && r.ti65 >= 1.05) cTi++;
+      if (r.hasQ && r.pct != null && r.pct > 0) cGrn++;
+      if (r.hasQ && r.rpos != null && r.rpos >= 70) cStr++;
+      if (r.hasQ && r.rvol != null && r.rvol >= 2) cRv++;
+    });
+    var maItems = [
+      {lbl: '> 10 SMA', n: c10, d: maTot},
+      {lbl: '> 20 SMA', n: c20, d: maTot},
+      {lbl: '> 20 EMA', n: ce20, d: maTot},
+      {lbl: '> 50 SMA', n: c50, d: maTot},
+      {lbl: '> 200 SMA', n: c200, d: t200 || maTot},
+      {lbl: 'TI65 >= 1.05', n: cTi, d: maTot}
+    ];
+    if (hasLive) {
+      maItems.unshift({lbl: 'Green (1D >0%)', n: cGrn, d: qRows.length || maTot});
+      maItems.push({lbl: 'Strong Cls >=70%', n: cStr, d: qRows.length || maTot});
+      maItems.push({lbl: 'RVOL >= 2.0x', n: cRv, d: qRows.length || maTot});
+    }
+    $('live-ma-sub').textContent = scopeLbl + ' (' + num(maTot, 0) + ' stocks)';
+    $('live-chart-ma').replaceChildren.apply($('live-chart-ma'), maItems.map(function (m) {
+      var p = m.d ? (m.n / m.d * 100) : 0;
+      var row = el('div', 'live-ma-row');
+      row.appendChild(el('span', 'live-ma-lbl', m.lbl));
+      var trk = el('div', 'live-ma-track');
+      var fill = el('div', 'live-ma-fill');
+      fill.style.width = Math.max(0, Math.min(100, p)).toFixed(1) + '%';
+      fill.style.background = p >= 60 ? 'var(--ok)' : p >= 45 ? 'var(--accent)' : p >= 30 ? 'var(--warn)' : 'var(--neg)';
+      trk.appendChild(fill);
+      row.appendChild(trk);
+      row.appendChild(el('span', 'live-ma-num', num(p, 1) + '% (' + m.n + ')'));
+      return row;
+    }));
+
+    // 4. Sector Breadth & Movers Bar Chart
+    var secs = groupLiveSectors(rows).filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
+    if (hasLive) {
+      secs.sort(function (a, b) { return (b.avgPct || 0) - (a.avgPct || 0); });
+      $('live-secbar-title').textContent = 'Sector Performance (Live Avg 1D %)';
+    } else {
+      secs.sort(function (a, b) { return b.p20 - a.p20; });
+      $('live-secbar-title').textContent = 'Sector Breadth (% Above 20SMA)';
+    }
+    var maxSecAbs = hasLive ? Math.max.apply(null, secs.map(function (g) { return Math.abs(g.avgPct || 0); }).concat([1])) : 100;
+    $('live-chart-sec').replaceChildren.apply($('live-chart-sec'), secs.map(function (g) {
+      var btn = el('button', 'live-secbar-btn' + (liveState.sectorFilter === g.sec ? ' active' : ''));
+      btn.type = 'button';
+      var val = hasLive ? (g.avgPct || 0) : g.p20;
+      btn.title = g.sec + ' (' + g.n + ' stocks) · >20SMA: ' + num(g.p20, 1) + '%' + (hasLive ? (' · Avg 1D: ' + pct(val)) : '');
+      btn.appendChild(el('span', 'live-secbar-name', g.sec));
+      var trk = el('div', 'live-gl-track');
+      var bar = el('div', 'live-gl-bar ' + (val >= (hasLive ? 0 : 45) ? 'pos' : 'neg'));
+      bar.style.width = Math.max(4, Math.min(100, Math.abs(val) / maxSecAbs * 100)).toFixed(1) + '%';
+      trk.appendChild(bar);
+      btn.appendChild(trk);
+      btn.appendChild(el('span', 'live-gl-val ' + (val >= (hasLive ? 0 : 45) ? 'pos-text' : 'neg-text'), hasLive ? pct(val) : (num(val, 0) + '%')));
+      btn.onclick = function () {
+        liveState.sectorFilter = liveState.sectorFilter === g.sec ? null : g.sec;
+        renderLiveCharts();
+        renderLiveSectors();
+        renderLiveScanners();
+        writeParams();
+      };
+      return btn;
+    }));
+  }
   function renderAllLive() {
     liveBuildRows();
     renderLiveStatus();
     renderLiveBreadth();
+    renderLiveCharts();
     renderLiveSectors();
     renderLiveScanners();
   }
@@ -5296,8 +5549,20 @@ details p{margin:8px 0}
     });
   };
   $('live-liq').onchange = function () { liveState.liq = $('live-liq').value; renderLiveScanners(); };
+  var liveChartBtns = $('live-chart-scope').querySelectorAll('button[data-lcscope]');
+  for (var lci = 0; lci < liveChartBtns.length; lci++) {
+    (function (btn) {
+      btn.onclick = function () {
+        liveState.chartScope = btn.getAttribute('data-lcscope');
+        for (var j = 0; j < liveChartBtns.length; j++) {
+          liveChartBtns[j].classList.toggle('active', liveChartBtns[j] === btn);
+        }
+        renderLiveCharts();
+      };
+    })(liveChartBtns[lci]);
+  }
   $('live-min-rvol').onchange = function () { liveState.minRvol = Number($('live-min-rvol').value) || 0; renderLiveScanners(); };
-  $('live-clear-sec').onclick = function () { liveState.sectorFilter = null; renderLiveSectors(); renderLiveScanners(); writeParams(); };
+  $('live-clear-sec').onclick = function () { liveState.sectorFilter = null; renderLiveCharts(); renderLiveSectors(); renderLiveScanners(); writeParams(); };
   $('live-search').addEventListener('input', function () {
     liveState.query = $('live-search').value;
     $('live-search-clear').hidden = !liveState.query;
