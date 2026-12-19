@@ -125,11 +125,15 @@ async function fetchLiveQuotes(env) {
   };
 
   for (let i = 0; i < sids.length; i += 1000) {
-    if (i > 0) await new Promise(res => setTimeout(res, 1050));
+    if (i > 0) await new Promise(res => setTimeout(res, 1150));
     const chunk = sids.slice(i, i + 1000);
     const body = { NSE_EQ: chunk };
     if (i === 0 && idxIds.length) body.IDX_I = idxIds;
-    const r = await fetch(DHAN_QUOTE_URL, { method: 'POST', headers, body: JSON.stringify(body) });
+    let r = await fetch(DHAN_QUOTE_URL, { method: 'POST', headers, body: JSON.stringify(body) });
+    if (r.status === 429) {
+      await new Promise(res => setTimeout(res, 1200));
+      r = await fetch(DHAN_QUOTE_URL, { method: 'POST', headers, body: JSON.stringify(body) });
+    }
     if (!r.ok) {
       const msg = await r.text();
       throw new Error(`DhanHQ HTTP ${r.status}: ${msg.slice(0, 200)}`);

@@ -5591,6 +5591,9 @@ details p{margin:8px 0}
         liveState.lastSyncTs = Date.now();
         liveState.lastErr = '';
         if (liveState.sortKey === 'vs20' && !liveState._userSorted) liveState.sortKey = 'pct';
+        if ($('live-setup-box') && !$('live-setup-box').hidden) {
+          $('live-auth-msg').textContent = 'Connected! Streaming ' + Object.keys(liveState.quotes).length + ' stocks.';
+        }
       } else {
         liveState.connected = false;
         liveState.lastErr = (d && d.error) || 'Feed returned offline';
@@ -5598,12 +5601,17 @@ details p{margin:8px 0}
           $('live-setup-box').hidden = false;
           $('live-setup-toggle').setAttribute('aria-expanded', 'true');
           $('live-auth-msg').textContent = 'Worker requires your Dashboard PIN — enter Worker PIN above, then Refresh Now.';
+        } else if ($('live-setup-box') && !$('live-setup-box').hidden) {
+          $('live-auth-msg').textContent = 'Quote error: ' + liveState.lastErr;
         }
       }
       renderAllLive();
     }).catch(function (err) {
       liveState.connected = false;
       liveState.lastErr = String(err && err.message || 'Proxy not running');
+      if ($('live-setup-box') && !$('live-setup-box').hidden) {
+        $('live-auth-msg').textContent = 'Connection error: ' + liveState.lastErr;
+      }
       renderAllLive();
     });
   }
@@ -5640,7 +5648,13 @@ details p{margin:8px 0}
     try { localStorage.setItem('live_poll_ms', String(liveState.pollMs)); } catch (e) {}
     startLiveTimer();
   };
-  $('live-refresh-btn').onclick = fetchLiveQuotes;
+  $('live-refresh-btn').onclick = function () {
+    try {
+      localStorage.setItem('live_feed_url', liveFeedBase());
+      localStorage.setItem('live_feed_pin', $('live-pin').value.trim());
+    } catch (e) {}
+    fetchLiveQuotes();
+  };
   $('live-setup-toggle').onclick = function () {
     var box = $('live-setup-box');
     box.hidden = !box.hidden;
@@ -5650,7 +5664,10 @@ details p{margin:8px 0}
     var cid = $('live-cid').value.trim();
     var tok = $('live-tok').value.trim().replace(/^Bearer\s+/i, '');
     if (!cid || !tok) { $('live-auth-msg').textContent = 'Enter both Client ID and Access Token first.'; return; }
-    try { localStorage.setItem('live_feed_pin', $('live-pin').value.trim()); } catch (e) {}
+    try {
+      localStorage.setItem('live_feed_url', liveFeedBase());
+      localStorage.setItem('live_feed_pin', $('live-pin').value.trim());
+    } catch (e) {}
     $('live-auth-msg').textContent = 'Verifying Dhan token…';
     liveFetchJson('/auth', {
       method: 'POST',
@@ -5658,9 +5675,9 @@ details p{margin:8px 0}
       body: JSON.stringify({client_id: cid, access_token: tok})
     }).then(function (res) {
       if (res && res.ok) {
-        $('live-auth-msg').textContent = 'Connected & saved! Client ID ' + (res.client_id || cid) + ' verified against DhanHQ.';
+        $('live-auth-msg').textContent = 'Connected & saved! Loading 2,978 NSE quotes…';
         $('live-tok').value = '';
-        fetchLiveQuotes();
+        setTimeout(fetchLiveQuotes, 1300);
       } else {
         $('live-auth-msg').textContent = 'Auth failed: ' + ((res && res.error) || 'Check Client ID / Token / PIN');
       }
