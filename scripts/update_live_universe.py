@@ -189,18 +189,31 @@ def build_universe() -> dict:
         warnings.simplefilter("ignore", RuntimeWarning)
         avg_t20 = np.nanmean(T[-20:], axis=0)
         V = np.where((C > 0) & np.isfinite(C) & (T > 0), (T * 100000.0) / C, 0.0)
+        avg_v10 = np.nanmean(V[-10:], axis=0)
         avg_v20 = np.nanmean(V[-20:], axis=0)
+        avg_v50 = np.nanmean(V[-50:], axis=0)
         sma7 = np.nanmean(C[-7:], axis=0)
         sma65 = np.nanmean(C[-65:], axis=0)
         min65 = np.nanmin(C[-64:], axis=0)
         max65 = np.nanmax(C[-64:], axis=0)
         h252 = np.nanmax(H[-min(252, H.shape[0]):], axis=0)
         l252 = np.nanmin(L[-min(252, L.shape[0]):], axis=0)
+        rng3 = np.nanmax(H[-3:] - L[-3:], axis=0)
+        min_turn2 = np.nanmin(T[-2:], axis=0)
         tr = np.maximum(
             H[-14:] - L[-14:],
             np.maximum(np.abs(H[-14:] - C[-15:-1]), np.abs(L[-14:] - C[-15:-1])),
         )
         atr14 = np.nanmean(tr, axis=0)
+        rets_10 = (C[-10:] / C[-11:-1] - 1.0) * 100.0
+        min_ret_10 = np.nanmin(rets_10, axis=0)
+        max_ret_10 = np.nanmax(rets_10, axis=0)
+        up3_prior = (C[-1] > C[-2]) & (C[-2] > C[-3]) & (C[-3] > C[-4])
+        dn3_prior = (C[-1] < C[-2]) & (C[-2] < C[-3]) & (C[-3] < C[-4])
+        prev_rng = H[-1] - L[-1]
+        prev_narrow_neg = (prev_rng <= 0.9 * atr14) | (C[-1] <= C[-2])
+        prev_narrow_pos = (prev_rng <= 0.9 * atr14) | (C[-1] >= C[-2])
+        prev_pct_le2 = np.where(C[-2] > 0, ((C[-1] / C[-2]) - 1.0) * 100.0 <= 2.0, False)
 
     # Prior N-1 sums so live SMA_N = (prior_sum + ltp) / N accurately mid-session
     def prior_sum(win: int) -> np.ndarray:
@@ -232,6 +245,17 @@ def build_universe() -> dict:
 
         e20_val = float(ema20_arr[i]) if (ema20_arr is not None and np.isfinite(ema20_arr[i])) else None
         ti65_val = round(float(sma7[i] / sma65[i]), 3) if (np.isfinite(sma7[i]) and np.isfinite(sma65[i]) and sma65[i] > 0) else None
+        dt_val = round(float(c_now[i] / l252[i]), 2) if (np.isfinite(l252[i]) and l252[i] > 0) else None
+        sb_mask = (
+            (1 if bool(up3_prior[i]) else 0)
+            | (2 if bool(dn3_prior[i]) else 0)
+            | (4 if bool(prev_narrow_neg[i]) else 0)
+            | (8 if bool(prev_narrow_pos[i]) else 0)
+            | (16 if (np.isfinite(min_ret_10[i]) and min_ret_10[i] > -4.0) else 0)
+            | (32 if (np.isfinite(max_ret_10[i]) and max_ret_10[i] < 4.0) else 0)
+            | (64 if bool(prev_pct_le2[i]) else 0)
+            | (128 if (np.isfinite(min_turn2[i]) and min_turn2[i] >= 100.0) else 0)
+        )
         rows.append({
             "s": sym,
             "id": sid,
@@ -240,19 +264,27 @@ def build_universe() -> dict:
             "l5": 1 if is_liq500 else 0,
             "mc": round(mc, 1) if mc > 0 else None,
             "pc": round(float(c_now[i]), 2),
+            "ph": round(float(H[-1, i]), 2) if np.isfinite(H[-1, i]) else None,
+            "pl": round(float(L[-1, i]), 2) if np.isfinite(L[-1, i]) else None,
             "s10": round(float(sum9[i]), 2) if np.isfinite(sum9[i]) else None,
             "s20": round(float(sum19[i]), 2) if np.isfinite(sum19[i]) else None,
             "s50": round(float(sum49[i]), 2) if np.isfinite(sum49[i]) else None,
             "s200": round(float(sum199[i]), 2) if np.isfinite(sum199[i]) else None,
             "e20": round(e20_val, 2) if e20_val is not None else None,
+            "vp": int(round(float(V[-1, i]))) if np.isfinite(V[-1, i]) else 0,
+            "av10": int(round(float(avg_v10[i]))) if np.isfinite(avg_v10[i]) else 0,
             "av20": int(round(float(avg_v20[i]))) if np.isfinite(avg_v20[i]) else 0,
+            "av50": int(round(float(avg_v50[i]))) if np.isfinite(avg_v50[i]) else 0,
             "at20": at20_cr,
             "atr": round(float(atr14[i]), 2) if np.isfinite(atr14[i]) else None,
+            "rng3": round(float(rng3[i]), 2) if np.isfinite(rng3[i]) else None,
             "h52": round(float(h252[i]), 2) if np.isfinite(h252[i]) else None,
             "l52": round(float(l252[i]), 2) if np.isfinite(l252[i]) else None,
             "min65": round(float(min65[i]), 2) if np.isfinite(min65[i]) else None,
             "max65": round(float(max65[i]), 2) if np.isfinite(max65[i]) else None,
             "ti65": ti65_val,
+            "dt": dt_val,
+            "sb": sb_mask,
         })
 
     rows.sort(key=lambda r: (-(r["mc"] or 0.0), r["s"]))

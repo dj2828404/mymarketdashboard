@@ -981,8 +981,17 @@ details p{margin:8px 0}
 <header class="header">
   <div class="bar-top">
     <div>
-      <div class="kicker">Stockbee EOD Engine · Situational Awareness &amp; Setups</div>
+      <div class="kicker" id="sb-kicker">Stockbee EOD Engine · Situational Awareness &amp; Setups</div>
       <h1>Stockbee Scanner</h1>
+    </div>
+    <div class="controls-top">
+      <div class="pill-bar" id="sb-mode-switch" role="group" aria-label="Stockbee data mode">
+        <button type="button" class="pill-btn active" data-sbmode="eod">EOD (Closing)</button>
+        <button type="button" class="pill-btn" data-sbmode="live">Live Intraday (Dhan)</button>
+      </div>
+      <span class="live-pill preview" id="sb-live-pill" hidden>Connecting…</span>
+      <button type="button" class="btn btn-ghost" id="sb-live-refresh" hidden>Refresh Live</button>
+      <button type="button" class="btn btn-ghost" id="sb-live-setup-btn" hidden>Dhan Setup ↗</button>
     </div>
   </div>
   <p class="lede" id="sb-takeaway">Loading NSE Stockbee Market Monitor verdict &amp; EOD breakout / anticipation scans…</p>
@@ -1513,7 +1522,10 @@ details p{margin:8px 0}
   };
   var sbState = {
     initialized: false,
+    mode: 'eod',
     data: null,
+    eodData: null,
+    timerId: null,
     scan: 'bull_mb',
     liq: '5cr',
     minScore: 5,
@@ -1649,21 +1661,26 @@ details p{margin:8px 0}
       ? 'FII / DII Data · My Market Dashboard'
       : 'Monthly Gainers · My Market Dashboard';
     if (isLive) {
+      stopSbTimer();
       if (!liveState.initialized) initLive();
       else startLiveTimer();
     } else {
       stopLiveTimer();
-      if (isFii) {
-        if (!fiiState.initialized) initFii();
-        else drawFiiChart();
-      } else if (isMon) {
-        if (!monState.initialized) initMonitor();
-        else drawMonChart();
-      } else if (isSb) {
+      if (isSb) {
         if (!sbState.initialized) initStockbee();
+        else if (sbState.mode === 'live') { startSbTimer(); refreshStockbeeLive(); }
       } else {
-        if (!state.months.length) initGainers();
-        else if (state.data) drawChart(current(getActiveList()));
+        stopSbTimer();
+        if (isFii) {
+          if (!fiiState.initialized) initFii();
+          else drawFiiChart();
+        } else if (isMon) {
+          if (!monState.initialized) initMonitor();
+          else drawMonChart();
+        } else {
+          if (!state.months.length) initGainers();
+          else if (state.data) drawChart(current(getActiveList()));
+        }
       }
     }
     if (!skipUrl) writeParams();
@@ -4614,8 +4631,17 @@ details p{margin:8px 0}
     if (!d) return;
     var v = d.verdict || {};
     var c = d.counts || {};
-    $('sb-takeaway').textContent = 'As of ' + day(d.date, true) + ': Verdict is ' + (v.verdict || '—') + ' (' + (v.direction || '—') + ', suggested risk ' + (v.risk_pct || '—') + '). Found ' + (c.bull_mb || 0) + ' Bullish Bursts, ' + (c.bull_ant || 0) + ' Long Anticipation coils, ' + (c.ep_shock || 0) + ' EP Vol Shocks, ' + (c.bear_bd || 0) + ' Breakdowns, and ' + (c.fno_strong || 0) + ' F&O Strong Close (>=70%) stocks.';
-    $('sb-period').textContent = 'Scanned ' + num(d.universe_checked, 0) + ' liquid NSE EQ/BE stocks (' + num(d.fno_count, 0) + ' F&O underlyings, ' + num(c.liq_500cr || 0, 0) + ' stocks >=5Cr 20D Turn & >500Cr MCap; locked H==L circuit ticks excluded in bursts).';
+    var isLive = sbState.mode === 'live' && d.is_live;
+    $('sb-kicker').textContent = isLive
+      ? 'Stockbee Live Intraday Engine (DhanHQ) · Pace-Adjusted Scans'
+      : 'Stockbee EOD Engine · Situational Awareness & Setups';
+    $('sb-takeaway').textContent = (isLive ? ('LIVE (' + (d.ist || d.date) + ')') : ('As of ' + day(d.date, true)))
+      + ': Verdict is ' + (v.verdict || '—') + ' (' + (v.direction || '—') + ', suggested risk ' + (v.risk_pct || '—')
+      + '). Found ' + (c.bull_mb || 0) + ' Bullish Bursts, ' + (c.bull_ant || 0) + ' Long Anticipation coils, '
+      + (c.ep_shock || 0) + ' EP Vol Shocks, ' + (c.bear_bd || 0) + ' Breakdowns, and ' + (c.fno_strong || 0) + ' F&O Strong Close (>=70%) stocks.';
+    $('sb-period').textContent = (isLive ? 'Live Dhan quotes on ' : 'Scanned ') + num(d.universe_checked, 0)
+      + ' NSE EQ/BE stocks (' + num(d.fno_count, 0) + ' F&O underlyings, ' + num(c.liq_500cr || 0, 0)
+      + ' stocks >=5Cr 20D Turn & >500Cr MCap' + (isLive ? '; pace-adjusted intraday volume' : '; locked H==L circuit ticks excluded in bursts') + ').';
     if (d.generated_at) $('sb-generated').textContent = 'Last generated ' + String(d.generated_at).slice(0, 10) + '.';
     renderSbVerdict();
     renderSbSubtabsCounts();
@@ -4705,6 +4731,354 @@ details p{margin:8px 0}
       };
     })(sbSubBtns[sbi]);
   }
+  function stopSbTimer() {
+    if (sbState.timerId) {
+      clearInterval(sbState.timerId);
+      sbState.timerId = null;
+    }
+  }
+  function startSbTimer() {
+    stopSbTimer();
+    var ms = liveState.pollMs || 30000;
+    if (state.view !== 'stockbee' || sbState.mode !== 'live' || ms <= 0) return;
+    sbState.timerId = setInterval(function () {
+      if (document.visibilityState === 'visible' && state.view === 'stockbee' && sbState.mode === 'live') {
+        refreshStockbeeLive();
+      }
+    }, ms);
+  }
+  function buildLiveStockbeeData() {
+    var u = liveState.universe;
+    var qMap = liveState.quotes || {};
+    var eod = sbState.eodData || {};
+    if (!u || !u.stocks || !Object.keys(qMap).length) return eod;
+
+    var eodSparks = {};
+    if (eod.scans) {
+      Object.keys(eod.scans).forEach(function (k) {
+        (eod.scans[k] || []).forEach(function (r) {
+          if (r.spark && r.spark.length && !eodSparks[r.sym]) eodSparks[r.sym] = r.spark;
+        });
+      });
+    }
+
+    var pace = Math.max(0.05, Math.min(1, liveState.marketOpen ? (liveState.elapsedFrac || 1) : 1));
+    var scans = {
+      bull_mb: [], bull_ant: [], ep_shock: [], bear_bd: [], bear_ant: [],
+      fno_list: [], liq_500cr: [], fno_strong: []
+    };
+    var fnoCount = 0, checked = 0, b4Live = 0, s4Live = 0;
+
+    function mkSbRow(st, d, side, tags, checks, trigPx) {
+      var stop = side === 'long' ? d.low : d.high;
+      var trig = trigPx != null ? trigPx : d.ltp;
+      var riskPer = side === 'long' ? (trig - stop) : (stop - trig);
+      if (riskPer <= 0) {
+        riskPer = Math.max(trig * 0.01, 0.05);
+        stop = side === 'long' ? (trig - riskPer) : (trig + riskPer);
+      }
+      var riskPct = trig > 0 ? (riskPer / trig * 100) : 0;
+      var score = 0;
+      checks.forEach(function (c) { if (c.ok) score++; });
+      var sp = eodSparks[st.s] ? eodSparks[st.s].slice() : [d.pc];
+      sp.push(Math.round(d.ltp * 100) / 100);
+      return {
+        sym: st.s,
+        sec: st.sec || '—',
+        fno: !!st.f,
+        mcap_cr: st.mc,
+        c: Math.round(d.ltp * 100) / 100,
+        o: Math.round(d.open * 100) / 100,
+        h: Math.round(d.high * 100) / 100,
+        l: Math.round(d.low * 100) / 100,
+        pct: Math.round(d.pct * 100) / 100,
+        oc_pct: Math.round(d.oc_pct * 100) / 100,
+        gap_pct: Math.round(d.gap_pct * 100) / 100,
+        rpos: Math.round(d.rpos * 10) / 10,
+        turn_cr: Math.round(d.turn_cr * 100) / 100,
+        avg_turn_cr: st.at20 || 0,
+        vx20: Math.round(d.vx20 * 100) / 100,
+        vx50: Math.round(d.vx50 * 100) / 100,
+        ti65: st.ti65 || 0,
+        dt: st.dt || 0,
+        atr_pct: d.ltp > 0 && st.atr ? Math.round((st.atr / d.ltp) * 10000) / 100 : 0,
+        trig: Math.round(trig * 100) / 100,
+        stop: Math.round(stop * 100) / 100,
+        risk_pct: Math.round(riskPct * 100) / 100,
+        score: score,
+        max_score: checks.length,
+        tags: tags,
+        checks: checks,
+        spark: sp
+      };
+    }
+
+    u.stocks.forEach(function (st) {
+      if (st.f) fnoCount++;
+      var q = qMap[String(st.id)];
+      if (!Array.isArray(q) || q[0] <= 0) return;
+      var ltp = q[0], open = q[1] || ltp, high = q[2] || ltp, low = q[3] || ltp;
+      var pc = (q[4] > 0 ? q[4] : st.pc) || 0;
+      if (pc <= 0 || open <= 0) return;
+      checked++;
+      var vol = q[5] || 0, avgPx = q[6] || ltp;
+      var turnCr = (vol * avgPx) / 1e7;
+      var paceVol = vol / pace;
+      var paceTurnCr = turnCr / pace;
+      var pct1 = (ltp / pc - 1) * 100;
+      var ocPct = (ltp - open) / open * 100;
+      var gapPct = (open / pc - 1) * 100;
+      var rn = high - low;
+      var rpos = rn > 0 ? ((ltp - low) / rn * 100) : 50;
+      var av10 = Math.max(st.av10 || 1, 1);
+      var av20 = Math.max(st.av20 || 1, 1);
+      var av50 = Math.max(st.av50 || 1, 1);
+      var vx20 = paceVol / av20;
+      var vx50 = paceVol / av50;
+      var dObj = {ltp: ltp, open: open, high: high, low: low, pc: pc, pct: pct1, oc_pct: ocPct, gap_pct: gapPct, rpos: rpos, turn_cr: turnCr, vx20: vx20, vx50: vx50};
+
+      if (pct1 >= 4 && paceTurnCr >= 1 && (st.at20 || 0) >= 1) b4Live++;
+      if (pct1 <= -4 && paceTurnCr >= 1 && (st.at20 || 0) >= 1) s4Live++;
+
+      var sb = st.sb || 0;
+      var up3Prior = (sb & 1) !== 0;
+      var dn3Prior = (sb & 2) !== 0;
+      var prevNarNeg = (sb & 4) !== 0;
+      var prevNarPos = (sb & 8) !== 0;
+      var noBd4 = (sb & 16) !== 0;
+      var noBo4 = (sb & 32) !== 0;
+      var prevLe2 = (sb & 64) !== 0;
+      var minT2Ok = (sb & 128) !== 0;
+      var a14 = st.atr || 0;
+      var t65 = st.ti65 || 0;
+      var dt = st.dt || 0;
+      var vp = st.vp || 0;
+      var sma20 = st.s20 != null ? ((st.s20 + ltp) / 20) : 0;
+      var cnh = rn > 0 && ((ltp - low) / rn >= 0.65) && ltp >= open;
+      var cnl = rn > 0 && ((high - ltp) / rn >= 0.60) && ltp <= open;
+      var liqBase = ltp >= 20 && ltp <= 20000 && (st.at20 || 0) >= 1 && rn > 0 && a14 > 0;
+
+      if (liqBase && paceTurnCr >= 0.5) {
+        // 1. Bullish Burst
+        var is4pBo = pct1 >= 4 && paceVol > vp && paceTurnCr >= 1;
+        var isRsBo = ocPct >= 3 && (ltp - open) >= 1.2 * a14 && paceTurnCr >= 2;
+        var isRngExp = st.rng3 && rn > st.rng3 && prevLe2 && pct1 >= 3 && paceVol > vp && paceTurnCr >= 1.5;
+        if ((is4pBo || isRsBo || isRngExp) && ocPct > 0) {
+          var tags1 = [];
+          if (is4pBo) tags1.push('4% BO');
+          if (isRsBo) tags1.push('₹ BO');
+          if (isRngExp) tags1.push('3D RE');
+          if (t65 >= 1.05) tags1.push('TI65+');
+          if (dt >= 1.8) tags1.push('DT');
+          if (pct1 > 8) tags1.push('Ext >8%');
+          var stopPct1 = ltp > 0 ? ((ltp - low) / ltp * 100) : 99;
+          scans.bull_mb.push(mkSbRow(st, dObj, 'long', tags1, [
+            {k: 'Close near high (>=65%)', ok: cnh},
+            {k: 'Not up 3 days prior', ok: !up3Prior},
+            {k: 'Prior narrow/neg day', ok: prevNarNeg},
+            {k: 'No -4% BD in 10D', ok: noBd4},
+            {k: 'TI65 >= 1.03 (Trend)', ok: t65 >= 1.03},
+            {k: 'Pace Vol > prev & >= 1.2x 10D', ok: paceVol > vp && paceVol >= 1.2 * av10},
+            {k: 'Not extended (<15% >20SMA)', ok: sma20 > 0 ? ltp < 1.15 * sma20 : false},
+            {k: 'Day move <= 8% & Risk <= 8%', ok: pct1 <= 8 && stopPct1 <= 8}
+          ]));
+        }
+        // 2. Bullish Anticipation
+        if ((t65 >= 1.05 || dt >= 1.8) && pct1 >= -1.5 && pct1 <= 1.5 && minT2Ok && paceTurnCr >= 1 && !up3Prior && noBd4 && rn <= 1.05 * a14) {
+          var tags2 = [];
+          if (t65 >= 1.05) tags2.push('TI65+');
+          if (dt >= 1.8) tags2.push('DT');
+          if (rn <= 0.75 * a14) tags2.push('NR Coil');
+          var trigB = st.ph ? Math.max(high, st.ph) : high;
+          scans.bull_ant.push(mkSbRow(st, dObj, 'long', tags2, [
+            {k: 'Tight range <= 0.85x ATR', ok: rn <= 0.85 * a14},
+            {k: 'Low vol pullback (<10D avg)', ok: paceVol < av10},
+            {k: 'No -4% BD in 10D', ok: noBd4},
+            {k: 'Not up 3 days prior', ok: !up3Prior},
+            {k: 'TI65 >= 1.05', ok: t65 >= 1.05},
+            {k: 'Double Trouble >= 1.8x', ok: dt >= 1.8},
+            {k: 'Within 10% of 20SMA', ok: sma20 > 0 ? ltp <= 1.10 * sma20 : false}
+          ], trigB));
+        }
+        // 3. EP / Volume Shock
+        if ((pct1 >= 5 || gapPct >= 4) && vx50 >= 3 && paceTurnCr >= 5) {
+          var tags3 = ['EP Vol Shock'];
+          if (vx50 >= 5 || paceTurnCr >= 50) tags3.push('Mega Vol');
+          if (gapPct >= 4) tags3.push('Gap +' + gapPct.toFixed(1) + '%');
+          if (t65 >= 1.05) tags3.push('TI65+');
+          scans.ep_shock.push(mkSbRow(st, dObj, 'long', tags3, [
+            {k: 'Pace Vol >= 5x 50D Avg', ok: vx50 >= 5},
+            {k: 'Pace Turnover >= Rs 25 Cr', ok: paceTurnCr >= 25},
+            {k: 'Close near high (>=60%)', ok: cnh},
+            {k: 'Gap up >= 3%', ok: gapPct >= 3},
+            {k: 'Move >= 8%', ok: pct1 >= 8},
+            {k: 'Up from open (C > O)', ok: ocPct > 0},
+            {k: 'Not extended prior (no -4% 10D)', ok: noBd4}
+          ]));
+        }
+        // 4. Bearish Breakdown
+        var is4pBd = pct1 <= -4 && paceVol > vp && paceTurnCr >= 1;
+        var isRsBd = ocPct <= -3 && (open - ltp) >= 1.2 * a14 && paceTurnCr >= 2;
+        if ((is4pBd || isRsBd) && ocPct < 0) {
+          var tags4 = [];
+          if (is4pBd) tags4.push('4% BD');
+          if (isRsBd) tags4.push('₹ BD');
+          if (t65 <= 0.95) tags4.push('TI65-');
+          if (pct1 < -8) tags4.push('Ext <-8%');
+          var stopPct4 = ltp > 0 ? ((high - ltp) / ltp * 100) : 99;
+          scans.bear_bd.push(mkSbRow(st, dObj, 'short', tags4, [
+            {k: 'Close near low', ok: cnl},
+            {k: 'Not down 3 days prior', ok: !dn3Prior},
+            {k: 'Prior narrow/pos day', ok: prevNarPos},
+            {k: 'No +4% BO in 10D', ok: noBo4},
+            {k: 'TI65 <= 0.97 (Downtrend)', ok: t65 <= 0.97},
+            {k: 'Pace Vol > prev & >= 1.2x 10D', ok: paceVol > vp && paceVol >= 1.2 * av10},
+            {k: 'F&O Shortable Overnight', ok: !!st.f},
+            {k: 'Day drop <= 8% & Risk <= 8%', ok: pct1 >= -8 && stopPct4 <= 8}
+          ]));
+        }
+        // 5. Bearish Anticipation
+        if (t65 <= 0.95 && pct1 >= -1.5 && pct1 <= 1.5 && minT2Ok && paceTurnCr >= 1 && !dn3Prior && noBo4 && rn <= 1.05 * a14) {
+          var tags5 = ['TI65-'];
+          if (rn <= 0.75 * a14) tags5.push('Bear Coil');
+          var trigS = st.pl ? Math.min(low, st.pl) : low;
+          scans.bear_ant.push(mkSbRow(st, dObj, 'short', tags5, [
+            {k: 'Tight range <= 0.85x ATR', ok: rn <= 0.85 * a14},
+            {k: 'Low vol bounce (<10D avg)', ok: paceVol < av10},
+            {k: 'No +4% BO in 10D', ok: noBo4},
+            {k: 'Not down 3 days prior', ok: !dn3Prior},
+            {k: 'TI65 <= 0.95', ok: t65 <= 0.95},
+            {k: 'Below 20SMA', ok: sma20 > 0 ? ltp < sma20 : false},
+            {k: 'F&O Shortable Overnight', ok: !!st.f}
+          ], trigS));
+        }
+      }
+
+      // 6/7/8. Broad & F&O Strong Close
+      var isLiq500 = (st.at20 || 0) >= 5 && (st.mc || 0) > 500;
+      var isFnoStrong = !!st.f && rn > 0 && rpos >= 70;
+      if (st.f || isLiq500 || isFnoStrong) {
+        var bTags = [];
+        if (isFnoStrong) bTags.push('Cls >=70%');
+        if (isLiq500) bTags.push('5Cr+ & >500Cr');
+        if (t65 >= 1.03) bTags.push('TI65+');
+        if (paceTurnCr > 0 && vx20 >= 1.5) bTags.push('Vol >=1.5x');
+        var bRow = mkSbRow(st, dObj, 'long', bTags, [
+          {k: 'Close in Top 30% (>=70%)', ok: rpos >= 70},
+          {k: 'Strong Close >=80%', ok: rpos >= 80},
+          {k: 'Green Candle (LTP >= Open)', ok: ltp >= open},
+          {k: 'Up Today (1D % > 0)', ok: pct1 > 0},
+          {k: 'Pace Vol >= 1.2x 20D Avg', ok: vx20 >= 1.2},
+          {k: 'Above 20D SMA', ok: sma20 > 0 ? ltp > sma20 : false},
+          {k: 'TI65 >= 1.03', ok: t65 >= 1.03}
+        ]);
+        if (st.f) scans.fno_list.push(bRow);
+        if (isLiq500) scans.liq_500cr.push(bRow);
+        if (isFnoStrong) scans.fno_strong.push(bRow);
+      }
+    });
+
+    var setupSort = function (a, b) {
+      return (b.score - a.score) || (Math.abs(b.pct) - Math.abs(a.pct)) || (b.turn_cr - a.turn_cr);
+    };
+    ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant'].forEach(function (k) { scans[k].sort(setupSort); });
+    scans.fno_list.sort(function (a, b) { return b.pct - a.pct; });
+    scans.liq_500cr.sort(function (a, b) { return b.pct - a.pct; });
+    scans.fno_strong.sort(function (a, b) { return (b.rpos - a.rpos) || (b.pct - a.pct); });
+
+    var verdictCopy = JSON.parse(JSON.stringify(eod.verdict || {}));
+    if (verdictCopy.metrics) {
+      verdictCopy.metrics.b4 = b4Live;
+      verdictCopy.metrics.s4 = s4Live;
+    }
+    var counts = {};
+    Object.keys(scans).forEach(function (k) { counts[k] = scans[k].length; });
+    return {
+      is_live: true,
+      date: liveState.ist ? liveState.ist.slice(0, 10) : (eod.date || u.base_date),
+      ist: liveState.ist || '',
+      universe_checked: checked,
+      fno_count: fnoCount,
+      verdict: verdictCopy,
+      counts: counts,
+      scans: scans
+    };
+  }
+  function refreshStockbeeLive() {
+    var pill = $('sb-live-pill');
+    var setupBtn = $('sb-live-setup-btn');
+    pill.hidden = false;
+    pill.textContent = 'Syncing Dhan…';
+    pill.className = 'live-pill preview';
+    var loadU = liveState.universe ? Promise.resolve(liveState.universe) : getJSON('data/live/universe.json').then(function (u) {
+      liveState.universe = u;
+      return u;
+    });
+    return loadU.then(function () {
+      return liveFetchJson('/quotes');
+    }).then(function (d) {
+      if (d && d.ok) {
+        liveState.connected = true;
+        liveState.quotes = d.quotes || {};
+        liveState.indices = d.indices || {};
+        liveState.marketOpen = !!d.market_open;
+        liveState.elapsedFrac = d.elapsed_frac || 1;
+        liveState.ist = d.ist || '';
+        liveState.lastSyncTs = Date.now();
+        liveState.lastErr = '';
+        if (liveState.initialized) renderAllLive();
+        pill.textContent = (liveState.marketOpen ? 'LIVE · ' : 'Connected · ') + (liveState.ist || '');
+        pill.className = 'live-pill online';
+        setupBtn.hidden = true;
+        if (sbState.mode === 'live') {
+          sbState.data = buildLiveStockbeeData();
+          renderStockbee();
+        }
+      } else {
+        var msg = (d && d.error) || 'Dhan not configured';
+        pill.textContent = msg;
+        pill.className = 'live-pill err';
+        setupBtn.hidden = false;
+      }
+    }).catch(function () {
+      pill.textContent = 'Feed offline — click Dhan Setup';
+      pill.className = 'live-pill err';
+      setupBtn.hidden = false;
+    });
+  }
+  function setSbMode(mode) {
+    sbState.mode = mode === 'live' ? 'live' : 'eod';
+    var isLive = sbState.mode === 'live';
+    var modeBtns = $('sb-mode-switch').querySelectorAll('button[data-sbmode]');
+    for (var i = 0; i < modeBtns.length; i++) {
+      modeBtns[i].classList.toggle('active', modeBtns[i].getAttribute('data-sbmode') === sbState.mode);
+    }
+    $('sb-live-pill').hidden = !isLive;
+    $('sb-live-refresh').hidden = !isLive;
+    if (!isLive) {
+      $('sb-live-setup-btn').hidden = true;
+      stopSbTimer();
+      if (sbState.eodData) {
+        sbState.data = sbState.eodData;
+        renderStockbee();
+      }
+    } else {
+      startSbTimer();
+      refreshStockbeeLive();
+    }
+  }
+  var sbModeBtns = $('sb-mode-switch').querySelectorAll('button[data-sbmode]');
+  for (var smi = 0; smi < sbModeBtns.length; smi++) {
+    (function (btn) {
+      btn.onclick = function () { setSbMode(btn.getAttribute('data-sbmode')); };
+    })(sbModeBtns[smi]);
+  }
+  $('sb-live-refresh').onclick = refreshStockbeeLive;
+  $('sb-live-setup-btn').onclick = function () {
+    setView('live');
+    $('live-setup-box').hidden = false;
+    $('live-setup-toggle').setAttribute('aria-expanded', 'true');
+  };
   function initStockbee() {
     sbState.initialized = true;
     $('sb-error').hidden = true;
@@ -4714,6 +5088,7 @@ details p{margin:8px 0}
       if (isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
     }
     getJSON('data/stockbee/latest.json').then(function (d) {
+      sbState.eodData = d;
       sbState.data = d;
       // Default to bearish breakdown tab when verdict is explicitly SHORT and no sbscan URL override
       if (!params.sbscan && d.verdict && String(d.verdict.direction || '').indexOf('SHORT') === 0) {
