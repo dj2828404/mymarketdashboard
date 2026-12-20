@@ -1403,7 +1403,14 @@ details p{margin:8px 0}
       <p class="note">Format: <code>NSE:SYMBOL</code> (.txt, split into 250-symbol batches for TradingCharts.co). Click <b>Copy</b> and paste inside TradingCharts.co Watchlist Import, or download <code>.txt</code>.</p>
       <div class="sb-tc-batches" id="live-tc-batches"></div>
       <div style="margin-top:8px;padding-top:10px;border-top:1px solid var(--grid)">
-        <div class="note" style="margin-bottom:6px"><b>Sector-Wise Watchlists (NSE:SYMBOL)</b> — every NSE sector fits cleanly in 1 TradingCharts watchlist (&lt;= 250 symbols):</div>
+        <div class="sb-verdict-row" style="margin-bottom:8px">
+          <div class="note" id="live-tc-sec-note"><b>Sector-Wise Watchlists (NSE:SYMBOL)</b></div>
+          <div class="pill-bar" id="live-tc-sec-scope" role="group" aria-label="Sector export filter">
+            <button type="button" class="pill-btn active" data-lsecscope="5cr_20d">&gt;= 5 Cr 20D</button>
+            <button type="button" class="pill-btn" data-lsecscope="all">All NSE</button>
+            <button type="button" class="pill-btn" data-lsecscope="fno">F&amp;O Only</button>
+          </div>
+        </div>
         <div class="sb-tc-batches" id="live-tc-sectors"></div>
       </div>
     </div>
@@ -5622,8 +5629,17 @@ details p{margin:8px 0}
     }
     var secBox = $('live-tc-sectors');
     if (secBox) {
-      var secs = liveSecGroups().filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
-      secs.sort(function (a, b) { return a.sec.localeCompare(b.sec); });
+      var secs = liveSecGroups().filter(function (g) { return g.n > 0; });
+      secs.sort(function (a, b) {
+        if (a.sec === 'Other') return 1;
+        if (b.sec === 'Other') return -1;
+        return a.sec.localeCompare(b.sec);
+      });
+      var secTot = secs.reduce(function (acc, g) { return acc + g.n; }, 0);
+      var sLbl = liveState.secScope === '5cr_20d' ? '>= 5 Cr 20D' : liveState.secScope === 'fno' ? 'F&O Only' : 'All NSE';
+      if ($('live-tc-sec-note')) {
+        $('live-tc-sec-note').textContent = 'Sector-Wise Watchlists (NSE:SYMBOL) — ' + sLbl + ': ' + num(secTot, 0) + ' stocks across ' + secs.length + ' groups (auto-split at 250)';
+      }
       var nodes = [];
       secs.forEach(function (g) {
         var batches = sbTcBatches(g.items);
@@ -6096,17 +6112,19 @@ details p{margin:8px 0}
     $('live-search').focus();
   };
   $('live-export-csv').onclick = exportLiveCsv;
-  var liveSecScopeBtns = $('live-sec-scope').querySelectorAll('button[data-lsecscope]');
+  function setLiveSecScope(scope) {
+    liveState.secScope = scope;
+    var allBtns = document.querySelectorAll('#live-sec-scope button[data-lsecscope], #live-tc-sec-scope button[data-lsecscope]');
+    for (var j = 0; j < allBtns.length; j++) {
+      allBtns[j].classList.toggle('active', allBtns[j].getAttribute('data-lsecscope') === scope);
+    }
+    renderLiveSectors();
+    if (!$('live-tc-box').hidden) renderLiveTcBox();
+  }
+  var liveSecScopeBtns = document.querySelectorAll('#live-sec-scope button[data-lsecscope], #live-tc-sec-scope button[data-lsecscope]');
   for (var lsi2 = 0; lsi2 < liveSecScopeBtns.length; lsi2++) {
     (function (btn) {
-      btn.onclick = function () {
-        liveState.secScope = btn.getAttribute('data-lsecscope');
-        for (var j = 0; j < liveSecScopeBtns.length; j++) {
-          liveSecScopeBtns[j].classList.toggle('active', liveSecScopeBtns[j] === btn);
-        }
-        renderLiveSectors();
-        if (!$('live-tc-box').hidden) renderLiveTcBox();
-      };
+      btn.onclick = function () { setLiveSecScope(btn.getAttribute('data-lsecscope')); };
     })(liveSecScopeBtns[lsi2]);
   }
   $('live-sec-copy-tbl').onclick = function () {
