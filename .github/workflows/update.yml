@@ -59,8 +59,12 @@ jobs:
         if: steps.check.outputs.run_live == 'true'
         run: python scripts/update_live_universe.py
 
+      - name: Run EOD Sector Watchlists script
+        if: steps.check.outputs.run_sectors == 'true'
+        run: python scripts/update_sector_watchlists.py
+
       - name: Commit and push fast market feeds
-        if: steps.check.outputs.run_oi == 'true' || steps.check.outputs.run_monitor == 'true' || steps.check.outputs.run_stockbee == 'true' || steps.check.outputs.run_live == 'true'
+        if: steps.check.outputs.run_oi == 'true' || steps.check.outputs.run_monitor == 'true' || steps.check.outputs.run_stockbee == 'true' || steps.check.outputs.run_live == 'true' || steps.check.outputs.run_sectors == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"

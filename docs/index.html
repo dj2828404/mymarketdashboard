@@ -438,8 +438,7 @@ details p{margin:8px 0}
 .live-pill.err{background:var(--neg-bg);color:var(--neg);border-color:rgba(244,63,94,.4)}
 .live-setup-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .live-setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
-#live-sec-table tbody tr,#live-scan-table tbody tr{cursor:pointer}
-#live-sec-table tbody tr.selected td{background:var(--accent-soft)}
+#live-scan-table tbody tr{cursor:pointer}
 .live-charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .live-chart-card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
 .live-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -472,10 +471,23 @@ details p{margin:8px 0}
 .live-secbar-btn.active{background:var(--accent-soft);border-color:var(--accent)}
 .live-secbar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .live-copy-ta{width:100%;min-height:110px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+.mon-wl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mon-wl-sec-row{background:var(--chip);cursor:pointer}
+.mon-wl-sec-row td{font-weight:700}
+.mon-wl-sub-row{cursor:pointer}
+.mon-wl-sub-row td:first-child{padding-left:28px}
+.mon-wl-sub-row.selected td{background:var(--accent-soft)}
+.mon-wl-caret{display:inline-block;width:16px;font-size:11px;color:var(--muted)}
+.mon-wl-tc{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.mon-wl-tc .btn{padding:3px 8px;font-size:12px;line-height:1.25}
+.mon-wl-preview{margin:14px 16px 16px;padding:14px 16px;border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:12px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.mon-wl-badges{display:inline-flex;gap:3px;flex-wrap:nowrap}
+.mon-wl-b{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700;background:var(--chip);color:var(--muted)}
+.mon-wl-b.on{background:var(--pos-bg);color:var(--ok)}
 @media (max-width:960px){.live-charts-grid,.live-secbar-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.live-gl-split{grid-template-columns:1fr}}
 @media (min-width:1280px){
-  #live-sec-table th,#live-sec-table td,#live-scan-table th,#live-scan-table td{padding:7px 7px;font-size:12.5px}
+  #live-scan-table th,#live-scan-table td,#mon-wl-table th,#mon-wl-table td{padding:7px 7px;font-size:12.5px}
 }
 </style>
 
@@ -952,6 +964,7 @@ details p{margin:8px 0}
       <button type="button" class="tab" role="tab" aria-selected="false" data-msub="mbm">MBM 2.0 Velocity</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-msub="nh">Net New Highs</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-msub="sectors">Sectors (Weekly EMA)</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-msub="watchlists">Sector Watchlists (EOD)</button>
     </div>
     <div class="fii-tools">
       <div class="search-wrap" style="flex:1;min-width:170px">
@@ -966,6 +979,50 @@ details p{margin:8px 0}
       <thead id="mon-thead"></thead>
       <tbody id="mon-tbody"></tbody>
     </table>
+  </div>
+  <div id="mon-wl-wrap" hidden>
+    <div class="mon-wl-toolbar">
+      <div class="controls-top">
+        <div class="pill-bar" id="mon-wl-scope" role="group" aria-label="Sector watchlist liquidity filter">
+          <button type="button" class="pill-btn active" data-mwlscope="5cr_20d">&gt;= 5 Cr 20D</button>
+          <button type="button" class="pill-btn" data-mwlscope="all">All NSE</button>
+          <button type="button" class="pill-btn" data-mwlscope="fno">F&amp;O Only</button>
+        </div>
+        <span class="note" id="mon-wl-note">Loading EOD sector watchlists…</span>
+      </div>
+      <div class="controls-top">
+        <button type="button" class="btn btn-ghost" id="mon-wl-toggle-all">Collapse All</button>
+        <button type="button" class="btn" id="mon-wl-copy-all">Copy All TradingCharts</button>
+        <button type="button" class="btn btn-ghost" id="mon-wl-dl-all">.txt (Grouped)</button>
+      </div>
+    </div>
+    <div class="fii-scroll" style="max-height:600px">
+      <table class="fii-table" id="mon-wl-table">
+        <thead id="mon-wl-thead"></thead>
+        <tbody id="mon-wl-tbody"></tbody>
+      </table>
+    </div>
+    <div id="mon-wl-preview" class="mon-wl-preview" hidden aria-label="TradingCharts Sector Watchlist Preview">
+      <div class="sb-verdict-row">
+        <div>
+          <strong id="mon-wl-prev-title" style="font-size:15px">—</strong>
+          <span class="note" id="mon-wl-prev-sub" style="margin-left:8px"></span>
+        </div>
+        <div class="controls-top">
+          <div class="sb-tc-batches" id="mon-wl-prev-batches"></div>
+          <button type="button" class="btn" id="mon-wl-prev-copy">Copy NSE:SYMBOL</button>
+          <button type="button" class="btn btn-ghost" id="mon-wl-prev-dl">.txt</button>
+          <button type="button" class="btn btn-ghost" id="mon-wl-prev-close" aria-label="Close watchlist preview">&times;</button>
+        </div>
+      </div>
+      <textarea id="mon-wl-copy-ta" class="live-copy-ta" readonly aria-label="TradingCharts format watchlist symbols"></textarea>
+      <div class="fii-scroll" style="max-height:360px">
+        <table class="fii-table" id="mon-wl-stocks-table">
+          <thead id="mon-wl-stocks-thead"></thead>
+          <tbody id="mon-wl-stocks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1312,44 +1369,7 @@ details p{margin:8px 0}
   </div>
 </section>
 
-<!-- 3. Sector-Wise Live Watchlist -->
-<section aria-labelledby="h-live-sectors">
-  <div class="section-head">
-    <div>
-      <h2 id="h-live-sectors">Sector-Wise Live Watchlist</h2>
-      <span class="note" id="live-sec-note">Click any sector row to filter the Live Scanner below (click again to clear)</span>
-    </div>
-    <div class="controls-top">
-      <div class="pill-bar" id="live-sec-scope" role="group" aria-label="Sector liquidity filter">
-        <button type="button" class="pill-btn active" data-lsecscope="5cr_20d">&gt;= 5 Cr 20D</button>
-        <button type="button" class="pill-btn" data-lsecscope="all">All NSE</button>
-        <button type="button" class="pill-btn" data-lsecscope="fno">F&amp;O Only</button>
-      </div>
-      <button type="button" class="btn btn-ghost" id="live-sec-copy-tbl">Copy Sector Table</button>
-      <button type="button" class="btn" id="live-sec-copy-panel-btn" aria-expanded="false">Copy / View Sector Watchlist</button>
-    </div>
-  </div>
-  <div id="live-sec-copy-box" class="card" hidden style="padding:14px 16px;margin-bottom:12px">
-    <div class="sb-verdict-row" style="margin-bottom:8px">
-      <div class="controls-top">
-        <label for="live-sec-copy-pick" class="note" style="font-weight:600;color:var(--fg)">Sector List:</label>
-        <select id="live-sec-copy-pick" aria-label="Choose sector watchlist to copy"></select>
-        <button type="button" class="btn" id="live-sec-copy-do">Copy Symbols</button>
-        <button type="button" class="btn btn-ghost" id="live-sec-copy-dl">.txt</button>
-      </div>
-      <button type="button" class="btn btn-ghost" id="live-sec-copy-close" aria-label="Close sector copy panel">&times;</button>
-    </div>
-    <textarea id="live-sec-copy-text" class="live-copy-ta" readonly aria-label="Sector watchlist symbols text"></textarea>
-  </div>
-  <div class="fii-scroll" style="max-height:400px">
-    <table class="fii-table" id="live-sec-table">
-      <thead id="live-sec-thead"></thead>
-      <tbody id="live-sec-tbody"></tbody>
-    </table>
-  </div>
-</section>
-
-<!-- 4. Live Scanners & Filtered Watchlist -->
+<!-- 3. Live Scanners & Filtered Watchlist -->
 <section aria-labelledby="h-live-scans">
   <div class="section-head">
     <h2 id="h-live-scans">Live Scanners &amp; Stock Watchlist</h2>
@@ -1402,21 +1422,10 @@ details p{margin:8px 0}
       </div>
       <p class="note">Format: <code>NSE:SYMBOL</code> (.txt, split into 250-symbol batches for TradingCharts.co). Click <b>Copy</b> and paste inside TradingCharts.co Watchlist Import, or download <code>.txt</code>.</p>
       <div class="sb-tc-batches" id="live-tc-batches"></div>
-      <div style="margin-top:8px;padding-top:10px;border-top:1px solid var(--grid)">
-        <div class="sb-verdict-row" style="margin-bottom:8px">
-          <div class="note" id="live-tc-sec-note"><b>Sector-Wise Watchlists (NSE:SYMBOL)</b></div>
-          <div class="pill-bar" id="live-tc-sec-scope" role="group" aria-label="Sector export filter">
-            <button type="button" class="pill-btn active" data-lsecscope="5cr_20d">&gt;= 5 Cr 20D</button>
-            <button type="button" class="pill-btn" data-lsecscope="all">All NSE</button>
-            <button type="button" class="pill-btn" data-lsecscope="fno">F&amp;O Only</button>
-          </div>
-        </div>
-        <div class="sb-tc-batches" id="live-tc-sectors"></div>
-      </div>
     </div>
   </div>
   <div class="tabs" id="live-subtabs" role="tablist" aria-label="Live Scanner Presets" style="margin-bottom:12px">
-    <button type="button" class="tab active" role="tab" aria-selected="true" data-livescan="all">Sector Watchlist (All)</button>
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-livescan="all">All Stocks (Live)</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="burst4">Live 4%+ Burst</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="fno_strong">F&amp;O Strong Close (&gt;=70%)</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="liq_500cr">5Cr+ &amp; &gt;500Cr Live</button>
@@ -3986,13 +3995,335 @@ details p{margin:8px 0}
     return el('td', cls, txt);
   }
 
+  function wlSlug(name) {
+    return String(name || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function wlFormatTc(items) {
+    return (items || []).map(function (x) { return 'NSE:' + x.s; }).join('\n');
+  }
+  function wlScopeItems(items) {
+    var sc = monState.wlScope || '5cr_20d';
+    if (sc === '5cr_20d') return (items || []).filter(function (x) { return (x.at20 || 0) >= 5; });
+    if (sc === 'fno') return (items || []).filter(function (x) { return x.f === 1; });
+    return items || [];
+  }
+  function wlAggStats(items) {
+    var n = items.length;
+    if (!n) return {n: 0, avgPct: null, p10: 0, p20: 0, p50: 0, p200: 0, top: null};
+    var sp = 0, c10 = 0, c20 = 0, c50 = 0, c200 = 0, top = null;
+    for (var i = 0; i < n; i++) {
+      var x = items[i];
+      sp += (x.pct || 0);
+      if (x.a10) c10++;
+      if (x.a20) c20++;
+      if (x.a50) c50++;
+      if (x.a200) c200++;
+      if (!top || (x.pct || 0) > (top.pct || -999)) top = x;
+    }
+    return {
+      n: n,
+      avgPct: sp / n,
+      p10: c10 / n * 100,
+      p20: c20 / n * 100,
+      p50: c50 / n * 100,
+      p200: c200 / n * 100,
+      top: top
+    };
+  }
+  function wlBuildGroups() {
+    var d = monState.watchlistsData;
+    if (!d || !d.stocks) return {groups: [], scopedTotal: 0};
+    var scoped = wlScopeItems(d.stocks);
+    var q = (monState.query || '').trim().toLowerCase();
+    var bySec = {};
+    scoped.forEach(function (x) {
+      if (!bySec[x.sec]) bySec[x.sec] = {sec: x.sec, items: [], subs: {}};
+      bySec[x.sec].items.push(x);
+      if (!bySec[x.sec].subs[x.sub]) bySec[x.sec].subs[x.sub] = [];
+      bySec[x.sec].subs[x.sub].push(x);
+    });
+    var order = d.sectors_order || Object.keys(bySec);
+    var groups = [];
+    order.forEach(function (secName) {
+      var node = bySec[secName];
+      if (!node || !node.items.length) return;
+      var secHit = !q || secName.toLowerCase().indexOf(q) !== -1;
+      var subList = [];
+      Object.keys(node.subs).forEach(function (subName) {
+        var sitems = node.subs[subName];
+        var subHit = secHit || subName.toLowerCase().indexOf(q) !== -1 || sitems.some(function (x) { return x.s.toLowerCase().indexOf(q) !== -1; });
+        if (!subHit) return;
+        subList.push({sec: secName, sub: subName, items: sitems, st: wlAggStats(sitems)});
+      });
+      if (!subList.length) return;
+      subList.sort(function (a, b) { return b.st.n - a.st.n || a.sub.localeCompare(b.sub); });
+      groups.push({sec: secName, items: node.items, st: wlAggStats(node.items), subs: subList});
+    });
+    return {groups: groups, scopedTotal: scoped.length};
+  }
+  function renderMonWlPreview() {
+    var box = $('mon-wl-preview');
+    var sel = monState.wlSelected;
+    var d = monState.watchlistsData;
+    if (!sel || !d || !d.stocks) { box.hidden = true; return; }
+    var scoped = wlScopeItems(d.stocks);
+    var items = scoped.filter(function (x) {
+      return x.sec === sel.sec && (!sel.sub || x.sub === sel.sub);
+    });
+    items.sort(function (a, b) { return (b.at20 || 0) - (a.at20 || 0) || a.s.localeCompare(b.s); });
+    if (!items.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var label = sel.sub ? (sel.sec + ' → ' + sel.sub) : sel.sec;
+    var scLbl = monState.wlScope === '5cr_20d' ? '>= 5 Cr 20D' : (monState.wlScope === 'fno' ? 'F&O Only' : 'All NSE');
+    $('mon-wl-prev-title').textContent = label + ' (' + num(items.length, 0) + ' stocks)';
+    $('mon-wl-prev-sub').textContent = scLbl + ' · TradingCharts NSE:SYMBOL · Sorted by 20D Avg Turn';
+
+    var batches = [];
+    for (var i = 0; i < items.length; i += 250) {
+      var chunk = items.slice(i, i + 250);
+      batches.push({part: batches.length + 1, start: i + 1, end: i + chunk.length, text: wlFormatTc(chunk)});
+    }
+    var partIdx = Math.min(Math.max(1, monState.wlPart || 1), batches.length) - 1;
+    monState.wlPart = partIdx + 1;
+
+    var batchBox = $('mon-wl-prev-batches');
+    if (batches.length > 1) {
+      batchBox.replaceChildren.apply(batchBox, batches.map(function (b, idx) {
+        var pBtn = el('button', 'pill-btn' + (idx === partIdx ? ' active' : ''), 'Part ' + b.part + ' (' + b.start + '–' + b.end + ')');
+        pBtn.type = 'button';
+        pBtn.onclick = function () { monState.wlPart = b.part; renderMonWlPreview(); };
+        return pBtn;
+      }));
+    } else {
+      batchBox.replaceChildren();
+    }
+
+    var activeText = batches[partIdx].text;
+    $('mon-wl-copy-ta').value = activeText;
+    $('mon-wl-prev-copy').onclick = function () {
+      $('mon-wl-copy-ta').focus();
+      $('mon-wl-copy-ta').select();
+      copyTcText(activeText, $('mon-wl-prev-copy'));
+    };
+    $('mon-wl-prev-dl').onclick = function () {
+      var sfx = batches.length > 1 ? ('-part' + (partIdx + 1)) : '';
+      dlTcFile('tradingcharts-' + wlSlug(label) + sfx + '.txt', activeText);
+    };
+
+    var sh = el('tr');
+    ['Symbol', 'Sub-Category', 'MCap (Cr)', '20D Turn (Cr)', 'Close', '1D %', 'vs 20SMA %', 'MA Stack', 'TI65'].forEach(function (h, hi) {
+      sh.appendChild(el('th', hi <= 1 ? 'left' : 'num', h));
+    });
+    $('mon-wl-stocks-thead').replaceChildren(sh);
+    $('mon-wl-stocks-tbody').replaceChildren.apply($('mon-wl-stocks-tbody'), items.slice(0, 300).map(function (x) {
+      var tr = el('tr');
+      var tdSym = el('td', 'left');
+      var a = el('a', 'sb-sym-link', x.s);
+      a.href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(x.s + '-EQ') + '&interval=1D';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      tdSym.appendChild(a);
+      if (x.f) tdSym.appendChild(el('span', 'sb-badge', 'F&O'));
+      var tdSub = el('td', 'left note', x.sub);
+      var tdMa = el('td', 'left');
+      var badges = el('div', 'mon-wl-badges');
+      [['10', x.a10], ['20', x.a20], ['50', x.a50], ['200', x.a200]].forEach(function (pair) {
+        badges.appendChild(el('span', 'mon-wl-b' + (pair[1] ? ' on' : ''), pair[0]));
+      });
+      tdMa.appendChild(badges);
+      tr.append(
+        tdSym,
+        tdSub,
+        makeMonNumTd(x.mc, 0, false),
+        makeMonNumTd(x.at20, 1, false),
+        makeMonNumTd(x.c, 2, false),
+        makeMonNumTd(x.pct, 2, true),
+        makeMonNumTd(x.vs20, 2, true),
+        tdMa,
+        makeMonNumTd(x.ti65, 2, false)
+      );
+      return tr;
+    }));
+  }
+  function makeWlTcButtons(label, items, stopBubble) {
+    var wrap = el('div', 'mon-wl-tc');
+    var batches = [];
+    for (var i = 0; i < items.length; i += 250) {
+      var chunk = items.slice(i, i + 250);
+      batches.push({part: batches.length + 1, start: i + 1, end: i + chunk.length, text: wlFormatTc(chunk)});
+    }
+    if (batches.length === 1) {
+      var cBtn = el('button', 'btn btn-ghost', 'Copy');
+      cBtn.type = 'button';
+      cBtn.onclick = function (e) { if (stopBubble) e.stopPropagation(); copyTcText(batches[0].text, cBtn); };
+      var dBtn = el('button', 'btn btn-ghost', '.txt');
+      dBtn.type = 'button';
+      dBtn.onclick = function (e) { if (stopBubble) e.stopPropagation(); dlTcFile('tradingcharts-' + wlSlug(label) + '.txt', batches[0].text); };
+      wrap.append(cBtn, dBtn);
+    } else {
+      batches.forEach(function (b) {
+        var pBtn = el('button', 'btn btn-ghost', 'P' + b.part);
+        pBtn.type = 'button';
+        pBtn.title = 'Copy ' + label + ' Part ' + b.part + ' (' + b.start + '–' + b.end + ')';
+        pBtn.onclick = function (e) { if (stopBubble) e.stopPropagation(); copyTcText(b.text, pBtn); };
+        wrap.appendChild(pBtn);
+      });
+    }
+    return wrap;
+  }
+  function renderMonWatchlists() {
+    var d = monState.watchlistsData;
+    if (!d) {
+      $('mon-wl-note').textContent = 'Loading EOD sector watchlists…';
+      return;
+    }
+    if (!monState.wlExpanded) {
+      monState.wlExpanded = {'Defence, Aerospace & Shipbuilding': true, 'Chemicals': true, 'Capital Goods & Engineering': true};
+    }
+    var built = wlBuildGroups();
+    var groups = built.groups;
+    var subTotal = groups.reduce(function (a, g) { return a + g.subs.length; }, 0);
+    var scLbl = monState.wlScope === '5cr_20d' ? '>= 5 Cr 20D' : (monState.wlScope === 'fno' ? 'F&O Only' : 'All NSE');
+    $('mon-wl-note').textContent = scLbl + ' · ' + num(built.scopedTotal, 0) + ' stocks across ' + groups.length + ' sectors / ' + subTotal + ' sub-categories · EOD ' + day(d.base_date, true);
+
+    var allExp = groups.length > 0 && groups.every(function (g) { return !!monState.wlExpanded[g.sec]; });
+    $('mon-wl-toggle-all').textContent = allExp ? 'Collapse All' : 'Expand All';
+
+    var thRow = el('tr');
+    ['Sector / Sub-Category', 'Stocks', '1D Avg %', '% > 10SMA', '% > 20SMA', '% > 50SMA', '% > 200SMA', 'Top Stock', 'TradingCharts (NSE:SYM)'].forEach(function (h, hi) {
+      var th = el('th', (hi === 0 || hi >= 7) ? 'left' : 'num', h);
+      if (hi === 0) th.classList.add('sticky-col');
+      thRow.appendChild(th);
+    });
+    $('mon-wl-thead').replaceChildren(thRow);
+
+    var q = (monState.query || '').trim();
+    var rows = [];
+    groups.forEach(function (g) {
+      var isExp = q ? true : !!monState.wlExpanded[g.sec];
+      var trS = el('tr', 'mon-wl-sec-row');
+      var tdName = el('td', 'left sticky-col');
+      tdName.appendChild(el('span', 'mon-wl-caret', isExp ? '▼' : '▶'));
+      tdName.appendChild(document.createTextNode(g.sec + ' (' + g.subs.length + ')'));
+
+      var tdTop = el('td', 'left');
+      if (g.st.top) {
+        tdTop.appendChild(el('span', null, g.st.top.s + ' '));
+        tdTop.appendChild(el('span', 'note', pct(g.st.top.pct)));
+      } else tdTop.textContent = '—';
+
+      var tdTc = el('td', 'left');
+      var tcWrap = makeWlTcButtons(g.sec, g.items, true);
+      var vBtn = el('button', 'btn btn-ghost', 'View');
+      vBtn.type = 'button';
+      vBtn.onclick = function (e) {
+        e.stopPropagation();
+        monState.wlSelected = {type: 'sec', sec: g.sec, sub: null};
+        monState.wlPart = 1;
+        renderMonWatchlists();
+        $('mon-wl-preview').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+      };
+      tcWrap.appendChild(vBtn);
+      tdTc.appendChild(tcWrap);
+
+      var td10 = el('td', 'heat-cell', num(g.st.p10, 1) + '%'); td10.setAttribute('style', monHeatStyle(g.st.p10));
+      var td20 = el('td', 'heat-cell', num(g.st.p20, 1) + '%'); td20.setAttribute('style', monHeatStyle(g.st.p20));
+      var td50 = el('td', 'heat-cell', num(g.st.p50, 1) + '%'); td50.setAttribute('style', monHeatStyle(g.st.p50));
+      var td200 = el('td', 'heat-cell', num(g.st.p200, 1) + '%'); td200.setAttribute('style', monHeatStyle(g.st.p200));
+
+      trS.append(tdName, makeMonNumTd(g.st.n, 0, false), makeMonNumTd(g.st.avgPct, 2, true), td10, td20, td50, td200, tdTop, tdTc);
+      trS.onclick = function () {
+        monState.wlExpanded[g.sec] = !monState.wlExpanded[g.sec];
+        renderMonWatchlists();
+      };
+      rows.push(trS);
+
+      if (isExp) {
+        g.subs.forEach(function (sb) {
+          var isSel = monState.wlSelected && monState.wlSelected.sec === g.sec && monState.wlSelected.sub === sb.sub;
+          var trSub = el('tr', 'mon-wl-sub-row' + (isSel ? ' selected' : ''));
+          var tdSub = el('td', 'left sticky-col', '↳ ' + sb.sub);
+          var tdSTop = el('td', 'left');
+          if (sb.st.top) {
+            tdSTop.appendChild(el('span', null, sb.st.top.s + ' '));
+            tdSTop.appendChild(el('span', 'note', pct(sb.st.top.pct)));
+          } else tdSTop.textContent = '—';
+          var tdSTc = el('td', 'left');
+          var sTcWrap = makeWlTcButtons(g.sec + '-' + sb.sub, sb.items, true);
+          var svBtn = el('button', 'btn btn-ghost', 'View');
+          svBtn.type = 'button';
+          svBtn.onclick = function (e) {
+            e.stopPropagation();
+            monState.wlSelected = {type: 'sub', sec: g.sec, sub: sb.sub};
+            monState.wlPart = 1;
+            renderMonWatchlists();
+            $('mon-wl-preview').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+          };
+          sTcWrap.appendChild(svBtn);
+          tdSTc.appendChild(sTcWrap);
+
+          var s10 = el('td', 'heat-cell', num(sb.st.p10, 1) + '%'); s10.setAttribute('style', monHeatStyle(sb.st.p10));
+          var s20 = el('td', 'heat-cell', num(sb.st.p20, 1) + '%'); s20.setAttribute('style', monHeatStyle(sb.st.p20));
+          var s50 = el('td', 'heat-cell', num(sb.st.p50, 1) + '%'); s50.setAttribute('style', monHeatStyle(sb.st.p50));
+          var s200 = el('td', 'heat-cell', num(sb.st.p200, 1) + '%'); s200.setAttribute('style', monHeatStyle(sb.st.p200));
+
+          trSub.append(tdSub, makeMonNumTd(sb.st.n, 0, false), makeMonNumTd(sb.st.avgPct, 2, true), s10, s20, s50, s200, tdSTop, tdSTc);
+          trSub.onclick = function () {
+            monState.wlSelected = {type: 'sub', sec: g.sec, sub: sb.sub};
+            monState.wlPart = 1;
+            renderMonWatchlists();
+          };
+          rows.push(trSub);
+        });
+      }
+    });
+    $('mon-wl-tbody').replaceChildren.apply($('mon-wl-tbody'), rows);
+    renderMonWlPreview();
+  }
+  function ensureMonWatchlists() {
+    if (monState.watchlistsData) { renderMonWatchlists(); return; }
+    if (monState.wlLoading) return;
+    monState.wlLoading = true;
+    monState.wlScope = '5cr_20d';
+    monState.wlSelected = {type: 'sub', sec: 'Chemicals', sub: 'Battery & BESS Chemicals'};
+    getJSON('data/sectors/watchlist.json').then(function (data) {
+      monState.watchlistsData = data;
+      monState.wlLoading = false;
+      if (monState.subTab === 'watchlists') renderMonWatchlists();
+    }).catch(function () {
+      monState.wlLoading = false;
+      $('mon-wl-note').textContent = 'Failed to load sector watchlists.';
+    });
+  }
+
   function renderMonTable() {
     var sub = monState.subTab, q = monState.query.trim().toLowerCase();
+    var tblScroll = $('mon-table') ? $('mon-table').parentNode : null;
+    var wlWrap = $('mon-wl-wrap');
+    if (sub === 'watchlists') {
+      if (tblScroll) tblScroll.hidden = true;
+      if (wlWrap) wlWrap.hidden = false;
+      ensureMonWatchlists();
+      return;
+    }
+    if (tblScroll) tblScroll.hidden = false;
+    if (wlWrap) wlWrap.hidden = true;
     var thead = $('mon-thead'), tbody = $('mon-tbody');
     thead.replaceChildren();
     tbody.replaceChildren();
 
-    if (sub === 'sectors') {
+    if (sub === 'watchlists') {
+      var built = wlBuildGroups();
+      if (!built.groups.length) return;
+      lines.push('Sector,SubCategory,Symbol,FnO,MCap_Cr,AvgTurn20D_Cr,Close,Pct_1D,vs20SMA_Pct,Above10SMA,Above20SMA,Above50SMA,Above200SMA,TI65');
+      built.groups.forEach(function (g) {
+        g.subs.forEach(function (sb) {
+          sb.items.forEach(function (x) {
+            lines.push(['"' + g.sec.replace(/"/g, '""') + '"', '"' + sb.sub.replace(/"/g, '""') + '"', x.s, x.f, x.mc != null ? x.mc : '', x.at20, x.c, x.pct, x.vs20 != null ? x.vs20 : '', x.a10, x.a20, x.a50, x.a200, x.ti65 != null ? x.ti65 : ''].join(','));
+          });
+        });
+      });
+    } else if (sub === 'sectors') {
       var secObj = monState.sectorsData;
       var secs = (secObj && secObj.sectors ? secObj.sectors : []).slice();
       if (q) secs = secs.filter(function (s) { return s.sector.toLowerCase().indexOf(q) !== -1; });
@@ -4142,7 +4473,18 @@ details p{margin:8px 0}
   function exportMonCsv() {
     var sub = monState.subTab;
     var lines = [];
-    if (sub === 'sectors') {
+    if (sub === 'watchlists') {
+      var built = wlBuildGroups();
+      if (!built.groups.length) return;
+      lines.push('Sector,SubCategory,Symbol,FnO,MCap_Cr,AvgTurn20D_Cr,Close,Pct_1D,vs20SMA_Pct,Above10SMA,Above20SMA,Above50SMA,Above200SMA,TI65');
+      built.groups.forEach(function (g) {
+        g.subs.forEach(function (sb) {
+          sb.items.forEach(function (x) {
+            lines.push(['"' + g.sec.replace(/"/g, '""') + '"', '"' + sb.sub.replace(/"/g, '""') + '"', x.s, x.f, x.mc != null ? x.mc : '', x.at20, x.c, x.pct, x.vs20 != null ? x.vs20 : '', x.a10, x.a20, x.a50, x.a200, x.ti65 != null ? x.ti65 : ''].join(','));
+          });
+        });
+      });
+    } else if (sub === 'sectors') {
       var secs = (monState.sectorsData && monState.sectorsData.sectors) || [];
       if (!secs.length) return;
       lines.push('Sector,Stocks,10W_EMA_Pct,20W_EMA_Pct,50W_EMA_Pct,100W_EMA_Pct,150W_EMA_Pct,200W_EMA_Pct');
@@ -4181,6 +4523,46 @@ details p{margin:8px 0}
   $('mon-search-clear').onclick = function () { monState.query = ''; $('mon-search').value = ''; renderMonTable(); $('mon-search').focus(); };
   $('mon-export-csv').onclick = exportMonCsv;
   $('mon-retry-btn').onclick = function () { monState.initialized = false; initMonitor(); };
+  function wlGroupedText() {
+    var built = wlBuildGroups();
+    var lines = [];
+    built.groups.forEach(function (g) {
+      g.subs.forEach(function (sb) {
+        lines.push('###' + g.sec + ' - ' + sb.sub);
+        lines.push(wlFormatTc(sb.items));
+      });
+    });
+    return lines.join('\n');
+  }
+  var mWlScopeBtns = document.querySelectorAll('#mon-wl-scope button[data-mwlscope]');
+  for (var mwli = 0; mwli < mWlScopeBtns.length; mwli++) {
+    (function (btn) {
+      btn.onclick = function () {
+        monState.wlScope = btn.getAttribute('data-mwlscope');
+        for (var j = 0; j < mWlScopeBtns.length; j++) mWlScopeBtns[j].classList.toggle('active', mWlScopeBtns[j] === btn);
+        monState.wlPart = 1;
+        renderMonWatchlists();
+      };
+    })(mWlScopeBtns[mwli]);
+  }
+  $('mon-wl-toggle-all').onclick = function () {
+    var built = wlBuildGroups();
+    var allExp = built.groups.length > 0 && built.groups.every(function (g) { return !!monState.wlExpanded[g.sec]; });
+    var next = {};
+    built.groups.forEach(function (g) { next[g.sec] = !allExp; });
+    monState.wlExpanded = next;
+    renderMonWatchlists();
+  };
+  $('mon-wl-copy-all').onclick = function () { copyTcText(wlGroupedText(), $('mon-wl-copy-all')); };
+  $('mon-wl-dl-all').onclick = function () {
+    var sc = monState.wlScope || '5cr_20d';
+    dlTcFile('tradingcharts-sectors-' + sc + '-grouped.txt', wlGroupedText());
+  };
+  $('mon-wl-prev-close').onclick = function () {
+    monState.wlSelected = null;
+    $('mon-wl-preview').hidden = true;
+    renderMonWatchlists();
+  };
 
   var mChartBtns = $('mon-chart-tabs').querySelectorAll('button[data-mchart]');
   for (var mci = 0; mci < mChartBtns.length; mci++) {
@@ -5387,182 +5769,6 @@ details p{margin:8px 0}
     if (scope === 'fno') return list.filter(function (r) { return r.fno; });
     return list;
   }
-  function liveSecSlug(name) {
-    return String(name || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  }
-  function liveSecGroups(scope) {
-    return groupLiveSectors(liveFilterScope(liveState.rows || [], scope != null ? scope : liveState.secScope));
-  }
-  function renderLiveSecCopyBox() {
-    var secs = liveSecGroups().filter(function (g) { return g.sec !== 'Other' && g.n > 0; });
-    secs.sort(function (a, b) { return a.sec.localeCompare(b.sec); });
-    var pick = $('live-sec-copy-pick');
-    var prev = pick.value || '__ALL__';
-    var totNamed = secs.reduce(function (acc, g) { return acc + g.n; }, 0);
-    var opts = [new Option('All ' + secs.length + ' Sectors (' + num(totNamed, 0) + ' stocks · ###Grouped)', '__ALL__')];
-    secs.forEach(function (g) {
-      if (g.n <= 250) {
-        opts.push(new Option(g.sec + ' (' + g.n + ')', g.sec));
-      } else {
-        var batches = sbTcBatches(g.items);
-        opts.push(new Option(g.sec + ' (All ' + g.n + ')', g.sec));
-        batches.forEach(function (b) {
-          opts.push(new Option('  ↳ ' + g.sec + ' Part ' + b.part + ' (' + b.start + '–' + b.end + ')', g.sec + '::' + b.part));
-        });
-      }
-    });
-    pick.replaceChildren.apply(pick, opts);
-    var valid = false;
-    for (var i = 0; i < opts.length; i++) if (opts[i].value === prev) { valid = true; break; }
-    pick.value = valid ? prev : '__ALL__';
-    var val = pick.value;
-    if (val === '__ALL__') {
-      $('live-sec-copy-text').value = secs.map(function (g) {
-        return '###' + g.sec + '\n' + tcFormatRows(g.items);
-      }).join('\n');
-    } else if (val.indexOf('::') !== -1) {
-      var parts = val.split('::');
-      var secHit = secs.filter(function (g) { return g.sec === parts[0]; })[0];
-      var partNo = Number(parts[1]) || 1;
-      var bHit = secHit ? sbTcBatches(secHit.items)[partNo - 1] : null;
-      $('live-sec-copy-text').value = bHit ? bHit.text : '';
-    } else {
-      var hit = secs.filter(function (g) { return g.sec === val; })[0];
-      $('live-sec-copy-text').value = hit ? tcFormatRows(hit.items) : '';
-    }
-  }
-  function renderLiveSectors() {
-    var scopedRows = liveFilterScope(liveState.rows || [], liveState.secScope);
-    var list = groupLiveSectors(scopedRows);
-    var scopeTag = liveState.secScope === '5cr_20d' ? '20D Avg >= 5 Cr' : liveState.secScope === 'fno' ? 'F&O Only' : 'All NSE';
-    $('live-sec-note').textContent = scopeTag + ' · ' + num(scopedRows.length, 0) + ' stocks across ' + list.length + ' groups · Click a row to filter scanners';
-    var sk = liveState.secSort, sd = liveState.secDir;
-    list.sort(function (a, b) {
-      var av = a[sk], bv = b[sk];
-      if (sk === 'sec') return String(av).localeCompare(String(bv)) * sd;
-      if (av == null && bv == null) return (a.p20 - b.p20) * sd;
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      return (av - bv) * sd;
-    });
-
-    var cols = [
-      ['sec', 'Sector / Industry'],
-      ['n', 'Stocks'],
-      ['avgPct', 'Avg 1D %'],
-      ['adv', 'Adv / Dec'],
-      ['pctGreen', '% Green'],
-      ['p10', '% > 10SMA'],
-      ['p20', '% > 20SMA'],
-      ['p50', '% > 50SMA'],
-      ['strong', 'Strong >=70%'],
-      ['rvol2', 'RVOL >=2x'],
-      [null, 'Top Stock'],
-      [null, 'TradingCharts']
-    ];
-    var thead = $('live-sec-thead'), tbody = $('live-sec-tbody');
-    var hr = el('tr');
-    cols.forEach(function (c, i) {
-      var txt = c[1] + (c[0] && sk === c[0] ? (sd > 0 ? ' ↑' : ' ↓') : '');
-      var th = el('th', i === 0 || c[0] == null ? 'left' : null, txt);
-      if (i === 0) th.classList.add('sticky-col');
-      if (c[0]) {
-        th.style.cursor = 'pointer';
-        th.onclick = function () {
-          if (liveState.secSort === c[0]) liveState.secDir *= -1;
-          else { liveState.secSort = c[0]; liveState.secDir = c[0] === 'sec' ? 1 : -1; }
-          renderLiveSectors();
-        };
-      }
-      hr.appendChild(th);
-    });
-    thead.replaceChildren(hr);
-
-    tbody.replaceChildren.apply(tbody, list.map(function (g) {
-      var tr = el('tr', liveState.sectorFilter === g.sec ? 'selected' : null);
-      var tdSec = el('td', 'left sticky-col');
-      tdSec.style.fontWeight = '600';
-      tdSec.textContent = g.sec;
-      var tdTop = el('td', 'left');
-      if (g.top) {
-        var lnk = el('a', 'sb-sym-link', g.top.sym);
-        lnk.href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(g.top.sym + '-EQ') + '&interval=1D';
-        lnk.target = '_blank';
-        lnk.rel = 'noopener noreferrer';
-        lnk.onclick = function (e) { e.stopPropagation(); };
-        tdTop.appendChild(lnk);
-        tdTop.appendChild(el('span', 'note', g.top.pct != null ? (' ' + pct(g.top.pct)) : (' ' + pct(g.top.vs20) + ' vs 20M')));
-      } else {
-        tdTop.textContent = '—';
-      }
-      var tdTc = el('td', 'left');
-      tdTc.style.cssText = 'display:flex;gap:4px;align-items:center;flex-wrap:nowrap';
-      tdTc.onclick = function (e) { e.stopPropagation(); };
-      var batches = sbTcBatches(g.items);
-      if (batches.length === 1) {
-        var copyB = el('button', 'btn btn-ghost', 'Copy');
-        copyB.type = 'button';
-        copyB.style.cssText = 'padding:3px 8px;font-size:12px';
-        copyB.onclick = function (e) { e.stopPropagation(); copyTcText(batches[0].text, copyB); };
-        var dlB = el('button', 'btn btn-ghost', '.txt');
-        dlB.type = 'button';
-        dlB.style.cssText = 'padding:3px 8px;font-size:12px';
-        dlB.onclick = function (e) { e.stopPropagation(); dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + '.txt', batches[0].text); };
-        tdTc.append(copyB, dlB);
-      } else {
-        batches.forEach(function (b) {
-          var pCopy = el('button', 'btn btn-ghost', 'P' + b.part);
-          pCopy.type = 'button';
-          pCopy.title = 'Copy ' + g.sec + ' Part ' + b.part + ' (' + b.start + '–' + b.end + ')';
-          pCopy.style.cssText = 'padding:3px 7px;font-size:12px';
-          pCopy.onclick = function (e) { e.stopPropagation(); copyTcText(b.text, pCopy); };
-          tdTc.appendChild(pCopy);
-        });
-        var pDl = el('button', 'btn btn-ghost', 'Batches');
-        pDl.type = 'button';
-        pDl.style.cssText = 'padding:3px 7px;font-size:12px';
-        pDl.onclick = function (e) {
-          e.stopPropagation();
-          liveState.sectorFilter = g.sec;
-          $('live-tc-box').hidden = false;
-          $('live-tc-btn').setAttribute('aria-expanded', 'true');
-          renderLiveCharts();
-          renderLiveSectors();
-          renderLiveScanners();
-          $('live-tc-box').scrollIntoView({block: 'nearest', behavior: 'smooth'});
-        };
-        tdTc.appendChild(pDl);
-      }
-      var tdP10 = el('td', 'heat-cell', num(g.p10, 1) + '%'); tdP10.style.cssText = monHeatStyle(g.p10);
-      var tdP20 = el('td', 'heat-cell', num(g.p20, 1) + '%'); tdP20.style.cssText = monHeatStyle(g.p20);
-      var tdP50 = el('td', 'heat-cell', num(g.p50, 1) + '%'); tdP50.style.cssText = monHeatStyle(g.p50);
-      var tdGrn = el('td', g.pctGreen == null ? 'num' : 'heat-cell', g.pctGreen == null ? '—' : num(g.pctGreen, 0) + '%');
-      if (g.pctGreen != null) tdGrn.style.cssText = monHeatStyle(g.pctGreen);
-      tr.append(
-        tdSec,
-        makeMonNumTd(g.n, 0, false),
-        makeMonNumTd(g.avgPct, 2, true),
-        el('td', 'num', liveState.connected ? (g.adv + ' / ' + g.dec) : '—'),
-        tdGrn,
-        tdP10,
-        tdP20,
-        tdP50,
-        makeMonNumTd(liveState.connected ? g.strong : null, 0, false),
-        makeMonNumTd(liveState.connected ? g.rvol2 : null, 0, false),
-        tdTop,
-        tdTc
-      );
-      tr.onclick = function () {
-        liveState.sectorFilter = liveState.sectorFilter === g.sec ? null : g.sec;
-        renderLiveCharts();
-        renderLiveSectors();
-        renderLiveScanners();
-        writeParams();
-      };
-      return tr;
-    }));
-    if ($('live-sec-copy-box') && !$('live-sec-copy-box').hidden) renderLiveSecCopyBox();
-  }
   function getLiveFilteredRows() {
     var rows = (liveState.rows || []).slice();
     var scan = liveState.scan;
@@ -5626,41 +5832,6 @@ details p{margin:8px 0}
         wrap.append(lbl, copyBtn, dlBtn);
         return wrap;
       }));
-    }
-    var secBox = $('live-tc-sectors');
-    if (secBox) {
-      var secs = liveSecGroups().filter(function (g) { return g.n > 0; });
-      secs.sort(function (a, b) {
-        if (a.sec === 'Other') return 1;
-        if (b.sec === 'Other') return -1;
-        return a.sec.localeCompare(b.sec);
-      });
-      var secTot = secs.reduce(function (acc, g) { return acc + g.n; }, 0);
-      var sLbl = liveState.secScope === '5cr_20d' ? '>= 5 Cr 20D' : liveState.secScope === 'fno' ? 'F&O Only' : 'All NSE';
-      if ($('live-tc-sec-note')) {
-        $('live-tc-sec-note').textContent = 'Sector-Wise Watchlists (NSE:SYMBOL) — ' + sLbl + ': ' + num(secTot, 0) + ' stocks across ' + secs.length + ' groups (auto-split at 250)';
-      }
-      var nodes = [];
-      secs.forEach(function (g) {
-        var batches = sbTcBatches(g.items);
-        batches.forEach(function (b) {
-          var wrap = el('div', 'sb-tc-batch');
-          var lblTxt = batches.length === 1 ? (g.sec + ' (' + g.n + ')') : (g.sec + ' P' + b.part + ' (' + b.start + '–' + b.end + ')');
-          var lbl = el('strong', null, lblTxt);
-          var copyBtn = el('button', 'btn btn-ghost', 'Copy');
-          copyBtn.type = 'button';
-          copyBtn.onclick = function () { copyTcText(b.text, copyBtn); };
-          var dlBtn = el('button', 'btn btn-ghost', '.txt');
-          dlBtn.type = 'button';
-          dlBtn.onclick = function () {
-            var sfx = batches.length > 1 ? ('-part' + b.part) : '';
-            dlTcFile('tradingcharts-' + liveSecSlug(g.sec) + sfx + '.txt', b.text);
-          };
-          wrap.append(lbl, copyBtn, dlBtn);
-          nodes.push(wrap);
-        });
-      });
-      secBox.replaceChildren.apply(secBox, nodes);
     }
   }
   function renderLiveScanners() {
@@ -5937,7 +6108,6 @@ details p{margin:8px 0}
       btn.onclick = function () {
         liveState.sectorFilter = liveState.sectorFilter === g.sec ? null : g.sec;
         renderLiveCharts();
-        renderLiveSectors();
         renderLiveScanners();
         writeParams();
       };
@@ -5949,7 +6119,6 @@ details p{margin:8px 0}
     renderLiveStatus();
     renderLiveBreadth();
     renderLiveCharts();
-    renderLiveSectors();
     renderLiveScanners();
   }
   function liveFetchJson(path, opts) {
@@ -6098,7 +6267,7 @@ details p{margin:8px 0}
     })(liveChartBtns[lci]);
   }
   $('live-min-rvol').onchange = function () { liveState.minRvol = Number($('live-min-rvol').value) || 0; renderLiveScanners(); };
-  $('live-clear-sec').onclick = function () { liveState.sectorFilter = null; renderLiveCharts(); renderLiveSectors(); renderLiveScanners(); writeParams(); };
+  $('live-clear-sec').onclick = function () { liveState.sectorFilter = null; renderLiveCharts(); renderLiveScanners(); writeParams(); };
   $('live-search').addEventListener('input', function () {
     liveState.query = $('live-search').value;
     $('live-search-clear').hidden = !liveState.query;
@@ -6112,61 +6281,6 @@ details p{margin:8px 0}
     $('live-search').focus();
   };
   $('live-export-csv').onclick = exportLiveCsv;
-  function setLiveSecScope(scope) {
-    liveState.secScope = scope;
-    var allBtns = document.querySelectorAll('#live-sec-scope button[data-lsecscope], #live-tc-sec-scope button[data-lsecscope]');
-    for (var j = 0; j < allBtns.length; j++) {
-      allBtns[j].classList.toggle('active', allBtns[j].getAttribute('data-lsecscope') === scope);
-    }
-    renderLiveSectors();
-    if (!$('live-tc-box').hidden) renderLiveTcBox();
-  }
-  var liveSecScopeBtns = document.querySelectorAll('#live-sec-scope button[data-lsecscope], #live-tc-sec-scope button[data-lsecscope]');
-  for (var lsi2 = 0; lsi2 < liveSecScopeBtns.length; lsi2++) {
-    (function (btn) {
-      btn.onclick = function () { setLiveSecScope(btn.getAttribute('data-lsecscope')); };
-    })(liveSecScopeBtns[lsi2]);
-  }
-  $('live-sec-copy-tbl').onclick = function () {
-    var list = liveSecGroups();
-    list.sort(function (a, b) {
-      return liveState.connected ? ((b.avgPct || -999) - (a.avgPct || -999)) : (b.p20 - a.p20);
-    });
-    var lines = ['Sector\tStocks\tAvg 1D %\tAdv/Dec\t% Green\t%>10SMA\t%>20SMA\t%>50SMA\tTop Stock'];
-    list.forEach(function (g) {
-      lines.push([
-        g.sec, g.n,
-        g.avgPct != null ? g.avgPct.toFixed(2) + '%' : '—',
-        liveState.connected ? (g.adv + '/' + g.dec) : '—',
-        g.pctGreen != null ? Math.round(g.pctGreen) + '%' : '—',
-        g.p10.toFixed(1) + '%', g.p20.toFixed(1) + '%', g.p50.toFixed(1) + '%',
-        g.top ? g.top.sym : '—'
-      ].join('\t'));
-    });
-    copyTcText(lines.join('\n'), $('live-sec-copy-tbl'));
-  };
-  $('live-sec-copy-panel-btn').onclick = function () {
-    var box = $('live-sec-copy-box');
-    box.hidden = !box.hidden;
-    $('live-sec-copy-panel-btn').setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
-    if (!box.hidden) renderLiveSecCopyBox();
-  };
-  $('live-sec-copy-close').onclick = function () {
-    $('live-sec-copy-box').hidden = true;
-    $('live-sec-copy-panel-btn').setAttribute('aria-expanded', 'false');
-  };
-  $('live-sec-copy-pick').onchange = renderLiveSecCopyBox;
-  $('live-sec-copy-do').onclick = function () {
-    var txt = $('live-sec-copy-text').value;
-    $('live-sec-copy-text').focus();
-    $('live-sec-copy-text').select();
-    copyTcText(txt, $('live-sec-copy-do'));
-  };
-  $('live-sec-copy-dl').onclick = function () {
-    var pick = $('live-sec-copy-pick').value;
-    var fname = pick === '__ALL__' ? 'tradingcharts-all-sectors-grouped.txt' : ('tradingcharts-' + liveSecSlug(pick) + '.txt');
-    dlTcFile(fname, $('live-sec-copy-text').value);
-  };
   $('live-tc-btn').onclick = function () {
     var box = $('live-tc-box');
     box.hidden = !box.hidden;

@@ -71,6 +71,17 @@ def is_live_done(target_str: str) -> bool:
         return False
 
 
+def is_sectors_done(target_str: str) -> bool:
+    sec_file = DATA_DIR / "sectors" / "watchlist.json"
+    if not sec_file.exists():
+        return False
+    try:
+        data = json.loads(sec_file.read_text(encoding="utf-8"))
+        return str(data.get("base_date") or "") >= target_str
+    except (OSError, ValueError):
+        return False
+
+
 def latest_expected_trading_day(now_ist: dt.datetime) -> dt.date:
     """Return the most recent expected trading weekday (prior weekday if before 15:30 IST close)."""
     day = now_ist.date()
@@ -91,12 +102,13 @@ def main() -> None:
     run_monitor = True if force_run else not is_monitor_done(target_str)
     run_stockbee = True if force_run else (run_monitor or not is_stockbee_done(target_str))
     run_live = True if force_run else (run_monitor or not is_live_done(target_str))
-    need_any = run_gainers or run_oi or run_monitor or run_stockbee or run_live
+    run_sectors = True if force_run else (run_monitor or not is_sectors_done(target_str))
+    need_any = run_gainers or run_oi or run_monitor or run_stockbee or run_live or run_sectors
 
     print(
         f"IST now={now_ist.strftime('%Y-%m-%d %H:%M')}, target={target_str}, force={force_run} -> "
         f"run_gainers={run_gainers}, run_oi={run_oi}, run_monitor={run_monitor}, "
-        f"run_stockbee={run_stockbee}, run_live={run_live}, need_any={need_any}"
+        f"run_stockbee={run_stockbee}, run_live={run_live}, run_sectors={run_sectors}, need_any={need_any}"
     )
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
@@ -107,6 +119,7 @@ def main() -> None:
             fh.write(f"run_monitor={'true' if run_monitor else 'false'}\n")
             fh.write(f"run_stockbee={'true' if run_stockbee else 'false'}\n")
             fh.write(f"run_live={'true' if run_live else 'false'}\n")
+            fh.write(f"run_sectors={'true' if run_sectors else 'false'}\n")
             fh.write(f"need_any={'true' if need_any else 'false'}\n")
 
 
