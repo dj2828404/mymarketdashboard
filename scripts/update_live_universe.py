@@ -165,6 +165,7 @@ def build_universe() -> dict:
     tv_sectors = load_tv_sectors()
 
     c_now = C[-1]
+    c_5d = C[-6] if C.shape[0] >= 6 else np.full_like(c_now, np.nan)
     active_syms = {symbols[i] for i in range(len(symbols)) if np.isfinite(c_now[i]) and c_now[i] > 0}
     missing_eq = [s for s in active_syms if s not in eq_ids]
     cache_stale_18h = not DHAN_IDS_CACHE.exists() or (time.time() - DHAN_IDS_CACHE.stat().st_mtime) > 64800
@@ -264,6 +265,7 @@ def build_universe() -> dict:
             "l5": 1 if is_liq500 else 0,
             "mc": round(mc, 1) if mc > 0 else None,
             "pc": round(float(c_now[i]), 2),
+            "w5c": round(float(c_5d[i]), 2) if (np.isfinite(c_5d[i]) and c_5d[i] > 0) else None,
             "ph": round(float(H[-1, i]), 2) if np.isfinite(H[-1, i]) else None,
             "pl": round(float(L[-1, i]), 2) if np.isfinite(L[-1, i]) else None,
             "s10": round(float(sum9[i]), 2) if np.isfinite(sum9[i]) else None,

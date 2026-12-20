@@ -1196,6 +1196,7 @@ details p{margin:8px 0}
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="fno_list">F&amp;O Stock List</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="liq_500cr">5Cr+ Vol &amp; &gt;500Cr MCap</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="fno_strong">F&amp;O Strong Close (&gt;=70%)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="wk_mover">Weekly Movers (&gt;=10%)</button>
   </div>
   <div class="fii-scroll" style="max-height:540px">
     <table class="fii-table" id="sb-table">
@@ -1463,6 +1464,7 @@ details p{margin:8px 0}
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="liq_500cr">5Cr+ &amp; &gt;500Cr Live</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="fno">F&amp;O Live</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="vol_shock">Volume Shockers (RVOL &gt;=2.5x)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="wk_mover">Weekly Movers (&gt;=10%)</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-livescan="bd3">Breakdowns (-3%+)</button>
   </div>
   <div class="fii-scroll" style="max-height:560px">
@@ -4967,7 +4969,8 @@ details p{margin:8px 0}
       bear_ant: 'Anticipation (Short)',
       fno_list: 'F&O Stock List',
       liq_500cr: '5Cr+ Vol & >500Cr MCap',
-      fno_strong: 'F&O Strong Close (>=70%)'
+      fno_strong: 'F&O Strong Close (>=70%)',
+      wk_mover: 'Weekly Movers (>=10%)'
     };
     var btns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
     for (var i = 0; i < btns.length; i++) {
@@ -4977,13 +4980,13 @@ details p{margin:8px 0}
     }
   }
   function isBroadSbScan(scan) {
-    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong';
+    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong' || scan === 'wk_mover';
   }
   function applySbTabFilterDefaults(scan) {
     if (isBroadSbScan(scan)) {
       sbState.liq = 'all';
       sbState.minScore = 0;
-      sbState.sortKey = scan === 'fno_strong' ? 'rpos' : 'pct';
+      sbState.sortKey = scan === 'wk_mover' ? 'w5_pct' : scan === 'fno_strong' ? 'rpos' : 'pct';
       sbState.sortDir = -1;
     } else {
       sbState.liq = '5cr';
@@ -5000,7 +5003,7 @@ details p{margin:8px 0}
     box.hidden = false;
     var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
     var pos = sbCalcPos(row);
-    $('sb-ins-title').textContent = row.sym + ' · Rs ' + num(row.c, 2) + ' (' + pct(row.pct) + ')' + (row.fno ? ' · F&O' : '');
+    $('sb-ins-title').textContent = row.sym + ' · Rs ' + num(row.c, 2) + ' (' + pct(row.pct) + (row.w5_pct != null ? (' · 1W ' + pct(row.w5_pct)) : '') + ')' + (row.fno ? ' · F&O' : '');
     $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '') + ' · Cls Pos ' + num(row.rpos, 1) + '% · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
     $('sb-ins-nse').href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(row.sym + '-EQ') + '&interval=1D';
     $('sb-ins-tv').href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + row.sym);
@@ -5036,7 +5039,7 @@ details p{margin:8px 0}
       ['mcap_cr', 'MCap (Cr)'],
       ['c', 'Close'],
       ['pct', '1D %'],
-      ['oc_pct', 'Open→Cls %'],
+      [sbState.scan === 'wk_mover' ? 'w5_pct' : 'oc_pct', sbState.scan === 'wk_mover' ? '1W %' : 'Open→Cls %'],
       ['rpos', 'Cls Pos %'],
       [null, '15D Trend'],
       ['turn_cr', 'Turn (Cr)'],
@@ -5120,7 +5123,7 @@ details p{margin:8px 0}
         makeMonNumTd(r.mcap_cr, 0, false),
         makeMonNumTd(r.c, 2, false),
         makeMonNumTd(r.pct, 2, true),
-        makeMonNumTd(r.oc_pct, 2, true),
+        makeMonNumTd(sbState.scan === 'wk_mover' ? r.w5_pct : r.oc_pct, 2, true),
         el('td', rposCls, r.rpos != null ? (num(r.rpos, 1) + '%') : '—'),
         tdSpark,
         makeMonNumTd(r.turn_cr, 1, false),
@@ -5245,12 +5248,12 @@ details p{margin:8px 0}
   function exportSbCsv() {
     var rows = getSbFilteredRows();
     if (!rows.length) return;
-    var lines = ['Symbol,Sector,FnO,MCap_Cr,Close,Pct_1D,OpenToClose_Pct,Cls_Pos_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
+    var lines = ['Symbol,Sector,FnO,MCap_Cr,Close,Pct_1D,Pct_1W,OpenToClose_Pct,Cls_Pos_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
     rows.forEach(function (r) {
       var pos = sbCalcPos(r);
       lines.push([
         r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO', r.mcap_cr != null ? r.mcap_cr : '',
-        r.c, r.pct, r.oc_pct, r.rpos, r.turn_cr, r.vx20, r.ti65, r.dt,
+        r.c, r.pct, r.w5_pct != null ? r.w5_pct : '', r.oc_pct, r.rpos, r.turn_cr, r.vx20, r.ti65, r.dt,
         r.trig, r.stop, r.risk_pct, pos.qty, Math.round(pos.val), r.score + '/' + r.max_score,
         '"' + (r.tags || []).join('; ') + '"'
       ].join(','));
@@ -5315,7 +5318,7 @@ details p{margin:8px 0}
         sbState.scan = btn.getAttribute('data-sbscan');
         sbState.selSym = null;
         if (wasBroad !== isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
-        else if (isBroadSbScan(sbState.scan)) { sbState.sortKey = sbState.scan === 'fno_strong' ? 'rpos' : 'pct'; sbState.sortDir = -1; }
+        else if (isBroadSbScan(sbState.scan)) { sbState.sortKey = sbState.scan === 'wk_mover' ? 'w5_pct' : sbState.scan === 'fno_strong' ? 'rpos' : 'pct'; sbState.sortDir = -1; }
         for (var j = 0; j < sbSubBtns.length; j++) {
           var on = sbSubBtns[j] === btn;
           sbSubBtns[j].classList.toggle('active', on);
@@ -5360,7 +5363,7 @@ details p{margin:8px 0}
     var pace = Math.max(0.05, Math.min(1, liveState.marketOpen ? (liveState.elapsedFrac || 1) : 1));
     var scans = {
       bull_mb: [], bull_ant: [], ep_shock: [], bear_bd: [], bear_ant: [],
-      fno_list: [], liq_500cr: [], fno_strong: []
+      fno_list: [], liq_500cr: [], fno_strong: [], wk_mover: []
     };
     var fnoCount = 0, checked = 0, b4Live = 0, s4Live = 0;
 
@@ -5387,6 +5390,7 @@ details p{margin:8px 0}
         h: Math.round(d.high * 100) / 100,
         l: Math.round(d.low * 100) / 100,
         pct: Math.round(d.pct * 100) / 100,
+        w5_pct: d.w5_pct != null ? Math.round(d.w5_pct * 100) / 100 : null,
         oc_pct: Math.round(d.oc_pct * 100) / 100,
         gap_pct: Math.round(d.gap_pct * 100) / 100,
         rpos: Math.round(d.rpos * 10) / 10,
@@ -5430,7 +5434,8 @@ details p{margin:8px 0}
       var av50 = Math.max(st.av50 || 1, 1);
       var vx20 = paceVol / av20;
       var vx50 = paceVol / av50;
-      var dObj = {ltp: ltp, open: open, high: high, low: low, pc: pc, pct: pct1, oc_pct: ocPct, gap_pct: gapPct, rpos: rpos, turn_cr: turnCr, vx20: vx20, vx50: vx50};
+      var w5Pct = (st.w5c && st.w5c > 0) ? ((ltp / st.w5c - 1) * 100) : null;
+      var dObj = {ltp: ltp, open: open, high: high, low: low, pc: pc, pct: pct1, w5_pct: w5Pct, oc_pct: ocPct, gap_pct: gapPct, rpos: rpos, turn_cr: turnCr, vx20: vx20, vx50: vx50};
 
       if (pct1 >= 4 && paceTurnCr >= 1 && (st.at20 || 0) >= 1) b4Live++;
       if (pct1 <= -4 && paceTurnCr >= 1 && (st.at20 || 0) >= 1) s4Live++;
@@ -5549,13 +5554,15 @@ details p{margin:8px 0}
         }
       }
 
-      // 6/7/8. Broad & F&O Strong Close
+      // 6/7/8/9. Broad, F&O Strong Close & Weekly Movers (>=10% & 20D >= 5Cr)
       var isLiq500 = (st.at20 || 0) >= 5 && (st.mc || 0) > 500;
       var isFnoStrong = !!st.f && rn > 0 && rpos >= 70;
-      if (st.f || isLiq500 || isFnoStrong) {
+      var isWkMover = (st.at20 || 0) >= 5 && w5Pct != null && w5Pct >= 10;
+      if (st.f || isLiq500 || isFnoStrong || isWkMover) {
         var bTags = [];
         if (isFnoStrong) bTags.push('Cls >=70%');
         if (isLiq500) bTags.push('5Cr+ & >500Cr');
+        if (isWkMover) bTags.push('1W +' + w5Pct.toFixed(1) + '%');
         if (t65 >= 1.03) bTags.push('TI65+');
         if (paceTurnCr > 0 && vx20 >= 1.5) bTags.push('Vol >=1.5x');
         var bRow = mkSbRow(st, dObj, 'long', bTags, [
@@ -5570,6 +5577,7 @@ details p{margin:8px 0}
         if (st.f) scans.fno_list.push(bRow);
         if (isLiq500) scans.liq_500cr.push(bRow);
         if (isFnoStrong) scans.fno_strong.push(bRow);
+        if (isWkMover) scans.wk_mover.push(bRow);
       }
     });
 
@@ -5580,6 +5588,7 @@ details p{margin:8px 0}
     scans.fno_list.sort(function (a, b) { return b.pct - a.pct; });
     scans.liq_500cr.sort(function (a, b) { return b.pct - a.pct; });
     scans.fno_strong.sort(function (a, b) { return (b.rpos - a.rpos) || (b.pct - a.pct); });
+    scans.wk_mover.sort(function (a, b) { return ((b.w5_pct || 0) - (a.w5_pct || 0)) || (b.avg_turn_cr - a.avg_turn_cr); });
 
     var verdictCopy = JSON.parse(JSON.stringify(eod.verdict || {}));
     if (verdictCopy.metrics) {
@@ -5678,7 +5687,7 @@ details p{margin:8px 0}
     sbState.initialized = true;
     $('sb-error').hidden = true;
     var params = readParams();
-    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong'].indexOf(params.sbscan) !== -1) {
+    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong', 'wk_mover'].indexOf(params.sbscan) !== -1) {
       sbState.scan = params.sbscan;
       if (isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
     }
@@ -5726,6 +5735,7 @@ details p{margin:8px 0}
       var vol = hasQ ? (q[5] || 0) : 0;
       var avgPx = (hasQ && q[6] > 0) ? q[6] : ltp;
       var pct1d = hasQ && pc > 0 ? ((ltp - pc) / pc * 100) : null;
+      var w5Pct = (st.w5c && st.w5c > 0 && ltp > 0) ? Math.round((ltp / st.w5c - 1) * 10000) / 100 : null;
       var ocPct = hasQ && open > 0 ? ((ltp - open) / open * 100) : null;
       var rpos = hasQ && high > low ? ((ltp - low) / (high - low) * 100) : null;
       var turnCr = hasQ ? ((vol * avgPx) / 1e7) : (st.at20 || 0);
@@ -5757,6 +5767,7 @@ details p{margin:8px 0}
         high: high,
         low: low,
         pct: pct1d,
+        w5Pct: w5Pct,
         oc_pct: ocPct,
         rpos: rpos,
         turn_cr: turnCr,
@@ -5986,6 +5997,7 @@ details p{margin:8px 0}
       if (scan === 'liq_500cr') return (r.turn_cr >= 5 && (r.mcap_cr || 0) >= 500);
       if (scan === 'fno') return r.fno;
       if (scan === 'vol_shock') return hasLive ? (r.rvol != null && r.rvol >= 2.5 && r.turn_cr >= 2) : false;
+      if (scan === 'wk_mover') return (r.at20 || 0) >= 5 && r.w5Pct != null && r.w5Pct >= 10;
       if (scan === 'bd3') return hasLive ? (r.pct != null && r.pct <= -3) : false;
       return true;
     });
@@ -6052,6 +6064,7 @@ details p{margin:8px 0}
       ['mcap_cr', 'MCap (Cr)'],
       ['ltp', hasLive ? 'LTP' : 'Prev Cls'],
       ['pct', '1D %'],
+      ['w5Pct', '1W %'],
       ['oc_pct', 'Open→LTP %'],
       ['rpos', 'Cls Pos %'],
       ['turn_cr', hasLive ? 'Live Turn (Cr)' : '20D Turn (Cr)'],
@@ -6113,6 +6126,7 @@ details p{margin:8px 0}
           makeMonNumTd(r.mcap_cr, 0, false),
           makeMonNumTd(r.ltp, 2, false),
           makeMonNumTd(r.pct, 2, true),
+          makeMonNumTd(r.w5Pct, 2, true),
           makeMonNumTd(r.oc_pct, 2, true),
           el('td', rposCls, r.rpos != null ? (num(r.rpos, 1) + '%') : '—'),
           makeMonNumTd(r.turn_cr, 1, false),
@@ -6133,12 +6147,12 @@ details p{margin:8px 0}
   function exportLiveCsv() {
     var rows = getLiveFilteredRows();
     if (!rows.length) return;
-    var lines = ['Symbol,Sector,FnO,MCap_Cr,LTP,PrevClose,Pct_1D,OpenToLTP_Pct,ClsPos_Pct,Turn_Cr,Pace_RVOL,Vs_20SMA_Pct,Vs_200SMA_Pct,From_52WH_Pct,TI65'];
+    var lines = ['Symbol,Sector,FnO,MCap_Cr,LTP,PrevClose,Pct_1D,Pct_1W,OpenToLTP_Pct,ClsPos_Pct,Turn_Cr,Pace_RVOL,Vs_20SMA_Pct,Vs_200SMA_Pct,From_52WH_Pct,TI65'];
     rows.forEach(function (r) {
       lines.push([
         r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO',
         r.mcap_cr != null ? r.mcap_cr : '', r.ltp, r.pc,
-        r.pct != null ? r.pct.toFixed(2) : '', r.oc_pct != null ? r.oc_pct.toFixed(2) : '',
+        r.pct != null ? r.pct.toFixed(2) : '', r.w5Pct != null ? r.w5Pct.toFixed(2) : '', r.oc_pct != null ? r.oc_pct.toFixed(2) : '',
         r.rpos != null ? r.rpos.toFixed(1) : '', r.turn_cr != null ? r.turn_cr.toFixed(2) : '',
         r.rvol != null ? r.rvol.toFixed(2) : '', r.vs20 != null ? r.vs20.toFixed(2) : '',
         r.vs200 != null ? r.vs200.toFixed(2) : '', r.h52Dist != null ? r.h52Dist.toFixed(2) : '',
@@ -6505,6 +6519,7 @@ details p{margin:8px 0}
         liveState.scan = btn.getAttribute('data-livescan');
         if (liveState.scan === 'fno_strong') { liveState.sortKey = 'rpos'; liveState.sortDir = -1; }
         else if (liveState.scan === 'vol_shock') { liveState.sortKey = 'rvol'; liveState.sortDir = -1; }
+        else if (liveState.scan === 'wk_mover') { liveState.sortKey = 'w5Pct'; liveState.sortDir = -1; }
         else if (liveState.scan === 'bd3') { liveState.sortKey = 'pct'; liveState.sortDir = 1; }
         else { liveState.sortKey = liveState.connected ? 'pct' : 'vs20'; liveState.sortDir = -1; }
         for (var j = 0; j < liveSubBtns.length; j++) {
@@ -6521,7 +6536,7 @@ details p{margin:8px 0}
     liveState.initialized = true;
     $('live-error').hidden = true;
     var params = readParams();
-    if (params.lscan && ['all', 'burst4', 'fno_strong', 'liq_500cr', 'fno', 'vol_shock', 'bd3'].indexOf(params.lscan) !== -1) {
+    if (params.lscan && ['all', 'burst4', 'fno_strong', 'liq_500cr', 'fno', 'vol_shock', 'wk_mover', 'bd3'].indexOf(params.lscan) !== -1) {
       liveState.scan = params.lscan;
     }
     if (params.lsec) liveState.sectorFilter = params.lsec;

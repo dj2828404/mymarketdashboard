@@ -275,6 +275,7 @@ def build_stock_row(
     scan_tags: list[str],
     checks: list[tuple[str, bool]],
     trigger_price: float | None = None,
+    w5_pct: float | None = None,
 ) -> dict:
     """Serialize one candidate row with risk math, A-quality checks, and 15D sparkline."""
     c_now = float(C[-1, idx])
@@ -315,6 +316,7 @@ def build_stock_row(
         "h": round(h_now, 2),
         "l": round(l_now, 2),
         "pct": round(pct, 2),
+        "w5_pct": round(float(w5_pct), 2) if w5_pct is not None else None,
         "oc_pct": round(open_chg_pct, 2),
         "gap_pct": round(gap_pct, 2),
         "rpos": round(range_pos, 1),
@@ -449,8 +451,11 @@ def run_scanners() -> dict:
     fno_list: list[dict] = []
     liq_500cr: list[dict] = []
     fno_strong: list[dict] = []
+    wk_mover: list[dict] = []
 
+    c_5d = C[-6] if C.shape[0] >= 6 else np.full_like(c_now, np.nan)
     with np.errstate(divide="ignore", invalid="ignore"):
+        w5_arr = np.where((c_5d > 0) & np.isfinite(c_5d) & np.isfinite(c_now), (c_now / c_5d - 1.0) * 100.0, np.nan)
         rpos_arr = np.where(hl_span > 0, (c_now - l_now) / hl_span * 100.0, 50.0)
 
     for i in np.flatnonzero(base):
@@ -604,6 +609,7 @@ def run_scanners() -> dict:
     # 1) Complete F&O Stock List
     # 2) Stocks with 20D Avg Turnover >= Rs 5 Cr & Market Cap > Rs 500 Cr
     # 3) F&O Stocks closing in top 30% of intraday range (rpos >= 70%)
+    # 4) Weekly Movers: 20D Avg Turnover >= Rs 5 Cr & 5-Session (1W) Move >= +10%
     broad_ok = (
         np.isfinite(c_now)
         & np.isfinite(c_prev)
@@ -616,10 +622,12 @@ def run_scanners() -> dict:
         is_fno = sym in fno_syms
         mcap_cr = mcap_map.get(sym, 0.0)
         at20 = float(avg_turn20[i]) if np.isfinite(avg_turn20[i]) else 0.0
+        w5_p = float(w5_arr[i]) if np.isfinite(w5_arr[i]) else None
         is_liq_500 = (at20 >= 500.0) and (mcap_cr > 500.0)
         is_fno_strong = is_fno and (float(hl_span[i]) > 0) and (float(rpos_arr[i]) >= 70.0)
+        is_wk_mover = (at20 >= 500.0) and (w5_p is not None) and (w5_p >= 10.0)
 
-        if not (is_fno or is_liq_500):
+        if not (is_fno or is_liq_500 or is_wk_mover):
             continue
 
         a14 = float(atr14[i]) if np.isfinite(atr14[i]) else float(hl_span[i])
@@ -650,6 +658,8 @@ def run_scanners() -> dict:
             tags.append("DT")
         if vn >= 1.5 * max(av20, 1.0):
             tags.append("Vol >=1.5x")
+        if is_wk_mover and w5_p is not None:
+            tags.append(f"1W +{w5_p:.1f}%")
 
         checks = [
             ("Close in Top 30% of Range (>=70%)", rp >= 70.0),
@@ -661,7 +671,7 @@ def run_scanners() -> dict:
             ("TI65 >= 1.03 & No -4% BD 10D", (t65 >= 1.03) and (m10_prev > -4.0)),
         ]
         row_obj = build_stock_row(
-            i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks
+            i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks, w5_pct=w5_p
         )
         if is_fno:
             fno_list.append(row_obj)
@@ -669,6 +679,8 @@ def run_scanners() -> dict:
             fno_strong.append(row_obj)
         if is_liq_500:
             liq_500cr.append(row_obj)
+        if is_wk_mover:
+            wk_mover.append(row_obj)
 
     # Stockbee 2017 sorting:
     # Bullish MB sorted by A-score (which penalizes >8% extended candles), non-extended first, then C-O %
@@ -680,6 +692,7 @@ def run_scanners() -> dict:
     fno_list.sort(key=lambda r: (-r["pct"], -r["rpos"], -r["turn_cr"]))
     liq_500cr.sort(key=lambda r: (-r["pct"], -r["turn_cr"], -(r["mcap_cr"] or 0.0)))
     fno_strong.sort(key=lambda r: (-r["rpos"], -r["pct"], -r["vx20"]))
+    wk_mover.sort(key=lambda r: (-(r["w5_pct"] or 0.0), -r["avg_turn_cr"], -r["pct"]))
 
     # Cap signal-burst lists at 120 rows; keep full broad lists (F&O, >=5Cr/>500Cr MCap, F&O Strong Close)
     payload = {
@@ -698,6 +711,7 @@ def run_scanners() -> dict:
             "fno_list": len(fno_list),
             "liq_500cr": len(liq_500cr),
             "fno_strong": len(fno_strong),
+            "wk_mover": len(wk_mover),
         },
         "scans": {
             "bull_mb": bull_mb[:120],
@@ -708,6 +722,7 @@ def run_scanners() -> dict:
             "fno_list": fno_list,
             "liq_500cr": liq_500cr,
             "fno_strong": fno_strong,
+            "wk_mover": wk_mover,
         },
     }
     return payload
@@ -725,7 +740,7 @@ def main() -> None:
         f"verdict='{payload['verdict']['verdict']}' | "
         f"bull_mb={c['bull_mb']}, bull_ant={c['bull_ant']}, ep={c['ep_shock']}, "
         f"bear_bd={c['bear_bd']}, bear_ant={c['bear_ant']}, "
-        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']} | saved {sz_kb:.1f} KB"
+        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']}, wk_mover={c['wk_mover']} | saved {sz_kb:.1f} KB"
     )
 
 
