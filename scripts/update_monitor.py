@@ -22,6 +22,8 @@ DATA_DIR = ROOT / "docs" / "data" / "monitor"
 CACHE_DIR = ROOT / "data_cache"
 STATE_PATH = CACHE_DIR / "monitor_state.npz"
 SECTORS_CACHE_PATH = CACHE_DIR / "nse_sectors.json"
+MCAP_CACHE_PATH = CACHE_DIR / "nse_mcap.json"
+CAP_EMA_PERIODS = (10, 20, 50, 200)
 
 BHAV_URLS = (
     "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{d}.csv",
@@ -266,9 +268,9 @@ def compute_em_and_xp(history_records: list[dict]) -> None:
 class RollingMarketEngine:
     """Maintains split-adjusted rolling EOD arrays, weekly EMAs, and breadth accumulators."""
 
-    def __init__(self, symbols: list[str], keep_days: int = DAILY_ROLLING_KEEP) -> None:
+    def __init__(self, symbols: list[str], keep_days: int = DAILY_ROLLING_KEEP, preserve_order: bool = False) -> None:
         self.keep_days = keep_days
-        self.symbols = sorted(set(symbols))
+        self.symbols = list(symbols) if preserve_order else sorted(set(symbols))
         self.sym_to_idx = {s: i for i, s in enumerate(self.symbols)}
         n = len(self.symbols)
 
@@ -823,6 +825,83 @@ class RollingMarketEngine:
         out.sort(key=lambda r: (-float(r["w10"]), -float(r["w20"]), str(r["sector"])))
         return out
 
+    def compute_cap_ema(self, mcap_map: dict[str, float]) -> dict | None:
+        """Compute 10/20/50/200 EMA breadth across <5K, 5K-50K, and >50K Cr market-cap buckets."""
+        if not self.dates or self.count <= 0 or not mcap_map:
+            return None
+        C_sub = self.C[: self.count].astype(np.float64)
+        c_now = C_sub[-1]
+
+        buckets = [
+            {"id": "lt5k", "label": "Below 5,000 Cr", "short": "< 5K Cr", "sub": "Small & Micro Cap", "min": 0.0, "max": 5000.0},
+            {"id": "b5k_50k", "label": "5,000 – 50,000 Cr", "short": "5K–50K Cr", "sub": "Mid Cap", "min": 5000.0, "max": 50000.0},
+            {"id": "gt50k", "label": "Above 50,000 Cr", "short": "> 50K Cr", "sub": "Large Cap", "min": 50000.0, "max": float("inf")},
+        ]
+        stats = {
+            b["id"]: {"n": 0, "c": {p: 0 for p in CAP_EMA_PERIODS}, "el": {p: 0 for p in CAP_EMA_PERIODS}}
+            for b in buckets
+        }
+
+        def _col_ema(col: np.ndarray, period: int) -> float | None:
+            vals = col[np.isfinite(col) & (col > 0)]
+            if len(vals) < period:
+                return None
+            alpha = 2.0 / (period + 1.0)
+            ema_val = float(np.mean(vals[:period]))
+            for v in vals[period:]:
+                ema_val = alpha * float(v) + (1.0 - alpha) * ema_val
+            return ema_val
+
+        for j, sym in enumerate(self.symbols):
+            px = float(c_now[j])
+            if not np.isfinite(px) or px <= 0:
+                continue
+            mc = mcap_map.get(sym)
+            if not isinstance(mc, (int, float)) or mc <= 0:
+                continue
+            bid = "lt5k" if mc < 5000.0 else ("b5k_50k" if mc <= 50000.0 else "gt50k")
+            st = stats[bid]
+            st["n"] += 1
+            col = C_sub[:, j]
+            for p in CAP_EMA_PERIODS:
+                em = _col_ema(col, p)
+                if em is not None:
+                    st["el"][p] += 1
+                    if px > em:
+                        st["c"][p] += 1
+
+        out_buckets = []
+        total_classified = 0
+        for b in buckets:
+            st = stats[b["id"]]
+            n = st["n"]
+            total_classified += n
+            emas = {}
+            for p in CAP_EMA_PERIODS:
+                cnt = st["c"][p]
+                el = st["el"][p]
+                emas[str(p)] = {
+                    "c": cnt,
+                    "el": el,
+                    "p": round(100.0 * cnt / n, 1) if n > 0 else 0.0,
+                    "pe": round(100.0 * cnt / el, 1) if el > 0 else 0.0,
+                }
+            out_buckets.append({
+                "id": b["id"],
+                "label": b["label"],
+                "short": b["short"],
+                "sub": b["sub"],
+                "n": n,
+                "ema": emas,
+            })
+
+        return {
+            "date": self.dates[-1],
+            "total": total_classified,
+            "periods": list(CAP_EMA_PERIODS),
+            "buckets": out_buckets,
+        }
+
     def save_state(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         k = self.count
@@ -857,7 +936,7 @@ class RollingMarketEngine:
     def load_state(cls, path: Path) -> "RollingMarketEngine":
         z = np.load(path, allow_pickle=True)
         symbols = [str(s) for s in z["symbols"].tolist()]
-        eng = cls(symbols, keep_days=DAILY_ROLLING_KEEP)
+        eng = cls(symbols, keep_days=DAILY_ROLLING_KEEP, preserve_order=True)
         eng.dates = [str(d) for d in z["dates"].tolist()]
         k = len(eng.dates)
         eng.count = k
@@ -888,7 +967,17 @@ class RollingMarketEngine:
         return eng
 
 
-def save_outputs(days: list[dict], sectors: list[dict], fno_cnt: int) -> None:
+def _load_mcap_map() -> dict[str, float]:
+    if not MCAP_CACHE_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(MCAP_CACHE_PATH.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_outputs(days: list[dict], sectors: list[dict], fno_cnt: int, cap_ema: dict | None = None) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if len(days) > DISPLAY_DAYS_DEFAULT:
         days = days[-DISPLAY_DAYS_DEFAULT:]
@@ -909,6 +998,9 @@ def save_outputs(days: list[dict], sectors: list[dict], fno_cnt: int) -> None:
         "sectors": sectors,
     }
     (DATA_DIR / "sectors.json").write_text(json.dumps(sec_payload, separators=(",", ":")), encoding="utf-8")
+    if cap_ema is not None:
+        cap_payload = {"generated_at": now_iso, **cap_ema}
+        (DATA_DIR / "cap_ema.json").write_text(json.dumps(cap_payload, separators=(",", ":")), encoding="utf-8")
 
 
 def run_backfill(workers: int = 12) -> None:
@@ -971,7 +1063,8 @@ def run_backfill(workers: int = 12) -> None:
             records.append(rec)
 
     sectors = eng.compute_sectors(sector_map)
-    save_outputs(records, sectors, len(fno_syms))
+    cap_ema = eng.compute_cap_ema(_load_mcap_map())
+    save_outputs(records, sectors, len(fno_syms), cap_ema=cap_ema)
     eng.save_state(STATE_PATH)
     sz_mb = STATE_PATH.stat().st_size / (1024 * 1024)
     log(f"Backfill complete: saved {min(len(records), DISPLAY_DAYS_DEFAULT)} daily rows, {len(sectors)} sectors, state={sz_mb:.2f} MB.")
@@ -1014,21 +1107,41 @@ def run_daily_update() -> None:
 
     if added > 0:
         sectors = eng.compute_sectors(sector_map)
-        save_outputs(records, sectors, len(fno_syms))
+        cap_ema = eng.compute_cap_ema(_load_mcap_map())
+        save_outputs(records, sectors, len(fno_syms), cap_ema=cap_ema)
         eng.save_state(STATE_PATH)
         log(f"Monitor daily update complete: +{added} day(s), latest={records[-1]['d']}.")
     else:
         log("Monitor daily update: no new NSE Bhavcopy available yet.")
 
 
+def run_cap_ema_only() -> None:
+    if not STATE_PATH.exists():
+        log("Monitor state missing; cannot compute cap_ema.json.")
+        return
+    eng = RollingMarketEngine.load_state(STATE_PATH)
+    cap_ema = eng.compute_cap_ema(_load_mcap_map())
+    if cap_ema is None:
+        log("Cap EMA calculation skipped (no dates or market-cap cache).")
+        return
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cap_payload = {"generated_at": now_iso, **cap_ema}
+    (DATA_DIR / "cap_ema.json").write_text(json.dumps(cap_payload, separators=(",", ":")), encoding="utf-8")
+    log(f"Wrote cap_ema.json (date={cap_ema['date']}, total={cap_ema['total']}).")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update Situational Awareness & Market Monitor datasets")
     parser.add_argument("--backfill", action="store_true", help="Full historical backfill (~2022 weekly + ~2024 daily)")
+    parser.add_argument("--cap-ema", action="store_true", help="Recompute cap_ema.json from cached monitor_state.npz")
     parser.add_argument("--workers", type=int, default=12, help="Download worker threads during backfill")
     args = parser.parse_args()
 
     if args.backfill:
         run_backfill(workers=args.workers)
+    elif args.cap_ema:
+        run_cap_ema_only()
     else:
         run_daily_update()
 

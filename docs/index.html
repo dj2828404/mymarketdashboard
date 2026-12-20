@@ -374,6 +374,17 @@ details p{margin:8px 0}
 .mon-kpi-val{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
 .mon-kpi-sub{font-size:11.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.3}
 .mon-bars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.mon-cap-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.mon-cap-card{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:11px;padding:11px 13px;background:var(--bg)}
+.mon-cap-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.mon-cap-title{font-size:13.5px;font-weight:700;color:var(--ink)}
+.mon-cap-sub{font-size:11px;color:var(--muted);margin-left:4px}
+.mon-cap-univ{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--fg);font-variant-numeric:tabular-nums}
+.mon-cap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mon-cap-cell{border:1px solid var(--line);border-radius:7px;padding:5px 6px;background:var(--panel);text-align:center}
+.mon-cap-ep{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mon-cap-cnt{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fg);margin-top:1px}
+.mon-cap-pct{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
 .mon-bar-box{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg)}
 .mon-bar-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;margin-bottom:5px;gap:6px}
 .mon-bar-lbl{font-weight:600;color:var(--ink)}
@@ -397,7 +408,7 @@ details p{margin:8px 0}
   .sb-spark svg{width:62px;height:20px}
 }
 @media (max-width:1100px){.mon-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:860px){.mon-bars-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.mon-bars-grid,.mon-cap-cards{grid-template-columns:1fr}}
 @media (max-width:560px){.mon-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-btn{padding:6px 10px;font-size:12.5px}.brand-mark{display:none}}
 .fii-table tbody tr.selected td{background:var(--accent-soft)}
 /* ---- Stockbee Scanner Specific Styles ---- */
@@ -951,6 +962,27 @@ details p{margin:8px 0}
   <div class="chart-wrap">
     <div class="chart" id="mon-chart" style="height:285px"></div>
     <div class="chart-foot"><span id="mon-chart-range"></span><span>Hover chart for values · Click a session to inspect above</span></div>
+  </div>
+</section>
+
+<!-- 2B. Market-Cap Tier EMA Leadership (10 / 20 / 50 / 200 EMA) -->
+<section class="fii-chart-box" id="mon-cap-section" aria-label="Market-Cap EMA Leadership">
+  <div class="fii-chart-head">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:17px">Market-Cap EMA Leadership (10 / 20 / 50 / 200 EMA)</h2>
+      <span class="mon-badge bull" id="mon-cap-leader">Loading…</span>
+    </div>
+    <div class="controls-top">
+      <div class="pill-bar" id="mon-cap-mode" role="tablist" aria-label="Market-Cap EMA Chart Metric">
+        <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-mcapmode="pct">% Above EMA</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-mcapmode="cnt">Stock Count (#)</button>
+      </div>
+    </div>
+  </div>
+  <div class="mon-cap-cards" id="mon-cap-cards"></div>
+  <div class="chart-wrap">
+    <div class="chart" id="mon-cap-chart" style="height:290px"></div>
+    <div class="chart-foot"><span id="mon-cap-foot">Comparing Below 5,000 Cr · 5,000–50,000 Cr · Above 50,000 Cr</span><span>Violet: &lt;5K Cr · Blue: 5K–50K Cr · Green: &gt;50K Cr · Hover bars for details</span></div>
   </div>
 </section>
 
@@ -4455,6 +4487,157 @@ details p{margin:8px 0}
     }));
   }
 
+  var CAP_TIER_COLORS = {lt5k: '#8b5cf6', b5k_50k: 'var(--accent)', gt50k: 'var(--ok)'};
+  function drawMonCapChart() {
+    var d = monState.capEmaData;
+    var cardsEl = $('mon-cap-cards'), chartEl = $('mon-cap-chart'), leaderEl = $('mon-cap-leader'), footEl = $('mon-cap-foot');
+    if (!cardsEl || !chartEl) return;
+    if (!d || !d.buckets || !d.buckets.length) {
+      if (leaderEl) leaderEl.textContent = 'No Cap EMA Data';
+      cardsEl.replaceChildren();
+      chartEl.replaceChildren();
+      return;
+    }
+    var mode = monState.capEmaMode || 'pct';
+    var periods = d.periods || [10, 20, 50, 200];
+    var buckets = d.buckets;
+
+    // Determine leading cap tier by average % above 10/20/50/200 EMA
+    var bestB = null, bestAvg = -1;
+    buckets.forEach(function (b) {
+      var sumP = 0;
+      periods.forEach(function (p) { sumP += (b.ema[String(p)] ? b.ema[String(p)].p : 0); });
+      var avgP = sumP / periods.length;
+      if (avgP > bestAvg) { bestAvg = avgP; bestB = b; }
+    });
+    if (leaderEl && bestB) {
+      leaderEl.textContent = 'Leading: ' + bestB.label + ' (' + bestB.sub + ' · avg ' + num(bestAvg, 1) + '%)';
+    }
+    if (footEl) {
+      footEl.textContent = 'EOD ' + day(d.date, true) + ' · ' + num(d.total, 0) + ' market-cap classified equities (' +
+        buckets.map(function (b) { return b.short + ': ' + num(b.n, 0); }).join(' · ') + ')';
+    }
+
+    cardsEl.replaceChildren.apply(cardsEl, buckets.map(function (b) {
+      var col = CAP_TIER_COLORS[b.id] || 'var(--accent)';
+      var card = el('div', 'mon-cap-card');
+      card.style.borderTopColor = col;
+      var head = el('div', 'mon-cap-head');
+      var titleWrap = el('div');
+      titleWrap.appendChild(el('span', 'mon-cap-title', b.label));
+      titleWrap.appendChild(el('span', 'mon-cap-sub', b.sub));
+      var univBadge = el('span', 'mon-cap-univ', num(b.n, 0) + ' stocks');
+      univBadge.style.borderLeft = '3px solid ' + col;
+      head.append(titleWrap, univBadge);
+      var grid = el('div', 'mon-cap-grid');
+      periods.forEach(function (p) {
+        var st = b.ema[String(p)] || {c: 0, p: 0, el: 0, pe: 0};
+        var cell = el('div', 'mon-cap-cell');
+        cell.title = b.label + ' (' + num(b.n, 0) + ' stocks): ' + num(st.c, 0) + ' above ' + p + ' EMA (' + num(st.p, 1) + '% of universe · ' + num(st.pe, 1) + '% of ' + num(st.el, 0) + ' w/ history)';
+        cell.appendChild(el('div', 'mon-cap-ep', p + ' EMA'));
+        cell.appendChild(el('div', 'mon-cap-cnt', num(st.c, 0)));
+        cell.appendChild(el('div', 'mon-cap-pct', num(st.p, 1) + '%'));
+        grid.appendChild(cell);
+      });
+      card.append(head, grid);
+      return card;
+    }));
+
+    chartEl.replaceChildren();
+    var W = Math.max(300, chartEl.clientWidth || 640), H = 290, mt = 24, mb = 32, mr = 16;
+    var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Market-Cap 10, 20, 50, 200 EMA Breadth Comparison'});
+    chartEl.appendChild(svg);
+
+    var vals = [0];
+    periods.forEach(function (p) {
+      buckets.forEach(function (b) {
+        var st = b.ema[String(p)] || {c: 0, p: 0};
+        vals.push(mode === 'cnt' ? st.c : st.p);
+      });
+    });
+    var vMaxRaw = Math.max.apply(null, vals);
+    var vHi = mode === 'pct' ? Math.max(50, Math.min(100, Math.ceil(vMaxRaw / 10) * 10 + 10)) : Math.max(10, Math.ceil(vMaxRaw * 1.15));
+    var ticks = niceTicks(0, vHi, 5);
+    var yLo = 0, yTop = ticks[ticks.length - 1] || 1;
+    var plotBottom = H - mb;
+    var yP = function (v) { return plotBottom - (v - yLo) / (yTop - yLo) * (plotBottom - mt); };
+
+    var labelsL = ticks.map(function (t) {
+      var e = svgEl('text', {'text-anchor': 'end', dy: '0.32em'});
+      e.textContent = mode === 'pct' ? (num(t, 0) + '%') : num(t, 0);
+      svg.appendChild(e);
+      return e;
+    });
+    var widestL = Math.max.apply(null, labelsL.map(function (e) { return e.getComputedTextLength(); }));
+    var ml = Math.ceil(widestL) + 12;
+
+    ticks.forEach(function (t, i) {
+      labelsL[i].setAttribute('x', ml - 8);
+      labelsL[i].setAttribute('y', yP(t));
+      svg.appendChild(svgEl('line', {x1: ml, x2: W - mr, y1: yP(t), y2: yP(t), stroke: 'var(--grid)'}));
+    });
+
+    var tip = el('div', 'tip'), tHead = el('b'), t1 = el('span'), t2 = el('span'), t3 = el('span');
+    tip.append(tHead, t1, t2, t3);
+    chartEl.appendChild(tip);
+
+    var plotW = Math.max(120, W - mr - ml);
+    var grpW = plotW / periods.length;
+    var barArea = grpW * 0.72;
+    var barGap = Math.max(4, barArea * 0.08);
+    var bw = Math.max(10, (barArea - barGap * (buckets.length - 1)) / buckets.length);
+
+    periods.forEach(function (p, gi) {
+      var gCenter = ml + grpW * (gi + 0.5);
+      var lblX = svgEl('text', {x: gCenter.toFixed(1), y: H - 10, 'text-anchor': 'middle', 'font-weight': '700'});
+      lblX.textContent = p + ' EMA';
+      svg.appendChild(lblX);
+
+      var startX = gCenter - (buckets.length * bw + (buckets.length - 1) * barGap) / 2;
+      buckets.forEach(function (b, bi) {
+        var st = b.ema[String(p)] || {c: 0, el: 0, p: 0, pe: 0};
+        var val = mode === 'cnt' ? st.c : st.p;
+        var bx = startX + bi * (bw + barGap);
+        var by = yP(val);
+        var bh = Math.max(2, plotBottom - by);
+        var col = CAP_TIER_COLORS[b.id] || 'var(--accent)';
+        var rect = svgEl('rect', {
+          x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1),
+          rx: 4, fill: col, opacity: '0.88'
+        });
+        svg.appendChild(rect);
+
+        if (bw >= 16) {
+          var vLbl = svgEl('text', {
+            x: (bx + bw / 2).toFixed(1), y: Math.max(11, by - 5).toFixed(1),
+            'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '700'
+          });
+          vLbl.textContent = mode === 'cnt' ? num(st.c, 0) : (num(st.p, 1) + '%');
+          svg.appendChild(vLbl);
+        }
+
+        var hit = svgEl('rect', {
+          x: bx.toFixed(1), y: mt, width: bw.toFixed(1), height: (plotBottom - mt).toFixed(1),
+          fill: 'transparent', style: 'cursor:pointer'
+        });
+        var showTip = function () {
+          rect.setAttribute('opacity', '1');
+          tHead.textContent = b.label + ' · ' + p + ' EMA';
+          t1.textContent = 'Universe Size: ' + num(b.n, 0) + ' stocks';
+          t2.textContent = 'Above ' + p + ' EMA: ' + num(st.c, 0) + ' (' + num(st.p, 1) + '%)';
+          t3.textContent = 'With >=' + p + 'D data: ' + num(st.el, 0) + ' (' + num(st.pe, 1) + '%)';
+          tip.style.display = 'block';
+          tip.style.left = Math.min(Math.max((bx + bw / 2) / W * chartEl.clientWidth - 75, 4), Math.max(4, chartEl.clientWidth - tip.offsetWidth - 4)) + 'px';
+          tip.style.top = '8px';
+        };
+        hit.addEventListener('pointerenter', showTip);
+        hit.addEventListener('pointerdown', showTip);
+        hit.addEventListener('pointerleave', function () { rect.setAttribute('opacity', '0.88'); tip.style.display = 'none'; });
+        svg.appendChild(hit);
+      });
+    });
+  }
+
   function renderMonitor() {
     var all = monState.days || [];
     if (!all.length) return;
@@ -4467,6 +4650,7 @@ details p{margin:8px 0}
     }
     renderMonSnapshot();
     drawMonChart();
+    drawMonCapChart();
     renderMonTable();
   }
 
@@ -4564,6 +4748,20 @@ details p{margin:8px 0}
     renderMonWatchlists();
   };
 
+  var mCapModeBtns = $('mon-cap-mode') ? $('mon-cap-mode').querySelectorAll('button[data-mcapmode]') : [];
+  for (var mpmi = 0; mpmi < mCapModeBtns.length; mpmi++) {
+    (function (btn) {
+      btn.onclick = function () {
+        monState.capEmaMode = btn.getAttribute('data-mcapmode');
+        for (var j = 0; j < mCapModeBtns.length; j++) {
+          var on = mCapModeBtns[j] === btn;
+          mCapModeBtns[j].classList.toggle('active', on);
+          mCapModeBtns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        drawMonCapChart();
+      };
+    })(mCapModeBtns[mpmi]);
+  }
   var mChartBtns = $('mon-chart-tabs').querySelectorAll('button[data-mchart]');
   for (var mci = 0; mci < mChartBtns.length; mci++) {
     (function (btn) {
@@ -4606,10 +4804,15 @@ details p{margin:8px 0}
         if (on) monState.subTab = params.msub;
       }
     }
-    Promise.all([getJSON('data/monitor/daily.json'), getJSON('data/monitor/sectors.json')]).then(function (res) {
+    Promise.all([
+      getJSON('data/monitor/daily.json'),
+      getJSON('data/monitor/sectors.json'),
+      getJSON('data/monitor/cap_ema.json').catch(function () { return null; })
+    ]).then(function (res) {
       monState.meta = res[0];
       monState.days = res[0].days || [];
       monState.sectorsData = res[1];
+      monState.capEmaData = res[2];
       monState.selDate = monState.days.length ? monState.days[monState.days.length - 1].d : null;
       renderMonitor();
     }).catch(function () {
@@ -4635,7 +4838,10 @@ details p{margin:8px 0}
           if (fiiState.subTab === 'vol_analytics') renderVolAnalyticsPanel();
         }
       } else if (state.view === 'monitor') {
-        if (monState.days.length) drawMonChart();
+        if (monState.days.length) {
+          drawMonChart();
+          if (monState.capEmaData) drawMonCapChart();
+        }
       } else if (state.data) {
         drawChart(current(getActiveList()));
       }
