@@ -216,8 +216,11 @@ class LiveHandler(BaseHTTPRequestHandler):
             tok = str(body.get("access_token") or "").strip()
             if tok.lower().startswith("bearer "):
                 tok = tok[7:].strip()
+            if not cid:
+                saved_cid, _ = load_auth()
+                cid = saved_cid
             if not cid or not tok:
-                self._json(400, {"ok": False, "error": "Both client_id and access_token are required"})
+                self._json(400, {"ok": False, "error": "access_token required (and Client ID at least once)"})
                 return
             # Quick test against NIFTY IDX_I=13 to verify key before saving
             try:

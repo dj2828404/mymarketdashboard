@@ -1332,8 +1332,8 @@ details p{margin:8px 0}
         <input type="password" id="live-pin" placeholder="Optional DASHBOARD_PIN" autocomplete="off">
       </div>
       <div class="sb-field">
-        <label for="live-cid">Dhan Client ID</label>
-        <input type="text" id="live-cid" placeholder="110xxxxxxx" autocomplete="off">
+        <label for="live-cid">Dhan Client ID (optional if saved)</label>
+        <input type="text" id="live-cid" placeholder="Saved on Worker (or 110xxxxxxx)" autocomplete="off">
       </div>
       <div class="sb-field">
         <label for="live-tok">Dhan Access Token (24h JWT)</label>
@@ -6419,9 +6419,14 @@ details p{margin:8px 0}
     }
     var savedLivePin = localStorage.getItem('live_feed_pin');
     if (savedLivePin && $('live-pin')) $('live-pin').value = savedLivePin;
+    var savedLiveCid = localStorage.getItem('live_dhan_cid');
+    if (savedLiveCid && $('live-cid')) $('live-cid').value = savedLiveCid;
     var savedLiveMs = localStorage.getItem('live_poll_ms');
     if (savedLiveMs != null) { $('live-interval').value = savedLiveMs; liveState.pollMs = Number(savedLiveMs) || 0; }
   } catch (e) {}
+  if ($('live-cid')) $('live-cid').addEventListener('change', function () {
+    try { localStorage.setItem('live_dhan_cid', $('live-cid').value.trim()); } catch (e) {}
+  });
   $('live-url').addEventListener('change', function () {
     var base = liveFeedBase();
     try {
@@ -6471,10 +6476,11 @@ details p{margin:8px 0}
   $('live-save-auth').onclick = function () {
     var cid = $('live-cid').value.trim();
     var tok = $('live-tok').value.trim().replace(/^Bearer\s+/i, '');
-    if (!cid || !tok) { $('live-auth-msg').textContent = 'Enter both Client ID and Access Token first.'; return; }
+    if (!tok) { $('live-auth-msg').textContent = 'Enter Dhan Access Token first.'; return; }
     try {
       localStorage.setItem('live_feed_url', liveFeedBase());
       localStorage.setItem('live_feed_pin', $('live-pin').value.trim());
+      if (cid) localStorage.setItem('live_dhan_cid', cid);
     } catch (e) {}
     $('live-auth-msg').textContent = 'Verifying Dhan token…';
     liveFetchJson('/auth', {
@@ -6483,6 +6489,10 @@ details p{margin:8px 0}
       body: JSON.stringify({client_id: cid, access_token: tok})
     }).then(function (res) {
       if (res && res.ok) {
+        if (res.client_id && $('live-cid')) {
+          $('live-cid').value = res.client_id;
+          try { localStorage.setItem('live_dhan_cid', res.client_id); } catch (e) {}
+        }
         $('live-auth-msg').textContent = 'Connected & saved! Loading 2,978 NSE quotes…';
         $('live-tok').value = '';
         setTimeout(fetchLiveQuotes, 1300);

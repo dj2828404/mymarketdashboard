@@ -180,10 +180,14 @@ async function handleSaveAuth(request, env) {
   } catch {
     return jsonResp(400, { ok: false, error: 'Invalid JSON body' });
   }
-  const cid = String((body && body.client_id) || '').trim();
+  let cid = String((body && body.client_id) || '').trim();
   const tok = cleanToken(body && body.access_token);
+  if (!cid) {
+    const saved = await getAuth(env);
+    cid = String(saved.cid || env.DHAN_CLIENT_ID || '').trim();
+  }
   if (!cid || !tok) {
-    return jsonResp(400, { ok: false, error: 'Both client_id and access_token are required' });
+    return jsonResp(400, { ok: false, error: !tok ? 'access_token is required' : 'Client ID not saved yet — enter Dhan Client ID once (or set DHAN_CLIENT_ID secret).' });
   }
   const lockedCid = String(env.DHAN_CLIENT_ID || '').trim();
   if (lockedCid && !(await timingSafeMatch(cid, lockedCid))) {

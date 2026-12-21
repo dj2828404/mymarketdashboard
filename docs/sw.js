@@ -1,4 +1,4 @@
-const CACHE = 'marketdash-v14';
+const CACHE = 'marketdash-v15';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
