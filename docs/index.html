@@ -1305,8 +1305,8 @@ details p{margin:8px 0}
     </div>
     <div class="controls-top">
       <div class="sb-field">
-        <label for="live-url">Live Feed URL (Local Proxy or Worker)</label>
-        <input type="url" id="live-url" value="http://127.0.0.1:8765" style="min-width:230px" placeholder="http://127.0.0.1:8765">
+        <label for="live-url">Live Feed URL (<a href="#" id="live-use-cloud" style="font-weight:600">Cloud Worker</a> · <a href="#" id="live-use-local" style="font-weight:600">Local :8765</a>)</label>
+        <input type="url" id="live-url" value="https://mymarketdashboard-live.joshid675.workers.dev" style="min-width:255px" placeholder="https://mymarketdashboard-live.joshid675.workers.dev">
       </div>
       <div class="sb-field">
         <label for="live-interval">Auto-Refresh</label>
@@ -5712,8 +5712,9 @@ details p{margin:8px 0}
   /* ======================================================================
      LIVE PULSE (DHANHQ V2 INTRADAY BREADTH, SECTORS & SCANNERS)
      ====================================================================== */
+  var DEFAULT_LIVE_URL = 'https://mymarketdashboard-live.joshid675.workers.dev';
   function liveFeedBase() {
-    var raw = ($('live-url') && $('live-url').value || 'http://127.0.0.1:8765').trim();
+    var raw = ($('live-url') && $('live-url').value || DEFAULT_LIVE_URL).trim();
     return raw.replace(/\/+$/, '');
   }
   function liveBuildRows() {
@@ -5805,7 +5806,7 @@ details p{margin:8px 0}
       pill.textContent = 'EOD Baseline Preview';
       pill.className = 'live-pill preview';
       navDot.classList.add('off');
-      $('live-meta-time').textContent = baseTxt + ' · Run scripts/live_server.py for tick-by-tick quotes';
+      $('live-meta-time').textContent = baseTxt + ' · Enter Worker PIN in Dhan Token Setup for live DhanHQ ticks';
     }
   }
   function renderLiveBreadth() {
@@ -6410,16 +6411,43 @@ details p{margin:8px 0}
   }
   try {
     var savedLiveUrl = localStorage.getItem('live_feed_url');
-    if (savedLiveUrl) $('live-url').value = savedLiveUrl;
+    var expLocal = localStorage.getItem('live_feed_explicit_local') === '1';
+    if (savedLiveUrl && (savedLiveUrl !== 'http://127.0.0.1:8765' || expLocal)) {
+      $('live-url').value = savedLiveUrl;
+    } else if (savedLiveUrl === 'http://127.0.0.1:8765' && !expLocal) {
+      localStorage.setItem('live_feed_url', DEFAULT_LIVE_URL);
+    }
     var savedLivePin = localStorage.getItem('live_feed_pin');
     if (savedLivePin && $('live-pin')) $('live-pin').value = savedLivePin;
     var savedLiveMs = localStorage.getItem('live_poll_ms');
     if (savedLiveMs != null) { $('live-interval').value = savedLiveMs; liveState.pollMs = Number(savedLiveMs) || 0; }
   } catch (e) {}
   $('live-url').addEventListener('change', function () {
-    try { localStorage.setItem('live_feed_url', liveFeedBase()); } catch (e) {}
+    var base = liveFeedBase();
+    try {
+      localStorage.setItem('live_feed_url', base);
+      localStorage.setItem('live_feed_explicit_local', base.indexOf('127.0.0.1') !== -1 || base.indexOf('localhost') !== -1 ? '1' : '0');
+    } catch (e) {}
     fetchLiveQuotes();
   });
+  if ($('live-use-cloud')) $('live-use-cloud').onclick = function (e) {
+    e.preventDefault();
+    $('live-url').value = DEFAULT_LIVE_URL;
+    try {
+      localStorage.setItem('live_feed_url', DEFAULT_LIVE_URL);
+      localStorage.setItem('live_feed_explicit_local', '0');
+    } catch (err) {}
+    fetchLiveQuotes();
+  };
+  if ($('live-use-local')) $('live-use-local').onclick = function (e) {
+    e.preventDefault();
+    $('live-url').value = 'http://127.0.0.1:8765';
+    try {
+      localStorage.setItem('live_feed_url', 'http://127.0.0.1:8765');
+      localStorage.setItem('live_feed_explicit_local', '1');
+    } catch (err) {}
+    fetchLiveQuotes();
+  };
   $('live-pin').addEventListener('change', function () {
     try { localStorage.setItem('live_feed_pin', $('live-pin').value.trim()); } catch (e) {}
   });
