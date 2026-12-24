@@ -1076,11 +1076,11 @@ details p{margin:8px 0}
     <div class="controls-top">
       <div class="pill-bar" id="sb-mode-switch" role="group" aria-label="Stockbee data mode">
         <button type="button" class="pill-btn active" data-sbmode="eod">EOD (Closing)</button>
-        <button type="button" class="pill-btn" data-sbmode="live">Live Intraday (Dhan)</button>
+        <button type="button" class="pill-btn" data-sbmode="live">Live Intraday</button>
       </div>
       <span class="live-pill preview" id="sb-live-pill" hidden>Connecting…</span>
       <button type="button" class="btn btn-ghost" id="sb-live-refresh" hidden>Refresh Live</button>
-      <button type="button" class="btn btn-ghost" id="sb-live-setup-btn" hidden>Dhan Setup ↗</button>
+      <button type="button" class="btn btn-ghost" id="sb-live-setup-btn" hidden>Live Setup ↗</button>
     </div>
   </div>
   <p class="lede" id="sb-takeaway">Loading NSE Stockbee Market Monitor verdict &amp; EOD breakout / anticipation scans…</p>
@@ -1285,7 +1285,7 @@ details p{margin:8px 0}
 <section class="header">
   <div class="bar-top">
     <div>
-      <div class="kicker">DhanHQ v2 Intraday · NSE Equity Universe</div>
+      <div class="kicker">Live Intraday · NSE MCP (Free · 1m) &amp; DhanHQ v2</div>
       <h1>Live Pulse — Sector Watchlist, Breadth &amp; Scanners</h1>
     </div>
   </div>
@@ -1306,7 +1306,15 @@ details p{margin:8px 0}
     <div class="controls-top">
       <div class="sb-field">
         <label for="live-url">Live Feed URL (<a href="#" id="live-use-cloud" style="font-weight:600">Cloud Worker</a> · <a href="#" id="live-use-local" style="font-weight:600">Local :8765</a>)</label>
-        <input type="url" id="live-url" value="https://mymarketdashboard-live.joshid675.workers.dev" style="min-width:255px" placeholder="https://mymarketdashboard-live.joshid675.workers.dev">
+        <input type="url" id="live-url" value="https://mymarketdashboard-live.joshid675.workers.dev" style="min-width:240px" placeholder="https://mymarketdashboard-live.joshid675.workers.dev">
+      </div>
+      <div class="sb-field">
+        <label for="live-source">Live Source</label>
+        <select id="live-source">
+          <option value="auto" selected>Auto (Dhan → NSE MCP)</option>
+          <option value="mcp">NSE MCP (Free · 1 min)</option>
+          <option value="dhan">DhanHQ v2 (Real-time)</option>
+        </select>
       </div>
       <div class="sb-field">
         <label for="live-interval">Auto-Refresh</label>
@@ -1323,8 +1331,8 @@ details p{margin:8px 0}
   </div>
   <div id="live-setup-box" class="live-setup-box" hidden>
     <p class="note">
-      <b>Option A (Local, Zero Cost):</b> Run <code>python scripts/live_server.py</code> in your repo folder, paste your Dhan Client ID &amp; daily Access Token below, and click <b>Connect &amp; Save</b> (stored locally in gitignored <code>data_cache/.dhan_auth.json</code>).<br>
-      <b>Option B (Anywhere / Mobile):</b> Deploy <code>cloudflare-worker/</code> with <code>DHAN_CLIENT_ID</code> + <code>DHAN_ACCESS_TOKEN</code> secrets and paste your <code>https://...workers.dev</code> URL in <b>Live Feed URL</b> above.
+      <b>Free Zero-Token Mode (NSE MCP):</b> In <b>Auto</b> mode (default), both the Cloudflare Worker and local bridge (<code>python scripts/live_server.py</code>) automatically fall back to NSE’s official CM Market MCP (<code>~1 min</code> refresh, no Dhan token required, no order-book depth; informational/educational use only).<br>
+      <b>Optional Real-Time Upgrade (DhanHQ v2):</b> Add a Dhan Access Token below for ~10s real-time quotes &amp; bid/ask depth. Stored strictly in local proxy storage (<code>data_cache/.dhan_auth.json</code>) or Cloudflare KV/Secrets — never in GitHub.
     </p>
     <div class="live-setup-grid">
       <div class="sb-field">
@@ -1344,7 +1352,7 @@ details p{margin:8px 0}
         <button type="button" class="btn btn-ghost" id="live-renew-btn">Renew 24h Token</button>
       </div>
     </div>
-    <p class="note" id="live-auth-msg">Your Dhan token stays strictly in local proxy storage or Cloudflare Secrets — never in GitHub.</p>
+    <p class="note" id="live-auth-msg">Your Dhan token stays strictly in local proxy storage or Cloudflare Secrets — never in GitHub. Leave empty to use free NSE MCP (1 min).</p>
   </div>
 </section>
 
@@ -1476,9 +1484,11 @@ details p{margin:8px 0}
 </section>
 
 <details>
-  <summary>How Live Pulse Works (DhanHQ v2 Engine)</summary>
-  <p><b>Architecture:</b> Pre-computed NSE rolling baselines (<code>10/20/50/200 SMA</code> sums, <code>20 EMA</code>, <code>20D Avg Vol</code>, <code>52W High/Low</code>, <code>TI65</code>) are committed nightly to <code>data/live/universe.json</code>. During market hours, Live Pulse fetches batched DhanHQ v2 Market Quotes (<code>POST /v2/marketfeed/quote</code>, 2 batches @ 1 req/sec) every 15–60s via your local Python bridge (<code>scripts/live_server.py</code>) or private Cloudflare Worker.</p>
-  <p><b>Intraday Math:</b> Live moving averages update tick-by-tick using <code>Live SMA_N = (PrevSum_{N-1} + LTP) / N</code> and <code>Live EMA20 = LTP * (2/21) + PrevEMA20 * (19/21)</code>. Pace-adjusted relative volume compares traded volume so far against expected 20D average volume at the current IST minute (<code>09:15–15:30 IST</code>).</p>
+  <summary>How Live Pulse Works (NSE MCP + DhanHQ v2 Engine)</summary>
+  <p><b>Architecture:</b> Pre-computed NSE rolling baselines (<code>10/20/50/200 SMA</code> sums, <code>20 EMA</code>, <code>20D Avg Vol</code>, <code>52W High/Low</code>, <code>TI65</code>) are committed nightly to <code>data/live/universe.json</code>. Live Pulse supports two quote feeds via your Cloudflare Worker (<code>cloudflare-worker/worker.js</code>) or local Python bridge (<code>scripts/live_server.py</code>):</p>
+  <p><b>1. NSE MCP (Free · 1 min · Auto fallback):</b> Calls NSE’s official CM Market MCP (<code>https://mcp.nseindia.in/cmmkt/mcp</code>) using prefix-batched <code>cm_get_equity_stocks</code> + <code>cm_get_live_indices</code> (no login, no API key, cached ~55s). Covers ~99.7% of the universe with derived VWAP, but no bid/ask depth or intraday candles (informational/educational use only).</p>
+  <p><b>2. DhanHQ v2 (Optional · Real-time):</b> When a Dhan Access Token is active, fetches batched Market Quotes (<code>POST /v2/marketfeed/quote</code>, 1 req/sec, cached ~10s) with bid/ask depth. In <b>Auto</b> mode, Live Pulse automatically falls back to NSE MCP whenever no Dhan token is configured or the token expires.</p>
+  <p><b>Intraday Math:</b> Live moving averages update using <code>Live SMA_N = (PrevSum_{N-1} + LTP) / N</code> and <code>Live EMA20 = LTP * (2/21) + PrevEMA20 * (19/21)</code>. Pace-adjusted relative volume compares traded volume so far against expected 20D average volume at the current IST minute (<code>09:15–15:30 IST</code>).</p>
 </details>
 </div>
 </main>
@@ -1592,6 +1602,11 @@ details p{margin:8px 0}
     indices: {},
     rows: [],
     connected: false,
+    requestedSource: 'auto',
+    activeSource: '',
+    sourceLabel: '',
+    fallback: false,
+    fallbackReason: '',
     marketOpen: false,
     elapsedFrac: 1,
     ist: '',
@@ -5231,7 +5246,7 @@ details p{margin:8px 0}
     var c = d.counts || {};
     var isLive = sbState.mode === 'live' && d.is_live;
     $('sb-kicker').textContent = isLive
-      ? 'Stockbee Live Intraday Engine (DhanHQ) · Pace-Adjusted Scans'
+      ? ('Stockbee Live Intraday Engine (' + (liveState.sourceLabel || 'NSE MCP / DhanHQ') + ') · Pace-Adjusted Scans')
       : 'Stockbee EOD Engine · Situational Awareness & Setups';
     $('sb-takeaway').textContent = (isLive ? ('LIVE (' + (d.ist || d.date) + ')') : ('As of ' + day(d.date, true)))
       + ': Verdict is ' + (v.verdict || '—') + ' (' + (v.direction || '—') + ', suggested risk ' + (v.risk_pct || '—')
@@ -5608,30 +5623,48 @@ details p{margin:8px 0}
       scans: scans
     };
   }
+  function liveSelectedSource() {
+    var el = $('live-source');
+    var v = el ? String(el.value || '').trim().toLowerCase() : (liveState.requestedSource || 'auto');
+    return (v === 'mcp' || v === 'dhan') ? v : 'auto';
+  }
+  function liveQuotesPath() {
+    return '/quotes?source=' + encodeURIComponent(liveSelectedSource());
+  }
+  function liveSourceDisplay(d) {
+    if (d && d.source === 'nse_mcp') return 'NSE MCP · 1m';
+    if (d && d.source === 'dhan') return 'DhanHQ v2';
+    return (d && d.source_label) || 'Live';
+  }
   function refreshStockbeeLive() {
     var pill = $('sb-live-pill');
     var setupBtn = $('sb-live-setup-btn');
+    var src = liveSelectedSource();
     pill.hidden = false;
-    pill.textContent = 'Syncing Dhan…';
+    pill.textContent = src === 'mcp' ? 'Syncing NSE MCP…' : src === 'dhan' ? 'Syncing Dhan…' : 'Syncing live…';
     pill.className = 'live-pill preview';
     var loadU = liveState.universe ? Promise.resolve(liveState.universe) : getJSON('data/live/universe.json').then(function (u) {
       liveState.universe = u;
       return u;
     });
     return loadU.then(function () {
-      return liveFetchJson('/quotes');
+      return liveFetchJson(liveQuotesPath());
     }).then(function (d) {
       if (d && d.ok) {
         liveState.connected = true;
         liveState.quotes = d.quotes || {};
         liveState.indices = d.indices || {};
+        liveState.activeSource = d.source || 'dhan';
+        liveState.sourceLabel = liveSourceDisplay(d);
+        liveState.fallback = !!d.fallback;
+        liveState.fallbackReason = d.fallback_reason || '';
         liveState.marketOpen = !!d.market_open;
         liveState.elapsedFrac = d.elapsed_frac || 1;
         liveState.ist = d.ist || '';
         liveState.lastSyncTs = Date.now();
         liveState.lastErr = '';
         if (liveState.initialized) renderAllLive();
-        pill.textContent = (liveState.marketOpen ? 'LIVE · ' : 'Connected · ') + (liveState.ist || '');
+        pill.textContent = (liveState.marketOpen ? 'LIVE · ' : 'Connected · ') + liveState.sourceLabel + (liveState.ist ? ' · ' + liveState.ist : '');
         pill.className = 'live-pill online';
         setupBtn.hidden = true;
         if (sbState.mode === 'live') {
@@ -5639,13 +5672,13 @@ details p{margin:8px 0}
           renderStockbee();
         }
       } else {
-        var msg = (d && d.error) || 'Dhan not configured';
+        var msg = (d && d.error) || 'Live feed not configured';
         pill.textContent = msg;
         pill.className = 'live-pill err';
         setupBtn.hidden = false;
       }
     }).catch(function () {
-      pill.textContent = 'Feed offline — click Dhan Setup';
+      pill.textContent = 'Feed offline — click Live Setup';
       pill.className = 'live-pill err';
       setupBtn.hidden = false;
     });
@@ -5793,10 +5826,17 @@ details p{margin:8px 0}
     var navDot = $('live-nav-dot');
     var baseTxt = liveState.universe ? ('Baseline: ' + day(liveState.universe.base_date, true)) : 'Baseline loading';
     if (liveState.connected) {
-      pill.textContent = liveState.marketOpen ? 'LIVE · DhanHQ Connected' : 'Connected · Market Closed';
+      var srcLbl = liveState.sourceLabel || (liveState.activeSource === 'nse_mcp' ? 'NSE MCP · 1m' : 'DhanHQ v2');
+      pill.textContent = liveState.marketOpen ? ('LIVE · ' + srcLbl) : (srcLbl + ' · Market Closed');
       pill.className = 'live-pill online';
       navDot.classList.remove('off');
-      $('live-meta-time').textContent = (liveState.ist || '') + ' · Pace ' + Math.round((liveState.elapsedFrac || 1) * 100) + '% · ' + baseTxt;
+      var meta = (liveState.ist || '') + ' · Pace ' + Math.round((liveState.elapsedFrac || 1) * 100) + '% · ' + baseTxt;
+      if (liveState.fallback && liveState.fallbackReason) {
+        meta += ' · ' + liveState.fallbackReason;
+      } else if (liveState.activeSource === 'nse_mcp') {
+        meta += ' · Free 1-min snapshot (no order-book depth)';
+      }
+      $('live-meta-time').textContent = meta;
     } else if (liveState.lastErr) {
       pill.textContent = 'Offline · EOD Baseline Preview';
       pill.className = 'live-pill preview';
@@ -5806,7 +5846,7 @@ details p{margin:8px 0}
       pill.textContent = 'EOD Baseline Preview';
       pill.className = 'live-pill preview';
       navDot.classList.add('off');
-      $('live-meta-time').textContent = baseTxt + ' · Enter Worker PIN in Dhan Token Setup for live DhanHQ ticks';
+      $('live-meta-time').textContent = baseTxt + ' · Connecting to NSE MCP (free 1m) / DhanHQ v2…';
     }
   }
   function renderLiveBreadth() {
@@ -5861,11 +5901,11 @@ details p{margin:8px 0}
       var bearTape = greenPct < 42 && dn4 > up4;
       badge.textContent = bullTape ? 'Intraday Risk-On · Broad Strength' : bearTape ? 'Intraday Risk-Off · Supply Heavy' : 'Intraday Selective / Mixed';
       badge.className = 'mon-badge ' + (bullTape ? 'bull' : bearTape ? 'bear' : 'sel');
-      $('live-takeaway').textContent = (liveState.ist || 'Live') + ': ' + qRows.length + ' quotes streaming · Nifty ' + nInfo.val + ' (' + nInfo.sub + ') · Adv/Dec ' + adv + ' / ' + dec + ' (' + num(greenPct, 1) + '% green) · 4%+ Up/Dn: ' + up4 + ' / ' + dn4 + ' · ' + rvol25 + ' Volume Shockers.';
+      $('live-takeaway').textContent = (liveState.ist || 'Live') + ' [' + (liveState.sourceLabel || 'Live') + ']: ' + qRows.length + ' quotes · Nifty ' + nInfo.val + ' (' + nInfo.sub + ') · Adv/Dec ' + adv + ' / ' + dec + ' (' + num(greenPct, 1) + '% green) · 4%+ Up/Dn: ' + up4 + ' / ' + dn4 + ' · ' + rvol25 + ' Volume Shockers.';
     } else {
       badge.textContent = 'EOD Baseline Preview (' + u + ' Stocks)';
       badge.className = 'mon-badge sel';
-      $('live-takeaway').textContent = 'Showing EOD baseline (' + day(liveState.universe && liveState.universe.base_date, true) + ', ' + u + ' NSE stocks · ' + num(p20, 1) + '% above 20SMA). Start local Python bridge (scripts/live_server.py) or add Cloudflare Worker URL to stream live DhanHQ ticks.';
+      $('live-takeaway').textContent = 'Showing EOD baseline (' + day(liveState.universe && liveState.universe.base_date, true) + ', ' + u + ' NSE stocks · ' + num(p20, 1) + '% above 20SMA). Select NSE MCP (free · 1m) or connect DhanHQ v2 via Cloud Worker / scripts/live_server.py.';
     }
 
     var kpis = [
@@ -6361,11 +6401,17 @@ details p{margin:8px 0}
   function fetchLiveQuotes() {
     var base = liveFeedBase();
     if (!base) return Promise.resolve();
-    return liveFetchJson('/quotes').then(function (d) {
+    var reqSrc = liveSelectedSource();
+    liveState.requestedSource = reqSrc;
+    return liveFetchJson(liveQuotesPath()).then(function (d) {
       if (d && d.ok) {
         liveState.connected = true;
         liveState.quotes = d.quotes || {};
         liveState.indices = d.indices || {};
+        liveState.activeSource = d.source || 'dhan';
+        liveState.sourceLabel = liveSourceDisplay(d);
+        liveState.fallback = !!d.fallback;
+        liveState.fallbackReason = d.fallback_reason || '';
         liveState.marketOpen = !!d.market_open;
         liveState.elapsedFrac = d.elapsed_frac || 1;
         liveState.ist = d.ist || '';
@@ -6373,11 +6419,24 @@ details p{margin:8px 0}
         liveState.lastErr = '';
         if (liveState.sortKey === 'vs20' && !liveState._userSorted) liveState.sortKey = 'pct';
         if ($('live-setup-box') && !$('live-setup-box').hidden) {
-          $('live-auth-msg').textContent = 'Connected! Streaming ' + Object.keys(liveState.quotes).length + ' stocks.';
+          var qCnt = Object.keys(liveState.quotes).length;
+          if (liveState.activeSource === 'nse_mcp') {
+            $('live-auth-msg').textContent = 'Connected via NSE MCP (free 1m snapshot) · ' + qCnt + ' stocks' + (liveState.fallbackReason ? ' — ' + liveState.fallbackReason : '.');
+          } else {
+            $('live-auth-msg').textContent = 'Connected via DhanHQ v2! Streaming ' + qCnt + ' stocks.';
+          }
         }
       } else {
         liveState.connected = false;
-        liveState.lastErr = (d && d.error) || 'Feed returned offline';
+        liveState.activeSource = '';
+        liveState.sourceLabel = '';
+        liveState.fallback = false;
+        liveState.fallbackReason = '';
+        var errMsg = (d && d.error) || 'Feed returned offline';
+        if (d && d.needs_auth && reqSrc !== 'dhan' && !d.source) {
+          errMsg += ' Redeploy cloudflare-worker/worker.js to enable NSE MCP auto-fallback.';
+        }
+        liveState.lastErr = errMsg;
         if (d && d.needs_pin) {
           $('live-setup-box').hidden = false;
           $('live-setup-toggle').setAttribute('aria-expanded', 'true');
@@ -6389,6 +6448,10 @@ details p{margin:8px 0}
       renderAllLive();
     }).catch(function (err) {
       liveState.connected = false;
+      liveState.activeSource = '';
+      liveState.sourceLabel = '';
+      liveState.fallback = false;
+      liveState.fallbackReason = '';
       liveState.lastErr = String(err && err.message || 'Proxy not running');
       if ($('live-setup-box') && !$('live-setup-box').hidden) {
         $('live-auth-msg').textContent = 'Connection error: ' + liveState.lastErr;
@@ -6417,6 +6480,11 @@ details p{margin:8px 0}
     } else if (savedLiveUrl === 'http://127.0.0.1:8765' && !expLocal) {
       localStorage.setItem('live_feed_url', DEFAULT_LIVE_URL);
     }
+    var savedLiveSource = localStorage.getItem('live_feed_source');
+    if (savedLiveSource && $('live-source') && (savedLiveSource === 'auto' || savedLiveSource === 'mcp' || savedLiveSource === 'dhan')) {
+      $('live-source').value = savedLiveSource;
+      liveState.requestedSource = savedLiveSource;
+    }
     var savedLivePin = localStorage.getItem('live_feed_pin');
     if (savedLivePin && $('live-pin')) $('live-pin').value = savedLivePin;
     var savedLiveCid = localStorage.getItem('live_dhan_cid');
@@ -6424,6 +6492,12 @@ details p{margin:8px 0}
     var savedLiveMs = localStorage.getItem('live_poll_ms');
     if (savedLiveMs != null) { $('live-interval').value = savedLiveMs; liveState.pollMs = Number(savedLiveMs) || 0; }
   } catch (e) {}
+  if ($('live-source')) $('live-source').addEventListener('change', function () {
+    var src = liveSelectedSource();
+    liveState.requestedSource = src;
+    try { localStorage.setItem('live_feed_source', src); } catch (e) {}
+    fetchLiveQuotes();
+  });
   if ($('live-cid')) $('live-cid').addEventListener('change', function () {
     try { localStorage.setItem('live_dhan_cid', $('live-cid').value.trim()); } catch (e) {}
   });
