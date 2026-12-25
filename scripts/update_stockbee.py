@@ -728,11 +728,118 @@ def run_scanners() -> dict:
     return payload
 
 
+HISTORY_FIELDS = [
+    "d",
+    "u",
+    "b4",
+    "s4",
+    "r5",
+    "r10",
+    "q25b",
+    "q25s",
+    "q25r",
+    "m25b",
+    "m25s",
+    "m50b",
+    "m50s",
+    "b34",
+    "s34",
+    "ma10",
+    "em",
+    "t_up",
+    "t_dn",
+]
+
+
+def _daily_rec_to_history_row(rec: dict) -> list:
+    sb = rec.get("sb") or {}
+    ma = rec.get("ma") or []
+    mbi = rec.get("mbi") or {}
+    ma10 = float(ma[1]) if len(ma) > 1 and ma[1] is not None else 0.0
+    em = round(float(mbi["em"]), 2) if mbi.get("em") is not None else None
+    return [
+        str(rec["d"]),
+        int(rec.get("u") or 0),
+        int(sb.get("b4") or 0),
+        int(sb.get("s4") or 0),
+        round(float(sb.get("r5") or 0.0), 2),
+        round(float(sb.get("r10") or 0.0), 2),
+        int(sb.get("q25b") or 0),
+        int(sb.get("q25s") or 0),
+        round(float(sb.get("q25r") or 0.0), 2),
+        int(sb.get("m25b") or 0),
+        int(sb.get("m25s") or 0),
+        int(sb.get("m50b") or 0),
+        int(sb.get("m50s") or 0),
+        int(sb.get("b34") or 0),
+        int(sb.get("s34") or 0),
+        round(ma10, 2),
+        em,
+        0,
+        0,
+    ]
+
+
+def sync_stockbee_history() -> None:
+    """Incrementally merge monitor/daily.json into stockbee/history.json without losing 6Y backfill."""
+    if not MONITOR_DAILY_PATH.exists():
+        return
+    daily_obj = json.loads(MONITOR_DAILY_PATH.read_text(encoding="utf-8"))
+    daily_days = daily_obj.get("days") or []
+    if not daily_days:
+        return
+
+    hist_path = OUT_DIR / "history.json"
+    by_date: dict[str, list] = {}
+    if hist_path.exists():
+        try:
+            old = json.loads(hist_path.read_text(encoding="utf-8"))
+            if old.get("fields") == HISTORY_FIELDS:
+                for row in old.get("rows") or []:
+                    if isinstance(row, list) and len(row) == len(HISTORY_FIELDS):
+                        by_date[str(row[0])] = row
+        except (OSError, ValueError):
+            pass
+
+    existing_max = max(by_date) if by_date else ""
+    for rec in daily_days:
+        d_str = str(rec.get("d") or "")
+        if not d_str:
+            continue
+        if not existing_max or d_str > existing_max:
+            by_date[d_str] = _daily_rec_to_history_row(rec)
+
+    rows = [by_date[d] for d in sorted(by_date)]
+    b4_idx = HISTORY_FIELDS.index("b4")
+    s4_idx = HISTORY_FIELDS.index("s4")
+    tup_idx = HISTORY_FIELDS.index("t_up")
+    tdn_idx = HISTORY_FIELDS.index("t_dn")
+    for i in range(len(rows)):
+        tail = rows[max(0, i - 4) : i + 1]
+        rows[i][tup_idx] = sum(1 for x in tail if int(x[b4_idx]) >= 120)
+        rows[i][tdn_idx] = sum(1 for x in tail if int(x[s4_idx]) >= 120)
+
+    hist_obj = {
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "start_date": rows[0][0] if rows else "",
+        "end_date": rows[-1][0] if rows else "",
+        "total_days": len(rows),
+        "fields": HISTORY_FIELDS,
+        "rows": rows,
+    }
+    hist_path.write_text(json.dumps(hist_obj, separators=(",", ":")), encoding="utf-8")
+    log(
+        f"Synced Stockbee history.json: {len(rows)} sessions "
+        f"({hist_obj['start_date']} -> {hist_obj['end_date']}, {hist_path.stat().st_size / 1024.0:.1f} KB)"
+    )
+
+
 def main() -> None:
     payload = run_scanners()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUT_DIR / "latest.json"
     out_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    sync_stockbee_history()
     sz_kb = out_path.stat().st_size / 1024.0
     c = payload["counts"]
     log(

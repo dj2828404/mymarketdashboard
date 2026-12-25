@@ -483,6 +483,26 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
 .sb-dot.pos{background:var(--ok)}.sb-dot.neg{background:var(--neg)}.sb-dot.warn{background:var(--warn)}
 .sb-toolbar{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 .sb-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.sb-kpi-click{cursor:pointer}
+.sb-kpi-click:hover{border-color:var(--accent)}
+.sb-hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sb-hist-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sb-hist-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sb-hstat{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);min-width:0}
+.sb-hstat-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.sb-hstat-v{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--fg)}
+.sb-hstat-s{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-hist-chart-wrap{position:relative}
+.sb-hist-tip{
+  position:absolute;top:10px;left:12px;pointer-events:none;z-index:5;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;
+  font-size:12px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.18);min-width:155px;
+}
+.sb-hist-tbl-details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.sb-hist-tbl-details summary{cursor:pointer;font-weight:600;color:var(--fg);font-size:13px}
+.sb-hist-tbl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+@media (max-width:900px){.sb-hist-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.sb-hist-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sb-field input,.sb-field select{font:inherit;font-size:13.5px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .sb-tags{display:flex;gap:4px;flex-wrap:wrap}
 .sb-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--fg);white-space:nowrap}
@@ -1272,6 +1292,66 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
   <div class="mon-kpi-grid" id="sb-kpi-grid"></div>
 </section>
 
+<!-- 1B. 6-Year Stockbee Market Monitor History -->
+<section class="fii-chart-box" id="sb-hist-section" aria-labelledby="h-sb-hist">
+  <div class="sb-hist-head">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 id="h-sb-hist" style="margin:0;font-size:17px">6-Year Stockbee Breadth History</h2>
+      <span class="note" id="sb-hist-meta">Loading 2021–present history…</span>
+    </div>
+    <div class="pill-bar" id="sb-hist-range" role="tablist" aria-label="Stockbee History Range">
+      <button type="button" class="pill-btn" data-sbrange="63">3M</button>
+      <button type="button" class="pill-btn" data-sbrange="126">6M</button>
+      <button type="button" class="pill-btn active" data-sbrange="252">1Y</button>
+      <button type="button" class="pill-btn" data-sbrange="504">2Y</button>
+      <button type="button" class="pill-btn" data-sbrange="756">3Y</button>
+      <button type="button" class="pill-btn" data-sbrange="all">6Y (All)</button>
+    </div>
+  </div>
+  <div class="sb-hist-controls">
+    <div class="pill-bar" id="sb-hist-metrics" role="tablist" aria-label="Stockbee History Metric">
+      <button type="button" class="pill-btn active" data-sbmetric="b4">4% Daily (Up / Dn)</button>
+      <button type="button" class="pill-btn" data-sbmetric="ratio">5D / 10D Ratio</button>
+      <button type="button" class="pill-btn" data-sbmetric="q25">Q25 (65D Up / Dn)</button>
+      <button type="button" class="pill-btn" data-sbmetric="m25">M25 (20D Up / Dn)</button>
+      <button type="button" class="pill-btn" data-sbmetric="m50">M50 (20D Up / Dn)</button>
+      <button type="button" class="pill-btn" data-sbmetric="b34">34/13 Breadth</button>
+      <button type="button" class="pill-btn" data-sbmetric="em">EM &amp; 10SMA %</button>
+    </div>
+    <span class="note" id="sb-hist-legend"></span>
+  </div>
+  <div class="sb-hist-stats" id="sb-hist-stats"></div>
+  <div class="chart-wrap sb-hist-chart-wrap">
+    <div class="chart" id="sb-hist-chart" style="height:275px"></div>
+    <div class="sb-hist-tip" id="sb-hist-tip" hidden></div>
+    <div class="chart-foot"><span id="sb-hist-foot">—</span><span>Hover chart for daily values · Click any KPI card above to switch metric</span></div>
+  </div>
+  <details class="sb-hist-tbl-details" id="sb-hist-table-wrap">
+    <summary>View Full Daily History Table (2021–Present)</summary>
+    <div class="sb-hist-tbl-bar">
+      <div class="controls-top" style="flex-wrap:wrap">
+        <div class="search-wrap" style="min-width:190px">
+          <input type="search" id="sb-hist-search" class="search-input" placeholder="Filter year/date (e.g. 2022, 2024-06)…" aria-label="Filter Stockbee history dates">
+          <button type="button" id="sb-hist-search-clear" class="search-clear" aria-label="Clear history search" hidden>&times;</button>
+        </div>
+        <select id="sb-hist-limit" aria-label="Rows to display">
+          <option value="120" selected>Latest 120 rows</option>
+          <option value="300">Latest 300 rows</option>
+          <option value="all">All rows (6Y)</option>
+        </select>
+        <span class="note" id="sb-hist-count"></span>
+      </div>
+      <button type="button" class="btn btn-ghost" id="sb-hist-csv">Export 6Y CSV</button>
+    </div>
+    <div class="fii-scroll" style="max-height:430px">
+      <table class="fii-table" id="sb-hist-table">
+        <thead id="sb-hist-thead"></thead>
+        <tbody id="sb-hist-tbody"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
 <!-- 2. Position Sizing & Universe Controls -->
 <section class="card" aria-label="Position Size Calculator and Scanner Filters">
   <div class="sb-toolbar">
@@ -1418,6 +1498,7 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
       <li><b>Q25 (65D Up / Dn):</b> Stockbee’s primary trend indicator — stocks up <code>&gt;= 25%</code> from their 65-day low vs. down <code>&lt;= -25%</code> from their 65-day high. Very low <code>Q25 Up</code> (&lt; 200) flags capitulation bottom risk; low <code>Dn</code> (&lt; 100) warns over-optimism.</li>
       <li><b>M25 &amp; M50 (20D Up / Dn):</b> Stocks up/down <code>&gt;= 25%</code> or <code>&gt;= 50%</code> in the last 20 sessions. <code>M50 Up &gt;= 20</code> warns the market may be overheated and due for a pullback.</li>
       <li><b>34/13 Medium Breadth:</b> Faster medium-term breadth (<code>&gt;= 13%</code> from 34-day min/max), paired with <b>EM</b> (MBI 2.0 score) and <b>10SMA %</b>.</li>
+      <li><b>6-Year Stockbee Breadth History (below Verdict):</b> Click any of the 6 KPI cards above (or the metric pills) to chart <b>2021–present (~1,474 real NSE trading sessions)</b> across <code>3M / 6M / 1Y / 2Y / 3Y / 6Y</code> with <b>6Y High, Average, Low, and Percentile</b> stats, hover tooltips, a searchable daily table, and 1-click <b>Export 6Y CSV</b>.</li>
     </ul>
   </div>
 
@@ -1830,7 +1911,12 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
     query: '',
     sortKey: 'score',
     sortDir: -1,
-    selSym: null
+    selSym: null,
+    hist: null,
+    histMetric: 'b4',
+    histRange: '252',
+    histQuery: '',
+    histLimit: '120'
   };
   var liveState = {
     initialized: false,
@@ -5196,18 +5282,28 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
     }));
 
     var kpis = [
-      {lbl: '4% Daily (Up / Dn)', val: (m.b4 || 0) + ' / ' + (m.s4 || 0), cls: (m.b4 || 0) >= (m.s4 || 0) ? 'pos-text' : 'neg-text', sub: '5D Thrust Days: +' + (m.thrust_up_5d || 0) + ' / -' + (m.thrust_dn_5d || 0)},
-      {lbl: '5D / 10D Breadth Ratio', val: num(m.r5, 2) + ' / ' + num(m.r10, 2), cls: (m.r10 || 0) >= 2 ? 'pos-text' : (m.r10 || 0) <= 0.5 ? 'neg-text' : '', sub: '>= 2.0 Bull Thrust · <= 0.50 Bear'},
-      {lbl: 'Q25 (65D Up / Dn)', val: (m.q25b || 0) + ' / ' + (m.q25s || 0), cls: (m.q25b || 0) > (m.q25s || 0) ? 'pos-text' : 'neg-text', sub: 'Primary Ratio: ' + num(m.q25r, 2) + (m.q25b < 200 ? ' (Capitulation!)' : '')},
-      {lbl: 'M25 (20D Up / Dn)', val: (m.m25b || 0) + ' / ' + (m.m25s || 0), cls: (m.m25b || 0) >= (m.m25s || 0) ? 'pos-text' : 'neg-text', sub: 'Intermediate 1-month movers'},
-      {lbl: 'M50 (20D Up / Dn)', val: (m.m50b || 0) + ' / ' + (m.m50s || 0), cls: (m.m50b || 0) >= 20 ? 'neg-text' : '', sub: '>= 20 Up warns pullback'},
-      {lbl: '34/13 Medium Breadth', val: (m.b34 || 0) + ' / ' + (m.s34 || 0), cls: (m.b34 || 0) >= (m.s34 || 0) ? 'pos-text' : 'neg-text', sub: 'EM ' + (m.em != null ? num(m.em, 2) : '—') + ' · 10SMA ' + num(m.ma10, 1) + '%'}
+      {metric: 'b4', lbl: '4% Daily (Up / Dn)', val: (m.b4 || 0) + ' / ' + (m.s4 || 0), cls: (m.b4 || 0) >= (m.s4 || 0) ? 'pos-text' : 'neg-text', sub: '5D Thrust Days: +' + (m.thrust_up_5d || 0) + ' / -' + (m.thrust_dn_5d || 0)},
+      {metric: 'ratio', lbl: '5D / 10D Breadth Ratio', val: num(m.r5, 2) + ' / ' + num(m.r10, 2), cls: (m.r10 || 0) >= 2 ? 'pos-text' : (m.r10 || 0) <= 0.5 ? 'neg-text' : '', sub: '>= 2.0 Bull Thrust · <= 0.50 Bear'},
+      {metric: 'q25', lbl: 'Q25 (65D Up / Dn)', val: (m.q25b || 0) + ' / ' + (m.q25s || 0), cls: (m.q25b || 0) > (m.q25s || 0) ? 'pos-text' : 'neg-text', sub: 'Primary Ratio: ' + num(m.q25r, 2) + (m.q25b < 200 ? ' (Capitulation!)' : '')},
+      {metric: 'm25', lbl: 'M25 (20D Up / Dn)', val: (m.m25b || 0) + ' / ' + (m.m25s || 0), cls: (m.m25b || 0) >= (m.m25s || 0) ? 'pos-text' : 'neg-text', sub: 'Intermediate 1-month movers'},
+      {metric: 'm50', lbl: 'M50 (20D Up / Dn)', val: (m.m50b || 0) + ' / ' + (m.m50s || 0), cls: (m.m50b || 0) >= 20 ? 'neg-text' : '', sub: '>= 20 Up warns pullback'},
+      {metric: 'b34', lbl: '34/13 Medium Breadth', val: (m.b34 || 0) + ' / ' + (m.s34 || 0), cls: (m.b34 || 0) >= (m.s34 || 0) ? 'pos-text' : 'neg-text', sub: 'EM ' + (m.em != null ? num(m.em, 2) : '—') + ' · 10SMA ' + num(m.ma10, 1) + '%'}
     ];
     $('sb-kpi-grid').replaceChildren.apply($('sb-kpi-grid'), kpis.map(function (k) {
-      var card = el('div', 'mon-kpi');
+      var card = el('div', 'mon-kpi sb-kpi-click');
+      card.title = 'Click to view 6-year history for ' + k.lbl;
       card.appendChild(el('div', 'mon-kpi-lbl', k.lbl));
       card.appendChild(el('div', 'mon-kpi-val ' + k.cls, k.val));
       card.appendChild(el('div', 'mon-kpi-sub', k.sub));
+      card.onclick = function () {
+        sbState.histMetric = k.metric;
+        var mBtns = $('sb-hist-metrics') ? $('sb-hist-metrics').querySelectorAll('button[data-sbmetric]') : [];
+        for (var mi = 0; mi < mBtns.length; mi++) {
+          mBtns[mi].classList.toggle('active', mBtns[mi].getAttribute('data-sbmetric') === k.metric);
+        }
+        renderSbHistory();
+        if ($('sb-hist-section')) $('sb-hist-section').scrollIntoView({behavior: 'smooth', block: 'start'});
+      };
       return card;
     }));
   }
@@ -5953,6 +6049,394 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
     $('live-setup-box').hidden = false;
     $('live-setup-toggle').setAttribute('aria-expanded', 'true');
   };
+  var SB_HIST_METRICS = {
+    b4: {
+      label: '4% Daily (Up / Dn)',
+      statKey: 'b4',
+      statLabel: '4% Up (Daily)',
+      digits: 0,
+      legend: 'Green bars: 4%+ Up · Red bars: 4%- Dn · Dashed ±120 = Thrust Day threshold',
+      bars: {posKey: 'b4', negKey: 's4', posName: '4% Up', negName: '4% Dn'},
+      refLines: [{v: 120, c: 'var(--ok)'}, {v: -120, c: 'var(--neg)'}]
+    },
+    ratio: {
+      label: '5D / 10D Breadth Ratio',
+      statKey: 'r10',
+      statLabel: '10D Ratio',
+      digits: 2,
+      legend: 'Blue: 5D Ratio · Green: 10D Ratio · Ref lines at 2.0 (Bull Thrust), 1.0 (Neutral), 0.5 (Bear)',
+      series: [
+        {key: 'r5', name: '5D Ratio', color: 'var(--accent)', w: 1.6},
+        {key: 'r10', name: '10D Ratio', color: 'var(--ok)', w: 2.0}
+      ],
+      refLines: [{v: 2.0, c: 'var(--ok)'}, {v: 1.0, c: 'var(--muted)'}, {v: 0.5, c: 'var(--neg)'}],
+      capMax: 8
+    },
+    q25: {
+      label: 'Q25 (65D Up / Dn)',
+      statKey: 'q25b',
+      statLabel: 'Q25 Up (65D)',
+      digits: 0,
+      legend: 'Green: Q25 Up (>=25% in 65D) · Red: Q25 Dn (<=-25% in 65D) · Amber dashed: 200 (Capitulation watch)',
+      series: [
+        {key: 'q25b', name: 'Q25 Up', color: 'var(--ok)', w: 2.0},
+        {key: 'q25s', name: 'Q25 Dn', color: 'var(--neg)', w: 2.0}
+      ],
+      refLines: [{v: 200, c: 'var(--warn)'}]
+    },
+    m25: {
+      label: 'M25 (20D Up / Dn)',
+      statKey: 'm25b',
+      statLabel: 'M25 Up (20D)',
+      digits: 0,
+      legend: 'Green: M25 Up (>=25% in 20D) · Red: M25 Dn (<=-25% in 20D)',
+      series: [
+        {key: 'm25b', name: 'M25 Up', color: 'var(--ok)', w: 1.9},
+        {key: 'm25s', name: 'M25 Dn', color: 'var(--neg)', w: 1.9}
+      ],
+      refLines: []
+    },
+    m50: {
+      label: 'M50 (20D Up / Dn)',
+      statKey: 'm50b',
+      statLabel: 'M50 Up (20D)',
+      digits: 0,
+      legend: 'Green: M50 Up (>=50% in 20D) · Red: M50 Dn (<=-50% in 20D) · Amber line: 20 (Overheated warning)',
+      series: [
+        {key: 'm50b', name: 'M50 Up', color: 'var(--ok)', w: 1.9},
+        {key: 'm50s', name: 'M50 Dn', color: 'var(--neg)', w: 1.8}
+      ],
+      refLines: [{v: 20, c: 'var(--warn)'}]
+    },
+    b34: {
+      label: '34/13 Medium Breadth',
+      statKey: 'b34',
+      statLabel: '34/13 Up',
+      digits: 0,
+      legend: 'Green: Up >=13% (34D) · Red: Dn <=-13% (34D)',
+      series: [
+        {key: 'b34', name: '34/13 Up', color: 'var(--ok)', w: 2.0},
+        {key: 's34', name: '34/13 Dn', color: 'var(--neg)', w: 2.0}
+      ],
+      refLines: []
+    },
+    em: {
+      label: 'EM & 10SMA %',
+      statKey: 'em',
+      statLabel: 'EM Score',
+      digits: 2,
+      legend: 'Blue: EM Score (MBI 2.0) · Amber: 10SMA % · Ref lines at 12 (Risk-Off) & 15 (Swing-Friendly)',
+      series: [
+        {key: 'em', name: 'EM Score', color: 'var(--accent)', w: 2.0},
+        {key: 'ma10', name: '10SMA %', color: 'var(--warn)', w: 1.6, dash: '3 2'}
+      ],
+      refLines: [{v: 12, c: 'var(--neg)'}, {v: 15, c: 'var(--ok)'}]
+    }
+  };
+
+  function getSbHistRangeRows() {
+    var all = sbState.hist || [];
+    if (!all.length) return [];
+    if (sbState.histRange === 'all') return all;
+    var take = Number(sbState.histRange) || 252;
+    return all.slice(Math.max(0, all.length - take));
+  }
+  function renderSbHistStats() {
+    var box = $('sb-hist-stats');
+    var all = sbState.hist || [];
+    if (!box || !all.length) return;
+    var def = SB_HIST_METRICS[sbState.histMetric] || SB_HIST_METRICS.b4;
+    var key = def.statKey;
+    var vals = [];
+    var hi = null, lo = null;
+    for (var i = 0; i < all.length; i++) {
+      var v = all[i][key];
+      if (v == null || isNaN(v)) continue;
+      vals.push(v);
+      if (!hi || v > hi.v) hi = {v: v, d: all[i].d};
+      if (!lo || v < lo.v) lo = {v: v, d: all[i].d};
+    }
+    if (!vals.length) { box.replaceChildren(); return; }
+    var cur = all[all.length - 1];
+    var curV = cur[key];
+    var sum = 0, lessEq = 0;
+    for (var j = 0; j < vals.length; j++) {
+      sum += vals[j];
+      if (curV != null && vals[j] <= curV) lessEq++;
+    }
+    var avg = sum / vals.length;
+    var pctRank = curV != null ? Math.round((lessEq / vals.length) * 100) : null;
+    var items = [
+      {k: 'Current (' + def.statLabel + ')', v: curV != null ? num(curV, def.digits) : '—', s: day(cur.d, true)},
+      {k: '6Y High', v: num(hi.v, def.digits), s: day(hi.d, true)},
+      {k: '6Y Average', v: num(avg, def.digits === 0 ? 1 : 2), s: vals.length + ' trading days'},
+      {k: '6Y Low', v: num(lo.v, def.digits), s: day(lo.d, true)},
+      {k: '6Y Percentile', v: pctRank != null ? (pctRank + 'th') : '—', s: pctRank >= 80 ? 'Upper extreme' : pctRank <= 20 ? 'Lower extreme' : 'Middle range'}
+    ];
+    box.replaceChildren.apply(box, items.map(function (it) {
+      var card = el('div', 'sb-hstat');
+      card.appendChild(el('div', 'sb-hstat-k', it.k));
+      card.appendChild(el('div', 'sb-hstat-v', it.v));
+      card.appendChild(el('div', 'sb-hstat-s', it.s));
+      return card;
+    }));
+  }
+  function drawSbHistChart() {
+    var box = $('sb-hist-chart');
+    var tip = $('sb-hist-tip');
+    if (!box) return;
+    if (tip) tip.hidden = true;
+    box.replaceChildren();
+    var rows = getSbHistRangeRows();
+    if (!rows.length) return;
+    var def = SB_HIST_METRICS[sbState.histMetric] || SB_HIST_METRICS.b4;
+    $('sb-hist-legend').textContent = def.legend;
+    $('sb-hist-foot').textContent = day(rows[0].d, true) + ' → ' + day(rows[rows.length - 1].d, true) + ' (' + rows.length + ' sessions)';
+
+    var W = Math.max(320, box.clientWidth || 720), H = 275, ml = 46, mr = 14, mt = 16, mb = 28;
+    var plotW = W - ml - mr, plotH = H - mt - mb, plotBottom = H - mb;
+    var vals = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (def.bars) {
+        vals.push(r[def.bars.posKey] || 0);
+        vals.push(-(r[def.bars.negKey] || 0));
+      } else if (def.series) {
+        for (var si = 0; si < def.series.length; si++) {
+          var sv = r[def.series[si].key];
+          if (sv != null && isFinite(sv)) vals.push(def.capMax ? Math.min(sv, def.capMax) : sv);
+        }
+      }
+    }
+    (def.refLines || []).forEach(function (rl) { vals.push(rl.v); });
+    if (!vals.length) vals = [0, 1];
+    var vMin = Math.min.apply(null, vals), vMax = Math.max.apply(null, vals);
+    if (!def.bars && vMin > 0 && vMin < vMax * 0.25) vMin = 0;
+    var ticks = niceTicks(vMin, vMax, 5);
+    var yLo = ticks[0], yHi = ticks[ticks.length - 1];
+    var xP = function (idx) { return ml + (rows.length <= 1 ? plotW / 2 : (idx / (rows.length - 1)) * plotW); };
+    var yP = function (v) { return plotBottom - ((v - yLo) / (yHi - yLo || 1)) * plotH; };
+
+    var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': def.label + ' history chart'});
+    ticks.forEach(function (t) {
+      var yy = yP(t);
+      svg.appendChild(svgEl('line', {x1: ml, y1: yy, x2: W - mr, y2: yy, stroke: 'var(--line)', 'stroke-width': 1}));
+      var lbl = svgEl('text', {x: ml - 6, y: yy + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 10.5});
+      lbl.textContent = Math.abs(t) >= 1000 ? (t / 1000).toFixed(1) + 'k' : (Math.round(t * 100) / 100);
+      svg.appendChild(lbl);
+    });
+    (def.refLines || []).forEach(function (rl) {
+      if (rl.v < yLo || rl.v > yHi) return;
+      svg.appendChild(svgEl('line', {x1: ml, y1: yP(rl.v), x2: W - mr, y2: yP(rl.v), stroke: rl.c, 'stroke-width': 1.2, 'stroke-dasharray': '4 3', opacity: 0.75}));
+    });
+
+    if (def.bars) {
+      var y0 = yP(0);
+      svg.appendChild(svgEl('line', {x1: ml, y1: y0, x2: W - mr, y2: y0, stroke: 'var(--muted)', 'stroke-width': 1}));
+      var bw = Math.max(0.8, Math.min(8, (plotW / rows.length) * 0.8));
+      for (var bi = 0; bi < rows.length; bi++) {
+        var bx = xP(bi) - bw / 2;
+        var pv = rows[bi][def.bars.posKey] || 0;
+        var nv = rows[bi][def.bars.negKey] || 0;
+        if (pv > 0) svg.appendChild(svgEl('rect', {x: bx, y: yP(pv), width: bw, height: Math.max(0.6, y0 - yP(pv)), fill: 'var(--ok)', opacity: 0.85}));
+        if (nv > 0) svg.appendChild(svgEl('rect', {x: bx, y: y0, width: bw, height: Math.max(0.6, yP(-nv) - y0), fill: 'var(--neg)', opacity: 0.85}));
+      }
+    } else if (def.series) {
+      def.series.forEach(function (s) {
+        var pts = [];
+        for (var pi = 0; pi < rows.length; pi++) {
+          var v = rows[pi][s.key];
+          if (v == null || !isFinite(v)) continue;
+          var cv = def.capMax ? Math.min(v, def.capMax) : v;
+          pts.push(xP(pi).toFixed(1) + ',' + yP(cv).toFixed(1));
+        }
+        if (pts.length > 1) {
+          var attrs = {fill: 'none', stroke: s.color, 'stroke-width': s.w, points: pts.join(' ')};
+          if (s.dash) attrs['stroke-dasharray'] = s.dash;
+          svg.appendChild(svgEl('polyline', attrs));
+        }
+      });
+    }
+
+    var xStep = Math.max(1, Math.floor(rows.length / 6));
+    for (var xi = 0; xi < rows.length; xi += xStep) {
+      var xl = svgEl('text', {x: xP(xi), y: H - 8, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 10.5});
+      xl.textContent = rows.length > 300 ? rows[xi].d.slice(0, 7) : day(rows[xi].d, false);
+      svg.appendChild(xl);
+    }
+
+    var cross = svgEl('line', {x1: 0, y1: mt, x2: 0, y2: plotBottom, stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '2 2', visibility: 'hidden'});
+    svg.appendChild(cross);
+    var overlay = svgEl('rect', {x: ml, y: mt, width: plotW, height: plotH, fill: 'transparent', style: 'cursor:crosshair'});
+    overlay.addEventListener('mousemove', function (e) {
+      var rect = svg.getBoundingClientRect();
+      var relX = (e.clientX - rect.left) * (W / (rect.width || 1));
+      var idx = Math.max(0, Math.min(rows.length - 1, Math.round(((relX - ml) / (plotW || 1)) * (rows.length - 1))));
+      var rr = rows[idx];
+      var cx = xP(idx);
+      cross.setAttribute('x1', cx);
+      cross.setAttribute('x2', cx);
+      cross.setAttribute('visibility', 'visible');
+      if (tip) {
+        var lines = ['<strong>' + day(rr.d, true) + '</strong> (Univ ' + rr.u + ')'];
+        if (def.bars) {
+          lines.push('4% Up: <b>' + rr.b4 + '</b> · 4% Dn: <b>' + rr.s4 + '</b>');
+          lines.push('5D Thrust: +' + rr.t_up + ' / -' + rr.t_dn);
+          lines.push('5D/10D R: ' + num(rr.r5, 2) + ' / ' + num(rr.r10, 2));
+        } else if (def.series) {
+          def.series.forEach(function (s) {
+            lines.push(s.name + ': <b>' + (rr[s.key] != null ? num(rr[s.key], def.digits) : '—') + '</b>');
+          });
+          if (sbState.histMetric === 'q25') lines.push('Q25 Ratio: <b>' + num(rr.q25r, 2) + '</b>');
+        }
+        lines.push('EM: ' + (rr.em != null ? num(rr.em, 2) : '—') + ' · 10SMA: ' + num(rr.ma10, 1) + '%');
+        tip.innerHTML = lines.join('<br>');
+        tip.hidden = false;
+        var tipX = (e.clientX - rect.left);
+        tip.style.left = (tipX > rect.width * 0.62 ? Math.max(8, tipX - 180) : Math.min(rect.width - 175, tipX + 14)) + 'px';
+      }
+    });
+    overlay.addEventListener('mouseleave', function () {
+      cross.setAttribute('visibility', 'hidden');
+      if (tip) tip.hidden = true;
+    });
+    svg.appendChild(overlay);
+    box.appendChild(svg);
+  }
+  function getSbHistFilteredTableRows() {
+    var all = (sbState.hist || []).slice().reverse();
+    var q = (sbState.histQuery || '').trim().toLowerCase();
+    if (q) {
+      all = all.filter(function (r) {
+        return r.d.indexOf(q) !== -1 || day(r.d, true).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    if (sbState.histLimit !== 'all') {
+      all = all.slice(0, Number(sbState.histLimit) || 120);
+    }
+    return all;
+  }
+  function renderSbHistTable() {
+    var thead = $('sb-hist-thead'), tbody = $('sb-hist-tbody');
+    if (!thead || !tbody) return;
+    var hdr = ['Date', 'Univ', '4% Up', '4% Dn', '5D Thr±', '5D R', '10D R', 'Q25 Up', 'Q25 Dn', 'Q25 R', 'M25 Up', 'M25 Dn', 'M50 Up', 'M50 Dn', '34/13 Up', '34/13 Dn', 'EM', '10SMA %'];
+    var hr = el('tr');
+    hdr.forEach(function (h, hi) { hr.appendChild(el('th', hi === 0 ? 'left' : 'num', h)); });
+    thead.replaceChildren(hr);
+    var rows = getSbHistFilteredTableRows();
+    var total = (sbState.hist || []).length;
+    if ($('sb-hist-count')) $('sb-hist-count').textContent = 'Showing ' + rows.length + ' of ' + total + ' sessions';
+    tbody.replaceChildren.apply(tbody, rows.map(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'left', r.d));
+      tr.appendChild(el('td', 'num', num(r.u, 0)));
+      var tdB4 = el('td', 'num' + (r.b4 >= 120 ? ' pos-text' : ''), String(r.b4));
+      var tdS4 = el('td', 'num' + (r.s4 >= 120 ? ' neg-text' : ''), String(r.s4));
+      tr.append(tdB4, tdS4);
+      tr.appendChild(el('td', 'num', '+' + r.t_up + '/-' + r.t_dn));
+      tr.appendChild(el('td', 'num', num(r.r5, 2)));
+      tr.appendChild(el('td', 'num' + (r.r10 >= 2 ? ' pos-text' : r.r10 <= 0.5 ? ' neg-text' : ''), num(r.r10, 2)));
+      tr.appendChild(el('td', 'num' + (r.q25b < 200 ? ' neg-text' : ''), String(r.q25b)));
+      tr.appendChild(el('td', 'num', String(r.q25s)));
+      tr.appendChild(el('td', 'num' + (r.q25r >= 1 ? ' pos-text' : ' neg-text'), num(r.q25r, 2)));
+      tr.appendChild(el('td', 'num', String(r.m25b)));
+      tr.appendChild(el('td', 'num', String(r.m25s)));
+      tr.appendChild(el('td', 'num' + (r.m50b >= 20 ? ' neg-text' : ''), String(r.m50b)));
+      tr.appendChild(el('td', 'num', String(r.m50s)));
+      tr.appendChild(el('td', 'num', String(r.b34)));
+      tr.appendChild(el('td', 'num', String(r.s34)));
+      tr.appendChild(el('td', 'num' + (r.em >= 15 ? ' pos-text' : (r.em != null && r.em < 12) ? ' neg-text' : ''), r.em != null ? num(r.em, 2) : '—'));
+      tr.appendChild(el('td', 'num', num(r.ma10, 1) + '%'));
+      return tr;
+    }));
+  }
+  function renderSbHistory() {
+    if (!sbState.hist || !sbState.hist.length) return;
+    renderSbHistStats();
+    drawSbHistChart();
+    renderSbHistTable();
+  }
+  function loadStockbeeHistory() {
+    getJSON('data/stockbee/history.json').then(function (h) {
+      if (!h || !Array.isArray(h.fields) || !Array.isArray(h.rows) || !h.rows.length) {
+        if ($('sb-hist-section')) $('sb-hist-section').hidden = true;
+        return;
+      }
+      var f = h.fields;
+      sbState.hist = h.rows.map(function (arr) {
+        var obj = {};
+        for (var i = 0; i < f.length; i++) obj[f[i]] = arr[i];
+        return obj;
+      });
+      if ($('sb-hist-meta')) {
+        $('sb-hist-meta').textContent = day(h.start_date, true) + ' → ' + day(h.end_date, true) + ' · ' + num(h.total_days, 0) + ' sessions';
+      }
+      if ($('sb-hist-section')) $('sb-hist-section').hidden = false;
+      renderSbHistory();
+    }).catch(function () {
+      if ($('sb-hist-section')) $('sb-hist-section').hidden = true;
+    });
+  }
+  if ($('sb-hist-metrics')) {
+    var sbHMBtns = $('sb-hist-metrics').querySelectorAll('button[data-sbmetric]');
+    for (var hmi = 0; hmi < sbHMBtns.length; hmi++) {
+      (function (btn) {
+        btn.onclick = function () {
+          sbState.histMetric = btn.getAttribute('data-sbmetric');
+          for (var j = 0; j < sbHMBtns.length; j++) sbHMBtns[j].classList.toggle('active', sbHMBtns[j] === btn);
+          renderSbHistory();
+        };
+      })(sbHMBtns[hmi]);
+    }
+  }
+  if ($('sb-hist-range')) {
+    var sbHRBtns = $('sb-hist-range').querySelectorAll('button[data-sbrange]');
+    for (var hri = 0; hri < sbHRBtns.length; hri++) {
+      (function (btn) {
+        btn.onclick = function () {
+          sbState.histRange = btn.getAttribute('data-sbrange');
+          for (var j = 0; j < sbHRBtns.length; j++) sbHRBtns[j].classList.toggle('active', sbHRBtns[j] === btn);
+          drawSbHistChart();
+        };
+      })(sbHRBtns[hri]);
+    }
+  }
+  if ($('sb-hist-search')) {
+    $('sb-hist-search').addEventListener('input', function () {
+      sbState.histQuery = $('sb-hist-search').value;
+      if ($('sb-hist-search-clear')) $('sb-hist-search-clear').hidden = !sbState.histQuery;
+      renderSbHistTable();
+    });
+  }
+  if ($('sb-hist-search-clear')) {
+    $('sb-hist-search-clear').onclick = function () {
+      $('sb-hist-search').value = '';
+      sbState.histQuery = '';
+      $('sb-hist-search-clear').hidden = true;
+      renderSbHistTable();
+    };
+  }
+  if ($('sb-hist-limit')) {
+    $('sb-hist-limit').onchange = function () {
+      sbState.histLimit = $('sb-hist-limit').value;
+      renderSbHistTable();
+    };
+  }
+  if ($('sb-hist-csv')) {
+    $('sb-hist-csv').onclick = function () {
+      var all = sbState.hist || [];
+      if (!all.length) return;
+      var lines = ['Date,Univ,B4_Up,S4_Dn,ThrustUp5D,ThrustDn5D,Ratio5D,Ratio10D,Q25_Up,Q25_Dn,Q25_Ratio,M25_Up,M25_Dn,M50_Up,M50_Dn,B34_Up,S34_Dn,EM,SMA10_Pct'];
+      all.forEach(function (r) {
+        lines.push([r.d, r.u, r.b4, r.s4, r.t_up, r.t_dn, r.r5, r.r10, r.q25b, r.q25s, r.q25r, r.m25b, r.m25s, r.m50b, r.m50s, r.b34, r.s34, r.em == null ? '' : r.em, r.ma10].join(','));
+      });
+      var blob = new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'stockbee-6y-history.csv';
+      a.click();
+    };
+  }
   function initStockbee() {
     sbState.initialized = true;
     $('sb-error').hidden = true;
@@ -5961,6 +6445,7 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
       sbState.scan = params.sbscan;
       if (isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
     }
+    loadStockbeeHistory();
     getJSON('data/stockbee/latest.json').then(function (d) {
       sbState.eodData = d;
       sbState.data = d;
