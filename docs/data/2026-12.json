@@ -5,7 +5,7 @@
  "complete": false,
  "min_mcap_cr": 500,
  "min_sme_mcap_cr": 50,
- "generated_at": "2026-12-25T19:41:53Z",
+ "generated_at": "2026-12-25T20:14:29Z",
  "stocks": [
   {
    "rank": 1,
@@ -1236,14 +1236,14 @@
    "yahoo_return_pct": 38.8,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "5f7b4df4657e4f0a",
+   "evidence_hash": "3afc9b428a343ad1",
    "trigger_type": "Sector or momentum buzz",
    "confidence": "Medium",
-   "headline": "NINtec Systems shares rally 38.8% in December amid strong momentum and technical outperformance",
-   "business_summary": "NINtec Systems Limited is a global technology consulting and software engineering company providing custom software development, digital solutions, and IT services.",
-   "what": "The stock experienced a strong upward rally during December 2026, rising by 38.8% from Rs 1,018.25 at the end of November to Rs 1,413.24 by December 24. Momentum was visible right from the start of the month, with the stock hitting upper circuits and new 52-week highs amid sustained buyer interest. Exchange filings during the period showed minor corporate actions, such as a management appointment and promoter share gift transfers, but no major earnings or large contract announcements occurred to directly drive the sharp price expansion. Trading activity and volume momentum built steadily through mid-December, driving the stock to peaks near Rs 1,499 before minor profit-booking trimmed some gains towards the end of the month.",
-   "numbers": "Sales: Rs 48 crore (Sep 2026) vs Rs 42 crore (Sep 2025). Net Profit: Rs 11 crore (Sep 2026) vs Rs 8 crore (Sep 2025). EPS: Rs 5.69 (Sep 2026) vs Rs 4.24 (Sep 2025).",
-   "caveat": "The sharp price rise lacks a major fundamental trigger such as a large earnings surprise or major order win in the filings, pointing instead to technical momentum and market buzz.",
+   "headline": "NINtec Systems shares rally sharply in December amid fresh 52-week highs and momentum buzz",
+   "business_summary": "NINtec Systems Limited is a global technology consulting and software engineering company offering customized software development, digital solutions, and IT services.",
+   "what": "The stock experienced a strong upward surge between December 1 and December 24, 2026, rising by 38.8% from Rs 1018.25 to Rs 1413.20. Early in the month, heavy buying momentum pushed the stock to lock at upper circuits with strong buyer queues on December 4. The rally continued through mid-December, touching fresh 52-week highs near Rs 1499 accompanied by rising traded volumes and values, such as Rs 5.2 crore on December 8. During this period, the company announced the appointment of Mrs. Shivangi Vakil as Chief Human Resources Officer, and disclosures revealed promoter group share transactions including gift transfers and stake adjustments. Toward the end of the month, the stock faced mild profit booking, dropping 4.1% on December 17 and 2.6% on December 23, before settling higher overall.",
+   "numbers": "Sales grew from Rs 42 crore in Sep 2025 to Rs 48 crore in Sep 2026, while Net Profit increased from Rs 8 crore to Rs 11 crore over the same period. EPS rose to Rs 5.69 in Sep 2026 compared to Rs 4.24 in Sep 2025.",
+   "caveat": "The sharp rally occurred largely in the absence of major new business contract announcements or policy changes, driven primarily by ongoing market momentum and retail interest in multibagger stocks.",
    "sources": [
     {
      "label": "Univest: Nintec Systems Share Price: fresh 52-week high and valuation - Univest",
@@ -1254,8 +1254,8 @@
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWnNxcEFKeXFsZDVBOTQwMkRJNlo0cVRKaVRJekNJT1pFLVl3WFo3Vko5LXp6NUN6aWtNZGhndk9CMEFFWDB6aVBnTVo4S3hpYUdFMVZjaktSTDhhODNCMk9rd2NTRElWNVdhVTE1N2w3aUZOeEFsX2tEMmVXdExiRjVoNnoyaVczanpFeFY3S2YwMV9zNmt2bHZKV0tvMU0xU0J0Rjk2N1RBdlV0NW54OGszeGVHbm56dmQ4VnNTQzQ?oc=5"
     },
     {
-     "label": "MarketsMojo: NINtec Systems Ltd Hits All-Time High of Rs 1,021.50 as Momentum Builds Across Timeframes…",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQWNDMUM5MWZjWWwxVDRjT0xZekhPZlB4X2tCT0VUbjFsYkVIbkMyY0doQjBhc1cwNVpPcnd1WjAtTUh5RGFjMmFvNGdMTHFzb2tvY0dUOUxlbjVQLU8wNHhXQlBNTmpfb0JWanhTOVM3OGVNU0EyZWcxbC1vMVdkVzVkSU8yYVJxWkRmbzdheW1vS3ZPOWhBR3g2aG1Dc0R5ZUhuWFhTRUFIeHNuLWJjUHRqZGdVeUJLcnhaQ0hDeTJSWnY2ZGVR?oc=5"
+     "label": "Exchange filing, 2026-12-11: Announcement under Regulation 30 (LODR)-Change in Management",
+     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=711f4ee7-e7c2-47e9-848b-5dc9b1aea33c.pdf"
     }
    ]
   },
@@ -2958,14 +2958,14 @@
    "yahoo_return_pct": 27.8,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "ad6c1c90422ae484",
+   "evidence_hash": "97314c23deaf14c3",
    "trigger_type": "Sector or momentum buzz",
    "confidence": "Medium",
-   "headline": "Archean Chemical rallies 28% in December driven by brokerage upgrade and volume surge",
-   "business_summary": "Archean Chemical Industries Limited produces and exports specialized marine chemicals, including industrial salt, bromine, and sulfate of potash, serving global agrochemical, water treatment, and industrial sectors.",
-   "what": "Archean Chemical Industries experienced a strong upward price movement during December 2026, gaining 27.8% overall from Rs 438.2 to Rs 559.85. The rally accelerated sharply on December 8, 2026, when the stock surged by 14.3% with a massive traded value of Rs 452 crore. Following this heavy volume activity, the stock received an exchange clarification notice on December 9 regarding volume movement. Later in the month, sentiment received a further boost on December 23 when JM Financial issued a bullish 'Buy' upgrade citing core business recovery and hiking its target price.",
-   "numbers": "Sales for Sep 2026 stood at Rs 297 crore, with Operating Profit at Rs 70 crore and Net Profit at Rs 31 crore (EPS of Rs 2.60).",
-   "caveat": "The sharp price rise was accompanied by heavy trading volumes and subsequent exchange clarifications, reflecting speculative momentum alongside brokerage upgrades.",
+   "headline": "Archean Chemical stock rallies 28% in December amid volume spikes and analyst upgrade buzz",
+   "business_summary": "Archean Chemical Industries is a specialty marine chemicals manufacturer that produces and exports industrial salt, bromine, and sulfate of potash to global and domestic markets.",
+   "what": "Archean Chemical Industries experienced a strong upward price move during December 2026, gaining 27.8% over the period from November 30 to December 24. The rally gathered intense momentum on December 8, 2026, when the stock surged 14.3% in a single day accompanied by a massive traded value of Rs 452 crore. This unusual volume and price spike prompted stock exchanges to seek a clarification from the company on December 9. Later in the month, positive sentiment was further reinforced by brokerage upgrades and reports highlighting the company's growth potential in the bromine and semiconductor-linked businesses.",
+   "numbers": "Sales: 297 Cr (Sep 2026) vs 255 Cr (Dec 2025); Net Profit: 31 Cr (Sep 2026) vs 24 Cr (Dec 2025); EPS: Rs 2.60 vs Rs 1.91",
+   "caveat": "The sharp price rise was preceded by a significant volume surge and exchange clarification queries, indicating speculative trading interest alongside fundamental analyst upgrades.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-09: Clarification On Increase In The Volume Movement Of Security Across Exchanges 9 Dec",
@@ -4950,22 +4950,26 @@
     }
    ],
    "nse_series": "ST",
-   "evidence_hash": "41067171514c3072",
+   "evidence_hash": "70062414ff8c2f18",
    "trigger_type": "Order win or contract",
    "confidence": "High",
-   "headline": "Apsis Aerocom shares rally 25.5% as company secures Rs 28.86 crore domestic defence supply order",
-   "business_summary": "Apsis Aerocom Limited manufactures high-precision components and machined parts for the aerospace, defense, and healthcare sectors.",
-   "what": "Apsis Aerocom saw a strong upward price movement during December 2026, delivering a total period return of 25.5% as the stock climbed from Rs 483.0 on November 30 to Rs 606.0 by December 24. The key catalyst arrived on December 24, when the company announced it bagged a domestic defense supply order worth Rs 28.86 crore, executable within 1.5 years. This sizeable contract fueled strong buying momentum and drove consecutive sharp gains, including a 3.5% jump on December 18 and a 2.2% rise on December 21. Trading values remained supported throughout the period as investors reacted to the growing order book and expansion plans following its earlier H1 earnings update.",
-   "numbers": "Revenue grew 55% to Rs 21.17 crore; PAT grew 21% to Rs 3.97 crore; Order book stood at Rs 31.8 crore; New domestic defense order received worth Rs 28.86 crore.",
-   "caveat": "While the order win provides strong revenue visibility over the next 1.5 years, rapid price gains could lead to near-term volatility if execution timelines or margin pressures arise.",
+   "headline": "Apsis Aerocom shares rally 25.5% in December led by a Rs 28.86 crore defence order",
+   "business_summary": "Apsis Aerocom Limited manufactures high-precision components and engineered parts primarily serving the aerospace, defence, and healthcare sectors.",
+   "what": "The stock experienced a strong upward trend across December 2026, gaining 25.5% over the period from a close of Rs 483.0 on November 30 to Rs 606.0 on December 24. After minor volatility in early December, buying momentum picked up significantly mid-month with multiple consecutive gains, such as a 4.4% rise on December 15, 5.0% on December 16, and 5.0% on December 17. The rally culminated on December 24 when the company announced bagging a major domestic defence supply order worth Rs 28.86 crore, executable within 1.5 years. This major contract win provided strong revenue visibility alongside its existing order book.",
+   "numbers": "Revenue: Rs 21.17 crore vs Rs 13.65 crore (YoY H1); Net Profit: Rs 3.97 crore vs Rs 3.27 crore (YoY H1); New Order Win: Rs 28.86 crore",
+   "caveat": "While the order win significantly boosts medium-term revenue visibility, investors should monitor the execution pace and capacity utilization ramp-up of the newly operational Unit-2.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-24: Bagging/Receiving of orders/contracts",
      "url": "https://nsearchives.nseindia.in/corporate/APSIS2025_24122026093919_Dislcosure_under_Reg30_Work_order_23122026.pdf"
     },
     {
-     "label": "Exchange filing, 2026-11-19: Analysts/Institutional Investor Meet/Con. Call Updates",
-     "url": "https://nsearchives.nseindia.in/corporate/APSIS2025_19112026113416_NSEintimation_Earningscall_Transcript_30092026_signed.pdf"
+     "label": "Multibagg AI: Apsis Aerocom Receives ₹28.86 Crore Domestic Defence Supply Order - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNYUVpMXM5VVVrODU4UlRzeTQ3OXJYYzE0T3pqd1VvdkpNQWduaDNCZWVzRnlIVHZqS3hWUXA1UXgxczdEaDlXMWh1T3ZWR2lUYndYeURKNWJRRGtHSDlUYTZYbVVoYjhsTG1JdWMtUFdOWlBjalhBODFGS3ZqOTI4N3RJXzlmZ0w3?oc=5"
+    },
+    {
+     "label": "EquityBulls: Apsis Aerocom Ltd receives order of Rs. 28,85,74,120/- - EquityBulls",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOVBTUERpUmt1dThCeW5mb2RiNFV5Sk5Db0phbTFaNEtHN2xYdko2SHhDbUpxaVJZbkdaZ1BreDFHQ2JjOVlieWdta2xRSnpuUlY0M1hVUTZ4SzFfVHVWbkhaX2U0bDdEX20zc2gtTWU2WUJJZm4zUTZVdHA2M0EySk81RFBSTE9u?oc=5"
     }
    ]
   },
