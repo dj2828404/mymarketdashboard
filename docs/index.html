@@ -220,6 +220,51 @@ details{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddi
 details summary{cursor:pointer;font-weight:600;color:var(--fg)}
 details p{margin:8px 0}
 
+/* Always-visible written guides below Market Monitor & Stockbee Scanner */
+.guide-panel{
+  margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel);color:var(--fg);font-size:13.5px;line-height:1.55;
+}
+.guide-panel-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);
+}
+.guide-panel-head h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.guide-panel-head .note{margin:0;font-size:12.5px}
+.guide-intro{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.guide-section{margin-top:18px}
+.guide-section h3{
+  margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--fg);
+  padding-bottom:4px;border-bottom:1px dashed var(--line);
+}
+.guide-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;
+}
+.guide-card{
+  border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  background:var(--bg);min-width:0;
+}
+.guide-card strong{display:block;font-size:13.5px;color:var(--fg);margin-bottom:4px}
+.guide-card p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.48}
+.guide-card .guide-use{margin-top:6px;font-size:12.3px;color:var(--fg)}
+.guide-list{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.guide-list li{margin:5px 0;font-size:13px}
+.guide-list li b{color:var(--fg)}
+.guide-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border:1px solid var(--line);border-radius:10px}
+.guide-table{width:100%;border-collapse:collapse;font-size:12.7px;background:var(--bg)}
+.guide-table th,.guide-table td{
+  padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;
+}
+.guide-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel);font-weight:700}
+.guide-table tr:last-child td{border-bottom:none}
+.guide-table td:first-child{font-weight:600;color:var(--fg);white-space:nowrap}
+.guide-foot{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:12.3px}
+@media (max-width:600px){
+  .guide-panel{padding:14px 12px}
+  .guide-grid{grid-template-columns:1fr}
+  .guide-table td:first-child{white-space:normal}
+}
+
 /* Top section switch & FII/DII dashboard */
 .top-nav{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -1058,12 +1103,107 @@ details p{margin:8px 0}
   </div>
 </section>
 
-<details>
-  <summary>Methodology, formulas &amp; Chartink parity notes (Market Monitor)</summary>
-  <p>Computed directly from official split/bonus-adjusted NSE Cash Bhavcopy EOD archives across all active EQ/BE stocks (universe ~2,770 stocks). Replaces and deduplicates 6 reference Chartink breadth dashboards (MBI 2.0, Stockbee MM, Atlas Stocksgeeks, Atlas MBM 2.0, Net New Highs, and Weekly Sectoral EMAs).</p>
-  <p><b>Decoded EM &amp; XP Regimes:</b> <code>EM</code> weights today's smoothed <code>4.5%+</code> momentum, <code>10SMA/20SMA</code> breadth ratios, rejection rate, and downside dampener; <code>XP</code> uses the open log-space recursion (<code>0.59*ln(prevXP) + 0.47*ln(z_state) + ...</code>). Readings <code>&gt;= 15</code> indicate a swing-friendly environment; <code>12–15</code> is neutral/selective; <code>&lt; 12</code> is risk-off.</p>
-  <p><b>Sectors (Weekly EMA):</b> Aggregates ~750 NSE Total Market equities across 20 broad NSE industries on Friday/latest-weekly closes against <code>10W, 20W, 50W, 100W, 150W, 200W</code> EMAs. <span id="mon-generated"></span></p>
-</details>
+<section class="guide-panel" aria-labelledby="h-mon-guide">
+  <div class="guide-panel-head">
+    <h2 id="h-mon-guide">Complete Guide to Market Monitor — What Everything Is &amp; What It Does</h2>
+    <span class="note">Read the market environment first, then pick stocks</span>
+  </div>
+  <p class="guide-intro">Market Monitor measures the internal health of the entire Indian equity market (about <b>2,770 active NSE EQ/BE stocks</b> using split/bonus-adjusted official EOD Bhavcopy data across a <b>1.5-year / ~380-session</b> history). Instead of only looking at Nifty 50, it shows whether most stocks are rising together, stalling, breaking out, or breaking down.</p>
+
+  <div class="guide-section">
+    <h3>1. Top Controls &amp; Session Snapshot Card</h3>
+    <ul class="guide-list">
+      <li><b>Chart / Table Window:</b> Switches the lookback period between <b>30, 60, 125 (6M), 250 (1Y)</b> sessions or the <b>full 1.5Y archive</b>. Affects both the breadth charts and daily tables.</li>
+      <li><b>Prev / Date Dropdown / Next:</b> Jumps to any past trading day so you can inspect how the market felt on that exact date (clicking any point on the chart also selects that day).</li>
+      <li><b>Regime Badge (EM-based):</b> <b>Swing-Friendly (&gt;= 15)</b> = broad participation, breakouts tend to follow through; <b>Neutral / Selective (12–15)</b> = mixed tape, trade smaller and pick only A-grade setups; <b>Risk-Off · Caution (&lt; 12)</b> = narrow or weak market, protect cash and avoid forcing breakouts.</li>
+    </ul>
+    <div class="guide-grid" style="margin-top:10px">
+      <div class="guide-card">
+        <strong>EM / XP Score</strong>
+        <p><b>EM</b> is the decoded MBI 2.0 composite breadth score combining smoothed <code>4.5%+</code> momentum, <code>10/20 SMA</code> breadth, rejection rate, and a downside dampener. <b>XP</b> is a slower trend-persistence breadth score.</p>
+        <p class="guide-use"><b>Use:</b> EM &gt;= 15 favors swing longs; rising EM after a dip flags early recovery. Rej % shows how many breakouts gave back gains intraday.</p>
+      </div>
+      <div class="guide-card">
+        <strong>MA Breadth (%)</strong>
+        <p>Percentage of NSE stocks closing above their <b>10, 20, 50, and 200-day simple moving averages</b> (shown as <code>10M / 20M</code> with <code>50M</code> and <code>200M</code> underneath).</p>
+        <p class="guide-use"><b>Use:</b> Shows short-term (10/20), medium-term (50), and long-term (200) market participation. Above 50% = healthy; below 35% = weak / washed-out watch.</p>
+      </div>
+      <div class="guide-card">
+        <strong>4.5%+ Movers (%)</strong>
+        <p>Percentage of the universe closing up <b>&gt;= +4.5%</b> vs. down <b>&lt;= -4.5%</b> today, plus the ratio between them and <code>&gt;4% Up</code> breadth.</p>
+        <p class="guide-use"><b>Use:</b> Measures explosive buying vs. panic selling. Consistently more +4.5% movers signals institutional accumulation.</p>
+      </div>
+      <div class="guide-card">
+        <strong>Stockbee 4% B/S</strong>
+        <p>Raw count of liquid NSE stocks up <b>&gt;= +4%</b> (Buys) vs. down <b>&lt;= -4%</b> (Sells) on higher volume than the prior day, with <b>5D</b> and <b>10D</b> ratios.</p>
+        <p class="guide-use"><b>Use:</b> 5D/10D Ratio <b>&gt;= 2.0</b> signals bullish thrust; <b>&lt;= 0.50</b> warns bearish pressure.</p>
+      </div>
+      <div class="guide-card">
+        <strong>MBM 5D &amp; ±10EMA</strong>
+        <p>Shows stocks up <b>+15% in 5 days</b> vs. down <b>-10% in 5 days</b>, plus stocks stretched <b>±10% away from their 10 EMA</b> and <b>Net BO</b> (20D breakouts minus breakdowns).</p>
+        <p class="guide-use"><b>Use:</b> Tracks short-term speed and overextension. When many stocks sit &gt;+10% above 10 EMA, short-term pullbacks become more likely.</p>
+      </div>
+      <div class="guide-card">
+        <strong>Net New Highs (%)</strong>
+        <p>Percentage of stocks hitting new highs minus new lows across <b>1Y (250D)</b>, <b>1Q (63D)</b>, and <b>1M (21D)</b>, with raw 1Y NH/NL stock counts.</p>
+        <p class="guide-use"><b>Use:</b> Positive &amp; expanding = healthy uptrend; negative while Nifty stays flat = hidden weakness under the surface.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px"><b>Six Split Comparison Bars (green vs. red):</b> Visual tug-of-war for the selected day comparing <b>4.5% Up vs. Dn</b>, <b>10-SMA Above vs. Below</b>, <b>Q25% (65D Up vs. Dn counts)</b>, <b>Strong Close vs. Red Day</b>, <b>20D Breakouts vs. Breakdowns</b>, and <b>52W High vs. 52W Low</b> (with <code>F50</code> = % above 50 SMA).</p>
+  </div>
+
+  <div class="guide-section">
+    <h3>2. All 9 Breadth Charts (What Each Chart Plots &amp; Tells You)</h3>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Chart Tab</th><th>What It Shows</th><th>How to Read It</th></tr></thead>
+        <tbody>
+          <tr><td>EM vs XP</td><td>Daily composite <b>EM</b> line (blue) and slower <b>XP</b> line (amber dashed) with horizontal reference lines at 12, 15, and 20.</td><td>Above <b>15</b> = swing-friendly; above <b>20</b> = strong broad bull phase; below <b>12</b> = cautious / risk-off.</td></tr>
+          <tr><td>4.5% Movers &amp; Rejection</td><td>Green bars (<code>4.5%+ Up</code>), red bars (<code>4.5%- Dn</code>), and amber dashed <b>Avg Rejection %</b>.</td><td>Tall green bars with low rejection = decisive buying. Tall bars + spiking rejection = intraday selling into strength.</td></tr>
+          <tr><td>MA Breadth (%)</td><td>% of all active stocks closing above their <code>5, 10, 20, 50, and 200 SMA</code> (0–100% scale).</td><td>Look for the faster lines (5/10/20) turning up from <b>&lt; 25%</b> (washout bounces) or holding <b>&gt; 50%</b> in trends. Above <b>75%</b> is frothy.</td></tr>
+          <tr><td>Smoothed MA Counts</td><td>Rolling average <i>stock counts</i> above the 5, 10, 20, and 50 SMA (removes day-to-day noise).</td><td>Useful for spotting smooth breadth turns and divergences versus Nifty 50.</td></tr>
+          <tr><td>10-DCR Breadth Ratio</td><td>10-day cumulative Up/Down ratio for <code>4% BO</code> (blue), <code>20SMA</code> (green), and <code>50SMA</code> (amber).</td><td><b>1.0</b> is neutral. Rising above 1.0 confirms persistent demand; falling below 1.0 warns distribution.</td></tr>
+          <tr><td>Stockbee Q25 &amp; 5D Ratio</td><td>Stocks up <code>&gt;= 25%</code> in 65 days (green), down <code>&lt;= -25%</code> in 65 days (red), and Stockbee 5D Ratio (blue dashed, scaled ×50).</td><td>Primary trend gauge. Very low <code>Q25 Up</code> (&lt; 200) often marks capitulation bottoms; green well above red confirms an uptrend.</td></tr>
+          <tr><td>MBM Velocity &amp; ±10EMA Ext</td><td>Solid lines: <code>+15% 5D</code> (green) and <code>-10% 5D</code> (red). Dashed: stocks stretched <code>+10%</code> or <code>-10%</code> from their 10 EMA.</td><td>Shows whether fast swing moves are actually working or getting snapped back. Spiking +10EMA extension warns pullback risk.</td></tr>
+          <tr><td>Net BO, Vol Impulse &amp; 3D Rng</td><td>Green/red bars: Net Breakouts (<code>20D BO - 20D BD</code>). Blue line: <b>Vol Impulse %</b>. Amber dashed: Avg 3D Range % (×10).</td><td>Positive bars + rising volume impulse = institutional breakout expansion. Negative bars + wide range = distribution / volatility.</td></tr>
+          <tr><td>Net New Highs (1Y / 1Q / 1M)</td><td><code>NH% - NL%</code> across 1-year (blue), 1-quarter (green), and 1-month (amber dashed) windows. Zero line = balance.</td><td>When 1M turns positive first, a rally may be starting. Best uptrends keep 1M, 1Q, and 1Y all above zero.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>3. Market-Cap EMA Leadership (10 / 20 / 50 / 200 EMA)</h3>
+    <p style="margin:0 0 6px;color:var(--muted)">Splits the NSE universe into three size tiers and compares what percentage (or exact count) of stocks in each tier are trading above their <b>10, 20, 50, and 200 EMA</b>:</p>
+    <ul class="guide-list">
+      <li><b>Below 5,000 Cr (Violet):</b> Small-cap &amp; micro-cap stocks — shows retail/speculative risk appetite.</li>
+      <li><b>5,000 – 50,000 Cr (Blue):</b> Mid-cap stocks — shows broad institutional swing participation.</li>
+      <li><b>Above 50,000 Cr (Green):</b> Large-cap stocks — shows index heavyweight leadership.</li>
+      <li><b>% Above EMA vs. Stock Count (#) toggle:</b> Percentages let you compare tiers fairly; Stock Count shows the exact number of participating companies in each bucket. The top badge highlights which tier is currently leading.</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>4. Bottom Matrix Sub-Tabs &amp; Column Reference</h3>
+    <p style="margin:0 0 8px;color:var(--muted)">Use the search box to filter dates, sectors, or stock symbols, and click <b>Export CSV</b> to download the active table.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Sub-Tab</th><th>Columns &amp; Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>MBI + EM</td><td><code>EM / XP</code> = composite regime scores; <code>4.5%+ / 4.5%-</code> = % up/down &gt;=4.5%; <code>R</code> = 4.5% ratio %; <code>10%/20%/50%/200%+/-</code> = % above vs. below each SMA; <code>52WH/L</code> = % at 52W highs vs. lows; <code>F10%/F20%/F50%</code> = MBI trend/breadth filters above 10/20/50 MA; <code>Rej%</code> = average intraday give-back on breakouts; <code>&gt;4%Up</code> = raw 4%+ gainers %.</td></tr>
+          <tr><td>Stockbee Monitor</td><td><code>Univ</code> = liquid stocks scanned; <code>4% Up / Dn</code> = daily 4% movers on higher volume; <code>5D R / 10D R</code> = 5-day &amp; 10-day Up/Dn ratios; <code>Q25 Up/Dn/R</code> = 65-day ±25% movers &amp; ratio; <code>M25</code> &amp; <code>M50</code> = 20-day ±25% / ±50% movers; <code>34EMA+ / -</code> = stocks above/below 34-period EMA trend measure.</td></tr>
+          <tr><td>MA Breadth &amp; 10-DCR</td><td><code>5/10/20/50/200SMA %</code> and <code>20EMA %</code> = % above each MA; <code>Sm5/10/20/50</code> = smoothed stock counts; <code>DCR 4% / 20M / 50M</code> = 10-day cumulative Up/Down ratios.</td></tr>
+          <tr><td>MBM 2.0 Velocity</td><td><code>Net BO</code> = 20D breakouts minus breakdowns; <code>+15% 5D / -10% 5D</code> = 5-day momentum velocity; <code>+10% 10E / -10% 10E</code> = % extended ±10% from 10 EMA; <code>BO20 / BD20</code> = 20D highs/lows breakouts &amp; breakdowns; <code>StrongCls</code> = closes near day high; <code>Cls&lt;Opn</code> = red intraday candles; <code>Adv</code> = advancing %; <code>VolImp%</code> = volume expansion %; <code>3DRng%/5DRng%</code> = average volatility range; <code>±15% H/L</code> = extreme 5D/swing movers.</td></tr>
+          <tr><td>Net New Highs</td><td><code>1Y / 1Q / 1M NH%</code> &amp; <code>NL%</code> = % making 250D / 63D / 21D highs or lows; <code>Net%</code> = <code>NH% - NL%</code>; <code>1Y NH# / NL#</code> = exact stock counts; <code>1W Net%</code> = 5-day net high/low breadth.</td></tr>
+          <tr><td>Sectors (Weekly EMA)</td><td>Aggregates ~750 NSE Total Market equities across 20 broad NSE industries on Friday/latest-weekly closes against <code>10W, 20W, 50W, 100W, 150W, and 200W EMAs</code>. Click any column header to sort; greener cells = stronger sector trend.</td></tr>
+          <tr><td>Sector Watchlists (EOD)</td><td>Classifies ~2,980 NSE stocks into 14 sectors &amp; 50 sub-categories (e.g. Battery &amp; BESS Chemicals, Aerospace &amp; Defence Electronics, Shipbuilding &amp; Naval, ETFs separated). Filter by <b>&gt;= 5 Cr 20D</b>, <b>All NSE</b>, or <b>F&amp;O Only</b>. Click a row to preview stocks with <b>MA Stack</b> badges (<code>10 / 20 / 50 / 200</code> green when above), <b>TI65</b>, and 1-click <b>TradingCharts</b> (<code>NSE:SYMBOL</code>, auto-split at 250 symbols) Copy / <code>.txt</code> / Grouped export.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="guide-foot"><b>Methodology note:</b> Computed from official split/bonus-adjusted NSE Cash Bhavcopy EOD archives (replaces 6 reference Chartink breadth dashboards: MBI 2.0, Stockbee MM, Atlas Stocksgeeks, Atlas MBM 2.0, Net New Highs, and Weekly Sectoral EMAs). <code>XP</code> uses the log-space recursion <code>0.59*ln(prevXP) + 0.47*ln(z_state) + ...</code>. Research support only — not investment advice. <span id="mon-generated"></span></p>
+</section>
 </div>
 
 <div id="view-stockbee" class="view-panel" hidden>
@@ -1226,58 +1366,127 @@ details p{margin:8px 0}
   </div>
 </section>
 
-<details>
-  <summary>Stockbee EOD Rules, NSE Adaptations &amp; Intraday Roadmap</summary>
-  <p><b>Momentum Burst (4% + ₹ Breakout):</b> Captures Day 1 range expansion (<code>C/C1 &gt;= 1.04</code> &amp; <code>V &gt; V1</code>, or normalized rupee breakout <code>C-O &gt;= 3%</code> &amp; <code>&gt;= 1.2x ATR14</code>), sorted by A-Score and Open-to-Close <code>%</code> (<code>C-O</code>) to penalize <code>&gt; 8%</code> already-extended candles and gap-and-fade traps.</p>
-  <p><b>Anticipation (+1% / -1%):</b> Screens tight range coils inside <code>TI65 &gt;= 1.05</code> or <code>Double Trouble &gt;= 1.8x</code> (<code>C/MinLow252</code>) with no <code>-4%</code> breakdowns in 10 days, ready for pre-calculated buy triggers at the next session's open.</p>
-  <p><b>Risk &amp; Exits:</b> Stop sits at Entry Day Low (Long) or Entry Day High (Short). Shares = <code>(Capital * Risk%) / |Trigger - Stop|</code>. Standard Stockbee exits: cut immediately at stop, exit MBs in 3–5 days, or book 50%–75% into <code>10%+</code> single-day surges. Locked <code>H == L</code> circuit ticks are excluded automatically; overnight shorting in India applies to <b>F&amp;O stocks</b>. <span id="sb-generated"></span></p>
-</details>
+<section class="guide-panel" aria-labelledby="h-sb-guide">
+  <div class="guide-panel-head">
+    <h2 id="h-sb-guide">Complete Guide to Stockbee Scanner — What Everything Is &amp; What It Does</h2>
+    <span class="note">Check verdict → Pick a scan → Filter → Inspect checklist → Size risk</span>
+  </div>
+  <p class="guide-intro">Stockbee Scanner turns market breadth and NSE price/volume data into actionable swing-trading lists. It tells you <b>whether you should trade aggressively, selectively, or sit in cash</b>, finds stocks breaking out or coiling tightly, scores each setup, and calculates your exact share quantity.</p>
 
-<details>
-  <summary>Terminology — Stockbee Market Monitor, Scans, Columns &amp; Signal Tags</summary>
-  <p><b>Situational Awareness &amp; Market Monitor:</b>
-    <code>SA</code> = Situational Awareness (market breadth regime before picking stocks).
-    <code>4% Daily (Up / Dn)</code> = count of liquid NSE stocks (<code>Close &gt;= Rs 20</code>, <code>20D Avg Turn &gt;= Rs 25 Lacs</code>) closing up <code>&gt;= +4%</code> vs. down <code>&lt;= -4%</code> on <code>V &gt; V1</code>.
-    <code>5D Thrust Days</code> = sessions in the last 5 days with <code>4% Up &gt;= 120</code> or <code>4% Dn &gt;= 120</code>.
-    <code>5D / 10D Breadth Ratio</code> = <code>Sum(4% Up) / Sum(4% Dn)</code> over 5 or 10 days (<code>&gt;= 2.0</code> bullish thrust; <code>&lt;= 0.50</code> bearish).
-    <code>Q25 (65D Up / Dn)</code> = Stockbee's primary trend indicator: stocks up <code>&gt;= 25%</code> from 65D min close vs. down <code>&lt;= -25%</code> from 65D max close (<code>&lt; 200 Up</code> = capitulation bottom watch; <code>&lt; 100 Dn</code> = euphoria top watch).
-    <code>M25</code> / <code>M50 (20D Up / Dn)</code> = stocks up/down <code>&gt;= 25%</code> or <code>&gt;= 50%</code> in 20 trading days (<code>M50 Up &gt;= 20</code> warns overheated pullback risk).
-    <code>34/13</code> = faster medium-term breadth (<code>&gt;= 13%</code> from 34D min/max).
-    <code>EM</code> = MBI 2.0 composite breadth score (<code>&gt;= 15</code> swing-friendly, <code>12–15</code> selective, <code>&lt; 12</code> risk-off).
-    <code>10SMA %</code> = % of universe above 10-day SMA.
-    <code>SIPS</code> = Stocks in Play (news/catalyst movers).
-  </p>
-  <p><b>Scans &amp; Columns:</b>
-    <code>Bullish Burst (4% / ₹)</code> = Day-1 Momentum Burst breakouts.
-    <code>Anticipation (Long / Short)</code> = tight <code>-1.5%..+1.5%</code> coils inside an active trend for pre-market triggers.
-    <code>EP / Volume Shock</code> = Episodic Pivots (<code>&gt;= 5%</code> move or <code>&gt;= 4%</code> gap on <code>&gt;= 3x</code> 50D avg volume &amp; <code>&gt;= Rs 5 Cr</code> turnover).
-    <code>F&amp;O Stock List</code> = full active NSE Futures &amp; Options equity list.
-    <code>5Cr+ Vol &amp; &gt;500Cr MCap</code> = all NSE stocks with 20D average turnover <code>&gt;= Rs 5 Cr</code> and NSE Market Cap <code>&gt; Rs 500 Cr</code>.
-    <code>F&amp;O Strong Close (&gt;=70%)</code> = F&amp;O stocks closing in the top 30% of today's intraday High–Low range (<code>Cls Pos % = (Close - Low) / (High - Low) &gt;= 70%</code>).
-    <code>F&amp;O</code> = NSE Futures &amp; Options eligible (required for overnight short swings in India without SLB).
-    <code>MCap (Cr)</code> = official NSE Market Capitalisation in Rs Crore.
-    <code>Cls Pos %</code> = intraday close position inside today's Low–High range (<code>100%</code> = closed at exact day High).
-    <code>Open→Cls %</code> = intraday move from today's open to close.
-    <code>TI65</code> = Trend Intensity (<code>7-DMA / 65-DMA</code>; <code>&gt;= 1.05</code> bullish, <code>&lt;= 0.95</code> bearish).
-    <code>DT</code> = Double Trouble (<code>Close / 252D Low &gt;= 1.80</code>).
-    <code>ATR %</code> = 14D Average True Range % of price.
-    <code>Trigger</code> = next-day breakout level (Anticipation) or close reference (Burst).
-    <code>Stop (L/H)</code> = Day Low (Long) or Day High (Short).
-    <code>Risk %</code> = distance from Trigger to Stop.
-    <code>Shares &amp; Pos (Rs)</code> = <code>floor((Capital * Risk%) / |Trigger - Stop|)</code>.
-    <code>A-Score</code> = count of Stockbee setup checks passed (penalizes <code>&gt; 8%</code> already-extended Day-1 moves).
-  </p>
-  <p><b>Signal Tags:</b>
-    <code>4% BO / BD</code> = 4% breakout/breakdown on <code>V &gt; V1</code>.
-    <code>₹ BO / BD</code> = normalized Rupee/Dollar breakout (<code>Open→Close &gt;= 3%</code> &amp; body <code>&gt;= 1.2x ATR14</code>).
-    <code>3D RE</code> = 3-Day Range Expansion.
-    <code>TI65+ / TI65-</code> = strong trend intensity.
-    <code>DT</code> = Double Trouble leader.
-    <code>NR Coil / Bear Coil</code> = tight contraction (<code>Range &lt;= 0.75x ATR14</code>).
-    <code>EP Vol Shock / Mega Vol</code> = <code>&gt;= 3x</code> / <code>&gt;= 5x</code> 50D avg volume (or <code>&gt;= Rs 50 Cr</code> turnover).
-    <code>Ext &gt;8% / Ext &lt;-8%</code> = already moved over 8% in a single day (wide EOD stop; prefer tight follow-up pause).
-  </p>
-</details>
+  <div class="guide-section">
+    <h3>1. Top Mode Switch (EOD vs. Live Intraday)</h3>
+    <ul class="guide-list">
+      <li><b>EOD (Closing):</b> Runs on official NSE end-of-day closing data (updated nightly). Best for calm post-market planning and setting next-day alerts/triggers.</li>
+      <li><b>Live Intraday:</b> Computes scans in real time using your live quote feed (<b>NSE MCP · free 1 min</b> or <b>DhanHQ v2</b>) with <b>pace-adjusted volume</b> (comparing volume traded so far against expected 20D average volume for the current IST minute).</li>
+      <li><b>Refresh Live / Live Setup ↗:</b> Forces a fresh live quote fetch, or opens Live Pulse connection settings if offline.</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>2. Situational Awareness Verdict Card &amp; 6 Breadth KPIs</h3>
+    <ul class="guide-list">
+      <li><b>Verdict Badge, Bias &amp; Suggested Risk/Trade:</b> Summarizes today’s market regime (e.g. Risk-On / Selective / Cash), directional bias (Long / Short / Selective), and suggested risk % per trade (e.g. <code>0.25%</code> in choppy tape vs. higher in thrust markets), with bullet-point reasons explaining why.</li>
+      <li><b>4% Daily (Up / Dn) &amp; 5D Thrust Days:</b> Count of liquid NSE stocks (<code>Close &gt;= Rs 20</code>, <code>20D Avg Turn &gt;= Rs 25 Lacs</code>) closing up <code>&gt;= +4%</code> vs. down <code>&lt;= -4%</code> on higher volume than yesterday. A Thrust Day has <code>&gt;= 120</code> stocks moving 4%+ in one direction.</li>
+      <li><b>5D / 10D Breadth Ratio:</b> <code>Sum(4% Up) / Sum(4% Dn)</code> over 5 or 10 days. <b>&gt;= 2.0</b> = bullish thrust; <b>&lt;= 0.50</b> = bearish pressure.</li>
+      <li><b>Q25 (65D Up / Dn):</b> Stockbee’s primary trend indicator — stocks up <code>&gt;= 25%</code> from their 65-day low vs. down <code>&lt;= -25%</code> from their 65-day high. Very low <code>Q25 Up</code> (&lt; 200) flags capitulation bottom risk; low <code>Dn</code> (&lt; 100) warns over-optimism.</li>
+      <li><b>M25 &amp; M50 (20D Up / Dn):</b> Stocks up/down <code>&gt;= 25%</code> or <code>&gt;= 50%</code> in the last 20 sessions. <code>M50 Up &gt;= 20</code> warns the market may be overheated and due for a pullback.</li>
+      <li><b>34/13 Medium Breadth:</b> Faster medium-term breadth (<code>&gt;= 13%</code> from 34-day min/max), paired with <b>EM</b> (MBI 2.0 score) and <b>10SMA %</b>.</li>
+    </ul>
+  </div>
+
+  <div class="guide-section">
+    <h3>3. Controls, Filters &amp; Export Buttons</h3>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <strong>Capital &amp; Risk % / Trade</strong>
+        <p>Enter your account size (Rs) and max risk per trade (%). Automatically recalculates <b>Shares</b> and <b>Pos (Rs)</b> for every row in the table and in the inspector.</p>
+      </div>
+      <div class="guide-card">
+        <strong>Liquidity Filter</strong>
+        <p>Restricts results to <b>&gt;= 5 Cr</b>, <b>&gt;= 10 Cr</b> 20D average turnover, <b>F&amp;O Only</b>, or <b>All</b> stocks inside the scan. Broad list tabs automatically default to All.</p>
+      </div>
+      <div class="guide-card">
+        <strong>Min A-Score &amp; Max Risk %</strong>
+        <p>Hides lower-quality setups (fewer passed checklist points) or wide-stop setups where <code>Stop Distance %</code> is larger than your limit.</p>
+      </div>
+      <div class="guide-card">
+        <strong>Search, CSV &amp; TradingCharts Import</strong>
+        <p>Search by symbol or sector. <b>Export CSV</b> downloads the filtered table. <b>TradingCharts.co Import</b> formats symbols as <code>NSE:SYMBOL</code> and auto-splits them into 250-symbol copyable batches.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>4. All 9 Scanner Tabs (What Each List Finds)</h3>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Scanner Tab</th><th>What It Screens For</th><th>Best Use</th></tr></thead>
+        <tbody>
+          <tr><td>Bullish Burst (4% / ₹)</td><td>Day-1 Momentum Burst breakouts: <code>C/C1 &gt;= 1.04</code> &amp; <code>V &gt; V1</code>, OR normalized rupee breakout (<code>C-O &gt;= 3%</code> &amp; body <code>&gt;= 1.2× ATR14</code>). Sorted by A-Score, non-extended (&lt;=8%), Open→Close %, and turnover.</td><td>Main swing-long breakout list in healthy/rising breadth.</td></tr>
+          <tr><td>Anticipation (Long)</td><td>Tight coils (<code>-1.5%..+1.5%</code> day move, range <code>&lt;= 1.05× ATR</code>) inside strong leaders (<code>TI65 &gt;= 1.05</code> or <code>DT &gt;= 1.8×</code>) with no <code>-4%</code> drop in 10 days.</td><td>Build tomorrow’s pre-market buy watchlist before stocks burst out.</td></tr>
+          <tr><td>EP / Volume Shock</td><td>Episodic Pivots (<b>SIPS</b> / news catalysts): <code>&gt;= 5%</code> gain or <code>&gt;= 4%</code> gap up on <b>&gt;= 3× 50D avg volume</b> &amp; <code>&gt;= Rs 5 Cr</code> turnover. Sorted by volume shock (<code>×50D</code>) and turnover.</td><td>Even in weak markets, strong earnings/news EPs can work.</td></tr>
+          <tr><td>Bearish Breakdown</td><td>Mirror image of Bullish Burst to the downside (<code>-4%</code> or large red rupee candle on higher volume). Prioritizes F&amp;O stocks first.</td><td>Spot weak stocks breaking down in risk-off tape.</td></tr>
+          <tr><td>Anticipation (Short)</td><td>Tight low-volatility pauses inside weak downtrends ready to break lower. Prioritizes F&amp;O stocks first.</td><td>Pre-market short watchlist (overnight shorts in India require F&amp;O).</td></tr>
+          <tr><td>F&amp;O Stock List</td><td>Full active NSE Futures &amp; Options stock universe (~219 stocks) with today’s metrics and live sizing.</td><td>Quickly scan, sort, and export the entire F&amp;O basket.</td></tr>
+          <tr><td>5Cr+ Vol &amp; &gt;500Cr MCap</td><td>All liquid NSE stocks with 20D average turnover <code>&gt;= Rs 5 Cr</code> and NSE Market Cap <code>&gt; Rs 500 Cr</code>.</td><td>Broad institutional universe view sorted by 1D move.</td></tr>
+          <tr><td>F&amp;O Strong Close (&gt;=70%)</td><td>F&amp;O stocks finishing in the top 30% of today’s High–Low range (<code>Cls Pos % &gt;= 70%</code>).</td><td>Find institutional accumulation / strong closing demand among F&amp;O names.</td></tr>
+          <tr><td>Weekly Movers (&gt;=10%)</td><td>Stocks with 20D avg turnover <code>&gt;= Rs 5 Cr</code> and <b>5-session return (1W %) &gt;= +10%</b>.</td><td>Track strongest weekly momentum leaders for pullback/flag setups.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>5. Table Columns Explained</h3>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Symbol / Sector</td><td>Stock ticker, sector name, and <code>F&amp;O</code> badge (eligible for NSE Futures &amp; Options; required for overnight short swings without SLB).</td></tr>
+          <tr><td>MCap (Cr)</td><td>Official NSE Market Capitalisation in Rs Crore.</td></tr>
+          <tr><td>Close / 1D %</td><td>Latest close (or live LTP) and 1-day percentage change vs. previous close.</td></tr>
+          <tr><td>Open→Cls % / 1W %</td><td>Intraday move from Open to Close (measures buying follow-through vs. gap-and-fade). On <b>Weekly Movers</b>, switches to 5-session <b>1W %</b>.</td></tr>
+          <tr><td>Cls Pos %</td><td>Where price closed inside today’s Low–High range: <code>(Close - Low) / (High - Low)</code>. <b>100%</b> = closed at exact day High; <b>0%</b> = closed at exact day Low.</td></tr>
+          <tr><td>15D Trend</td><td>Mini sparkline of the last 15 closing prices for instant visual trend context.</td></tr>
+          <tr><td>Turn (Cr) / Vol ×20D</td><td>Today’s traded value in Rs Crore and volume relative to its 20-day average (<code>2.0×</code> = double normal volume).</td></tr>
+          <tr><td>TI65</td><td>Trend Intensity = <code>7-DMA / 65-DMA</code>. <b>&gt;= 1.05</b> = strong uptrend; <b>&lt;= 0.95</b> = downtrend.</td></tr>
+          <tr><td>Trigger / Entry Ref</td><td>For <b>Anticipation</b>: pre-calculated breakout price (prior 2-day high for longs). For <b>Bursts / broad scans</b>: close reference price.</td></tr>
+          <tr><td>Stop (L / H)</td><td>Suggested stop-loss: Entry Day <b>Low</b> for longs or Entry Day <b>High</b> for shorts.</td></tr>
+          <tr><td>Risk %</td><td>Percentage distance from Trigger to Stop: <code>|Trigger - Stop| / Trigger × 100</code>.</td></tr>
+          <tr><td>Shares / Pos (Rs)</td><td>Position sizing based on your Capital &amp; Risk % inputs: <code>floor((Capital × Risk%) / |Trigger - Stop|)</code> shares and total Rs value.</td></tr>
+          <tr><td>A-Score</td><td>Count of Stockbee setup quality checks passed (shown in full when you click the row). Penalizes already-extended (&gt;8%) single-day moves.</td></tr>
+          <tr><td>Signals</td><td>Quick visual tags summarizing why the stock qualified (see Signal Tags below).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>6. Row Inspector, 7–8 Point Checklist &amp; Signal Tags</h3>
+    <ul class="guide-list">
+      <li><b>Click any stock row</b> to open the inspector card below the table with direct links to <b>NSE Chart ↗</b>, <b>TradingView ↗</b>, and <b>Screener ↗</b>, exact position sizing, and the full <b>✓ Pass / ✗ Fail</b> checklist:
+        <ul class="guide-list">
+          <li><b>Bullish Burst (8 checks):</b> Close near high (&gt;=65%), not up 3 days prior, prior narrow/negative day, no -4% breakdown in 10D, <code>TI65 &gt;= 1.03</code>, volume &gt; prev &amp; &gt;= 1.2× 10D avg, not extended (&lt;15% above 20SMA), and day move &lt;= 8% with stop risk &lt;= 8%.</li>
+          <li><b>Anticipation Long (7 checks):</b> Tight range &lt;= 0.85× ATR, low-volume pullback (&lt;10D avg), no -4% BD in 10D, not up 3 days prior, <code>TI65 &gt;= 1.05</code>, <code>DT &gt;= 1.8×</code>, and within 10% of 20SMA.</li>
+          <li><b>EP / Volume Shock (7 checks):</b> Volume &gt;= 5× 50D avg, turnover &gt;= Rs 25 Cr, close near high (&gt;=60%), gap up &gt;= 3%, move &gt;= 8%, green candle (<code>C &gt; O</code>), and no -4% BD in prior 10D.</li>
+        </ul>
+      </li>
+      <li><b>Signal Tags:</b>
+        <code>4% BO / BD</code> = 4% breakout/breakdown on <code>V &gt; V1</code> ·
+        <code>₹ BO / BD</code> = rupee/body breakout (<code>Open→Close &gt;= 3%</code> &amp; body <code>&gt;= 1.2× ATR14</code>) ·
+        <code>3D RE</code> = 3-day range expansion ·
+        <code>TI65+ / TI65-</code> = strong uptrend/downtrend intensity ·
+        <code>DT</code> = Double Trouble leader (<code>Close / 252D Low &gt;= 1.80</code>) ·
+        <code>NR Coil / Bear Coil</code> = tight contraction (<code>Range &lt;= 0.75× ATR14</code>) ·
+        <code>EP Vol Shock / Mega Vol</code> = <code>&gt;= 3×</code> / <code>&gt;= 5×</code> 50D avg volume (or Rs 50 Cr+ turnover) ·
+        <code>Gap +X%</code> = gap-up % from previous close ·
+        <code>Ext &gt;8% / Ext &lt;-8%</code> = already moved over 8% in a single day (wide EOD stop; prefer tight pause/follow-up).
+      </li>
+    </ul>
+  </div>
+
+  <p class="guide-foot"><b>Risk, Exits &amp; India Notes:</b> Cut immediately if the stop triggers. Standard Stockbee Momentum Burst exits: sell in <b>3–5 days</b> or book <b>50%–75%</b> into single-day <code>10%+</code> surges. Locked <code>H == L</code> circuit ticks are excluded automatically. Overnight shorting in India applies to <b>F&amp;O stocks</b>. Research support only — not investment advice. <span id="sb-generated"></span></p>
+</section>
 </div>
 
 <!-- ==================== VIEW 5: LIVE PULSE (DHANHQ V2) ==================== -->
