@@ -220,17 +220,34 @@ details{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddi
 details summary{cursor:pointer;font-weight:600;color:var(--fg)}
 details p{margin:8px 0}
 
-/* Always-visible written guides below Market Monitor & Stockbee Scanner */
-.guide-panel{
-  margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;
+/* Always-visible, collapsible written guides below Market Monitor & Stockbee Scanner */
+details.guide-panel{
+  margin-top:20px;padding:0;border:1px solid var(--line);border-radius:12px;
   background:var(--panel);color:var(--fg);font-size:13.5px;line-height:1.55;
 }
-.guide-panel-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);
+summary.guide-panel-head{
+  list-style:none;cursor:pointer;padding:16px 20px;margin:0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:1px solid transparent;user-select:none;
 }
-.guide-panel-head h2{margin:0;font-size:18px;letter-spacing:-.01em}
-.guide-panel-head .note{margin:0;font-size:12.5px}
+summary.guide-panel-head::-webkit-details-marker{display:none}
+details.guide-panel[open] > summary.guide-panel-head{border-bottom-color:var(--line)}
+.guide-head-left{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0;flex:1}
+.guide-head-left h2{margin:0;font-size:18px;letter-spacing:-.01em;color:var(--fg)}
+.guide-head-left .note{margin:0;font-size:12.5px}
+.guide-arrow{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--muted);transition:transform .2s ease,color .2s ease,border-color .2s ease;
+}
+.guide-arrow::before{
+  content:'';width:7px;height:7px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(45deg);margin-top:-3px;
+}
+details.guide-panel[open] .guide-arrow{transform:rotate(180deg);color:var(--fg);border-color:var(--muted)}
+summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--accent)}
+.guide-body{padding:14px 20px 18px}
 .guide-intro{margin:0 0 14px;color:var(--muted);font-size:13.5px}
 .guide-section{margin-top:18px}
 .guide-section h3{
@@ -260,7 +277,8 @@ details p{margin:8px 0}
 .guide-table td:first-child{font-weight:600;color:var(--fg);white-space:nowrap}
 .guide-foot{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:12.3px}
 @media (max-width:600px){
-  .guide-panel{padding:14px 12px}
+  summary.guide-panel-head{padding:12px}
+  .guide-body{padding:12px 12px 14px}
   .guide-grid{grid-template-columns:1fr}
   .guide-table td:first-child{white-space:normal}
 }
@@ -1103,11 +1121,15 @@ details p{margin:8px 0}
   </div>
 </section>
 
-<section class="guide-panel" aria-labelledby="h-mon-guide">
-  <div class="guide-panel-head">
-    <h2 id="h-mon-guide">Complete Guide to Market Monitor — What Everything Is &amp; What It Does</h2>
-    <span class="note">Read the market environment first, then pick stocks</span>
-  </div>
+<details class="guide-panel" open aria-labelledby="h-mon-guide">
+  <summary class="guide-panel-head">
+    <div class="guide-head-left">
+      <h2 id="h-mon-guide">Complete Guide to Market Monitor — What Everything Is &amp; What It Does</h2>
+      <span class="note">Read the market environment first, then pick stocks</span>
+    </div>
+    <span class="guide-arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="guide-body">
   <p class="guide-intro">Market Monitor measures the internal health of the entire Indian equity market (about <b>2,770 active NSE EQ/BE stocks</b> using split/bonus-adjusted official EOD Bhavcopy data across a <b>1.5-year / ~380-session</b> history). Instead of only looking at Nifty 50, it shows whether most stocks are rising together, stalling, breaking out, or breaking down.</p>
 
   <div class="guide-section">
@@ -1203,7 +1225,8 @@ details p{margin:8px 0}
   </div>
 
   <p class="guide-foot"><b>Methodology note:</b> Computed from official split/bonus-adjusted NSE Cash Bhavcopy EOD archives (replaces 6 reference Chartink breadth dashboards: MBI 2.0, Stockbee MM, Atlas Stocksgeeks, Atlas MBM 2.0, Net New Highs, and Weekly Sectoral EMAs). <code>XP</code> uses the log-space recursion <code>0.59*ln(prevXP) + 0.47*ln(z_state) + ...</code>. Research support only — not investment advice. <span id="mon-generated"></span></p>
-</section>
+  </div>
+</details>
 </div>
 
 <div id="view-stockbee" class="view-panel" hidden>
@@ -1366,11 +1389,15 @@ details p{margin:8px 0}
   </div>
 </section>
 
-<section class="guide-panel" aria-labelledby="h-sb-guide">
-  <div class="guide-panel-head">
-    <h2 id="h-sb-guide">Complete Guide to Stockbee Scanner — What Everything Is &amp; What It Does</h2>
-    <span class="note">Check verdict → Pick a scan → Filter → Inspect checklist → Size risk</span>
-  </div>
+<details class="guide-panel" open aria-labelledby="h-sb-guide">
+  <summary class="guide-panel-head">
+    <div class="guide-head-left">
+      <h2 id="h-sb-guide">Complete Guide to Stockbee Scanner — What Everything Is &amp; What It Does</h2>
+      <span class="note">Check verdict → Pick a scan → Filter → Inspect checklist → Size risk</span>
+    </div>
+    <span class="guide-arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="guide-body">
   <p class="guide-intro">Stockbee Scanner turns market breadth and NSE price/volume data into actionable swing-trading lists. It tells you <b>whether you should trade aggressively, selectively, or sit in cash</b>, finds stocks breaking out or coiling tightly, scores each setup, and calculates your exact share quantity.</p>
 
   <div class="guide-section">
@@ -1486,7 +1513,8 @@ details p{margin:8px 0}
   </div>
 
   <p class="guide-foot"><b>Risk, Exits &amp; India Notes:</b> Cut immediately if the stop triggers. Standard Stockbee Momentum Burst exits: sell in <b>3–5 days</b> or book <b>50%–75%</b> into single-day <code>10%+</code> surges. Locked <code>H == L</code> circuit ticks are excluded automatically. Overnight shorting in India applies to <b>F&amp;O stocks</b>. Research support only — not investment advice. <span id="sb-generated"></span></p>
-</section>
+  </div>
+</details>
 </div>
 
 <!-- ==================== VIEW 5: LIVE PULSE (DHANHQ V2) ==================== -->
