@@ -5,7 +5,7 @@
  "complete": false,
  "min_mcap_cr": 500,
  "min_sme_mcap_cr": 50,
- "generated_at": "2026-12-25T20:14:29Z",
+ "generated_at": "2026-12-25T21:01:12Z",
  "stocks": [
   {
    "rank": 1,
@@ -296,26 +296,26 @@
    "yahoo_return_pct": 72.0,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "d3175909e7e597ec",
+   "evidence_hash": "8e8db05f1404ea26",
    "trigger_type": "Sector or momentum buzz",
    "confidence": "High",
-   "headline": "Quick Heal Technologies Shares Rally Sharply Amid AI Security Concerns and Volume Momentum",
-   "business_summary": "Quick Heal Technologies Limited is a prominent Indian provider of IT security and data protection solutions, offering antivirus and cybersecurity software products for both consumers and enterprises under the Quick Heal and Seqrite brands.",
-   "what": "Quick Heal Technologies experienced a sharp surge, rising 72.0% over the period from November 30 to December 24, 2026. The rally began gathering massive momentum around December 4 with a 14.4% jump on heavy volume of Rs 222 crore, followed by multiple sessions of significant gains, including a 20% surge on December 8 and a 16.2% jump on December 9 with record traded values reaching Rs 1,889.1 crore. Media reports and market discussions attributed the momentum to a sector-wide thematic rally in cybersecurity stocks triggered by heightened global AI security concerns and encryption warnings. The sudden volatility prompted the stock exchange to seek a clarification from the company on December 9 regarding the significant price movement. The stock continued an upward trajectory to peak near Rs 317 before facing profit-booking and sliding into lower circuits towards the end of December.",
-   "numbers": "Sales: 64.93 (Sep 2026) vs 71.54 (Dec 2025), Operating Profit: 2.30 vs 0.45, Net Profit: 5.80 vs 6.61 (all figures in Rs crore)",
-   "caveat": "The sharp price rally occurred despite a year-on-year revenue decline reported in previous quarters, highlighting that the move was heavily driven by thematic momentum and sector buzz rather than immediate financial outperformance.",
+   "headline": "Quick Heal shares surge 72% in December amid thematic cybersecurity and AI threat rally",
+   "business_summary": "Quick Heal Technologies is a prominent Indian provider of IT security and cybersecurity solutions, offering antivirus and enterprise security software under its Quick Heal and Seqrite brands.",
+   "what": "Quick Heal Technologies shares experienced a sharp upward trajectory during December 2026, rallying 72.0% over the period from a close of Rs 142.81 to Rs 245.67. The momentum began picking up pace around December 4 with a 14.4% jump on heavy volume of Rs 222.0 crore, followed by surges of 20% on December 8 (traded value Rs 599.8 crore) and 16.2% on December 9 (traded value Rs 1,889.1 crore). Market reports and media headlines linked the aggressive buying in cybersecurity stocks to growing global concerns over AI-driven cyber attacks and encryption vulnerabilities following industry warnings. The massive surge in price and traded value prompted the exchange to seek a price movement clarification from the company on December 9. The rally continued mid-month with frequent upper circuits and block deals before pulling back towards the end of December.",
+   "numbers": "Sales: 64.93 | Operating Profit: 2.30 | OPM %: 3.54% | Other Income: 8.34 | Net Profit: 5.80 | EPS in Rs: 1.07",
+   "caveat": "The sharp rally occurred despite a year-on-year revenue decline reported in recent quarters, and the company clarified to the exchange that it had no undisclosed material information driving the steep price movement.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-09: Clarification On Price Movement 9 Dec",
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=91cf1ea2-e611-414d-bd86-33ddaacabd54.pdf"
     },
     {
-     "label": "Kotak Neo: Quick Heal Technologies Share Price Rallies Today; Cybersecurity Stocks Gain on AI Attack…",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRXpjYi0zNU9fQXhrMEQ3UzBtOWZrdHptM2VDc3Njdmhlek1XbTRjeVd4aEJISTBTd3RWa3VzeGdRTkNxTXl3Q0xKUUk2YjV4MnZWd19IM1VLMktITzdZR2xxb2N6V0ktNTFYRDdESjBmMmpFcG44TEs2Vm1iVWJ3TkR5RlY1M3gzTFJaSHdmc3V2NGFwN3lEZHE4dGg0UzJ3VGxOOHZrM1doUmZ0Q2MzYmQwNkg2dktwbUlJcHdkWW90al9RRzJTS0pmTERrTlU2Y0FRM0V1UDM2OXY0Ml94MGlYb3I?oc=5"
-    },
-    {
      "label": "Livemint: AI stock Quick Heal Technologies shares soar 54% in a week, up 15% today after Microsoft…",
      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPZ0ttbEw5M01zdU1VQzdLYUhoWjg4TF9NbEwtek11TUpXYTVVcjJXaGVTbHBoTW1IZVdMSnZHOE5MNVh2c0ZlU2ZVellDRUprQnlRM1ZCaTR6Qm5PTGVMQlZxWEl1WDF2X0dxRVh1OWQ3U0VYdmNiLW1jYlZmQnNlWlZwb0NvemJxdUJ3dzZzaVlPekhtOEw0b000djZNSXFFaUJDQlh1c0FPa1p4NlFQeDBMcXljbno5TU5rRE92Tm1ycTVHaUU4OGd0TTQyUS1NNU9FQU1HYVVQa3hsWDhWQy1NYlNwRUNkMVBjeWdQNHZLR205Nk8tbjRHd1VmVkdKdXlJMm5RY2NMclJ6WDg4aUlR0gGXAkFVX3lxTE5SWlFseFhBNTBROVZjMEVBT3pyUUhlUXN0YWhiam5ZUkt6TEFKNXZXSGNYTS1aRFVZcEQ1ak14clUwMTNRa2VwV09JUWZycnhNYndOR2hvYUFUS0pZS1JmNWd6aUhNOVFmR0NCMjJ1OEpLYlgzQ01hd0pyeXRLQzlHOEFsX3dfd0FSM0ExYnBGTFNibnpnLWxJZGMzYU5MeFFDeXJ2UXFOOHdBSjVPUmhGU0dJLU82alA3MVJkRnQzRGFNenhWZ00yMzdaY1Q5Q3pRcGJydGFYUmc5TDRsZzBmV1FqdG1vQXZIbThqckVIdTcyUWh1NkRPX1BRWkxzUHZESE9BZEVFXzM3TzdnYmMwT1ZyeEJZcw?oc=5"
+    },
+    {
+     "label": "Business Standard: Quick Heal, Saksoft zoom up to 20% on huge volume; what's behind the rally? - Business…",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPOVJ5N0JkSWZwbWZLXzhteWpxeHdqcXEtYllBRWJZdHBDVlQ3RmRXNy1HOUJFN1YycnZONmJiaURSam5PRWJyOUdoTlFqYm5lZi1uMVAtQjBZcmQ5VHhWcFVSdVJpRFJpS3lScTFwbjVDaWdnZzNJVUwwRlBIQ1Vwb2ZSdkdJTmNna0FYT0FtN1E2a2UyOHNCaXhGeWdTdVZ3TUw3RG5rbkdqLVF2UVZVQml0M1JrbVFkZ211bVI1aVBKQUtuRmFHUThtQ2tzZUlXWFI3TtIB2gFBVV95cUxQYXhPazNvS1dIR2E5dzBYRjdGLXRlZXI3aFFpTndCRDNDUnl5R09vR2I2M3FUNDZyblZXV2x4eHdkWHNLSVdvYkZMYXJ4eWduOThqSEg0OUdYY2dpNENyTG12aVp3eWYyMnlOOWZWNmI2QW5OVnhLaWhRWS1zNldHNi1JeklxNUIwUnVPT3c4eE5kR3dnUnJGZi1KME5LcERZUW9iSUZ2cEhVbjJmSDU5bHg3dDdvY2tCa291aktHajFwNERUcE12Y3M1YUdCN1VSUnVzLWdtdEVOQQ?oc=5"
     }
    ]
   },
@@ -770,14 +770,14 @@
    "yahoo_return_pct": 47.9,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "06c38208238466c7",
+   "evidence_hash": "dcc23e53617794f9",
    "trigger_type": "Sector or momentum buzz",
    "confidence": "Medium",
-   "headline": "Ennature Bio Pharma shares surge 47.9% in December amid heavy momentum trading",
-   "business_summary": "Ennature Bio Pharma is a biotechnology company engaged in the manufacturing and processing of herbal extracts, dehydrated products, and pharmaceutical active ingredients.",
-   "what": "The stock experienced a sharp rally between December 1 and December 10, jumping by 20% on December 1 and again hitting upper circuits on December 8 to reach a peak close of Rs 283.57 on December 10, accompanied by high traded values reaching up to Rs 25.5 crore. Amidst this rapid price increase, the stock exchange sought clarification from the company on December 3 regarding the significant price movement, to which the company responded that it had no undisclosed material information. Following the mid-month peak, the stock lost momentum and corrected through the latter half of December, closing the period up 47.9% at Rs 233.35.",
+   "headline": "Ennature Bio Pharma surges 47.9% in December amid heavy volume momentum before correcting",
+   "business_summary": "Ennature Bio Pharma is a biotechnology company that manufactures and exports herbal extracts, botanical products, and active pharmaceutical ingredients.",
+   "what": "The stock experienced a sharp upward rally starting in early December 2026, gaining 20% to close at Rs 189.30 on December 1 with traded value spiking to Rs 4.1 crore, followed by another 9.4% gain on December 2. Amid significant price and volume movement, the exchange sought a clarification on December 3, to which the company responded that it had no undisclosed material information. Despite the clarification, momentum resumed, pushing the stock to an intraday peak near its all-time high with consecutive upper circuits, including a 20% surge on December 8 on heavy traded value of Rs 14.7 crore and Rs 25.5 crore on December 9. The rally cooled off in the second half of the month as the stock entered a lower circuit streak and was dropped from the S&P Global BMI Index.",
    "numbers": "",
-   "caveat": "The company officially confirmed it had no undisclosed material information driving the price movement, suggesting the rally was driven largely by speculative momentum rather than fundamental filings.",
+   "caveat": "The company formally clarified to the exchange that it held no undisclosed material information driving the stock price, suggesting the rally was largely driven by speculative momentum rather than fundamental announcements.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-03: Clarification On Movement In Price 3 Dec",
@@ -3700,14 +3700,14 @@
     }
    ],
    "nse_series": "ST",
-   "evidence_hash": "609607717244421a",
+   "evidence_hash": "1101e204cce59442",
    "trigger_type": "Fundraise or stake change",
    "confidence": "High",
-   "headline": "C2C Advanced Systems surges 42.3% on large preferential warrant issue, Project Shakti capex, and order buzz",
-   "business_summary": "C2C Advanced Systems Limited provides specialized defense electronics, enterprise software solutions, and security systems to government and defense sectors.",
-   "what": "The stock experienced a strong upward rally from late November through mid-December 2026, gaining 42.3% overall across the period. Momentum was initially supported by a Malaysia pact pact announcement of up to Rs 27.89 crore in late November, followed by heavy buying interest in early December that pushed the stock through consecutive upper circuits (such as a 19.6% jump on December 7 and a 10% rise on December 8). Traded values spiked alongside these moves, reaching up to Rs 9 crore daily. Sentiment was further bolstered on December 17 when the company announced 'Project Shakti', detailing up to Rs 80 crore in capex by June 2027, alongside a major preferential warrant issue of 49.99 lakh warrants at Rs 188 to raise Rs 93.98 crore, which was formally detailed in an EGM notice on December 24. However, the rally reversed sharply in the final week as negative headlines emerged regarding a CBI corruption case involving executives and a SEBI official over alleged IPO irregularities.",
-   "numbers": "Sales Rs 52 crore, Net Profit Rs -0 crore for Sep 2026; Preferential warrant issue to raise Rs 93.98 crore at Rs 188 per warrant; Project Shakti capex up to Rs 80 crore by June 2027.",
-   "caveat": "The sharp price rise was marred by severe governance concerns late in the month, including a CBI investigation and corruption case regarding alleged IPO probe fixing.",
+   "headline": "C2C Advanced Systems Rallies on Fundraise Plans, Project Shakti Capex, and Warrant Issuance",
+   "business_summary": "C2C Advanced Systems Limited provides specialized defense and enterprise security solutions, specializing in system integration, software, and electronic hardware for defense and operational technology applications.",
+   "what": "The stock experienced a strong upward surge through the first half of December 2026, rising sharply from a close of Rs 124.60 on November 30 to peak at Rs 223.10 by December 14, backed by heavy traded values hitting up to Rs 9 crore daily. The momentum was driven by a combination of a Malaysia pact announced just prior, an update on 'Project Shakti' involving an up to Rs 80 crore capex for defense centers of excellence, and board approval for a major preferential warrant issue of 49.99 lakh warrants at Rs 188 to raise Rs 93.98 crore alongside an ESOP option. However, the stock pared gains in the latter half of the month, dropping back to Rs 177.30 by December 24 following exchange clarifications on financial results and negative news reports regarding a CBI investigation involving executives and a SEBI official over an alleged IPO probe corruption case.",
+   "numbers": "Sales: Rs 52 crore (Sep 2026) vs Rs 66 crore (Sep 2025); Net Profit: Rs -0 crore vs Rs 24 crore; Fundraise: Rs 93.98 crore via preferential warrants at Rs 188; Project Shakti Capex: up to Rs 80 crore.",
+   "caveat": "The massive price rally was severely dented towards the end of December by serious governance concerns and a CBI corruption case filing against company executives and a SEBI official.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-24: Shareholders meeting",
@@ -3718,8 +3718,8 @@
      "url": "https://nsearchives.nseindia.in/corporate/C2CAS_17122026155850_C2C_ADV_PROJECT_SHAKTI_S.pdf"
     },
     {
-     "label": "The Pioneer: CBI books C2C Advanced Systems executives, SEBI official over alleged IPO corruption…",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUHdVbmFKQkN3LWlaSWlqRGpXSEJhc0xoWWtNMjhCN1RnS1NYUTZCV2o4VnZ2eENxYktsX01KaXk0STBsMnRFdUFIV3d3OWszemRROGZQSzhEWko3ZGJ2NmhGUjRMZjhwRWtDUFZwVjY0Q2ZOMVJhRkkwbERjNk50X0JrZDJiVUlIOEJueVRiUEJGSkFXOU9EaFpMV0x0RXZMbjBKaWcxdzdQSnppVURRS2VNbWLSAcIBQVVfeXFMUHM2eDdLYWx5Njk1czB6YWpFZ3BuQ25lcVhvMXJHQTl2XzhLbEpKMFM5aldTeXAwNmFjSXExTkRDQUx0aVM1ZUhlVXRicGFfTjJ0ZHlWZ1BRaEtDbU94bTNRSmJCMUJEQTVKd3JMSks1WTZ3MjNlSG9EajlnNTNwLWZHYjI1TUtqWEZmUTRzcDNjcmgwbVZOU3pZOWI0MFl4RHdBLUpvTUpoa2UwZmlvZ3ptVzV4QjhaRlZ3bFE4UDRhR0E?oc=5"
+     "label": "Multibagg AI: C2C Advanced Systems Approves ₹93.98 Crore Warrant Issue - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE02dDNTdVdTTXU3QzRMdlk3VkNqaEhyRXNGdWN1S2FUSEFpM1AtaHp3RVQxaWFGZzZGNkVXb1BXblQ3ajdudHFuWGxlTEFjLUo5aTN1X01DRGZwTGV1Vlp6ejE0Q1NRY2MwSXBiVFRHN2Rub2ZmcllXZGFOQnQydw?oc=5"
     }
    ]
   },
@@ -4950,14 +4950,14 @@
     }
    ],
    "nse_series": "ST",
-   "evidence_hash": "70062414ff8c2f18",
+   "evidence_hash": "5898bf0547d5dd05",
    "trigger_type": "Order win or contract",
    "confidence": "High",
-   "headline": "Apsis Aerocom shares rally 25.5% in December led by a Rs 28.86 crore defence order",
-   "business_summary": "Apsis Aerocom Limited manufactures high-precision components and engineered parts primarily serving the aerospace, defence, and healthcare sectors.",
-   "what": "The stock experienced a strong upward trend across December 2026, gaining 25.5% over the period from a close of Rs 483.0 on November 30 to Rs 606.0 on December 24. After minor volatility in early December, buying momentum picked up significantly mid-month with multiple consecutive gains, such as a 4.4% rise on December 15, 5.0% on December 16, and 5.0% on December 17. The rally culminated on December 24 when the company announced bagging a major domestic defence supply order worth Rs 28.86 crore, executable within 1.5 years. This major contract win provided strong revenue visibility alongside its existing order book.",
-   "numbers": "Revenue: Rs 21.17 crore vs Rs 13.65 crore (YoY H1); Net Profit: Rs 3.97 crore vs Rs 3.27 crore (YoY H1); New Order Win: Rs 28.86 crore",
-   "caveat": "While the order win significantly boosts medium-term revenue visibility, investors should monitor the execution pace and capacity utilization ramp-up of the newly operational Unit-2.",
+   "headline": "Apsis Aerocom shares rally on bagging Rs 28.86 crore domestic defence supply order",
+   "business_summary": "Apsis Aerocom Limited is engaged in precision engineering, manufacturing high-precision components and assemblies for the aerospace, defence, healthcare, and high-precision engineering sectors.",
+   "what": "Apsis Aerocom shares experienced an upward momentum through December 2026, culminating in a strong rally following a major contract announcement. On December 24, the company announced the receipt of a domestic defence supply order worth Rs 28.86 crore, executable within 1.5 years. The stock reacted positively to this order win, rising 2.0% to close at Rs 606.0 on December 24, building on gains made earlier in the month such as a 5.0% increase on December 16, 17, and a 3.5% gain on December 18.",
+   "numbers": "Rs 28.86 crore",
+   "caveat": "While the order adds significant revenue visibility relative to the company's H1 FY27 revenue of Rs 21.17 crore, investors should monitor the execution timeline and margin pressures noted during the recent expansion phases.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-24: Bagging/Receiving of orders/contracts",
@@ -4968,8 +4968,8 @@
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNYUVpMXM5VVVrODU4UlRzeTQ3OXJYYzE0T3pqd1VvdkpNQWduaDNCZWVzRnlIVHZqS3hWUXA1UXgxczdEaDlXMWh1T3ZWR2lUYndYeURKNWJRRGtHSDlUYTZYbVVoYjhsTG1JdWMtUFdOWlBjalhBODFGS3ZqOTI4N3RJXzlmZ0w3?oc=5"
     },
     {
-     "label": "EquityBulls: Apsis Aerocom Ltd receives order of Rs. 28,85,74,120/- - EquityBulls",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOVBTUERpUmt1dThCeW5mb2RiNFV5Sk5Db0phbTFaNEtHN2xYdko2SHhDbUpxaVJZbkdaZ1BreDFHQ2JjOVlieWdta2xRSnpuUlY0M1hVUTZ4SzFfVHVWbkhaX2U0bDdEX20zc2gtTWU2WUJJZm4zUTZVdHA2M0EySk81RFBSTE9u?oc=5"
+     "label": "Multibagg AI: Apsis Aerocom Limited wins Rs 28.86 crore defence order - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSjNLYkFsc1h4ZnBFaWRxVy15RkJLQ2dqc2EtTHJIY01FVWNLdXhUUHNWdWpxb08wcEFBQVo5Wi1aNHdkOG9qZHVkTDVlQWZIYzlGVTQyYWFMUEhHSk5hSjhyMW96ZjlIcF94Vlc4ZzJIeE1xOTg5NnNmRkJJNTZiUGk1MUFHb1dTQmZBdFQtUDlMS2V2VmdR?oc=5"
     }
    ]
   },
