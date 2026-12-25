@@ -5,7 +5,7 @@
  "complete": false,
  "min_mcap_cr": 500,
  "min_sme_mcap_cr": 50,
- "generated_at": "2026-12-25T21:01:12Z",
+ "generated_at": "2026-12-25T21:44:34Z",
  "stocks": [
   {
    "rank": 1,
@@ -770,14 +770,14 @@
    "yahoo_return_pct": 47.9,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "dcc23e53617794f9",
+   "evidence_hash": "f08e97652594c1dc",
    "trigger_type": "Sector or momentum buzz",
-   "confidence": "Medium",
-   "headline": "Ennature Bio Pharma surges 47.9% in December amid heavy volume momentum before correcting",
-   "business_summary": "Ennature Bio Pharma is a biotechnology company that manufactures and exports herbal extracts, botanical products, and active pharmaceutical ingredients.",
-   "what": "The stock experienced a sharp upward rally starting in early December 2026, gaining 20% to close at Rs 189.30 on December 1 with traded value spiking to Rs 4.1 crore, followed by another 9.4% gain on December 2. Amid significant price and volume movement, the exchange sought a clarification on December 3, to which the company responded that it had no undisclosed material information. Despite the clarification, momentum resumed, pushing the stock to an intraday peak near its all-time high with consecutive upper circuits, including a 20% surge on December 8 on heavy traded value of Rs 14.7 crore and Rs 25.5 crore on December 9. The rally cooled off in the second half of the month as the stock entered a lower circuit streak and was dropped from the S&P Global BMI Index.",
+   "confidence": "High",
+   "headline": "Ennature Bio Pharma shares surged sharply on heavy volume momentum before cooling off",
+   "business_summary": "Ennature Bio Pharma is engaged in the manufacturing and processing of herbal extracts, botanical products, and pharmaceuticals.",
+   "what": "Ennature Bio Pharma experienced a volatile rally between December 1 and December 24, 2026, gaining 47.9% overall despite a late-month pullback. The stock hit 20% upper circuits on December 1, December 8, and December 9, backed by surging traded values reaching up to Rs 25.5 crore. The company clarified to the exchange on December 3 and December 4 that it had no undisclosed material information driving the price movement. After reaching highs near mid-December, the stock saw a sequence of lower circuits and profit-booking towards the end of the month.",
    "numbers": "",
-   "caveat": "The company formally clarified to the exchange that it held no undisclosed material information driving the stock price, suggesting the rally was largely driven by speculative momentum rather than fundamental announcements.",
+   "caveat": "The company officially stated it held no undisclosed material information, and the rapid price surge followed by a downward correction points to speculative trading momentum rather than fundamental catalysts.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-03: Clarification On Movement In Price 3 Dec",
@@ -1236,15 +1236,19 @@
    "yahoo_return_pct": 38.8,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "3afc9b428a343ad1",
+   "evidence_hash": "87d4d9a324297e0b",
    "trigger_type": "Sector or momentum buzz",
    "confidence": "Medium",
-   "headline": "NINtec Systems shares rally sharply in December amid fresh 52-week highs and momentum buzz",
-   "business_summary": "NINtec Systems Limited is a global technology consulting and software engineering company offering customized software development, digital solutions, and IT services.",
-   "what": "The stock experienced a strong upward surge between December 1 and December 24, 2026, rising by 38.8% from Rs 1018.25 to Rs 1413.20. Early in the month, heavy buying momentum pushed the stock to lock at upper circuits with strong buyer queues on December 4. The rally continued through mid-December, touching fresh 52-week highs near Rs 1499 accompanied by rising traded volumes and values, such as Rs 5.2 crore on December 8. During this period, the company announced the appointment of Mrs. Shivangi Vakil as Chief Human Resources Officer, and disclosures revealed promoter group share transactions including gift transfers and stake adjustments. Toward the end of the month, the stock faced mild profit booking, dropping 4.1% on December 17 and 2.6% on December 23, before settling higher overall.",
-   "numbers": "Sales grew from Rs 42 crore in Sep 2025 to Rs 48 crore in Sep 2026, while Net Profit increased from Rs 8 crore to Rs 11 crore over the same period. EPS rose to Rs 5.69 in Sep 2026 compared to Rs 4.24 in Sep 2025.",
-   "caveat": "The sharp rally occurred largely in the absence of major new business contract announcements or policy changes, driven primarily by ongoing market momentum and retail interest in multibagger stocks.",
+   "headline": "NINtec Systems shares rally 38.8% in December amid continuous buying momentum and 52-week highs",
+   "business_summary": "NINtec Systems Limited is a global technology consulting and software engineering company providing customized software development, digital solutions, and IT services.",
+   "what": "Between December 1 and December 24, 2026, NINtec Systems' stock surged by 38.8%, moving from Rs 1,018.25 to Rs 1,413.20. The upward momentum was particularly strong in the first half of the month, with the stock locking at upper circuits and hitting multiple fresh 52-week highs around mid-December (reaching a high near Rs 1,499.85 on December 16). Traded values picked up notably during sessions such as December 8 (Rs 5.2 crore). Exchange filings during the period showed management changes, including the appointment of Mrs. Shivangi Vakil as CHRO on December 11, alongside disclosures of promoter group share transfers via gift. However, the sharp price acceleration lacked major earnings or large order announcements, pointing largely to strong retail and market momentum.",
+   "numbers": "Sales grew from Rs 42 crore in Sep 2025 to Rs 48 crore in Sep 2026, while Net Profit increased from Rs 8 crore to Rs 11 crore over the same period.",
+   "caveat": "The sharp rally appears driven primarily by volume momentum and general small-cap interest rather than fresh fundamental earnings triggers, as the stock traded near 52-week highs amid broader multibagger discussions.",
    "sources": [
+    {
+     "label": "Univest: Nintec Systems Ltd. (NINSYS) Share Price near 52-week high as stock trades at Rs 1,499.85…",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQY3NLelc5SWp0bXZHY1BQaVlQV19CaWI0Uy1rWU1SU2s4aDZHTkhUNmk2dkJ3LUxSM21kZU44b0VZVVVyQ0h3S2puMVlLN3hudk9vOGd4cGxYMlBKUnc1WDRoV3hva1ZOcHNEVk82a004YlZlRHZrdlV6X0J5UVU3c0pnSmxOYlpndW11cjFyTEVzUQ?oc=5"
+    },
     {
      "label": "Univest: Nintec Systems Share Price: fresh 52-week high and valuation - Univest",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN1gyYWVoSHFNYWlhVFRaTWNiN0l4QnZ5d19hbzdmOGJ0R0lDdFhBZzg2ZDY1ZnFqZHlHUWx5Q2t6eXZEWjVQN0NDalV2c3l0ZUtnSDdVcnNfU1lZbG02UWdQWU9JVWIyd1VsaEZ4OWw4OTlDeXRWRFRma2J1UnQyWDR3djRNLXd4V1Q1VjZ3?oc=5"
@@ -1252,10 +1256,6 @@
     {
      "label": "MarketsMojo: NINtec Systems Ltd Locks at Upper Circuit With 4.62% Gain — Buyers Queue, Sellers Absent…",
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWnNxcEFKeXFsZDVBOTQwMkRJNlo0cVRKaVRJekNJT1pFLVl3WFo3Vko5LXp6NUN6aWtNZGhndk9CMEFFWDB6aVBnTVo4S3hpYUdFMVZjaktSTDhhODNCMk9rd2NTRElWNVdhVTE1N2w3aUZOeEFsX2tEMmVXdExiRjVoNnoyaVczanpFeFY3S2YwMV9zNmt2bHZKV0tvMU0xU0J0Rjk2N1RBdlV0NW54OGszeGVHbm56dmQ4VnNTQzQ?oc=5"
-    },
-    {
-     "label": "Exchange filing, 2026-12-11: Announcement under Regulation 30 (LODR)-Change in Management",
-     "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=711f4ee7-e7c2-47e9-848b-5dc9b1aea33c.pdf"
     }
    ]
   },
@@ -2022,14 +2022,14 @@
    "yahoo_return_pct": 32.9,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "9571f09213be93e1",
-   "trigger_type": "Order win or contract",
+   "evidence_hash": "9a326ea24db583a9",
+   "trigger_type": "Growth plan",
    "confidence": "High",
-   "headline": "Centum Electronics Shares Rally Following 70:30 Defense JV Agreement with Israel's Rafael",
-   "business_summary": "Centum Electronics Limited is an Indian electronic systems design and manufacturing company catering to high-reliability applications in defense, space, aerospace, and industrial sectors.",
-   "what": "The stock rallied sharply in December 2026, rising 32.9% over the period from a close of Rs 4,019.6 on November 30 to Rs 5,343.4 by December 24. The primary catalyst occurred on December 7 when the company announced a 70:30 joint venture agreement with Israel's Rafael Advanced Defense Systems to manufacture advanced defense systems in India. Following this announcement, the stock jumped 13.3% on December 8 accompanied by a massive surge in traded value to Rs 824.8 crore. Momentum continued later in the month with sustained buying pressure, pushing the stock to a high of Rs 5,445.7 on December 23. Additional filings during the month confirmed that shareholders approved a borrowing limit hike to Rs 1,000 crore via postal ballot to support business growth.",
-   "numbers": "Standalone revenue for Q2 FY27 grew 52% year-on-year to Rs 312 crore, while net profit rose 77% to Rs 23 crore. The order book stood at approximately Rs 2,000 crore as of September 2026.",
-   "caveat": "Investors should note that while the joint venture announcement provides strong strategic growth visibility, execution timelines and contribution to near-term revenues remain to be seen.",
+   "headline": "Centum Electronics shares jump 33% following 70:30 defense joint venture agreement with Israel's Rafael",
+   "business_summary": "Centum Electronics Limited is an Indian electronic system design and manufacturing company that provides advanced subsystems and modules primarily for the defense, aerospace, space, and industrial sectors.",
+   "what": "Centum Electronics shares rallied sharply in December 2026, gaining 32.9% over the period from November 30 to December 24. The primary catalyst occurred on December 7, when the company announced a 70:30 joint venture agreement with Israel's Rafael Advanced Defense Systems to manufacture advanced defense systems in India. Following this major strategic announcement, the stock surged 13.3% on December 8, accompanied by a massive spike in traded value to Rs 824.8 crore. The upward momentum continued through the month as investors reacted positively to the defense tie-up and subsequent shareholder approval for expanding borrowing limits to support order book growth.",
+   "numbers": "Sales: 312 cr vs 277 cr YoY (Sep 2026); Net Profit: 23 cr vs 4 cr YoY (Sep 2026)",
+   "caveat": "The sharp rally has significantly elevated valuation multiples, and the realization of benefits from the Rafael joint venture will depend on successful execution and order inflows over the medium to long term.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-07: Announcement under Regulation 30 (LODR)-Press Release / Media Release",
@@ -2334,22 +2334,22 @@
    "yahoo_return_pct": 29.7,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "bfacdb63365e20a9",
+   "evidence_hash": "ecdfa0c09bdfd133",
    "trigger_type": "Sector or momentum buzz",
    "confidence": "High",
-   "headline": "Carraro India surges nearly 30% amid heavy volumes and investor meet buzz",
-   "business_summary": "Carraro India Limited manufactures transmission systems, axles, and gears for agricultural tractors and construction equipment.",
-   "what": "The stock experienced a strong upward rally between December 1 and December 8, 2026, rising sharply from a close of Rs 502.80 to a peak of Rs 678.40 on December 8, accompanied by massive surges in traded value, including Rs 647.9 crore on December 4 and Rs 574.0 crore on December 7. The buying momentum was spurred by investor interest following the announcement of an upcoming analyst and investor meet scheduled by Centrum Broking for December 9, alongside broad-based technical strength and reports highlighting institutional shareholding. As the stock crossed into 52-week high territory, the exchange sought a clarification on December 8, to which the company responded on December 9.",
-   "numbers": "Sales: Rs 696 crore (Sep 2026) vs Rs 586 crore (Sep 2025); Net Profit: Rs 35 crore (Sep 2026) vs Rs 32 crore (Sep 2025)",
-   "caveat": "The sharp price rise occurred on heavy volume momentum and event anticipation rather than new financial results or operational disclosures, and the stock subsequently corrected from its peak levels later in the month.",
+   "headline": "Carraro India surges nearly 30% amid heavy volumes and investor interest following stake news",
+   "business_summary": "Carraro India Limited manufactures and supplies transmission systems, axles, and gears for agricultural tractors and construction equipment.",
+   "what": "The stock experienced a sharp rally between December 1 and December 24, 2026, rising by nearly 30% from a close of Rs 493.25 to Rs 639.80. The most intense price and volume action occurred between December 4 and December 8, with the stock jumping 10.3% on December 4 on a traded value of Rs 647.9 crore, and surging another 13% on December 7 on a traded value of Rs 574.0 crore. This momentum followed recent media coverage highlighted on December 2 regarding Prashant Jain's fund holding a 7.32% stake in the company. The sharp spike in volatility prompted the stock exchanges to seek a clarification from the company on December 8, to which Carraro India responded on December 9.",
+   "numbers": "Q2 FY27 Revenue: Rs 6,965 million (+19% YoY); Q2 FY27 EBITDA: Rs 652 million (+10% YoY); Q2 FY27 Net Profit: Rs 35 million.",
+   "caveat": "The company clarified to the exchange that it has no undisclosed material information or announcements that could explain the sudden price and volume movement, suggesting the surge was driven by market momentum and investor interest.",
    "sources": [
+    {
+     "label": "The Financial Express: Prashant Jain’s fund now holds 7.32% of this stock. Here’s everything you need to know…",
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPN2dWR3E5aGhTMjM3azNaUnN1cy1iMDNkanBBNG1vUzZPV255eTUzLWluRXFGNTJNTEE0SU1obTlJWmpqNFl2ajFNNXRlRmxwTzJkR0xWOUF3S0Rnd2xUNExQZ2s2MWtZQXVWazJnZ3JhWTgwQWtmLS1uVkhGVVFYaXpteE1HRi1UcVltMUR5ZTBoVWdyaGt4VzNReWRkVHBXSFZvSUZzM1FGSEZkakxDUXpFdVFGNUdod0RoSWk5WWpPQXZBLUZjMXl5emhQQkw4a3dYVjZhWWFhVThNRk1udUFjM2dpaHVOUVI5ZHlVZ9IB9gFBVV95cUxOSjJYbndoY19GOFJqUGRHZk1vTXpGcnRteEhONUd6LXVSY2NOS1hSUGx0XzNuVjZQMXRKZU9XUE14N2ZkWnVfOHVIT2lUMGZLRTM3LWhacGpSWUJHVXF2eU1lRFJzanVvR2xKRkRMTkI2ajVxZ3dXUVpqdGlWOFhTdGdSN0xkRVhGTnBFUVJBai1GWk11ZUNBdDVtQWVPSW9KeGpGS1FicWlMRDJDRFA5a3AtcGNXYTJXMXVkdHBna1JHckRZLV9SUXU0UmF0UEV2Rk9ab3BtVGNYWmQ2ZnpFeW42VUZzVGJHN1hqbDRPVEdpd0QxYXc?oc=5"
+    },
     {
      "label": "Exchange filing, 2026-12-09: Clarification On Price Movement 9 Dec",
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6fe0b874-e225-470d-91b9-d01a06781f9a.pdf"
-    },
-    {
-     "label": "MarketsMojo: Broad-Based Technical Strength Lifts Carraro India Ltd to 52-Week High of Rs 676…",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMGdBR2IzdkRBdENfZDBSTHJ1cXh3XzlHd2FmSHZjUGRYV2Z4MlNlWVNPU3lBb09KaG9ObW5rUTY4M2FDQ253UU52MFBya3oyMkN4amp6QmFPMEtTTlVzLUEtQTFuel9Idzc2cTVXbzNHYlYtZmRyeWhZdzFZVzBfOTF6Yk1melZlTGhuV2djeWdLZy1HRVk1Uk1TRE9CWW96Mmt1MG9CMF9KZWVGdmVFNnAyTHlibnhzSThrZg?oc=5"
     }
    ]
   },
@@ -3116,26 +3116,26 @@
    "yahoo_return_pct": 27.3,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "1f1a864bde786667",
-   "trigger_type": "Earnings plus other news",
+   "evidence_hash": "d3ea085f04243ae0",
+   "trigger_type": "Order win or contract",
    "confidence": "High",
-   "headline": "Akums Drugs shares rally 27.3% on strong Q2 earnings, new facility launch, and regulatory approvals",
-   "business_summary": "Akums Drugs & Pharmaceuticals is a leading pharmaceutical contract development and manufacturing organization (CDMO) providing comprehensive product development and manufacturing solutions to domestic and international pharma companies.",
-   "what": "Akums Drugs & Pharmaceuticals shares rallied sharply by 27.3% between November 30 and December 24, 2026, moving from Rs 754.70 to Rs 960.80 alongside high traded values. The upward momentum was initially propelled by positive technical sentiment, robust financial upgrades following its strong September quarter results, and participation in investor meets. Throughout December, the stock received multiple growth catalysts including CDSCO approval for the cystic fibrosis drug Ivacaftor on December 16-18, the commercial launch of oral solid dosage production at its Baddi Plant-II by its subsidiary on December 19, and EAEU GMP certification for its nutraceutical facility on December 23.",
-   "numbers": "Sales: 1,342 crore vs 1,018 crore YoY; Operating Profit: 195 crore vs 94 crore YoY; Net Profit: 115 crore vs 43 crore YoY; EPS: Rs 7.17 vs Rs 2.59 YoY",
-   "caveat": "The stock experienced short-term profit booking on a few trading sessions, such as mid-December, reflecting typical volatility following a rapid rise to new 52-week highs.",
+   "headline": "Akums Drugs shares surge 27% in December on facility operationalization and new regulatory approvals",
+   "business_summary": "Akums Drugs & Pharmaceuticals is a pharmaceutical contract development and manufacturing organization (CDMO) that provides end-to-end product development and manufacturing solutions to domestic and international pharmaceutical companies.",
+   "what": "Akums Drugs shares rose sharply by 27.3% over the period from November 30 to December 24, 2026, accompanied by active trading volumes particularly around mid-December. The positive momentum was driven by a series of significant operational updates and regulatory approvals. On December 19, the company announced the commencement of commercial operations at its new Baddi Plant-II manufacturing facility through its wholly owned subsidiary. Additionally, the company secured CDSCO approval to manufacture the cystic fibrosis drug Ivacaftor 150 mg tablets in India and received EAEU GMP certification for its nutraceutical facility, strengthening its export and domestic expansion outlook.",
+   "numbers": "Sales: 1,342 crore, Operating Profit: 195 crore, Net Profit: 115 crore (all for Sep 2026 quarter)",
+   "caveat": "The stock experienced some intraday volatility and profit booking toward the final days of December.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-19: Commencement Of Commercial Operation - Manufacturing Facility At Baddi Plant - II",
      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5821a79a-9329-4b38-b018-5d08ae0e39a0.pdf"
     },
     {
-     "label": "Express Pharma: Akums receives CDSCO approval to manufacture cystic fibrosis drug in India - Express…",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRUJZWmdoUGNETTM2Sk5PR1JpZi1ZaVBzNFdocVRXSi1ERE13bHU4Y2p5Ymxlbk9uY1RCS1Z4VzRVQXd4ek04alFCY1d2WmlNakNyTzNVTUkyYTZEOElmMmwtd0E5OU55OFFPLTVSbmh2R3dtRlRST1BWSmxyWWVUZ0VkLTY1U2UyQURaN3N3LUNVNFd3dVJmQzYtbDhvOWZCUmRtQ3E3VQ?oc=5"
+     "label": "Medical Dialogues: Akums Drugs Gets CDSCO Approval to Manufacture Ivacaftor 150 mg Tablets for Cystic…",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNYUNjSDFSaGJHaGQ3NUxLdkNfVFdpNFREbkNBOUFiRnFTa0hXZ1pJdW1ITDdZaXJZcG1FZkUtTzdTbGlTQXpwN1dxbFk5S2luLUlOTndtV1hYM0RYRmZtQUJmQTNJa29kSEtLTnV3YjhRM2g4Q1JnN3B3OEZPXzBGQmkzLWFOVUhaeVhqczlpNkR6WjlpSVg2NVRLWmVNVThIOUhZWXpEVVBDVTgzOUhpYlhTZWdfUUZuTFBjYnpLZE5tQjFJa29JTG9JUGNsWllfbDRsYkhWZ0NVVkU1b0dGbmFxRUdRU0lY0gHuAUFVX3lxTE1McWVuTnEtbVR5RkZPdVlnT0J0dXNOOFF1aVdxTFd0emh6b1FTV2FtRGVvWU5kYk9aR0ZXU0RNcEppUENCbUtCZFVXVkZINXNVb2kwTUVWZ1hfRWdjQ3hNUUxhamRldzFOTUhDQW9lVW1wc1NSN2JnVWE5dDNZQnJLZUJpRTB5aTJNdkFUVnYza051Yk9FRmtsbE5seWNfN2laYmpjXzFNLTFpWEs0Q0JqZDdoM0lPUmtfZXNOOGkxdkJ4ckhxTUVIV0h2UHdaMlI4M2hmcTd3cmh3SDZaRmRkQUVkZHEyV3o5WUVnZ2c?oc=5"
     },
     {
      "label": "ET Manufacturing: Akums' nutraceutical facility gets Eurasian Union GMP approval - ET Manufacturing",
-     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPb2theFd4RXl2X1NqZUxqQWdKM2Y5amdTYi1iRUlaajk2ZkRhdzF0eFZ1eE1raUpxTUU2RHJsbm5GWE0xUHJuT1RZdWRqNjNLUzFzQlR2MkcxRE43SzFaaTNzVy0wNkJXT1R2T05mLU9ySVB5RXNaN1ZWdjAtUWRTUzRkYmNwTTRIMW5jaG5lR3BZWnYteUloLWtXVXZlVDAyaVQ2OU5UWFprSmhycXRZY2t2bFNVcXhySjU2bUQzd2hNdDdEZEh6Wnp5WVZNMW1lejE1enc3XzJLemxCcVHSAd4BQVVfeXFMT29rYXhXeEV5dl9TamVMakFnSjNmOWpnU2ItYkVJWmo5NmZEYXcxdHhWdXhNa2lKcU1FNkRybG5uRlhNMVBybk9UWXVkajYzS1Mxc0JUdjJHMURON0sxWmkzc1ctMDZCV09Udk9OZi1PcklQeUVzWjdWVnYwLVFkU1M0ZGJjcE00SDFuY2huZUdwWVp2LXlJaC1rV1V2ZVQwMmlUNjlOVFhaa0pocnF0WWNrdmxTVXF4cko1Nm1EM3doTXQ3RGRIelp6eVlWTTFtZXoxNXp3N18yS3psQnFR?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWDlqaDJPckVrZjVRQ0ItOVBLYi1PWEhtMmxlMGswdDA1bDZqaS1JdU4xWUt0YjNEM2IxTjk0NlBXOHZ5d3N6emtGTlY5X3MyeU1lZy1mb0RVWWRnWlFKYzhzamxuTjFYbFcxeHJCcEhLSG9LQUhUa2w3NlVHeW1td1lRVnNRVWVEYjZJd3ItTzZSUFZ5bk1hR3BsZE5WZ0pJbTVWRTJKMGZ0T3hoT29ROG1uYl9GdnVGM2tka291bXhVNTRVbDd1bld4S2JBMjAxcmZCQVlMd2HSAd4BQVVfeXFMT29rYXhXeEV5dl9TamVMakFnSjNmOWpnU2ItYkVJWmo5NmZEYXcxdHhWdXhNa2lKcU1FNkRybG5uRlhNMVBybk9UWXVkajYzS1Mxc0JUdjJHMURON0sxWmkzc1ctMDZCV09Udk9OZi1PcklQeUVzWjdWVnYwLVFkU1M0ZGJjcE00SDFuY2huZUdwWVp2LXlJaC1rV1V2ZVQwMmlUNjlOVFhaa0pocnF0WWNrdmxTVXF4cko1Nm1EM3doTXQ3RGRIelp6eVlWTTFtZXoxNXp3N18yS3psQnFR?oc=5"
     }
    ]
   }
@@ -3394,22 +3394,26 @@
     }
    ],
    "nse_series": "SM",
-   "evidence_hash": "9e4269acda1849dd",
+   "evidence_hash": "fe4c6e81fe8a0771",
    "trigger_type": "Growth plan",
    "confidence": "High",
-   "headline": "Divyadhan Recycling surges 62% on strong H1 revenue and Coca-Cola bottler contract growth outlook",
-   "business_summary": "Divyadhan Recycling Industries is engaged in processing and recycling waste materials into useful products within the textile and packaging value chains.",
-   "what": "Divyadhan Recycling Industries shares experienced a sharp upward rally between December 2 and December 24, 2026, gaining 62.1% over the period with continuous daily upper-circuit gains. The momentum accelerated following a press release on December 11, 2026, where the company announced an H1 FY27 revenue of Rs 71.95 crore (reaching 91% of total FY26 turnover) and projected a 2X growth for FY27 driven by a major contract with a Coca-Cola bottler. Trading volumes remained modest throughout the period despite consecutive sessions of positive price action.",
-   "numbers": "H1 FY27 revenue reached Rs 71.95 crore, achieving 91% of FY26 turnover.",
-   "caveat": "The stock has a low market capitalization and traded with very low daily traded values on most days, indicating low liquidity.",
+   "headline": "Divyadhan Recycling rises 62% on strong H1 FY27 performance and Coca-Cola contract growth projections",
+   "business_summary": "Divyadhan Recycling Industries Limited specializes in recycling plastic waste into high-quality flakes and granules used in textile and packaging industries.",
+   "what": "Divyadhan Recycling Industries shares experienced a sharp upward rally between December 2 and December 24, 2026, delivering a cumulative return of 62.1%. The upward momentum accelerated noticeably following a press release on December 11, 2026, wherein the company announced that its H1 FY27 revenue reached Rs 71.95 crore (representing 91% of its full-year FY26 turnover) and projected 2X growth for FY27 driven by a contract with a Coca-Cola bottler. The stock consequently hit consecutive upper circuit gains nearly every trading session from December 11 onwards, climbing from Rs 34.40 to finish at Rs 51.55 by December 24.",
+   "numbers": "H1 FY27 revenue: Rs 71.95 crore (91% of FY26 turnover). Sep 2026 quarter sales: Rs 72 crore, net profit: Rs 2 crore.",
+   "caveat": "The stock has a small market capitalization of Rs 74 crore and experienced prolonged straight-line upper circuit moves on very low traded values, which can restrict liquidity.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-11: Press Release",
      "url": "https://nsearchives.nseindia.in/corporate/DRIL_11122026131633_NSE_letter_for_press_release_Final_sd.pdf"
     },
     {
-     "label": "TradingView: Divyadhan Recycling Industries Ltd. Market Cap – NSE:DIVYADHAN - TradingView",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5OaUVhdVE4MkhnZVpVLUtWaTRjU3dOREJOVjJBWHBpRmVtQl9SMWRWM19Od3BLM2E5Q3h4bWs1eGlWNy02YW9uQXJWOWNlZnZ1NWFjWWUxUlZ2dzBhenpiMHFPWC1WcGdIM05jOG5TR2dfWkhtbW1vX3VPNVY?oc=5"
+     "label": "EquityBulls: Divyadhan Recycling Industries Ltd achieves over 90% of Full-Year FY2025-26 Turnover in…",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQakc1UWc3MzVFMkN3M1Y0VmtwbkxmSWlqeWltdlZXNHlQTlZfWDd1bV80dVpjSTNiUFdOb2E0eS0xYWk4ZVRwTG52aEJQYlZFRHByaVVCakpuWG5MbnkybjRqTjloMEIzM2Fic1lwTGpKQXBjMXMySDF4OEJwUlpkNXkzWVFBd1VJTHc0WVdDWWstbHFBV05lNldNT24?oc=5"
+    },
+    {
+     "label": "Exchange filing, 2026-12-11: Outcome of Board Meeting",
+     "url": "https://nsearchives.nseindia.in/corporate/DRIL_11122026132928_Outcome.pdf"
     }
    ]
   },
@@ -3700,14 +3704,14 @@
     }
    ],
    "nse_series": "ST",
-   "evidence_hash": "1101e204cce59442",
+   "evidence_hash": "609607717244421a",
    "trigger_type": "Fundraise or stake change",
    "confidence": "High",
-   "headline": "C2C Advanced Systems Rallies on Fundraise Plans, Project Shakti Capex, and Warrant Issuance",
-   "business_summary": "C2C Advanced Systems Limited provides specialized defense and enterprise security solutions, specializing in system integration, software, and electronic hardware for defense and operational technology applications.",
-   "what": "The stock experienced a strong upward surge through the first half of December 2026, rising sharply from a close of Rs 124.60 on November 30 to peak at Rs 223.10 by December 14, backed by heavy traded values hitting up to Rs 9 crore daily. The momentum was driven by a combination of a Malaysia pact announced just prior, an update on 'Project Shakti' involving an up to Rs 80 crore capex for defense centers of excellence, and board approval for a major preferential warrant issue of 49.99 lakh warrants at Rs 188 to raise Rs 93.98 crore alongside an ESOP option. However, the stock pared gains in the latter half of the month, dropping back to Rs 177.30 by December 24 following exchange clarifications on financial results and negative news reports regarding a CBI investigation involving executives and a SEBI official over an alleged IPO probe corruption case.",
-   "numbers": "Sales: Rs 52 crore (Sep 2026) vs Rs 66 crore (Sep 2025); Net Profit: Rs -0 crore vs Rs 24 crore; Fundraise: Rs 93.98 crore via preferential warrants at Rs 188; Project Shakti Capex: up to Rs 80 crore.",
-   "caveat": "The massive price rally was severely dented towards the end of December by serious governance concerns and a CBI corruption case filing against company executives and a SEBI official.",
+   "headline": "C2C Advanced Systems Rallies on Malaysia Pact, Project Shakti Capex and Major Warrant Issue",
+   "business_summary": "C2C Advanced Systems Limited is a specialized defense and aerospace technology company that provides advanced defense electronics, software integration, and operational technology (OT) security solutions.",
+   "what": "The stock experienced a strong upward rally from late November through mid-December 2026, rising over 42% across the period. Momentum was initially supported by a pact signed with Malaysia valued at up to Rs 27.89 crore in late November, followed by an aggressive share price rise streak in early December with heavy trading volumes and upper circuits. Sentiment was further boosted on December 17 when the company announced 'Project Shakti', detailing up to Rs 80 crore in capex for two defense and OT security Centers of Excellence by June 2027, alongside board approval for a preferential warrant issue of 49.99 million shares at Rs 188 to raise Rs 93.98 crore. However, the stock gave up some of its gains towards the end of December following news of a CBI corruption case involving executives and a SEBI official regarding IPO probes, alongside exchange clarifications.",
+   "numbers": "Sales: Rs 52 crore (Sep 2026) vs Rs 66 crore (Sep 2025); Net Profit: Rs -0.0 crore vs Rs 24 crore; Warrant issue: Rs 93.98 crore via 49.99 lakh warrants at Rs 188.",
+   "caveat": "The rally faced a sharp reversal in late December after investigative news broke regarding regulatory corruption probes, and the company's September 2026 quarter showed a net loss and lower sales compared to the previous year.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-24: Shareholders meeting",
@@ -3718,8 +3722,8 @@
      "url": "https://nsearchives.nseindia.in/corporate/C2CAS_17122026155850_C2C_ADV_PROJECT_SHAKTI_S.pdf"
     },
     {
-     "label": "Multibagg AI: C2C Advanced Systems Approves ₹93.98 Crore Warrant Issue - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE02dDNTdVdTTXU3QzRMdlk3VkNqaEhyRXNGdWN1S2FUSEFpM1AtaHp3RVQxaWFGZzZGNkVXb1BXblQ3ajdudHFuWGxlTEFjLUo5aTN1X01DRGZwTGV1Vlp6ejE0Q1NRY2MwSXBiVFRHN2Rub2ZmcllXZGFOQnQydw?oc=5"
+     "label": "Multibagg AI: C2C Advanced Systems Limited Signs Malaysia Pact Up to ₹27.89 Crore - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRk14dVFzSnpnMnltejJrSVBGRDdNc3VaTXlqY0FKT3M5V2V3OG8zYThtdjNVbzlhUjN0SWRHdmIxYzFYdE8zWTU0VW9mV29sYlJOWGtxY2RBV3QtQzVNNmdWRnEzWllyMTE5UUtnalhUVk54NXBpTkpnZXlyWGhjT2lPVHh2NC1fekc3eXBjMUkxOVpNVXp5dVBDOVNGMjhKTUFxaGxYQUs?oc=5"
     }
    ]
   },
@@ -3858,26 +3862,26 @@
    "yahoo_return_pct": 37.5,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "e6378ff4fbcb4ac5",
+   "evidence_hash": "d1c1956e388165fc",
    "trigger_type": "Corporate action",
    "confidence": "High",
-   "headline": "Womancart shares rally 37.5% amid announcement and progression of Rs 11.95 crore rights issue",
-   "business_summary": "Womancart Limited operates as an e-commerce platform focused on lifestyle, fashion, beauty, and everyday products tailored for women.",
-   "what": "The stock witnessed significant upward momentum and volatility starting in early December 2026, driven by corporate announcements regarding a rights issue. On December 2, 2026, the share price surged by 17.6% to close at Rs 105.75 with increased traded value, following initial approvals for a rights issue up to Rs 12 crore. The momentum continued with further sharp gains on December 9 and December 10, reaching a high of Rs 127.7 as details of the Rs 11.95 crore rights issue—priced at Rs 150 per share with a record date of December 9—unfolded and public notices were published.",
-   "numbers": "Sales for Sep 2026 stood at Rs 35.88 crore, with Net Profit at Rs 4.35 crore and EPS at Rs 4.49. Rights issue size: up to 7,96,641 shares aggregating to Rs 1,194.96 lakh (Rs 11.95 crore) at a price of Rs 150 per share.",
-   "caveat": "The rights issue is priced at a premium relative to prevailing market prices prior to the announcement, and customer concentration risks have been highlighted in recent disclosures.",
+   "headline": "Womancart shares surge 37.5% in December driven by its Rs 11.95 crore rights issue announcement",
+   "business_summary": "Womancart Limited operates as an e-retail and e-commerce platform focused on lifestyle, beauty, fashion, and everyday products catering primarily to women.",
+   "what": "The stock rallied sharply during the month, gaining 37.5% overall, heavily influenced by corporate announcements regarding a rights issue. On December 2, the share price jumped by 17.6% with increased traded value to Rs 1.4 crore following initial developments. Momentum continued as the company announced details for a rights issue of up to 7,96,641 shares to raise Rs 1,194.96 lakh (approximately Rs 12 crore) at Rs 150 per share, with December 9 set as the record date. Further price spikes occurred around December 9 and December 10, with daily gains of 9.9% and 9.5% respectively, alongside a surge in traded value to Rs 2.1 crore as public announcements and newspaper notices for the rights issue progressed.",
+   "numbers": "Sales: Rs 35.88 crore (Sep 2026), Net Profit: Rs 4.35 crore (Sep 2026), EPS: Rs 4.49 (Sep 2026). Rights Issue: up to 7,96,641 shares at Rs 150 amounting to Rs 1,194.96 lakh with a 97:1000 ratio.",
+   "caveat": "The rights issue price of Rs 150 was at a premium compared to prevailing market prices prior to the run-up, and a minor portion of customers generated a high concentration of past revenues.",
    "sources": [
     {
      "label": "Exchange filing, 2026-12-08: Rights Issue",
      "url": "https://nsearchives.nseindia.in/corporate/WOMANCART_08122026183619_Letter_of_Offer.pdf"
     },
     {
-     "label": "Multibagg AI: Womancart Limited Files ₹11.95 Crore Rights Issue Offer - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOS2czd3A5TlNjVW1iSWxfajJ1TXo1a0Nkd1BzN0NBOHlDbmlvcGtvRkFENGpycVZqV1loam1adGEwRktxanJ4TS02LWhCbVpETmphQ085bFljeGN2RjJzZDhlQ1hOU1V0RXB6eEEyVERkc2hVQXo2VXlqWkNvSXpYY1ZsNXBvY2l5NW8wN1JScHdoWlA5OVdQcmV2RHJaUklNdHhyMktSeTdjRE5u?oc=5"
-    },
-    {
      "label": "Multibagg AI: Womancart Limited Approves ₹12 Crore Rights Issue Terms - Multibagg AI",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOVVRKb3p5Tzhpb3hfTnk3bkdVcVJXMWdIU09HLW1iZlNKLV9fRUJETjQ1QlVPWHpNN002dEY1blNCU1h1VTBONm1BTWJaSktBdGxDY1U1Tk9nQ3pmWUpMQWQyNGhNWi01Uk8tTXQ2cTBxV0lFVnN4Q09pUlkxVEJoTUc3S2ZDRE1lWEdUN1N1SlFqT1pCN09WckswalRLVGM4SlNZdk9jVmhjbUlQN3hz?oc=5"
+    },
+    {
+     "label": "Multibagg AI: Womancart sets Rs 11.95 crore rights issue from Dec 17 - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNWxXVEMxVnlqZVRBemdfaUZScGIyVFpJRS15dVR5RGNkWEtJMmlTcGN5bG9VNGNRVmd4RTk0ekpiN2UwZUFhdTgyNEtTMjZCR1NId2Z5X2RvRjVfT3dMSzJUSTFUbnRFRVI0S1FRaFhTYjZOLW5iazRPWXdrU0pQbUtIWFZMUDV6Y0NGSnpKVGxyUVdkNEpmd1h2ZnM?oc=5"
     }
    ]
   },
@@ -4016,26 +4020,26 @@
    "yahoo_return_pct": 37.0,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "390d6691825c0f50",
-   "trigger_type": "Earnings plus other news",
-   "confidence": "High",
-   "headline": "Phantom Digital Effects rises 37% in December on momentum, FY26 earnings results, and AGM updates",
-   "business_summary": "Phantom Digital Effects Limited provides visual effects (VFX) and creative technology services for major global and domestic films, web series, and commercials.",
-   "what": "The stock started the month with strong buying interest, rising up to 12% on December 1 amid overall market momentum. Heavy buying resumed around December 7 and 8, pushing the price sharply higher by 20.0% and 17.8% respectively, alongside surging traded volumes and values reaching over Rs 3 crore. Volatility followed, including a media report on December 10 regarding an auditor resignation, leading to a correction and a 10% lower circuit on December 14. However, the stock found support later in the month following the company's December 17 board approval and press release of FY26 financial results, which reported a 69% rise in total income, alongside notices for its upcoming 10th Annual General Meeting.",
-   "numbers": "FY26 total income Rs 1,765.09 crore (up 69% YoY), PAT Rs 2,166.66 lakhs.",
-   "caveat": "The stock experienced high volatility, including sharp intraday corrections and a lower circuit following news of an auditor resignation over information gaps.",
+   "evidence_hash": "79ba557420ce86be",
+   "trigger_type": "Sector or momentum buzz",
+   "confidence": "Medium",
+   "headline": "Phantom Digital Effects shares rise on strong market momentum and subsequent FY26 results",
+   "business_summary": "Phantom Digital Effects Limited provides visual effects (VFX) and creative technology solutions for feature films, web series, and commercials globally.",
+   "what": "The stock started the month quietly around Rs 75.05 and began surging sharply in early December driven by strong momentum and media buzz, jumping 20% on December 7 to reach Rs 92.45 and another 17.8% on December 8 to close at Rs 108.95 with elevated traded values of over Rs 3 crore. After peaking at Rs 117.75 on December 10, the stock faced a sharp correction, hitting lower circuits down to Rs 90.95 by December 17 amid auditor resignation reports and profit booking. However, the company subsequently announced its FY26 audited financial results on December 17 showing a 69% rise in total income, which helped stabilize and recover the stock toward Rs 102.85 by the end of the period for a total gain of 37.0%.",
+   "numbers": "FY26 total income Rs 17,650.93 lakhs (up 69% YoY), PAT Rs 2,166.66 lakhs.",
+   "caveat": "The rally was initially fueled by sheer market momentum and news buzz rather than immediate fundamental filings, and was tempered mid-month by reports regarding auditor concerns over information gaps.",
    "sources": [
-    {
-     "label": "Exchange filing, 2026-12-17: Press Release",
-     "url": "https://nsearchives.nseindia.in/corporate/PHANTOM_17122026150116_pressreleaserevisedsignedrevised.pdf"
-    },
     {
      "label": "Moneycontrol.com: Momentum Stocks: MTAR Technologies, Pelatro, Phantom Digital Effects rise up to 12% on…",
      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOSFlDOVhEekhGNHVjekZpXzhMcEE1UzJPTHhkRXNLbkVkSjF2aURWckJBbEVRZ1FKNHUtaGYyLUkyXzl2S0gyeUZwbGFDSjFQbEpVSWtMNk1IOUV1eWNMZ2VGYkJxemw0ZjhnNWdCd01PTVc3Q1pzSUpIb2hCSTBsRjVyUkxndUNrS3MtVEZWWFdBSm12SDVoLTNmeHpaRVBzS1NHZFVwYndpUkV4RndCSTBsRHROQVJNaXhjdDNBR0VNdTQxaUtwUzl1RmNPeDNSQ05fUlJaME5oLXpYOW5LTVhWaTZKVkdUOVh6LXVyUUwtYjTSAfgBQVVfeXFMTlNzaG5zRy1IekpqM3lLQ29zUGo5RTFubkVOZHRaQ1VoekJSOUtrUXFCLVV3ZFVvRnpZb3JKWXhMT2J6b0ZSTDNyVGxMc2ZSU1pyb1F4ZjNBVWJRMmpYY01CM3BJSkZqOG9oZDVtVXd0SGZSUGMtLUpMLTROaVJrQlpscmtaTmxNTnoxWmw3aFdqR2hzV21lWVZuY0VHNFZNYnc5TnFVZXVwVy1SLVB1c0hIRU41QWFJTEV0OUNBdVVMYzBVdnZmT0ZPSlBHREF1QXJ2Wm5CUlh2dTNPeklyNWc0RG8yY0dVVVhoU0dsTVBleXVSRENkaWE?oc=5"
     },
     {
-     "label": "Univest: Phantom Digital Effects Lower Circuit Today: Price, Data and Peers - Univest",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4zM3I1aUxiekY4cHNaSUZ4V0tyT2ZVa2pzcFFiVVVTX3U2Q2c2eGVVZUFUcVJQU25yd20tX1A3YzZET2xZNUgxWHpaZHlQMjJzU21sRml5TmxsZzZJX25VZkwtRVJ1bnJpU1hYQUtURzAxMjRQbnNybWZNU200dw?oc=5"
+     "label": "Exchange filing, 2026-12-17: Press Release",
+     "url": "https://nsearchives.nseindia.in/corporate/PHANTOM_17122026150116_pressreleaserevisedsignedrevised.pdf"
+    },
+    {
+     "label": "Multibagg AI: Phantom Digital Effects Limited Auditor Resigns Over Information Gaps - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcTIyVkJSenN4MXNPRnpHa2dWc29DMW1OYlJwMDBwbkdva0RWX01wV1ZvalJMTmRCTV9uR05OVi1pcWh0aldPcUUtMVMxbjVzaG5CT3hnc0QyVTFqTksyRDY3LWplelVBUVR3MUp6SFJWSWs1T2hnVDZKY3dFaXhXT2NmMWVzdnF0Z2NYMktrOEhJLS1yTElHQ2NhRG8teDBMeFFoM0NBZlpRNHNW?oc=5"
     }
    ]
   },
@@ -4482,26 +4486,26 @@
    "yahoo_return_pct": 32.2,
    "yahoo_end_date": "2026-12-24",
    "verified": true,
-   "evidence_hash": "7e888743af4a336e",
+   "evidence_hash": "5491706e7e8f94fd",
    "trigger_type": "Fundraise or stake change",
    "confidence": "High",
-   "headline": "Megatherm Induction shares surge 32% in December on Rs 20.02 crore preferential warrant issue",
-   "business_summary": "Megatherm Induction Limited manufactures induction heating and melting equipment, along with transformers catering to various industrial and renewable energy sectors.",
-   "what": "Megatherm Induction's stock rose sharply by 32.2% between November 30 and December 24, 2026. The major catalyst occurred mid-month around December 17 when the board approved a preferential issue of 8,93,600 convertible warrants at Rs 224.08 each, aggregating to Rs 20.02 crore, alongside increasing the authorised capital to Rs 30 crore. The stock reacted strongly on December 17 with a 5.9% gain, followed by a massive 20.0% upper circuit surge on December 18 with traded value jumping to Rs 4.3 crore. Subsequent exchange filings on December 22 noted a modification in the preferential allotment substituting Suryavanshi Commotrade for Ashish Kacholia for 1,78,400 warrants, and a notice for an Extraordinary General Meeting (EOGM) scheduled for January 15, 2027.",
-   "numbers": "Sales rose from Rs 148 crore in Sep 2024 to Rs 195 crore in Sep 2026, while Net Profit stood at Rs 10 crore in Sep 2026 compared to Rs 9 crore in Sep 2024. The preferential issue raised Rs 20.02 crore via warrants priced at Rs 224.08.",
-   "caveat": "The stock gave up some of its peak gains towards the final trading days of December, closing lower on profit booking.",
+   "headline": "Megatherm Induction shares jump on proposing a Rs 20.02 crore preferential warrant issue",
+   "business_summary": "Megatherm Induction Limited manufactures induction heating and melting equipment, as well as transformers for various industrial and renewable energy applications.",
+   "what": "Megatherm Induction's stock experienced a sharp upward trend during December 2026, rising over 32% across the month. The key catalyst arrived mid-month following exchange announcements and news on December 17, 2026, where the board approved a preferential issue of 8,93,600 warrants at Rs 224.08 each, aiming to raise Rs 20.02 crore. The momentum peaked on December 18, 2026, when the stock surged by the 20.0% upper circuit to close at Rs 265.90 with a significantly higher traded value of Rs 4.3 crore. Subsequent board filings on December 22 rectified the preferential allotment by substituting Suryavanshi Commotrade for Ashish Kacholia for a portion of the warrants, keeping investor interest elevated ahead of an EGM scheduled for January 2027.",
+   "numbers": "Sales rose to Rs 195 crore in Sep 2026 from Rs 159 crore in Sep 2025, while Net Profit stood at Rs 10 crore compared to Rs 12 crore a year ago.",
+   "caveat": "The stock gave up some of its gains towards the end of the month, falling back to Rs 251.15 by December 24 amid normal volatility.",
    "sources": [
-    {
-     "label": "Exchange filing, 2026-12-24: Shareholders meeting",
-     "url": "https://nsearchives.nseindia.in/corporate/MEGATHERM_24122026103500_NEAPSANNOUNCEMENTNOTICEOFEGM24122026.pdf"
-    },
     {
      "label": "Exchange filing, 2026-12-17: Amendment to AOA/MOA",
      "url": "https://nsearchives.nseindia.in/corporate/MEGATHERM_17122026185259_NEAPSANNOUNCEMENTBOARDMEETING17122026.pdf"
     },
     {
-     "label": "Multibagg AI: Megatherm Induction Approves ₹20.02 Crore Warrant Issue - Multibagg AI",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYkJObVp5QUhTNEVaaVVWSjFvRzJLMVBjZDBzVUdNbi1EbGF4TEpMRjBoSXdPTHVfWjNaQkx2VVFvWjVhN2RPNFcyUUtha1BhTHpFYnVLbWFrUDUxY1paelZQTjlBR2JjWjMxc0U5TUpHX1RWX1p3ckdTc2o0QklXemg2bk14STlTazlF?oc=5"
+     "label": "Exchange filing, 2026-12-17: Outcome of Board Meeting",
+     "url": "https://nsearchives.nseindia.in/corporate/MEGATHERM_17122026184745_NEAPSANNOUNCEMENTBOARDMEETING17122026.pdf"
+    },
+    {
+     "label": "Multibagg AI: Megatherm Induction proposes Rs 20.02 crore warrant issue - Multibagg AI",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd3ptdFkwN0FHaXJQSE5XZEFPaGxUZGczN0ppS2lHZ2hvWHJ3dTRCeC11RGpkMDlrTURWeVBqU012VVczLUFReXAwQmxfZFBKZjdpZ3Q0X1pfSWd3OUh2UnRMTHZrRmM2aFZGU1ZHT3BUTVlLMzdjX09YVnNMSWJ6Zk9hbGc0bU5NSnJQRmhpTlFINTlkUnluQW5hQVRrMkF5U3gzQlVR?oc=5"
     }
    ]
   },
@@ -5105,14 +5109,14 @@
     }
    ],
    "nse_series": "SM",
-   "evidence_hash": "ab96ba996926370a",
-   "trigger_type": "Sector or momentum buzz",
-   "confidence": "Low",
-   "headline": "Vedant Poly Fabs shares rose 22.1% in December amid volatile trading",
-   "business_summary": "Vedant Poly Fabs manufactures and supplies packaging materials and related plastic or polymer products.",
-   "what": "Vedant Poly Fabs experienced choppy price action throughout December 2026, ultimately closing the period with a 22.1% net gain. The stock saw sharp downward pressure in early December, hitting consecutive lower circuits between December 1 and December 3 accompanied by spiked traded value of Rs 1.8 crore on December 3. This was followed by a recovery starting December 4, with multiple upper circuit sessions lasting through mid-to-late December. While the company reported its H1 FY27 financial results on November 30 following its NSE Emerge listing and received a credit rating assignment on November 23, there were no specific corporate announcements or fundamental news catalysts during December to directly explain the subsequent upward momentum.",
-   "numbers": "Sales rose to Rs 50 crore from Rs 40 crore year-on-year, while Net Profit increased to Rs 5 crore from Rs 1 crore, and EPS grew to Rs 3.52 from Rs 0.91.",
-   "caveat": "The absence of specific company announcements or fundamental news during the December rally suggests the price movement may be driven by general market momentum or liquidity patterns in a small-cap stock.",
+   "evidence_hash": "ba23f3b8f207ac63",
+   "trigger_type": "Earnings",
+   "confidence": "Medium",
+   "headline": "Vedant Poly Fabs rises 22.1% following strong H1 FY27 financial results",
+   "business_summary": "Vedant Poly Fabs Limited manufactures and supplies packaging materials and related polymer products.",
+   "what": "The stock experienced considerable volatility at the start of December 2026, falling sharply over the first three trading sessions down to Rs 33.65 on December 3 amidst high traded volumes. This followed the company's exchange filing on November 30 announcing its unaudited H1 FY27 standalone financial results, marking its maiden financial disclosure post NSE Emerge listing. From December 4 onwards, buying momentum picked up and the stock staged a steady recovery, hitting multiple consecutive upper circuits or positive closes to reach Rs 47.85 by December 24, delivering a net gain of 22.1% over the period.",
+   "numbers": "For H1 FY27 (Sep 2026 vs Sep 2025): Sales rose from Rs 40 crore to Rs 50 crore, Operating Profit jumped from Rs 4 crore to Rs 11 crore, OPM expanded from 11% to 23%, Net Profit surged from Rs 1 crore to Rs 5 crore, and EPS increased from Rs 0.91 to Rs 3.52.",
+   "caveat": "Despite the sharp recovery and strong financial numbers, the initial price drop in early December indicates some short-term selling pressure or volatility typical of newly listed SME stocks.",
    "sources": [
     {
      "label": "Exchange filing, 2026-11-30: Outcome of Board Meeting",
@@ -5121,6 +5125,10 @@
     {
      "label": "Exchange filing, 2026-11-23: Credit Rating",
      "url": "https://nsearchives.nseindia.in/corporate/VEDANTIPO_23112026163739_Vedant_-_Disclosure_under_Reg_30_Credit_Rating_231126.pdf"
+    },
+    {
+     "label": "HDFC Sky: Upper & Lower Circuit Stocks Today, December 3, 2026 at 12:00 PM IST - HDFC Sky",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTG1tVFpGd21fZWljUXdpQWFuTEpJU2NkUXVmMG5iZjg2dWNqMkR5R292Tk82d1JNVFE0TkVYT0hRSGstNlBXUndvbWoyMWNIV3YzS3V6ZzhpY01VUlNWaFRfcFpSV3E2aFVUbThlSUJDeU10OXg5b2NnQ2VPRkM2QnlB?oc=5"
     }
    ]
   },
