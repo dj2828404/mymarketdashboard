@@ -376,9 +376,69 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
 .vol-grid-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chart-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
 
+/* FII Mood & Institutional Signals card */
+.fii-mood-card{
+  background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);
+  border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+}
+.fii-mood-banner{
+  display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+}
+.fii-mood-banner.is-ok{background:var(--pos-bg);border-color:rgba(5,150,105,.28)}
+.fii-mood-banner.is-warn{background:var(--warn-bg);border-color:rgba(217,119,6,.30)}
+.fii-mood-banner.is-neg,.fii-mood-banner.is-trap{background:var(--neg-bg);border-color:rgba(225,29,72,.30)}
+.fii-mood-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;flex:0 0 auto;
+  background:var(--chip);color:var(--fg);
+}
+.fii-mood-badge.is-ok{background:var(--ok);color:#fff}
+.fii-mood-badge.is-warn{background:var(--warn);color:#fff}
+.fii-mood-badge.is-neg,.fii-mood-badge.is-trap{background:var(--neg);color:#fff}
+.fii-mood-summary{margin:0;font-size:13.8px;line-height:1.5;color:var(--fg);flex:1;min-width:220px}
+.fii-mood-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fii-sig-card{
+  background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--line);
+  border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+.fii-sig-card.is-ok{border-top-color:var(--ok)}
+.fii-sig-card.is-warn{border-top-color:var(--warn)}
+.fii-sig-card.is-neg{border-top-color:var(--neg)}
+.fii-sig-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;line-height:1.3}
+.fii-sig-v{font-size:19px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--fg);letter-spacing:-.015em}
+.fii-sig-v.is-ok{color:var(--ok)}
+.fii-sig-v.is-warn{color:var(--warn)}
+.fii-sig-v.is-neg{color:var(--neg)}
+.fii-sig-sub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+.fii-sig-tag{
+  display:inline-flex;align-self:flex-start;margin-top:2px;padding:2px 8px;border-radius:999px;
+  font-size:11px;font-weight:700;background:var(--chip);color:var(--fg);white-space:nowrap;
+}
+.fii-sig-tag.is-ok{background:var(--pos-bg);color:var(--ok)}
+.fii-sig-tag.is-warn{background:var(--warn-bg);color:var(--warn)}
+.fii-sig-tag.is-neg{background:var(--neg-bg);color:var(--neg)}
+.fii-mood-bullets{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.2px;color:var(--fg);line-height:1.45}
+.fii-mood-bullets strong{font-weight:700}
+details.fii-mood-help{
+  border-top:1px dashed var(--line);padding-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5;
+}
+details.fii-mood-help summary{font-size:12.5px;font-weight:600;color:var(--muted);user-select:none}
+details.fii-mood-help summary:hover{color:var(--fg)}
+.fii-mood-help-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px;
+}
+.fii-mood-help-item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fii-mood-help-item strong{display:block;color:var(--fg);font-size:12.3px;margin-bottom:2px}
+.fii-mood-disclaimer{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+
+@media (max-width: 1120px){
+  .fii-mood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width: 780px){
   th,td{padding:9px 7px}
   .vol-grid-charts{grid-template-columns:1fr}
+  .fii-mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 640px){
   main{padding:20px 14px 48px;gap:22px}
@@ -389,7 +449,8 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
   .type-track{grid-column:1 / -1;order:3;height:12px}
   .type-label{order:1}
   .type-n{order:2}
-  .detail-card,.fii-day-card{padding:14px}
+  .detail-card,.fii-day-card,.fii-mood-card{padding:14px}
+  .fii-mood-grid{grid-template-columns:1fr}
   .part-grid{grid-template-columns:1fr}
   .fii-scroll{max-height:460px}
 
@@ -786,6 +847,49 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
     <button type="button" class="btn" id="fii-retry-btn">Retry</button>
   </div>
 </header>
+
+<section class="fii-mood-card" id="fii-mood-section" aria-labelledby="h-fii-mood">
+  <div class="section-head" style="margin-bottom:0">
+    <h2 id="h-fii-mood">FII Mood &amp; Institutional Signals</h2>
+    <span class="note" id="fii-mood-asof">Follows selected session</span>
+  </div>
+  <div class="fii-mood-banner" id="fii-mood-banner">
+    <span class="fii-mood-badge" id="fii-mood-badge">Loading…</span>
+    <p class="fii-mood-summary" id="fii-mood-summary">Calculating 60-day institutional positioning Z-scores, PRO Net Gamma, and Stockbee breadth…</p>
+  </div>
+  <div class="fii-mood-grid" id="fii-mood-grid"></div>
+  <ul class="fii-mood-bullets" id="fii-mood-bullets"></ul>
+  <details class="fii-mood-help">
+    <summary>What do these signals mean?</summary>
+    <div class="fii-mood-help-grid">
+      <div class="fii-mood-help-item">
+        <strong>Z60 (60-Day Z-Score)</strong>
+        Measures how unusual today's positioning is vs the last 60 trading days (~3 months). 0 is normal; &ge; +1 is unusually bullish; &le; -1 is unusually bearish.
+      </div>
+      <div class="fii-mood-help-item">
+        <strong>FII Stock Futures Mood</strong>
+        Primary 2020–2026 edge (positive in 7/7 years). Above -0.5 favored trend stays; Q5 (&ge; +1.19) averaged stronger +20D Nifty returns than Q1 (&le; -1.23).
+      </div>
+      <div class="fii-mood-help-item">
+        <strong>Client (Retail) Crowding</strong>
+        Contrarian mirror of FIIs. Extreme retail stock-futures crowding historically preceded weaker next-month Nifty returns.
+      </div>
+      <div class="fii-mood-help-item">
+        <strong>Hedged vs. Index-Only Trap</strong>
+        Hedged Accumulation (FII StkZ &gt; +0.7 &amp; IdxZ &lt; -0.7) signals buying stocks with index insurance. Index-Only Trap (StkZ &lt; -0.7 &amp; IdxZ &gt; +0.7) warns headlines look stronger than stock backing.
+      </div>
+      <div class="fii-mood-help-item">
+        <strong>PRO Net Gamma %</strong>
+        Index option (Call L + Put L &minus; Call S &minus; Put S) &divide; total OI. Negative (median -3.81%) tends to pin swings tighter; positive signals wider weekly ranges.
+      </div>
+      <div class="fii-mood-help-item">
+        <strong>Stockbee EM (Breadth)</strong>
+        0–100 momentum/follow-through score. Rallies (EM &ge; 15) historically worked far better when FII Stock Futures Z60 was &gt; 0.
+      </div>
+    </div>
+    <p class="fii-mood-disclaimer">Historical research summary based on NSE 2020–2026 data (not investment advice). Past tendencies do not guarantee future moves.</p>
+  </details>
+</section>
 
 <section class="detail" id="fii-inspector" aria-labelledby="h-fii-day">
   <div class="section-head">
@@ -1883,7 +1987,11 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
     vaPeriod: null,
     query: '',
     selDate: null,
-    rows: []
+    rows: [],
+    sbEmMap: null,
+    sbEmLoading: false,
+    sbEmFailed: false,
+    prevYearPending: {}
   };
   var monState = {
     initialized: false,
@@ -3740,6 +3848,347 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
     }));
   }
 
+  function fiiLongPctOf(seg) {
+    if (!seg) return null;
+    var tot = (seg.long || 0) + (seg.short || 0);
+    return tot > 0 ? (seg.long / tot * 100) : null;
+  }
+
+  function fiiProGammaPct(r) {
+    if (!r || !r.parts || !r.parts.Pro) return null;
+    var pc = r.parts.Pro.idxCall, pp = r.parts.Pro.idxPut;
+    if (!pc || !pp) return null;
+    var tot = (pc.long || 0) + (pc.short || 0) + (pp.long || 0) + (pp.short || 0);
+    return tot > 0 ? (((pc.long || 0) + (pp.long || 0) - (pc.short || 0) - (pp.short || 0)) / tot * 100) : null;
+  }
+
+  function fiiRollingZ60(seriesRows, valueFn) {
+    var vals = [];
+    for (var i = 0; i < seriesRows.length; i++) {
+      var v = valueFn(seriesRows[i]);
+      if (v != null && isFinite(v)) vals.push(v);
+    }
+    if (!vals.length) return {val: null, z: null, mean: null, n: 0};
+    var win = vals.length > 60 ? vals.slice(vals.length - 60) : vals;
+    var last = win[win.length - 1];
+    if (win.length < 10) return {val: last, z: null, mean: null, n: win.length};
+    var sum = 0;
+    for (var j = 0; j < win.length; j++) sum += win[j];
+    var mean = sum / win.length;
+    var varSum = 0;
+    for (var k = 0; k < win.length; k++) {
+      var d = win[k] - mean;
+      varSum += d * d;
+    }
+    var sd = Math.sqrt(varSum / win.length);
+    return {val: last, z: sd > 0 ? ((last - mean) / sd) : 0, mean: mean, n: win.length};
+  }
+
+  function getSelectedFiiRow() {
+    var all = fiiState.rows || [];
+    for (var i = 0; i < all.length; i++) if (all[i].d === fiiState.selDate) return {r: all[i], idx: i};
+    return all.length ? {r: all[all.length - 1], idx: all.length - 1} : {r: null, idx: -1};
+  }
+
+  function ensureFiiMoodDeps(selIdx) {
+    // 1. Lazy-load Stockbee 6Y history once for EM breadth match by exact date
+    if (!fiiState.sbEmMap && !fiiState.sbEmLoading && !fiiState.sbEmFailed) {
+      fiiState.sbEmLoading = true;
+      getJSON('data/stockbee/history.json').then(function (payload) {
+        var map = {};
+        var fields = (payload && payload.fields) || [];
+        var di = fields.indexOf('d'), ei = fields.indexOf('em');
+        var rows = (payload && payload.rows) || [];
+        if (di !== -1 && ei !== -1) {
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            if (row && row[di] && row[ei] != null) map[row[di]] = Number(row[ei]);
+          }
+        }
+        fiiState.sbEmMap = map;
+        fiiState.sbEmLoading = false;
+        var cur = getSelectedFiiRow();
+        if (cur.r) renderFiiMoodCard(cur.r, cur.idx);
+      }).catch(function () {
+        fiiState.sbEmLoading = false;
+        fiiState.sbEmFailed = true;
+        var cur = getSelectedFiiRow();
+        if (cur.r) renderFiiMoodCard(cur.r, cur.idx);
+      });
+    }
+
+    // 2. Lazy-load prior year if fewer than 60 sessions precede selIdx (for accurate Jan-Mar Z60)
+    var prevY = Number(fiiState.year) - 1;
+    var hasPrevY = fiiState.index && Array.isArray(fiiState.index.years) && fiiState.index.years.indexOf(prevY) !== -1;
+    if (selIdx < 59 && hasPrevY && !fiiState.yearCache[prevY] && !fiiState.prevYearPending[prevY]) {
+      fiiState.prevYearPending[prevY] = true;
+      getJSON('data/fii_dii/' + prevY + '.json').then(function (payload) {
+        fiiState.yearCache[prevY] = computeFiiRows(payload);
+        fiiState.prevYearPending[prevY] = false;
+        var cur = getSelectedFiiRow();
+        if (cur.r) renderFiiMoodCard(cur.r, cur.idx);
+      }).catch(function () {
+        fiiState.prevYearPending[prevY] = false;
+      });
+    }
+  }
+
+  function makeMoodSigCard(title, value, sub, tag, tone) {
+    var cls = tone ? ' is-' + tone : '';
+    var c = el('div', 'fii-sig-card' + cls);
+    c.append(
+      el('div', 'fii-sig-k', title),
+      el('div', 'fii-sig-v' + cls, value),
+      el('div', 'fii-sig-sub', sub)
+    );
+    if (tag) c.appendChild(el('span', 'fii-sig-tag' + cls, tag));
+    return c;
+  }
+
+  function renderFiiMoodCard(r, selIdx) {
+    var banner = $('fii-mood-banner');
+    var badge = $('fii-mood-badge');
+    var summary = $('fii-mood-summary');
+    var grid = $('fii-mood-grid');
+    var bullets = $('fii-mood-bullets');
+    var asof = $('fii-mood-asof');
+    if (!banner || !badge || !summary || !grid || !bullets || !asof) return;
+
+    if (!r) {
+      asof.textContent = 'No session selected';
+      banner.className = 'fii-mood-banner';
+      badge.className = 'fii-mood-badge';
+      badge.textContent = '—';
+      summary.textContent = 'Select a trading session to view institutional mood signals.';
+      grid.replaceChildren();
+      bullets.replaceChildren();
+      return;
+    }
+
+    ensureFiiMoodDeps(selIdx);
+
+    var all = fiiState.rows || [];
+    var series = all.slice(0, selIdx + 1);
+    var prevY = Number(fiiState.year) - 1;
+    var usedPrev = false;
+    if (series.length < 60 && fiiState.yearCache[prevY]) {
+      var prevRows = fiiState.yearCache[prevY];
+      var need = 60 - series.length;
+      series = prevRows.slice(Math.max(0, prevRows.length - need)).concat(series);
+      usedPrev = true;
+    }
+
+    var stk = fiiRollingZ60(series, function (x) { return fiiLongPctOf(x.parts && x.parts.FII && x.parts.FII.stkFut); });
+    var idx = fiiRollingZ60(series, function (x) { return fiiLongPctOf(x.parts && x.parts.FII && x.parts.FII.idxFut); });
+    var cli = fiiRollingZ60(series, function (x) { return fiiLongPctOf(x.parts && x.parts.Client && x.parts.Client.stkFut); });
+    var proGamma = fiiProGammaPct(r);
+
+    var em = null;
+    if (fiiState.sbEmMap && Object.prototype.hasOwnProperty.call(fiiState.sbEmMap, r.d)) {
+      em = fiiState.sbEmMap[r.d];
+    } else if (monState && Array.isArray(monState.days)) {
+      for (var m = monState.days.length - 1; m >= 0; m--) {
+        if (monState.days[m].d === r.d && monState.days[m].mbi && monState.days[m].mbi.em != null) {
+          em = Number(monState.days[m].mbi.em);
+          break;
+        }
+      }
+    }
+
+    var stkZ = stk.z, idxZ = idx.z, cliZ = cli.z;
+    var winNote = stk.n < 60 ? (' (' + stk.n + 'D window)') : (usedPrev ? ' (incl. ' + prevY + ')' : '');
+    asof.textContent = day(r.d, true) + ' (' + r.day + ')' + winNote;
+
+    // Signal 1: FII Stock Futures Mood (Z60)
+    var stkTone = '', stkTag = 'Warming up';
+    if (stkZ != null) {
+      if (stkZ >= 1.19) { stkTone = 'ok'; stkTag = 'Strong (Q5 zone)'; }
+      else if (stkZ > 0) { stkTone = 'ok'; stkTag = 'Constructive'; }
+      else if (stkZ > -0.5) { stkTone = 'warn'; stkTag = 'Mildly Soft'; }
+      else if (stkZ > -1.23) { stkTone = 'warn'; stkTag = 'Cautious'; }
+      else { stkTone = 'neg'; stkTag = 'Weak (Q1 zone)'; }
+    }
+
+    // Signal 2: Client (Retail) Crowding (contrarian)
+    var cliTone = '', cliTag = 'Warming up';
+    if (cliZ != null) {
+      if (cliZ >= 1.2) { cliTone = 'neg'; cliTag = 'Crowded Long (Fade risk)'; }
+      else if (cliZ >= 0.5) { cliTone = 'warn'; cliTag = 'Elevated Long'; }
+      else if (cliZ <= -1.0) { cliTone = 'ok'; cliTag = 'Washed Out (+)'; }
+      else { cliTone = ''; cliTag = 'Neutral'; }
+    }
+
+    // Signal 3: Hedged Accumulation vs Index-Only Trap
+    var regLabel = 'Neutral / Soft', regTone = '', regSub = 'Needs 60D Z-score';
+    if (stkZ != null && idxZ != null) {
+      regSub = 'Stk ' + snum(stkZ, 2) + ' · Idx ' + snum(idxZ, 2);
+      if (stkZ > 0.7 && idxZ < -0.7) { regLabel = 'Hedged Accumulation'; regTone = 'ok'; }
+      else if (stkZ < -0.7 && idxZ > 0.7) { regLabel = 'Index-Only Trap'; regTone = 'neg'; }
+      else if (stkZ > 0 && idxZ > 0) { regLabel = 'Broad Risk-On'; regTone = 'ok'; }
+      else if (stkZ < -0.5 && idxZ < -0.5) { regLabel = 'Broad Risk-Off'; regTone = 'neg'; }
+      else { regLabel = 'Neutral / Soft'; regTone = 'warn'; }
+    }
+
+    // Signal 4: PRO Net Gamma % (Swing Gauge)
+    var gamTone = '', gamTag = '—';
+    if (proGamma != null) {
+      if (proGamma > 2.0) { gamTone = 'warn'; gamTag = 'Wider Swings'; }
+      else if (proGamma > -3.81) { gamTone = 'warn'; gamTag = 'Less Pinned'; }
+      else if (proGamma <= -7.0) { gamTone = 'ok'; gamTag = 'Tight Pinning'; }
+      else { gamTone = 'ok'; gamTag = 'Normal Pinning'; }
+    }
+
+    // Signal 5: FII x Stockbee Breadth (EM)
+    var emValTxt = '—', emSub = '', emTag = '—', emTone = '';
+    if (em != null) {
+      emValTxt = 'EM ' + num(em, 2);
+      if (em >= 15 && stkZ != null && stkZ > 0) {
+        emTone = 'ok'; emTag = 'Confirmed Rally'; emSub = 'EM ≥ 15 + FII StkZ > 0';
+      } else if (em >= 15 && stkZ != null && stkZ <= 0) {
+        emTone = 'warn'; emTag = 'Unconfirmed Breadth'; emSub = 'EM ≥ 15, FII StkZ ≤ 0';
+      } else if (em >= 15) {
+        emTone = 'ok'; emTag = 'Strong Breadth'; emSub = 'EM ≥ 15';
+      } else if (em >= 10) {
+        emTone = 'warn'; emTag = 'Moderate / Building'; emSub = 'Below EM 15 trigger';
+      } else {
+        emTone = 'neg'; emTag = 'Weak / Compressed'; emSub = 'Below EM 15 trigger';
+      }
+    } else if (fiiState.sbEmLoading) {
+      emValTxt = 'Loading…'; emSub = 'Fetching Stockbee 6Y history'; emTag = 'Please wait';
+    } else if (r.d < '2021-01-01') {
+      emValTxt = 'N/A'; emSub = 'Stockbee history starts 2021'; emTag = 'Pre-2021';
+    } else if (fiiState.sbEmFailed) {
+      emValTxt = 'N/A'; emSub = 'Could not load history.json'; emTag = 'Unavailable';
+    } else {
+      emValTxt = 'N/A'; emSub = 'No exact date match'; emTag = 'No match';
+    }
+
+    // Overall Mood Banner Classification
+    var moodLabel = 'Cautious / Mixed', moodCls = 'warn';
+    if (regLabel === 'Index-Only Trap') {
+      moodLabel = 'Trap Warning'; moodCls = 'trap';
+    } else if (regLabel === 'Hedged Accumulation') {
+      moodLabel = 'Constructive'; moodCls = 'ok';
+    } else if (stkZ != null && stkZ <= -1.23) {
+      moodLabel = 'Defensive / Risk-Off'; moodCls = 'neg';
+    } else if (stkZ != null && stkZ <= -0.5) {
+      moodLabel = 'Cautious / Mixed'; moodCls = 'warn';
+    } else if (stkZ != null && stkZ > 0 && idxZ != null && idxZ > 0) {
+      if (em == null || em >= 15) { moodLabel = 'Constructive'; moodCls = 'ok'; }
+      else { moodLabel = 'Cautious / Mixed'; moodCls = 'warn'; }
+    } else if (stkZ != null && stkZ >= 0.5 && (em == null || em >= 15)) {
+      moodLabel = 'Constructive'; moodCls = 'ok';
+    } else if (stkZ == null) {
+      moodLabel = 'Warming Up'; moodCls = '';
+    }
+
+    var sumParts = [];
+    if (stkZ != null) {
+      if (regLabel === 'Hedged Accumulation') {
+        sumParts.push('FIIs show Hedged Accumulation — strong on individual stock futures (Z60 ' + snum(stkZ, 2) + ') while holding index shorts as insurance (Idx Z60 ' + snum(idxZ, 2) + ').');
+      } else if (regLabel === 'Index-Only Trap') {
+        sumParts.push('Warning: Index-Only Trap pattern — FII index futures look upbeat (Z60 ' + snum(idxZ, 2) + ') while stock futures positioning is weak (Z60 ' + snum(stkZ, 2) + ').');
+      } else if (stkZ <= -0.5) {
+        sumParts.push('FIIs are cautious on individual stock futures (Z60 ' + snum(stkZ, 2) + ', below the -0.5 trend filter)' + (em != null && em < 15 ? ' while breadth momentum (EM ' + num(em, 2) + ') is compressed.' : '.'));
+      } else if (stkZ > 0) {
+        sumParts.push('FIIs lean constructive on individual stock futures (Z60 ' + snum(stkZ, 2) + ')' + (em != null ? ' with Stockbee breadth at EM ' + num(em, 2) + '.' : '.'));
+      } else {
+        sumParts.push('FII stock futures positioning is mildly soft (Z60 ' + snum(stkZ, 2) + ', just above the -0.5 filter)' + (em != null ? ' with Stockbee EM at ' + num(em, 2) + '.' : '.'));
+      }
+    } else {
+      sumParts.push('Need at least 10 prior trading sessions to compute 60-day Z-scores.');
+    }
+    if (proGamma != null) {
+      sumParts.push('Pro desks sit at ' + snum(proGamma, 2) + '% Net Gamma (median -3.81%), pointing to ' + (proGamma > 2 ? 'wider swings than usual.' : (proGamma > -3.81 ? 'less pinning than typical.' : 'normal to tighter weekly pinning.')));
+    }
+
+    banner.className = 'fii-mood-banner' + (moodCls ? ' is-' + moodCls : '');
+    badge.className = 'fii-mood-badge' + (moodCls ? ' is-' + moodCls : '');
+    badge.textContent = moodLabel;
+    summary.textContent = sumParts.join(' ');
+
+    grid.replaceChildren(
+      makeMoodSigCard(
+        'FII Stock Futures Mood',
+        stkZ != null ? ('Z60 ' + snum(stkZ, 2)) : '—',
+        (stk.val != null ? ('Long ' + num(stk.val, 2) + '%') : '—') + ' · filter -0.5',
+        stkTag,
+        stkTone
+      ),
+      makeMoodSigCard(
+        'Client (Retail) Crowding',
+        cliZ != null ? ('Z60 ' + snum(cliZ, 2)) : '—',
+        (cli.val != null ? ('Long ' + num(cli.val, 2) + '%') : '—') + ' · contrarian',
+        cliTag,
+        cliTone
+      ),
+      makeMoodSigCard(
+        'Hedged vs. Trap Check',
+        regLabel,
+        regSub,
+        regLabel === 'Hedged Accumulation' ? '+20D hist. edge' : (regLabel === 'Index-Only Trap' ? 'Headline caution' : (stkZ != null ? ('Idx L% ' + num(idx.val, 1) + '%') : '—')),
+        regTone
+      ),
+      makeMoodSigCard(
+        'Weekly Swing Gauge',
+        proGamma != null ? (snum(proGamma, 2) + '%') : '—',
+        'PRO Net Gamma · med -3.81%',
+        gamTag,
+        gamTone
+      ),
+      makeMoodSigCard(
+        'FII × Stockbee Breadth',
+        emValTxt,
+        emSub,
+        emTag,
+        emTone
+      )
+    );
+
+    // Auto-generated plain-English takeaway bullets
+    var bItems = [];
+    if (stkZ != null) {
+      var b1 = el('li');
+      var t1 = stkZ >= 1.19
+        ? 'FII stock futures sit in the top Q5 zone (≥ +1.19) — historically the strongest +20D backdrop.'
+        : (stkZ > 0
+          ? 'Above the -0.5 FII stock-futures filter with positive Z60 — historically supportive of trend exposure.'
+          : (stkZ > -0.5
+            ? 'Hovering between -0.5 and 0 — neutral-to-soft; favor selective setups until Z60 turns positive.'
+            : 'Below the -0.5 FII stock-futures filter — historically favors patience or smaller position size.'));
+      b1.append(el('strong', null, 'Trend bias: '), document.createTextNode(t1));
+      bItems.push(b1);
+    }
+    if (proGamma != null) {
+      var b2 = el('li');
+      var t2 = proGamma > 2
+        ? 'PRO Net Gamma is elevated (' + snum(proGamma, 2) + '% vs -3.81% median) — expect wider weekly swings rather than a tight pin.'
+        : (proGamma > -3.81
+          ? 'PRO Net Gamma is above its -3.81% median — market makers provide less pinning cushion than usual.'
+          : 'PRO Net Gamma is below its -3.81% median — historically linked to tighter, more pinned weekly ranges.');
+      b2.append(el('strong', null, 'Range expectation: '), document.createTextNode(t2));
+      bItems.push(b2);
+    }
+    if (em != null) {
+      var b3 = el('li');
+      var t3 = em >= 15
+        ? (stkZ != null && stkZ > 0
+          ? 'Breadth expansion (EM ' + num(em, 2) + ') is backed by positive FII stock-futures Z60 — strongest historical combo.'
+          : 'Breadth is strong (EM ' + num(em, 2) + '), but FII stock-futures Z60 is not positive yet — watch for follow-through.')
+        : 'Stockbee EM is below 15 (' + num(em, 2) + ') — wait for breadth expansion alongside positive FII stock-futures mood.';
+      b3.append(el('strong', null, 'Breadth confirmation: '), document.createTextNode(t3));
+      bItems.push(b3);
+    } else if (cliZ != null && Math.abs(cliZ) >= 1.0) {
+      var b4 = el('li');
+      var t4 = cliZ >= 1.0
+        ? 'Retail stock-futures crowding is high (Z60 ' + snum(cliZ, 2) + ') — historically a contrarian headwind.'
+        : 'Retail stock-futures positioning is washed out (Z60 ' + snum(cliZ, 2) + ') — historically a contrarian tailwind.';
+      b4.append(el('strong', null, 'Crowding check: '), document.createTextNode(t4));
+      bItems.push(b4);
+    }
+    bullets.replaceChildren.apply(bullets, bItems);
+  }
+
   function renderDayCard() {
     var box = $('fii-day-card');
     var all = fiiState.rows || [];
@@ -3750,8 +4199,10 @@ summary.guide-panel-head:hover .guide-arrow{color:var(--fg);border-color:var(--a
       box.replaceChildren(el('p', 'note', 'No session selected.'));
       $('fii-prev-day').disabled = true;
       $('fii-next-day').disabled = true;
+      renderFiiMoodCard(null, -1);
       return;
     }
+    renderFiiMoodCard(r, selIdx);
 
     $('fii-day-pick').replaceChildren.apply($('fii-day-pick'), all.slice().reverse().map(function (item) {
       return new Option(day(item.d, true) + ' (' + item.day + ') · ' + item.regime, item.d);
