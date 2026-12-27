@@ -1679,7 +1679,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       <li><b>Click any stock row</b> to open the inspector card below the table with direct links to <b>NSE Chart ↗</b>, <b>TradingView ↗</b>, and <b>Screener ↗</b>, exact position sizing, and the full <b>✓ Pass / ✗ Fail</b> checklist:
         <ul class="guide-list">
           <li><b>Bullish Burst (8 checks):</b> Close near high (&gt;=65%), not up 3 days prior, prior narrow/negative day, no -4% breakdown in 10D, <code>TI65 &gt;= 1.03</code>, volume &gt; prev &amp; &gt;= 1.2× 10D avg, not extended (&lt;15% above 20SMA), and day move &lt;= 8% with stop risk &lt;= 8%.</li>
-          <li><b>Anticipation Long (7 checks):</b> Tight range &lt;= 0.85× ATR, low-volume pullback (&lt;10D avg), no -4% BD in 10D, not up 3 days prior, <code>TI65 &gt;= 1.05</code>, <code>DT &gt;= 1.8×</code>, and within 10% of 20SMA.</li>
+          <li><b>Anticipation Long (7 checks):</b> Requires uptrend structure (<code>TI65 &gt;= 1.00</code>, close &gt;= 20SMA &amp; 50SMA in EOD scan). Checks: tight range &lt;= 0.85× ATR, low-volume pullback (&lt;10D avg), no -4% BD in 10D, not up 3 days prior, <code>TI65 &gt;= 1.05</code>, <code>DT &gt;= 1.8×</code>, and 0–10% above 20SMA.</li>
           <li><b>EP / Volume Shock (7 checks):</b> Volume &gt;= 5× 50D avg, turnover &gt;= Rs 25 Cr, close near high (&gt;=60%), gap up &gt;= 3%, move &gt;= 8%, green candle (<code>C &gt; O</code>), and no -4% BD in prior 10D.</li>
         </ul>
       </li>
@@ -6282,8 +6282,8 @@ details.fii-mood-help summary:hover{color:var(--fg)}
             {k: 'Day move <= 8% & Risk <= 8%', ok: pct1 <= 8 && stopPct1 <= 8}
           ]));
         }
-        // 2. Bullish Anticipation
-        if ((t65 >= 1.05 || dt >= 1.8) && pct1 >= -1.5 && pct1 <= 1.5 && minT2Ok && paceTurnCr >= 1 && !up3Prior && noBd4 && rn <= 1.05 * a14) {
+        // 2. Bullish Anticipation (uptrend coils: TI65 >= 1.00, >= 20SMA)
+        if ((t65 >= 1.05 || dt >= 1.8) && t65 >= 1.0 && sma20 > 0 && ltp >= sma20 && pct1 >= -1.5 && pct1 <= 1.5 && minT2Ok && paceTurnCr >= 1 && !up3Prior && noBd4 && rn <= 1.05 * a14) {
           var tags2 = [];
           if (t65 >= 1.05) tags2.push('TI65+');
           if (dt >= 1.8) tags2.push('DT');
@@ -6296,7 +6296,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
             {k: 'Not up 3 days prior', ok: !up3Prior},
             {k: 'TI65 >= 1.05', ok: t65 >= 1.05},
             {k: 'Double Trouble >= 1.8x', ok: dt >= 1.8},
-            {k: 'Within 10% of 20SMA', ok: sma20 > 0 ? ltp <= 1.10 * sma20 : false}
+            {k: '0–10% above 20SMA', ok: sma20 > 0 ? (ltp >= sma20 && ltp <= 1.10 * sma20) : false}
           ], trigB));
         }
         // 3. EP / Volume Shock

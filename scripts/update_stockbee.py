@@ -383,6 +383,7 @@ def run_scanners() -> dict:
         sma7 = np.nanmean(C[-7:], axis=0)
         sma10 = np.nanmean(C[-10:], axis=0)
         sma20 = np.nanmean(C[-20:], axis=0)
+        sma50 = np.nanmean(C[-50:], axis=0)
         sma65 = np.nanmean(C[-65:], axis=0)
         minl252 = np.nanmin(L[-min(252, C.shape[0]):], axis=0)
         avg_turn20 = np.nanmean(T[-20:], axis=0)
@@ -510,8 +511,12 @@ def run_scanners() -> dict:
                 build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks)
             )
 
-        # 2. Bullish Anticipation (+1% / -1% Coils on TI65 >= 1.05 or DT >= 1.8)
-        if (t65 >= 1.05 or dtr >= 1.80) and (-1.5 <= p_chg <= 1.5) and (float(min_turn3[i]) >= 100.0):
+        # 2. Bullish Anticipation (+1% / -1% uptrend coils on TI65 >= 1.05 or DT >= 1.8)
+        s20 = float(sma20[i]) if np.isfinite(sma20[i]) else 0.0
+        s50 = float(sma50[i]) if np.isfinite(sma50[i]) else 0.0
+        c_val = float(c_now[i])
+        in_uptrend = (t65 >= 1.00) and (s20 > 0) and (c_val >= s20) and (s50 > 0) and (c_val >= s50)
+        if (t65 >= 1.05 or dtr >= 1.80) and in_uptrend and (-1.5 <= p_chg <= 1.5) and (float(min_turn3[i]) >= 100.0):
             if (not bool(up3_prior[i])) and (float(min_ret_10_prev[i]) > -4.0) and (rn <= 1.05 * a14):
                 tags = []
                 if t65 >= 1.05:
@@ -528,7 +533,7 @@ def run_scanners() -> dict:
                     ("Not up 3 days prior", not bool(up3_prior[i])),
                     ("TI65 >= 1.05", t65 >= 1.05),
                     ("Double Trouble >= 1.8x", dtr >= 1.80),
-                    ("Within 10% of 20SMA", float(c_now[i]) <= 1.10 * float(sma20[i])),
+                    ("0–10% above 20SMA", s20 <= c_val <= 1.10 * s20),
                 ]
                 bull_ant.append(
                     build_stock_row(i, sym, sector_map, fno_syms, mcap_map, O, H, L, C, T, V, a14, t65, dtr, av20, av50, at20, "long", tags, checks, trigger_price=trig_px)

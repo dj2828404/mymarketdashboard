@@ -68,9 +68,24 @@ def get_thread_session() -> requests.Session:
     return s
 
 
-def parse_bhavcopy_csv(text: str) -> dict[str, tuple[float, float, float, float, float, float, float]] | None:
+def _parse_csv_date(raw: str) -> dt.date | None:
+    s = raw.strip()
+    for fmt in ("%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y"):
+        try:
+            return dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def parse_bhavcopy_csv(
+    text: str,
+    expected_date: dt.date | None = None,
+) -> dict[str, tuple[float, float, float, float, float, float, float]] | None:
     """Parse NSE sec_bhavdata_full CSV for EQ/BE cash stocks.
 
+    When expected_date is provided, rejects files whose DATE1 column does not
+    match (NSE archives return HTTP 200 with the previous day's file on holidays).
     Returns {symbol: (open, high, low, close, prev_close, qty, turnover_lacs)}.
     """
     lines = text.splitlines()
@@ -85,12 +100,24 @@ def parse_bhavcopy_csv(text: str) -> dict[str, tuple[float, float, float, float,
         }
     except ValueError:
         return None
+    date_ix = header.index("DATE1") if "DATE1" in header else None
 
     out: dict[str, tuple[float, float, float, float, float, float, float]] = {}
     max_ix = max(ix.values())
+    date_checked = expected_date is None
     for row in reader:
         if len(row) <= max_ix:
             continue
+        if not date_checked:
+            if date_ix is None or len(row) <= date_ix:
+                return None
+            file_date = _parse_csv_date(row[date_ix])
+            if file_date is None:
+                continue
+            if file_date != expected_date:
+                log(f"  Skipping holiday/stale bhavcopy for {expected_date.isoformat()} (CSV DATE1={file_date.isoformat()})")
+                return None
+            date_checked = True
         ser = row[ix["SERIES"]].strip().upper()
         if ser not in {"EQ", "BE"}:
             continue
@@ -113,7 +140,7 @@ def parse_bhavcopy_csv(text: str) -> dict[str, tuple[float, float, float, float,
         if cl <= 0 or pv <= 0:
             continue
         out[sym] = (op, hi, lo, cl, pv, qt, tv)
-    return out if len(out) >= 200 else None
+    return out if (date_checked and len(out) >= 200) else None
 
 
 def fetch_bhavcopy(day: dt.date, session: requests.Session | None = None) -> dict[str, tuple[float, float, float, float, float, float, float]] | None:
@@ -130,9 +157,10 @@ def fetch_bhavcopy(day: dt.date, session: requests.Session | None = None) -> dic
             if r.status_code == 404:
                 break
             if r.status_code == 200:
-                parsed = parse_bhavcopy_csv(r.text)
+                parsed = parse_bhavcopy_csv(r.text, expected_date=day)
                 if parsed:
                     return parsed
+                break
             time.sleep(0.3)
     return None
 
