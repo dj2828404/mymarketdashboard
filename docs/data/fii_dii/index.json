@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28T13:18:03Z",
-  "latest_date": "2026-12-24",
-  "total_days": 1709,
+  "generated_at": "2026-12-28T13:48:01Z",
+  "latest_date": "2026-12-28",
+  "total_days": 1710,
   "years": [
     {
       "year": 2026,
-      "days": 241,
+      "days": 242,
       "start_date": "2026-01-01",
-      "end_date": "2026-12-24"
+      "end_date": "2026-12-28"
     },
     {
       "year": 2025,
