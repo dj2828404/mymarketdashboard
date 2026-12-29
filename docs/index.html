@@ -860,33 +860,182 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   <div class="fii-mood-grid" id="fii-mood-grid"></div>
   <ul class="fii-mood-bullets" id="fii-mood-bullets"></ul>
   <details class="fii-mood-help">
-    <summary>What do these signals mean?</summary>
+    <summary>What do these signals mean? — Simple Guide &amp; Cheat Sheets</summary>
     <div class="fii-mood-help-grid">
       <div class="fii-mood-help-item">
         <strong>Z60 (60-Day Z-Score)</strong>
-        Measures how unusual today's positioning is vs the last 60 trading days (~3 months). 0 is normal; &ge; +1 is unusually bullish; &le; -1 is unusually bearish.
+        <p>Think of it like a thermometer comparing today to the last <b>60 trading days (~3 months)</b>.</p>
+        <p><code>(Today − 60D Avg) ÷ Normal Swing</code></p>
+        <p class="fii-tip"><b>Why raw % can fool you:</b> FII Stock Futures usually sit above 50% long, while Index Futures often sit at 10%–25% long. Z60 spots <i>unusual shifts</i> in mood instead of normal habits.</p>
       </div>
       <div class="fii-mood-help-item">
-        <strong>FII Stock Futures Mood</strong>
-        Primary 2020–2026 edge (positive in 7/7 years). Above -0.5 favored trend stays; Q5 (&ge; +1.19) averaged stronger +20D Nifty returns than Q1 (&le; -1.23).
+        <strong>FII Stock Futures Mood (StkZ)</strong>
+        <p>Tracks whether big foreign funds are unusually bullish or bearish on <b>individual big stocks</b> (Reliance, HDFC Bank, TCS, etc.) compared to the last 3 months.</p>
+        <p class="fii-tip"><b>Why it matters:</b> Strongest 2020–2026 signal in this archive (positive in 7/7 years). Above <code>−0.5</code> historically favored trend stays; below <code>−0.5</code> favored patience.</p>
       </div>
       <div class="fii-mood-help-item">
         <strong>Client (Retail) Crowding</strong>
-        Contrarian mirror of FIIs. Extreme retail stock-futures crowding historically preceded weaker next-month Nifty returns.
+        <p>Individual traders, retail investors, and HNIs holding Stock Futures.</p>
+        <p class="fii-tip"><b>Contrarian twist:</b> When retail crowds heavily long vs the last 3 months, next-month Nifty returns were historically weaker (the mirror image of FIIs).</p>
       </div>
       <div class="fii-mood-help-item">
         <strong>Hedged vs. Index-Only Trap</strong>
-        Hedged Accumulation (FII StkZ &gt; +0.7 &amp; IdxZ &lt; -0.7) signals buying stocks with index insurance. Index-Only Trap (StkZ &lt; -0.7 &amp; IdxZ &gt; +0.7) warns headlines look stronger than stock backing.
+        <p>Checks whether FIIs <b>agree or disagree</b> between individual stocks (<code>Stk</code> Z60) and the whole Nifty/Bank Nifty index (<code>Idx</code> Z60).</p>
+        <p class="fii-tip"><b>Key idea:</b> Buying real stocks while hedging the index is healthy; buying only index futures while avoiding stocks can be a headline trap.</p>
       </div>
       <div class="fii-mood-help-item">
-        <strong>PRO Net Gamma %</strong>
-        Index option (Call L + Put L &minus; Call S &minus; Put S) &divide; total OI. Negative (median -3.81%) tends to pin swings tighter; positive signals wider weekly ranges.
+        <strong>PRO Net Gamma % (Swing Gauge)</strong>
+        <p><b>Pro desks</b> are large brokers/market makers trading their own money. Formula: <code>(Call L + Put L − Call S − Put S) ÷ Total OI</code>.</p>
+        <p class="fii-tip"><b>Not up or down:</b> Warns whether the week tends to be <b>quiet &amp; pinned</b> (negative, median <code>−3.81%</code>) or <b>wide &amp; swingy</b> (positive).</p>
       </div>
       <div class="fii-mood-help-item">
-        <strong>Stockbee EM (Breadth)</strong>
-        0–100 momentum/follow-through score. Rallies (EM &ge; 15) historically worked far better when FII Stock Futures Z60 was &gt; 0.
+        <strong>FII × Stockbee Breadth (EM)</strong>
+        <p>Stockbee <b>EM</b> is a 0–100 score of how broadly stocks are moving up with follow-through.</p>
+        <p class="fii-tip"><b>Why combine them:</b> Strong breadth rallies (<code>EM ≥ 15</code>) worked far better historically when FII Stock Futures <code>Z60 &gt; 0</code> backed them too.</p>
       </div>
     </div>
+
+    <div class="fii-cs-title">Quick Cheat Sheet 1 — Reading Z60 at a Glance</div>
+    <p class="fii-cs-sub">Measures how many "normal swings" (standard deviations) today is away from the 3-month average.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Z60 Reading</th>
+            <th>Simple Meaning</th>
+            <th>For FII StkFut</th>
+            <th>For Retail / Client</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>+2.0 or higher</td>
+            <td>Extreme high vs last 3 months (rare)</td>
+            <td><span class="fii-cs-pill is-ok">Very Strong (Q5)</span></td>
+            <td><span class="fii-cs-pill is-neg">Very Crowded (Fade risk)</span></td>
+          </tr>
+          <tr>
+            <td>+1.0 to +2.0</td>
+            <td>Clearly more bullish than usual</td>
+            <td><span class="fii-cs-pill is-ok">Strong (Q5 from +1.19)</span></td>
+            <td><span class="fii-cs-pill is-neg">Crowded Long (from +1.2)</span></td>
+          </tr>
+          <tr>
+            <td>+0.5 to +1.0</td>
+            <td>Mildly above average</td>
+            <td><span class="fii-cs-pill is-ok">Constructive</span></td>
+            <td><span class="fii-cs-pill is-warn">Elevated Long</span></td>
+          </tr>
+          <tr>
+            <td>−0.5 to +0.5</td>
+            <td>Normal / everyday range (0 = exact avg)</td>
+            <td><span class="fii-cs-pill is-warn">0 to −0.5 Mildly Soft</span></td>
+            <td><span class="fii-cs-pill">Neutral</span></td>
+          </tr>
+          <tr>
+            <td>−0.5 to −1.23</td>
+            <td>Below normal — cautious shift</td>
+            <td><span class="fii-cs-pill is-warn">Cautious (&lt; −0.5 filter)</span></td>
+            <td><span class="fii-cs-pill">Neutral (≤ −1.0 Washed Out)</span></td>
+          </tr>
+          <tr>
+            <td>−1.23 or lower</td>
+            <td>Unusually bearish / washed out</td>
+            <td><span class="fii-cs-pill is-neg">Weak (Q1 zone)</span></td>
+            <td><span class="fii-cs-pill is-ok">Washed Out (+)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fii-cs-title">Quick Cheat Sheet 2 — All 5 "Hedged vs. Trap" Labels</div>
+    <p class="fii-cs-sub">Compares FII Stock Futures Z60 (<code>Stk</code>) against FII Index Futures Z60 (<code>Idx</code>).</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Rule (Z60)</th>
+            <th>Plain-English Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fii-cs-pill is-ok">Hedged Accumulation</span></td>
+            <td><code>Stk &gt; +0.7</code> &amp; <code>Idx &lt; −0.7</code></td>
+            <td>Best historical setup: quietly buying individual stocks while keeping index shorts as crash insurance.</td>
+          </tr>
+          <tr>
+            <td><span class="fii-cs-pill is-ok">Broad Risk-On</span></td>
+            <td><code>Stk &gt; 0</code> &amp; <code>Idx &gt; 0</code></td>
+            <td>Turning more bullish on <b>both</b> stocks and the index at the same time (no trap, no heavy hedge).</td>
+          </tr>
+          <tr>
+            <td><span class="fii-cs-pill is-warn">Neutral / Soft</span></td>
+            <td>Mixed / mild readings</td>
+            <td>No strong push or clear disagreement between stocks and index yet.</td>
+          </tr>
+          <tr>
+            <td><span class="fii-cs-pill is-neg">Broad Risk-Off</span></td>
+            <td><code>Stk &lt; −0.5</code> &amp; <code>Idx &lt; −0.5</code></td>
+            <td>Pulling back on <b>both</b> individual stocks and the index together.</td>
+          </tr>
+          <tr>
+            <td><span class="fii-cs-pill is-neg">Index-Only Trap</span></td>
+            <td><code>Stk &lt; −0.7</code> &amp; <code>Idx &gt; +0.7</code></td>
+            <td>Warning: headline index futures look bullish, but FIIs are not backing individual stocks underneath.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fii-cs-title">Quick Cheat Sheet 3 — Swing Gauge &amp; Breadth Tags</div>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Tile</th>
+            <th>Tag / Threshold</th>
+            <th>What It Suggests</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PRO Net Gamma %</td>
+            <td><code>&gt; +2.0%</code> Wider Swings · <code>−3.81% to +2.0%</code> Less Pinned</td>
+            <td>Market makers have less cushion — expect bigger weekly high-low swings than normal.</td>
+          </tr>
+          <tr>
+            <td>PRO Net Gamma %</td>
+            <td><code>−7.0% to −3.81%</code> Normal · <code>≤ −7.0%</code> Tight Pinning</td>
+            <td>Option sellers tend to absorb moves and keep Nifty inside a tighter range.</td>
+          </tr>
+          <tr>
+            <td>FII × Stockbee EM</td>
+            <td><code>EM ≥ 15</code> &amp; <code>StkZ &gt; 0</code> → <span class="fii-cs-pill is-ok">Confirmed Rally</span></td>
+            <td>Strongest combo: broad stock participation backed by bullish FII stock futures.</td>
+          </tr>
+          <tr>
+            <td>FII × Stockbee EM</td>
+            <td><code>EM ≥ 15</code> &amp; <code>StkZ ≤ 0</code> → <span class="fii-cs-pill is-warn">Unconfirmed</span></td>
+            <td>Broad bounce without FII stock-futures support yet — watch for follow-through.</td>
+          </tr>
+          <tr>
+            <td>FII × Stockbee EM</td>
+            <td><code>EM 10–15</code> Moderate · <code>&lt; 10</code> <span class="fii-cs-pill is-neg">Weak / Compressed</span></td>
+            <td>Momentum is quiet or weak; historically better to wait for EM ≥ 15.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fii-mood-banner-key">
+      <span><span class="fii-cs-pill is-ok">Constructive</span> Supportive setup (Hedged Accum. or Broad Risk-On w/ EM ≥ 15).</span>
+      <span><span class="fii-cs-pill is-warn">Cautious / Mixed</span> Soft FII StkFut or weak breadth — stay selective.</span>
+      <span><span class="fii-cs-pill is-neg">Defensive / Risk-Off</span> FII StkFut in weak Q1 zone (<code>≤ −1.23</code>).</span>
+      <span><span class="fii-cs-pill is-neg">Trap Warning</span> Index-Only Trap detected.</span>
+    </div>
+
     <p class="fii-mood-disclaimer">Historical research summary based on NSE 2020–2026 data (not investment advice). Past tendencies do not guarantee future moves.</p>
   </details>
 </section>
