@@ -8,6 +8,7 @@ Strictly separate from NSE's 2020-2026 FII/DII Z60 series — never merged into 
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 from html.parser import HTMLParser
 import json
@@ -24,6 +25,8 @@ OUT_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "fii_dii" 
 PARTICIPANT_MAP = {
     "client": "Client",
     "fii": "FII",
+    "fii/fpi": "FII",
+    "fpi": "FII",
     "dii": "DII",
     "proprietary": "Pro",
     "pro": "Pro",
@@ -277,7 +280,46 @@ def save_output(days_by_date: dict[str, dict]) -> dict:
     return payload
 
 
-def update_bse_sensex_opt(backfill_days: int = 0, lookback_weekdays: int = 6) -> dict:
+def _fetch_chunk(dates: list[dt.date], delay: float = 0.08) -> tuple[list[dict], int, int]:
+    """Fetch a chunk of dates using one thread-local session and refreshed hidden fields."""
+    if not dates:
+        return [], 0, 0
+    s = make_session()
+    _, hidden = fetch_latest_and_form(s)
+    results: list[dict] = []
+    misses = 0
+    errors = 0
+    for target_dt in dates:
+        rec = None
+        for attempt in range(2):
+            try:
+                rec, hidden = fetch_date_record(s, target_dt, hidden)
+                break
+            except Exception as exc:  # noqa: BLE001 - retry once per date
+                if attempt == 0:
+                    time.sleep(0.4)
+                    try:
+                        _, hidden = fetch_latest_and_form(s)
+                    except Exception:  # noqa: BLE001
+                        pass
+                else:
+                    errors += 1
+                    log(f"  ! Error fetching {target_dt.isoformat()}: {exc}")
+        if rec:
+            results.append(rec)
+        else:
+            misses += 1
+        if delay > 0:
+            time.sleep(delay)
+    return results, misses, errors
+
+
+def update_bse_sensex_opt(
+    backfill_days: int = 0,
+    lookback_weekdays: int = 6,
+    start_date: str | None = None,
+    workers: int = 4,
+) -> dict:
     """Incrementally update (or backfill) docs/data/fii_dii/bse_sensex_opt.json."""
     existing = load_existing()
     days_by_date = {item["d"]: item for item in existing.get("days", []) if item.get("d")}
@@ -298,10 +340,16 @@ def update_bse_sensex_opt(backfill_days: int = 0, lookback_weekdays: int = 6) ->
 
     # Determine weekdays to query for gaps or backfill.
     target_dates: list[dt.date] = []
-    if backfill_days > 0:
+    if start_date:
+        start_dt = dt.date.fromisoformat(start_date)
+        cur = anchor - dt.timedelta(days=1)
+        while cur >= start_dt:
+            if cur.weekday() < 5 and cur.isoformat() not in days_by_date:
+                target_dates.append(cur)
+            cur -= dt.timedelta(days=1)
+    elif backfill_days > 0:
         cur = anchor - dt.timedelta(days=1)
         count = 0
-        # Walk up to enough weekdays to fill backfill_days new/checked dates.
         while count < backfill_days:
             if cur.weekday() < 5:
                 if cur.isoformat() not in days_by_date:
@@ -309,7 +357,6 @@ def update_bse_sensex_opt(backfill_days: int = 0, lookback_weekdays: int = 6) ->
                 count += 1
             cur -= dt.timedelta(days=1)
     else:
-        # Daily incremental: check last N weekdays for any missing session (holidays skipped naturally).
         cur = anchor - dt.timedelta(days=1)
         checked = 0
         while checked < lookback_weekdays:
@@ -319,18 +366,35 @@ def update_bse_sensex_opt(backfill_days: int = 0, lookback_weekdays: int = 6) ->
                 checked += 1
             cur -= dt.timedelta(days=1)
 
-    for target_dt in target_dates:
-        try:
-            rec, hidden = fetch_date_record(session, target_dt, hidden)
-            if rec:
-                days_by_date[rec["d"]] = rec
-                added += 1
-                log(f"  + Backfilled {rec['d']} ({rec['day']}) FII OI={rec['oi']['FII']}")
-            else:
-                log(f"  · No BSE data for {target_dt.isoformat()} (holiday/unavailable)")
-        except Exception as exc:  # noqa: BLE001 - keep going on single-date transient errors
-            log(f"  ! Error fetching {target_dt.isoformat()}: {exc}")
-        time.sleep(0.25)
+    if len(target_dates) > 12 and workers > 1:
+        n_workers = min(workers, len(target_dates))
+        log(f"Backfilling {len(target_dates)} missing weekday(s) with {n_workers} worker(s)...")
+        chunks = [target_dates[i::n_workers] for i in range(n_workers)]
+        misses = 0
+        errors = 0
+        with ThreadPoolExecutor(max_workers=n_workers) as pool:
+            futs = [pool.submit(_fetch_chunk, ch, 0.08) for ch in chunks]
+            for fut in as_completed(futs):
+                recs, m, e = fut.result()
+                misses += m
+                errors += e
+                for rec in recs:
+                    days_by_date[rec["d"]] = rec
+                    added += 1
+        log(f"  · Backfill done: +{added} added/updated, {misses} holidays/no-record, {errors} errors.")
+    else:
+        for target_dt in target_dates:
+            try:
+                rec, hidden = fetch_date_record(session, target_dt, hidden)
+                if rec:
+                    days_by_date[rec["d"]] = rec
+                    added += 1
+                    log(f"  + Backfilled {rec['d']} ({rec['day']}) FII OI={rec['oi']['FII']}")
+                else:
+                    log(f"  · No BSE data for {target_dt.isoformat()} (holiday/unavailable)")
+            except Exception as exc:  # noqa: BLE001 - keep going on single-date transient errors
+                log(f"  ! Error fetching {target_dt.isoformat()}: {exc}")
+            time.sleep(0.25)
 
     payload = save_output(days_by_date)
     log(
@@ -349,13 +413,30 @@ def main() -> None:
         help="Number of prior weekdays to check/backfill when missing (e.g. --backfill 45)",
     )
     parser.add_argument(
+        "--start",
+        type=str,
+        default=None,
+        help="Backfill all missing weekdays starting from YYYY-MM-DD (e.g. --start 2026-01-01)",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=4,
+        help="Concurrent workers for large backfills (default: 4)",
+    )
+    parser.add_argument(
         "--lookback",
         type=int,
         default=6,
         help="Weekdays to check for gaps during incremental daily updates",
     )
     args = parser.parse_args()
-    update_bse_sensex_opt(backfill_days=args.backfill, lookback_weekdays=args.lookback)
+    update_bse_sensex_opt(
+        backfill_days=args.backfill,
+        lookback_weekdays=args.lookback,
+        start_date=args.start,
+        workers=args.workers,
+    )
 
 
 if __name__ == "__main__":

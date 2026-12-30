@@ -1208,7 +1208,15 @@ details.fii-mood-help summary:hover{color:var(--fg)}
         <div class="bse-spark-box">
           <div class="bse-subhead">
             <span class="note" style="font-weight:600">Total Opt Volume Trend (click bar to inspect)</span>
-            <span class="note" id="bse-spark-legend">Amber = Thu Expiry · Blue = Selected</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="note" id="bse-spark-legend">Amber = Thu Exp · Blue = Selected</span>
+              <select id="bse-spark-range" aria-label="BSE sparkline range" style="padding:2px 6px;font-size:11.5px">
+                <option value="30">30D</option>
+                <option value="60" selected>60D</option>
+                <option value="125">125D</option>
+                <option value="all">All</option>
+              </select>
+            </div>
           </div>
           <svg id="bse-vol-spark" viewBox="0 0 460 88" preserveAspectRatio="none" role="img" aria-label="BSE Index Options daily volume bars"></svg>
         </div>
@@ -1216,7 +1224,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     </div>
 
     <details class="fii-mood-help" open>
-      <summary>Recent BSE Sensex Options Sessions (click a row to inspect)</summary>
+      <summary id="bse-recent-summary">All BSE Sensex Options Sessions (click a row to inspect)</summary>
       <div class="bse-recent-wrap" style="margin-top:8px">
         <table class="bse-tbl">
           <thead>
@@ -4838,16 +4846,19 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     var svg = $('bse-vol-spark');
     if (!svg) return;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var slice = days.slice(Math.max(0, days.length - 30));
+    var rangeSel = $('bse-spark-range');
+    var rv = rangeSel ? rangeSel.value : '60';
+    var slice = (rv === 'all') ? days : days.slice(Math.max(0, days.length - (Number(rv) || 60)));
     if (!slice.length) return;
-    var W = 460, H = 88, padT = 8, padB = 14, gap = 2;
+    var W = 460, H = 88, padT = 8, padB = 14;
+    var gap = slice.length > 100 ? 0.5 : (slice.length > 45 ? 1 : 2);
     var maxV = 0;
     for (var i = 0; i < slice.length; i++) {
       var vt = slice[i].vol && slice[i].vol.Total ? (slice[i].vol.Total[0] + slice[i].vol.Total[1]) : 0;
       if (vt > maxV) maxV = vt;
     }
     if (!maxV) maxV = 1;
-    var barW = Math.max(3, (W - gap * (slice.length - 1)) / slice.length);
+    var barW = Math.max(0.8, (W - gap * (slice.length - 1)) / slice.length);
     for (var j = 0; j < slice.length; j++) {
       (function (rec, idx) {
         var tv = rec.vol && rec.vol.Total ? (rec.vol.Total[0] + rec.vol.Total[1]) : 0;
@@ -4856,16 +4867,16 @@ details.fii-mood-help summary:hover{color:var(--fg)}
         var x = idx * (barW + gap);
         var y = H - padB - h;
         var isSel = rec.d === selDate;
-        var isSpike = medVol > 0 && tv >= medVol * 2.2;
+        var isSpike = medVol > 0 && tv >= medVol * 9;
         var fill = isSel ? 'var(--accent)' : ((rec.exp || isSpike) ? 'var(--warn)' : 'var(--vol-hi)');
         var rect = svgEl('rect', {
-          x: x.toFixed(1),
+          x: x.toFixed(2),
           y: y.toFixed(1),
-          width: barW.toFixed(1),
+          width: barW.toFixed(2),
           height: h.toFixed(1),
-          rx: '2',
+          rx: barW >= 3 ? '2' : '0',
           fill: fill,
-          'fill-opacity': isSel ? '1' : '0.82',
+          'fill-opacity': isSel ? '1' : '0.84',
           stroke: isSel ? 'var(--fg)' : 'none',
           'stroke-width': isSel ? '1.2' : '0',
           style: 'cursor:pointer'
@@ -4881,9 +4892,9 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       })(slice[j], j);
     }
     var lblL = svgEl('text', {x: '2', y: String(H - 2), fill: 'var(--muted)', 'font-size': '9'});
-    lblL.textContent = day(slice[0].d, false);
+    lblL.textContent = day(slice[0].d, rv === 'all');
     var lblR = svgEl('text', {x: String(W - 2), y: String(H - 2), fill: 'var(--muted)', 'font-size': '9', 'text-anchor': 'end'});
-    lblR.textContent = day(slice[slice.length - 1].d, false);
+    lblR.textContent = day(slice[slice.length - 1].d, rv === 'all');
     svg.appendChild(lblL);
     svg.appendChild(lblR);
   }
@@ -4933,7 +4944,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     var medVol = bseNonExpMedianVol(days);
     var totVol = cur.vol && cur.vol.Total ? (cur.vol.Total[0] + cur.vol.Total[1]) : 0;
     var volRatio = medVol > 0 ? (totVol / medVol) : 0;
-    var isSpike = medVol > 0 && volRatio >= 2.2;
+    var isSpike = medVol > 0 && volRatio >= 9;
 
     if (cur.exp) {
       expBadge.hidden = false;
@@ -5075,8 +5086,10 @@ details.fii-mood-help summary:hover{color:var(--fg)}
 
     renderBseSpark(days, cur.d, medVol);
 
-    // Recent sessions table (newest first, up to 35 rows)
-    var recSlice = days.slice(Math.max(0, days.length - 35)).reverse();
+    // All stored sessions table (newest first)
+    var recSum = $('bse-recent-summary');
+    if (recSum) recSum.textContent = 'All ' + days.length + ' BSE Sensex Options Sessions (' + day(days[0].d, true) + ' → ' + day(days[days.length - 1].d, true) + ' · click a row to inspect)';
+    var recSlice = days.slice().reverse();
     var recRows = recSlice.map(function (rec) {
       var tr = el('tr', 'is-click' + (rec.d === cur.d ? ' on' : ''));
       var fCNet = rec.oi.FII[0] - rec.oi.FII[2];
@@ -5084,7 +5097,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       var rg = bseProGammaPct(rec);
       var fVol = (rec.vol.FII[0] || 0) + (rec.vol.FII[1] || 0);
       var tVol = (rec.vol.Total[0] || 0) + (rec.vol.Total[1] || 0);
-      var recSpike = medVol > 0 && tVol >= medVol * 2.2;
+      var recSpike = medVol > 0 && tVol >= medVol * 9;
       var tdDay = el('td', null, rec.day);
       if (rec.exp) tdDay.append(el('span', 'bse-exp-tag', 'EXP'));
       else if (recSpike) tdDay.append(el('span', 'bse-exp-tag', 'SPIKE'));
@@ -5108,6 +5121,14 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     $('bse-recent-tbody').replaceChildren.apply($('bse-recent-tbody'), recRows);
   }
 
+  var bseSparkSel = $('bse-spark-range');
+  if (bseSparkSel) {
+    bseSparkSel.onchange = function () {
+      if (bseState.loaded && bseState.days.length) {
+        renderBseSpark(bseState.days, bseState.selDate, bseNonExpMedianVol(bseState.days));
+      }
+    };
+  }
   $('bse-day-pick').onchange = function () {
     bseState.selDate = $('bse-day-pick').value;
     renderBsePanel();
