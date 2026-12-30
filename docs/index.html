@@ -2173,7 +2173,8 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     histMetric: 'b4',
     histRange: '252',
     histQuery: '',
-    histLimit: '120'
+    histLimit: '120',
+    ipoType: 'all'
   };
   var liveState = {
     initialized: false,
@@ -5818,10 +5819,12 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   function sbCalcPos(row) {
     var cap = sbCapital(), rp = sbRiskPct();
     var riskRs = cap * (rp / 100.0);
-    var dist = Math.abs((row.trig || row.c) - row.stop);
-    if (!dist || dist <= 0) dist = Math.max((row.trig || row.c) * 0.01, 0.05);
+    var ref = row.trig != null ? row.trig : row.c;
+    if (ref == null || row.stop == null) return {qty: 0, val: 0, allocPct: 0, riskRs: riskRs};
+    var dist = Math.abs(ref - row.stop);
+    if (!dist || dist <= 0) dist = Math.max(ref * 0.01, 0.05);
     var qty = Math.max(0, Math.floor(riskRs / dist));
-    var val = qty * (row.trig || row.c);
+    var val = qty * ref;
     var allocPct = (val / cap) * 100.0;
     return {qty: qty, val: val, allocPct: allocPct, riskRs: riskRs};
   }
@@ -5841,22 +5844,41 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   function getSbFilteredRows() {
     if (!sbState.data || !sbState.data.scans) return [];
     var rows = (sbState.data.scans[sbState.scan] || []).slice();
+    var isIpo = sbState.scan === 'recent_ipo';
     var q = sbState.query.trim().toLowerCase();
     rows = rows.filter(function (r) {
-      if (sbState.liq === '5cr' && r.avg_turn_cr < 5) return false;
-      if (sbState.liq === '10cr' && r.avg_turn_cr < 10) return false;
+      if (isIpo && sbState.ipoType !== 'all') {
+        var lt = String(r.list_type || '');
+        if (sbState.ipoType === 'demerger') {
+          if (lt !== 'Demerger' && lt !== 'Demerger (Ex)') return false;
+        } else if (lt !== sbState.ipoType) {
+          return false;
+        }
+      }
+      if (sbState.liq === '5cr' && (r.avg_turn_cr || 0) < 5) return false;
+      if (sbState.liq === '10cr' && (r.avg_turn_cr || 0) < 10) return false;
       if (sbState.liq === 'fno' && !r.fno) return false;
-      if (r.score < sbState.minScore) return false;
-      if (sbState.maxRisk > 0 && r.risk_pct > sbState.maxRisk) return false;
-      if (q && r.sym.toLowerCase().indexOf(q) === -1 && String(r.sec || '').toLowerCase().indexOf(q) === -1) return false;
+      if ((r.score || 0) < sbState.minScore) return false;
+      if (sbState.maxRisk > 0 && (r.risk_pct || 0) > sbState.maxRisk) return false;
+      if (q) {
+        var hay = (r.sym + ' ' + (r.sec || '') + ' ' + (r.company || '') + ' ' + (r.list_type || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
       return true;
     });
     var k = sbState.sortKey, dir = sbState.sortDir;
     rows.sort(function (a, b) {
-      if (k === 'sym' || k === 'sec') return dir * String(a[k] || '').localeCompare(String(b[k] || ''));
+      if (k === 'sym' || k === 'sec' || k === 'list_date' || k === 'list_type') {
+        var cmp = dir * String(a[k] || '').localeCompare(String(b[k] || ''));
+        return cmp || ((b.turn_cr || 0) - (a.turn_cr || 0));
+      }
       if (k === 'qty') return dir * (sbCalcPos(a).qty - sbCalcPos(b).qty);
       if (k === 'val') return dir * (sbCalcPos(a).val - sbCalcPos(b).val);
-      return dir * ((a[k] || 0) - (b[k] || 0));
+      var av = a[k], bv = b[k];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return dir * (av - bv);
     });
     return rows;
   }
@@ -5907,6 +5929,24 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       return card;
     }));
   }
+  function renderSbIpoTypeCounts() {
+    var bar = $('sb-ipo-filters');
+    if (!bar || !sbState.data || !sbState.data.scans) return;
+    var all = sbState.data.scans.recent_ipo || [];
+    var cnt = {all: all.length, IPO: 0, demerger: 0, 'SME Migration': 0, 'New Listing': 0};
+    all.forEach(function (r) {
+      var t = String(r.list_type || '');
+      if (t === 'Demerger' || t === 'Demerger (Ex)') cnt.demerger++;
+      else if (cnt[t] != null) cnt[t]++;
+    });
+    var lbls = {all: 'All', IPO: 'IPO', demerger: 'Demerger', 'SME Migration': 'SME → Main', 'New Listing': 'New Listing'};
+    var btns = bar.querySelectorAll('button[data-ipotype]');
+    for (var i = 0; i < btns.length; i++) {
+      var key = btns[i].getAttribute('data-ipotype');
+      btns[i].textContent = (lbls[key] || key) + ' (' + (cnt[key] || 0) + ')';
+      btns[i].classList.toggle('active', sbState.ipoType === key);
+    }
+  }
   function renderSbSubtabsCounts() {
     if (!sbState.data || !sbState.data.scans) return;
     var labels = {
@@ -5918,7 +5958,8 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       fno_list: 'F&O Stock List',
       liq_500cr: '5Cr+ Vol & >500Cr MCap',
       fno_strong: 'F&O Strong Close (>=70%)',
-      wk_mover: 'Weekly Movers (>=10%)'
+      wk_mover: 'Weekly Movers (>=10%)',
+      recent_ipo: 'Recent IPO / Demerged (90D)'
     };
     var btns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
     for (var i = 0; i < btns.length; i++) {
@@ -5926,15 +5967,22 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       var raw = (sbState.data.scans[key] || []).length;
       btns[i].textContent = (labels[key] || key) + ' (' + raw + ')';
     }
+    renderSbIpoTypeCounts();
   }
   function isBroadSbScan(scan) {
-    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong' || scan === 'wk_mover';
+    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong' || scan === 'wk_mover' || scan === 'recent_ipo';
+  }
+  function defaultBroadSbSort(scan) {
+    if (scan === 'recent_ipo') return 'list_date';
+    if (scan === 'wk_mover') return 'w5_pct';
+    if (scan === 'fno_strong') return 'rpos';
+    return 'pct';
   }
   function applySbTabFilterDefaults(scan) {
     if (isBroadSbScan(scan)) {
       sbState.liq = 'all';
       sbState.minScore = 0;
-      sbState.sortKey = scan === 'wk_mover' ? 'w5_pct' : scan === 'fno_strong' ? 'rpos' : 'pct';
+      sbState.sortKey = defaultBroadSbSort(scan);
       sbState.sortDir = -1;
     } else {
       sbState.liq = '5cr';
@@ -5949,15 +5997,33 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     var box = $('sb-inspector');
     if (!row) { box.hidden = true; return; }
     box.hidden = false;
+    var isIpo = sbState.scan === 'recent_ipo';
     var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
-    var pos = sbCalcPos(row);
-    $('sb-ins-title').textContent = row.sym + ' · Rs ' + num(row.c, 2) + ' (' + pct(row.pct) + (row.w5_pct != null ? (' · 1W ' + pct(row.w5_pct)) : '') + ')' + (row.fno ? ' · F&O' : '');
-    $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '') + ' · Cls Pos ' + num(row.rpos, 1) + '% · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
+    var hasPrice = row.c != null;
+    var pos = hasPrice ? sbCalcPos(row) : {qty: 0, val: 0, allocPct: 0};
+    $('sb-ins-title').textContent = row.sym
+      + (hasPrice ? (' · Rs ' + num(row.c, 2) + (row.pct != null ? (' (' + pct(row.pct) + ')') : '') + (row.w5_pct != null ? (' · 1W ' + pct(row.w5_pct)) : '')) : ' · Awaiting EOD Bhavcopy')
+      + (row.fno ? ' · F&O' : '');
+    if (isIpo) {
+      $('sb-ins-sub').textContent = (row.company || row.sym) + ' · ' + (row.list_type || 'New Listing')
+        + ' · Listed ' + (row.list_date ? day(row.list_date, true) : '—')
+        + (row.days_listed != null ? (' (' + row.days_listed + 'd ago)') : '')
+        + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '')
+        + (row.sec && row.sec !== '—' ? (' · ' + row.sec) : '');
+    } else {
+      $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '') + ' · Cls Pos ' + num(row.rpos, 1) + '% · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
+    }
     $('sb-ins-nse').href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(row.sym + '-EQ') + '&interval=1D';
     $('sb-ins-tv').href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + row.sym);
     $('sb-ins-scr').href = 'https://www.screener.in/company/' + encodeURIComponent(row.sym) + '/';
 
-    var metaItems = [
+    var metaItems = isIpo ? [
+      {k: row.list_type === 'Demerger (Ex)' ? 'From Ex-Date %' : 'From List Close %', v: row.from_list_pct != null ? pct(row.from_list_pct) : '—'},
+      {k: 'Post-List High', v: row.post_high != null ? ('Rs ' + num(row.post_high, 2)) : '—'},
+      {k: 'Off High %', v: row.from_high_pct != null ? pct(row.from_high_pct) : '—'},
+      {k: 'Trading Bars', v: row.bars != null ? (row.bars + ' sessions') : '—'},
+      {k: 'Avg Turnover', v: row.avg_turn_cr ? ('Rs ' + num(row.avg_turn_cr, 2) + ' Cr') : '—'}
+    ] : [
       {k: sbState.scan.indexOf('ant') !== -1 ? 'Trigger Price' : 'Entry Ref (Close)', v: 'Rs ' + num(row.trig, 2)},
       {k: isShort ? 'Stop (Day High)' : 'Stop (Day Low)', v: 'Rs ' + num(row.stop, 2)},
       {k: 'Stop Distance', v: num(row.risk_pct, 2) + '%'},
@@ -5978,11 +6044,34 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   }
   function renderSbTable() {
     var rows = getSbFilteredRows();
+    var isIpo = sbState.scan === 'recent_ipo';
     var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
     var isAnt = sbState.scan === 'bull_ant' || sbState.scan === 'bear_ant';
-    $('sb-scan-count').textContent = 'Showing ' + rows.length + ' matching setups (click a row for checklist & chart links)';
+    var ipoBar = $('sb-ipo-filters');
+    if (ipoBar) {
+      ipoBar.hidden = !isIpo;
+      if (isIpo) renderSbIpoTypeCounts();
+    }
+    $('sb-scan-count').textContent = isIpo
+      ? ('Showing ' + rows.length + ' recent 3-month listings / demergers (click a row for checklist & chart links)')
+      : ('Showing ' + rows.length + ' matching setups (click a row for checklist & chart links)');
 
-    var cols = [
+    var cols = isIpo ? [
+      ['sym', 'Symbol / Company'],
+      ['list_type', 'Type'],
+      ['list_date', 'List / Ex Date'],
+      ['mcap_cr', 'MCap (Cr)'],
+      ['c', 'Close'],
+      ['pct', '1D %'],
+      ['from_list_pct', 'From List %'],
+      ['from_high_pct', 'Off High %'],
+      ['rpos', 'Cls Pos %'],
+      [null, 'Trend'],
+      ['turn_cr', 'Turn (Cr)'],
+      ['avg_turn_cr', 'Avg Turn'],
+      ['score', 'Base Score'],
+      [null, 'Signals']
+    ] : [
       ['sym', 'Symbol / Sector'],
       ['mcap_cr', 'MCap (Cr)'],
       ['c', 'Close'],
@@ -6005,14 +6094,14 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     thead.replaceChildren();
     var hr = el('tr');
     cols.forEach(function (c) {
-      var isLeft = c[0] === 'sym' || c[1] === 'Signals' || c[1] === '15D Trend';
+      var isLeft = c[0] === 'sym' || c[0] === 'list_type' || c[0] === 'list_date' || c[1] === 'Signals' || c[1] === '15D Trend' || c[1] === 'Trend';
       var txt = c[1] + (c[0] && sbState.sortKey === c[0] ? (sbState.sortDir > 0 ? ' ↑' : ' ↓') : '');
       var th = el('th', (isLeft ? 'left' : 'num') + (c[0] ? ' sortable' : ''), txt);
       if (c[0]) {
         th.style.cursor = 'pointer';
         th.onclick = function () {
           if (sbState.sortKey === c[0]) sbState.sortDir = -sbState.sortDir;
-          else { sbState.sortKey = c[0]; sbState.sortDir = c[0] === 'sym' ? 1 : -1; }
+          else { sbState.sortKey = c[0]; sbState.sortDir = (c[0] === 'sym' || c[0] === 'list_type') ? 1 : -1; }
           renderSbTable();
         };
       }
@@ -6022,7 +6111,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
 
     if (!rows.length) {
       var trE = el('tr');
-      var tdE = el('td', 'left', 'No setups match the current liquidity / A-score / search filters.');
+      var tdE = el('td', 'left', isIpo ? 'No recent IPOs or demerged stocks match the current filters.' : 'No setups match the current liquidity / A-score / search filters.');
       tdE.colSpan = cols.length;
       tdE.style.padding = '20px';
       tdE.style.color = 'var(--muted)';
@@ -6048,7 +6137,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
         topLine.appendChild(el('span', 'sb-tag fno', 'F&O'));
       }
       tdSym.appendChild(topLine);
-      tdSym.appendChild(el('div', 'sb-sym-sub', r.sec || '—'));
+      tdSym.appendChild(el('div', 'sb-sym-sub', isIpo ? (r.company || r.sec || '—') : (r.sec || '—')));
 
       var tdSpark = el('td', 'sb-spark');
       tdSpark.innerHTML = sbSparkSvg(r.spark, isShort);
@@ -6057,15 +6146,40 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       var tagWrap = el('div', 'sb-tags');
       (r.tags || []).forEach(function (t) {
         var cls = 'sb-tag';
-        if (t.indexOf('Ext') !== -1 || t.indexOf('Mega') !== -1 || t.indexOf('Gap') !== -1) cls += ' warn';
-        else if (t.indexOf('BO') !== -1 || t === 'TI65+' || t === 'DT' || t === 'NR Coil') cls += ' good';
-        else if (t.indexOf('BD') !== -1 || t === 'TI65-' || t === 'Bear Coil') cls += ' bad';
+        if (t.indexOf('Ext') !== -1 || t.indexOf('Mega') !== -1 || t.indexOf('Gap') !== -1 || t.indexOf('Demerger') !== -1) cls += ' warn';
+        else if (t.indexOf('BO') !== -1 || t === 'TI65+' || t === 'DT' || t === 'NR Coil' || t === 'IPO' || t === 'Near High' || t.indexOf('List +') === 0) cls += ' good';
+        else if (t.indexOf('BD') !== -1 || t === 'TI65-' || t === 'Bear Coil' || t.indexOf('List -') === 0) cls += ' bad';
         tagWrap.appendChild(el('span', cls, t));
       });
       tdTags.appendChild(tagWrap);
 
+      var rposCls = r.rpos == null ? 'num' : r.rpos >= 70 ? 'cell-pos' : r.rpos <= 25 ? 'cell-neg' : 'num';
+      if (isIpo) {
+        var ipoScoreCls = r.score >= 4 ? 'cell-pos' : r.score <= 1 ? 'cell-neg' : 'num';
+        var ltCls = (r.list_type === 'Demerger' || r.list_type === 'Demerger (Ex)') ? 'sb-tag warn' : (r.list_type === 'IPO' ? 'sb-tag good' : 'sb-tag');
+        var tdType = el('td', 'left');
+        tdType.appendChild(el('span', ltCls, r.list_type || 'New Listing'));
+        var tdLd = el('td', 'left', (r.list_date ? day(r.list_date, true) : '—') + (r.days_listed != null ? (' · ' + r.days_listed + 'd') : ''));
+        tr.append(
+          tdSym,
+          tdType,
+          tdLd,
+          makeMonNumTd(r.mcap_cr, 0, false),
+          makeMonNumTd(r.c, 2, false),
+          makeMonNumTd(r.pct, 2, true),
+          makeMonNumTd(r.from_list_pct, 2, true),
+          makeMonNumTd(r.from_high_pct, 2, true),
+          el('td', rposCls, r.rpos != null ? (num(r.rpos, 1) + '%') : '—'),
+          tdSpark,
+          makeMonNumTd(r.turn_cr, 1, false),
+          makeMonNumTd(r.avg_turn_cr, 1, false),
+          el('td', ipoScoreCls, r.score + '/' + r.max_score),
+          tdTags
+        );
+        return tr;
+      }
+
       var scoreCls = r.score >= 6 ? 'cell-pos' : r.score <= 3 ? 'cell-neg' : 'num';
-      var rposCls = r.rpos >= 70 ? 'cell-pos' : r.rpos <= 25 ? 'cell-neg' : 'num';
       tr.append(
         tdSym,
         makeMonNumTd(r.mcap_cr, 0, false),
@@ -6196,16 +6310,33 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   function exportSbCsv() {
     var rows = getSbFilteredRows();
     if (!rows.length) return;
-    var lines = ['Symbol,Sector,FnO,MCap_Cr,Close,Pct_1D,Pct_1W,OpenToClose_Pct,Cls_Pos_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
-    rows.forEach(function (r) {
-      var pos = sbCalcPos(r);
-      lines.push([
-        r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO', r.mcap_cr != null ? r.mcap_cr : '',
-        r.c, r.pct, r.w5_pct != null ? r.w5_pct : '', r.oc_pct, r.rpos, r.turn_cr, r.vx20, r.ti65, r.dt,
-        r.trig, r.stop, r.risk_pct, pos.qty, Math.round(pos.val), r.score + '/' + r.max_score,
-        '"' + (r.tags || []).join('; ') + '"'
-      ].join(','));
-    });
+    var lines;
+    if (sbState.scan === 'recent_ipo') {
+      lines = ['Symbol,Company,List_Type,List_Date,Days_Listed,Sector,FnO,MCap_Cr,Close,Pct_1D,From_List_Pct,Off_High_Pct,Post_List_High,Cls_Pos_Pct,Turn_Cr,Avg_Turn_Cr,Base_Score,Tags'];
+      rows.forEach(function (r) {
+        lines.push([
+          r.sym, '"' + String(r.company || '').replace(/"/g, '""') + '"', '"' + String(r.list_type || '').replace(/"/g, '""') + '"',
+          r.list_date || '', r.days_listed != null ? r.days_listed : '',
+          '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO', r.mcap_cr != null ? r.mcap_cr : '',
+          r.c != null ? r.c : '', r.pct != null ? r.pct : '',
+          r.from_list_pct != null ? r.from_list_pct : '', r.from_high_pct != null ? r.from_high_pct : '',
+          r.post_high != null ? r.post_high : '', r.rpos != null ? r.rpos : '',
+          r.turn_cr != null ? r.turn_cr : '', r.avg_turn_cr != null ? r.avg_turn_cr : '',
+          r.score + '/' + r.max_score, '"' + (r.tags || []).join('; ') + '"'
+        ].join(','));
+      });
+    } else {
+      lines = ['Symbol,Sector,FnO,MCap_Cr,Close,Pct_1D,Pct_1W,OpenToClose_Pct,Cls_Pos_Pct,Turnover_Cr,Vol_x20D,TI65,DT_252,Trigger,Stop,Risk_Pct,Shares,Pos_Value_Rs,A_Score,Tags'];
+      rows.forEach(function (r) {
+        var pos = sbCalcPos(r);
+        lines.push([
+          r.sym, '"' + String(r.sec || '').replace(/"/g, '""') + '"', r.fno ? 'YES' : 'NO', r.mcap_cr != null ? r.mcap_cr : '',
+          r.c, r.pct, r.w5_pct != null ? r.w5_pct : '', r.oc_pct, r.rpos, r.turn_cr, r.vx20, r.ti65, r.dt,
+          r.trig, r.stop, r.risk_pct, pos.qty, Math.round(pos.val), r.score + '/' + r.max_score,
+          '"' + (r.tags || []).join('; ') + '"'
+        ].join(','));
+      });
+    }
     var blob = new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8;'});
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -6258,6 +6389,17 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     $('sb-tc-btn').setAttribute('aria-expanded', 'false');
   };
   $('sb-retry-btn').onclick = function () { sbState.initialized = false; initStockbee(); };
+  var sbIpoBtns = $('sb-ipo-filters').querySelectorAll('button[data-ipotype]');
+  for (var ipi = 0; ipi < sbIpoBtns.length; ipi++) {
+    (function (btn) {
+      btn.onclick = function () {
+        sbState.ipoType = btn.getAttribute('data-ipotype') || 'all';
+        sbState.selSym = null;
+        for (var j = 0; j < sbIpoBtns.length; j++) sbIpoBtns[j].classList.toggle('active', sbIpoBtns[j] === btn);
+        renderSbTable();
+      };
+    })(sbIpoBtns[ipi]);
+  }
   var sbSubBtns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
   for (var sbi = 0; sbi < sbSubBtns.length; sbi++) {
     (function (btn) {
@@ -6266,7 +6408,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
         sbState.scan = btn.getAttribute('data-sbscan');
         sbState.selSym = null;
         if (wasBroad !== isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
-        else if (isBroadSbScan(sbState.scan)) { sbState.sortKey = sbState.scan === 'wk_mover' ? 'w5_pct' : sbState.scan === 'fno_strong' ? 'rpos' : 'pct'; sbState.sortDir = -1; }
+        else if (isBroadSbScan(sbState.scan)) { sbState.sortKey = defaultBroadSbSort(sbState.scan); sbState.sortDir = -1; }
         for (var j = 0; j < sbSubBtns.length; j++) {
           var on = sbSubBtns[j] === btn;
           sbSubBtns[j].classList.toggle('active', on);
@@ -6537,6 +6679,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     scans.liq_500cr.sort(function (a, b) { return b.pct - a.pct; });
     scans.fno_strong.sort(function (a, b) { return (b.rpos - a.rpos) || (b.pct - a.pct); });
     scans.wk_mover.sort(function (a, b) { return ((b.w5_pct || 0) - (a.w5_pct || 0)) || (b.avg_turn_cr - a.avg_turn_cr); });
+    scans.recent_ipo = (eod.scans && eod.scans.recent_ipo) ? eod.scans.recent_ipo.slice() : [];
 
     var verdictCopy = JSON.parse(JSON.stringify(eod.verdict || {}));
     if (verdictCopy.metrics) {
@@ -7041,7 +7184,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     sbState.initialized = true;
     $('sb-error').hidden = true;
     var params = readParams();
-    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong', 'wk_mover'].indexOf(params.sbscan) !== -1) {
+    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong', 'wk_mover', 'recent_ipo'].indexOf(params.sbscan) !== -1) {
       sbState.scan = params.sbscan;
       if (isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
     }
@@ -7991,6 +8134,24 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       fetchLiveQuotes();
       startLiveTimer();
     }).catch(function () {
+      $('live-error').hidden = false;
+    });
+  }
+
+  function init() {
+    var params = readParams();
+    if (params.view === 'fii-dii') setView('fii', true);
+    else if (params.view === 'monitor') setView('monitor', true);
+    else if (params.view === 'stockbee') setView('stockbee', true);
+    else if (params.view === 'live') setView('live', true);
+    else initGainers();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
+catch(function () {
       $('live-error').hidden = false;
     });
   }

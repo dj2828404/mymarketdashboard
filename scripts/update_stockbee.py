@@ -6,6 +6,7 @@ import datetime as dt
 import io
 import json
 from pathlib import Path
+import re
 import warnings
 
 import numpy as np
@@ -17,11 +18,17 @@ STATE_PATH = CACHE_DIR / "monitor_state.npz"
 SECTORS_CACHE_PATH = CACHE_DIR / "nse_sectors.json"
 FNO_CACHE_PATH = CACHE_DIR / "fno_symbols.json"
 MCAP_CACHE_PATH = CACHE_DIR / "nse_mcap.json"
+LISTING_TYPES_CACHE_PATH = CACHE_DIR / "listing_types.json"
+EQUITY_L_CACHE_PATH = CACHE_DIR / "equity_l_recent.json"
 MONITOR_DAILY_PATH = ROOT / "docs" / "data" / "monitor" / "daily.json"
 OUT_DIR = ROOT / "docs" / "data" / "stockbee"
 
 FNO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 PR_ZIP_URL = "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip"
+EQUITY_L_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+NSE_HOME_URL = "https://www.nseindia.com"
+NSE_CIRCULARS_URL = "https://www.nseindia.com/api/circulars"
+NSE_CORP_ACTIONS_URL = "https://www.nseindia.com/api/corporates-corporateActions"
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -336,6 +343,463 @@ def build_stock_row(
         "checks": [{"k": k, "ok": ok} for k, ok in checks],
         "spark": spark,
     }
+
+
+def _norm_company_name(name: str) -> str:
+    s = str(name or "").lower()
+    s = re.sub(r"\(formerly[^)]*\)", " ", s)
+    s = re.sub(r"\b(limited|ltd|india|pvt|private|the)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def _parse_nse_date(raw: str) -> dt.date | None:
+    s = str(raw or "").strip()
+    for fmt in ("%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y", "%Y%m%d"):
+        try:
+            return dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def load_listing_types_cache(today: dt.date) -> tuple[dict[str, dict], dict[str, dict]]:
+    """Incrementally fetch NSE Listing circulars & demerger corporate actions, cached in data_cache/listing_types.json."""
+    cache: dict = {"last_fetched": "", "by_name": {}, "ex_demergers": {}}
+    if LISTING_TYPES_CACHE_PATH.exists():
+        try:
+            loaded = json.loads(LISTING_TYPES_CACHE_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                cache["last_fetched"] = str(loaded.get("last_fetched") or "")
+                cache["by_name"] = dict(loaded.get("by_name") or {})
+                cache["ex_demergers"] = dict(loaded.get("ex_demergers") or {})
+        except Exception:
+            pass
+
+    by_name: dict[str, dict] = cache["by_name"]
+    ex_demergers: dict[str, dict] = cache["ex_demergers"]
+
+    last_dt = _parse_nse_date(cache["last_fetched"]) if cache["last_fetched"] else None
+    if last_dt is None or (today - last_dt).days > 90 or not by_name:
+        circ_from = today - dt.timedelta(days=120)
+        ca_from = today - dt.timedelta(days=95)
+    else:
+        circ_from = last_dt - dt.timedelta(days=7)
+        ca_from = last_dt - dt.timedelta(days=14)
+
+    updated = False
+    try:
+        sess = requests.Session()
+        sess.headers.update({
+            "User-Agent": UA,
+            "Accept": "*/*",
+            "Accept-Language": "en-US,en;q=0.9",
+        })
+        sess.get(NSE_HOME_URL, timeout=10)
+        api_hdr = {"Referer": "https://www.nseindia.com/"}
+
+        # 1. Listing circulars -> exact IPO vs Demerger (Scheme of Arrangement) vs SME Migration vs New Listing
+        r_circ = sess.get(
+            NSE_CIRCULARS_URL,
+            params={"fromDate": circ_from.strftime("%d-%m-%Y"), "toDate": today.strftime("%d-%m-%Y")},
+            headers=api_hdr,
+            timeout=25,
+        )
+        if r_circ.status_code == 200:
+            rows = (r_circ.json() or {}).get("data") or []
+            for x in rows:
+                if str(x.get("circDepartment", "")).strip() != "Listing":
+                    continue
+                sub = str(x.get("sub", "")).strip()
+                if re.search(
+                    r"additional|preferential|esop|bonus|rights|warrant|ncd|bond|further|reissue|convertible|qib|qip|swap|allotment|delisting|trade for trade|revocation|suspension|sme ipo",
+                    sub,
+                    re.I,
+                ):
+                    continue
+                m = re.search(
+                    r"Listing of [Ee]quity [Ss]hares of\s+(.+?)(?:\s+on Capital Market|\s+pursuant to|\s*\((IPO|New [Ll]isting|Direct [Ll]isting)\)|$)",
+                    sub,
+                    re.I,
+                )
+                if not m:
+                    continue
+                comp_name = m.group(1).strip()
+                if re.search(r"scheme of arrangement|demerg", sub, re.I):
+                    ltype = "Demerger"
+                elif re.search(r"migration from sme", sub, re.I):
+                    ltype = "SME Migration"
+                elif re.search(r"\(\s*IPO\s*\)", sub, re.I):
+                    ltype = "IPO"
+                elif re.search(r"new listing|direct listing", sub, re.I):
+                    ltype = "New Listing"
+                else:
+                    ltype = "New Listing"
+                c_dt = _parse_nse_date(str(x.get("cirDate", "")))
+                key = _norm_company_name(comp_name)
+                if not key:
+                    continue
+                prev = by_name.get(key)
+                if not prev or prev.get("type") == "New Listing" or ltype in {"Demerger", "IPO", "SME Migration"}:
+                    by_name[key] = {
+                        "type": ltype,
+                        "cir_date": c_dt.isoformat() if c_dt else "",
+                        "name": comp_name,
+                        "sub": sub,
+                    }
+            updated = True
+
+        # 2. Corporate Actions -> ex-demerger parent stocks (e.g., KMSUGAR, VERANDA, BHAGYANGR)
+        r_ca = sess.get(
+            NSE_CORP_ACTIONS_URL,
+            params={
+                "index": "equities",
+                "from_date": ca_from.strftime("%d-%m-%Y"),
+                "to_date": today.strftime("%d-%m-%Y"),
+            },
+            headers=api_hdr,
+            timeout=15,
+        )
+        if r_ca.status_code == 200:
+            ca_rows = r_ca.json()
+            if isinstance(ca_rows, list):
+                for x in ca_rows:
+                    subj = str(x.get("subject", "")).strip()
+                    if not re.search(r"demerg|spin[- ]?off", subj, re.I):
+                        continue
+                    sym = str(x.get("symbol", "")).strip().upper()
+                    ex_dt = _parse_nse_date(str(x.get("exDate", "")))
+                    if sym and ex_dt:
+                        ex_demergers[sym] = {
+                            "ex_date": ex_dt.isoformat(),
+                            "comp": str(x.get("comp", "")).strip(),
+                            "subject": subj,
+                        }
+                updated = True
+    except Exception as exc:
+        log(f"  Listing types refresh skipped (using cache): {exc}")
+
+    # Prune entries older than 180 days so cache stays tiny
+    prune_cut = (today - dt.timedelta(days=180)).isoformat()
+    by_name = {k: v for k, v in by_name.items() if not v.get("cir_date") or v["cir_date"] >= prune_cut}
+    ex_demergers = {k: v for k, v in ex_demergers.items() if v.get("ex_date", "") >= prune_cut}
+
+    if updated:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        LISTING_TYPES_CACHE_PATH.write_text(
+            json.dumps(
+                {
+                    "last_fetched": today.isoformat(),
+                    "by_name": by_name,
+                    "ex_demergers": ex_demergers,
+                },
+                separators=(",", ":"),
+                sort_keys=True,
+            ),
+            encoding="utf-8",
+        )
+    return by_name, ex_demergers
+
+
+def load_recent_equity_l(cutoff: dt.date) -> list[dict]:
+    """Fetch official NSE EQUITY_L.csv and return EQ/BE listings with DATE OF LISTING >= cutoff."""
+    rows: list[dict] = []
+    try:
+        r = requests.get(EQUITY_L_URL, headers={"User-Agent": UA}, timeout=15)
+        if r.status_code == 200 and "DATE OF LISTING" in r.text:
+            rdr = csv.DictReader(io.StringIO(r.text))
+            for raw in rdr:
+                item = {k.strip(): str(v or "").strip() for k, v in raw.items()}
+                sym = item.get("SYMBOL", "").upper()
+                ser = item.get("SERIES", "").upper()
+                comp = item.get("NAME OF COMPANY", "")
+                if not sym or ser not in {"EQ", "BE"}:
+                    continue
+                if re.search(r"-RE\d*$", sym) or comp.endswith("-RE"):
+                    continue
+                dol = _parse_nse_date(item.get("DATE OF LISTING", ""))
+                if dol is None or dol < cutoff:
+                    continue
+                rows.append({
+                    "sym": sym,
+                    "company": comp,
+                    "series": ser,
+                    "list_date": dol.isoformat(),
+                })
+            if rows:
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                EQUITY_L_CACHE_PATH.write_text(json.dumps(rows, separators=(",", ":")), encoding="utf-8")
+                return rows
+    except Exception as exc:
+        log(f"  EQUITY_L.csv fetch skipped (using cache): {exc}")
+    if EQUITY_L_CACHE_PATH.exists():
+        try:
+            cached = json.loads(EQUITY_L_CACHE_PATH.read_text(encoding="utf-8"))
+            return [x for x in cached if str(x.get("list_date", "")) >= cutoff.isoformat()]
+        except Exception:
+            pass
+    return rows
+
+
+def _classify_listing(comp_name: str, by_name: dict[str, dict]) -> tuple[str, str]:
+    key = _norm_company_name(comp_name)
+    if key in by_name:
+        v = by_name[key]
+        return str(v.get("type") or "New Listing"), str(v.get("sub") or "")
+    if len(key) >= 6:
+        for ck, cv in by_name.items():
+            if len(ck) >= 6 and (ck.startswith(key) or key.startswith(ck)):
+                return str(cv.get("type") or "New Listing"), str(cv.get("sub") or "")
+    return "New Listing", ""
+
+
+def build_recent_ipo_demerged(
+    symbols: list[str],
+    dates: list[str],
+    O: np.ndarray,
+    H: np.ndarray,
+    L: np.ndarray,
+    C: np.ndarray,
+    T: np.ndarray,
+    V: np.ndarray,
+    sector_map: dict[str, str],
+    fno_syms: set[str],
+    mcap_map: dict[str, float],
+) -> list[dict]:
+    """Build recent 3-month (~92 calendar day) IPO, newly listed Demerger, and ex-demerger stock list."""
+    as_of_dt = dt.date.fromisoformat(dates[-1])
+    ist_today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
+    ref_today = max(as_of_dt, ist_today)
+    cutoff = ref_today - dt.timedelta(days=92)
+
+    by_name, ex_demergers = load_listing_types_cache(ref_today)
+    eq_recent = load_recent_equity_l(cutoff)
+    sym_to_idx = {s: idx for idx, s in enumerate(symbols)}
+
+    entries: list[dict] = []
+    seen_syms: set[str] = set()
+    for item in eq_recent:
+        sym = item["sym"]
+        ltype, lsub = _classify_listing(item["company"], by_name)
+        seen_syms.add(sym)
+        entries.append({
+            "sym": sym,
+            "company": item["company"],
+            "list_date": item["list_date"],
+            "list_type": ltype,
+            "note": lsub,
+        })
+
+    for sym, ex_info in ex_demergers.items():
+        ex_date = str(ex_info.get("ex_date") or "")
+        if not ex_date or ex_date < cutoff.isoformat() or sym in seen_syms:
+            continue
+        seen_syms.add(sym)
+        entries.append({
+            "sym": sym,
+            "company": str(ex_info.get("comp") or sym),
+            "list_date": ex_date,
+            "list_type": "Demerger (Ex)",
+            "note": str(ex_info.get("subject") or "Demerger"),
+        })
+
+    out: list[dict] = []
+    for ent in entries:
+        sym = ent["sym"]
+        ld_iso = ent["list_date"]
+        ld_dt = dt.date.fromisoformat(ld_iso)
+        days_listed = max((ref_today - ld_dt).days, 0)
+        ltype = ent["list_type"]
+        idx = sym_to_idx.get(sym)
+
+        mcap_cr = mcap_map.get(sym)
+        sec = sector_map.get(sym, "—")
+        is_fno = sym in fno_syms
+
+        if idx is None:
+            # Newly listed / upcoming before EOD bhavcopy arrived
+            tags = [ltype, "Awaiting EOD"]
+            out.append({
+                "sym": sym,
+                "company": ent["company"],
+                "list_date": ld_iso,
+                "days_listed": days_listed,
+                "list_type": ltype,
+                "sec": sec,
+                "fno": is_fno,
+                "mcap_cr": mcap_cr,
+                "c": None,
+                "o": None,
+                "h": None,
+                "l": None,
+                "pct": None,
+                "w5_pct": None,
+                "oc_pct": None,
+                "gap_pct": None,
+                "rpos": None,
+                "turn_cr": 0.0,
+                "avg_turn_cr": 0.0,
+                "vx20": None,
+                "vx50": None,
+                "ti65": None,
+                "dt": None,
+                "atr_pct": None,
+                "from_list_pct": None,
+                "from_high_pct": None,
+                "post_high": None,
+                "bars": 0,
+                "trig": None,
+                "stop": None,
+                "risk_pct": 0.0,
+                "score": 0,
+                "max_score": 5,
+                "tags": tags,
+                "checks": [
+                    {"k": "Above listing / ex-date close", "ok": False},
+                    {"k": "Near post-list high (within 10%)", "ok": False},
+                    {"k": "Strong close (>=70% of range)", "ok": False},
+                    {"k": "Liquid (>= Rs 5 Cr avg turn)", "ok": False},
+                    {"k": "Up today (1D % > 0)", "ok": False},
+                ],
+                "spark": [],
+            })
+            continue
+
+        # Slice bars on/after listing date (small -5d grace for newly listed; exact >= for Ex-demerger)
+        start_iso = ld_iso if ltype == "Demerger (Ex)" else (ld_dt - dt.timedelta(days=5)).isoformat()
+        valid_mask = np.isfinite(C[:, idx]) & (C[:, idx] > 0) & (T[:, idx] > 0)
+        all_valid_idx = np.flatnonzero(valid_mask)
+        if all_valid_idx.size == 0:
+            continue
+        post_idx = np.array([k for k in all_valid_idx if dates[k] >= start_iso], dtype=int)
+        if post_idx.size == 0:
+            post_idx = all_valid_idx[-1:]
+
+        last_k = int(all_valid_idx[-1])
+        c_now = float(C[last_k, idx])
+        o_now = float(O[last_k, idx]) if np.isfinite(O[last_k, idx]) else c_now
+        h_now = float(H[last_k, idx]) if np.isfinite(H[last_k, idx]) else c_now
+        l_now = float(L[last_k, idx]) if np.isfinite(L[last_k, idx]) else c_now
+        t_now = float(T[last_k, idx])
+        v_now = float(V[last_k, idx])
+
+        # Previous close if available
+        pct = None
+        gap_pct = None
+        if all_valid_idx.size >= 2:
+            prev_k = int(all_valid_idx[-2])
+            c_prev = float(C[prev_k, idx])
+            if c_prev > 0:
+                pct = round((c_now / c_prev - 1.0) * 100.0, 2)
+                gap_pct = round((o_now / c_prev - 1.0) * 100.0, 2)
+
+        oc_pct = round(((c_now - o_now) / o_now * 100.0), 2) if o_now > 0 else 0.0
+        hl_span = h_now - l_now
+        rpos = round(((c_now - l_now) / hl_span * 100.0), 1) if hl_span > 0 else 50.0
+
+        w5_pct = None
+        if all_valid_idx.size >= 6:
+            c_w5 = float(C[int(all_valid_idx[-6]), idx])
+            if c_w5 > 0:
+                w5_pct = round((c_now / c_w5 - 1.0) * 100.0, 2)
+
+        first_k = int(post_idx[0])
+        first_c = float(C[first_k, idx])
+        from_list_pct = round((c_now / first_c - 1.0) * 100.0, 2) if (first_c > 0 and post_idx.size >= 1) else 0.0
+        post_high_arr = H[post_idx, idx]
+        post_high = float(np.nanmax(post_high_arr)) if np.any(np.isfinite(post_high_arr)) else c_now
+        post_high = max(post_high, h_now, c_now)
+        from_high_pct = round((c_now / post_high - 1.0) * 100.0, 2) if post_high > 0 else 0.0
+
+        t_win = T[all_valid_idx[-20:], idx]
+        avg_turn_cr = round(float(np.nanmean(t_win)) / 100.0, 2)
+        turn_cr = round(t_now / 100.0, 2)
+
+        vx20 = None
+        if all_valid_idx.size >= 2:
+            v_prev_win = V[all_valid_idx[-21:-1], idx]
+            avgv = float(np.nanmean(v_prev_win)) if v_prev_win.size else 0.0
+            if avgv > 0:
+                vx20 = round(v_now / avgv, 2)
+
+        ti65 = None
+        if all_valid_idx.size >= 65:
+            c_slice = C[all_valid_idx[-65:], idx]
+            s7 = float(np.nanmean(c_slice[-7:]))
+            s65 = float(np.nanmean(c_slice))
+            if s65 > 0:
+                ti65 = round(s7 / s65, 3)
+
+        stop = l_now
+        risk_per_sh = c_now - stop
+        if risk_per_sh <= 0:
+            risk_per_sh = max(c_now * 0.01, 0.05)
+            stop = round(c_now - risk_per_sh, 2)
+        risk_pct = round((risk_per_sh / c_now * 100.0), 2) if c_now > 0 else 0.0
+
+        spark = [round(float(C[int(k), idx]), 2) for k in post_idx[-15:]]
+
+        checks = [
+            ("Above listing / ex-date close", from_list_pct >= 0.0),
+            ("Near post-list high (within 10%)", from_high_pct >= -10.0),
+            ("Strong close (>=70% of range)", rpos >= 70.0),
+            ("Liquid (>= Rs 5 Cr avg turn)", avg_turn_cr >= 5.0),
+            ("Up today (1D % > 0)", pct is not None and pct > 0.0),
+        ]
+        score = sum(1 for _, ok in checks if ok)
+
+        tags = [ltype]
+        if days_listed <= 7:
+            tags.append("New <=7D")
+        if from_high_pct >= -5.0 and post_idx.size >= 3:
+            tags.append("Near High")
+        if from_list_pct >= 20.0:
+            tags.append(f"List +{from_list_pct:.0f}%")
+        elif from_list_pct <= -15.0:
+            tags.append(f"List {from_list_pct:.0f}%")
+        if vx20 is not None and vx20 >= 1.5:
+            tags.append("Vol >=1.5x")
+
+        out.append({
+            "sym": sym,
+            "company": ent["company"],
+            "list_date": ld_iso,
+            "days_listed": days_listed,
+            "list_type": ltype,
+            "sec": sec,
+            "fno": is_fno,
+            "mcap_cr": mcap_cr,
+            "c": round(c_now, 2),
+            "o": round(o_now, 2),
+            "h": round(h_now, 2),
+            "l": round(l_now, 2),
+            "pct": pct,
+            "w5_pct": w5_pct,
+            "oc_pct": oc_pct,
+            "gap_pct": gap_pct,
+            "rpos": rpos,
+            "turn_cr": turn_cr,
+            "avg_turn_cr": avg_turn_cr,
+            "vx20": vx20,
+            "vx50": None,
+            "ti65": ti65,
+            "dt": None,
+            "atr_pct": None,
+            "from_list_pct": from_list_pct,
+            "from_high_pct": from_high_pct,
+            "post_high": round(post_high, 2),
+            "bars": int(post_idx.size),
+            "trig": round(c_now, 2),
+            "stop": round(stop, 2),
+            "risk_pct": risk_pct,
+            "score": score,
+            "max_score": len(checks),
+            "tags": tags,
+            "checks": [{"k": k, "ok": ok} for k, ok in checks],
+            "spark": spark,
+        })
+
+    out.sort(key=lambda r: (r["list_date"], r["turn_cr"]), reverse=True)
+    return out
 
 
 def run_scanners() -> dict:
@@ -698,8 +1162,11 @@ def run_scanners() -> dict:
     liq_500cr.sort(key=lambda r: (-r["pct"], -r["turn_cr"], -(r["mcap_cr"] or 0.0)))
     fno_strong.sort(key=lambda r: (-r["rpos"], -r["pct"], -r["vx20"]))
     wk_mover.sort(key=lambda r: (-(r["w5_pct"] or 0.0), -r["avg_turn_cr"], -r["pct"]))
+    recent_ipo = build_recent_ipo_demerged(
+        symbols, dates, O, H, L, C, T, V, sector_map, fno_syms, mcap_map
+    )
 
-    # Cap signal-burst lists at 120 rows; keep full broad lists (F&O, >=5Cr/>500Cr MCap, F&O Strong Close)
+    # Cap signal-burst lists at 120 rows; keep full broad lists (F&O, >=5Cr/>500Cr MCap, F&O Strong Close, Recent IPO/Demerged)
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "date": dates[-1],
@@ -717,6 +1184,7 @@ def run_scanners() -> dict:
             "liq_500cr": len(liq_500cr),
             "fno_strong": len(fno_strong),
             "wk_mover": len(wk_mover),
+            "recent_ipo": len(recent_ipo),
         },
         "scans": {
             "bull_mb": bull_mb[:120],
@@ -728,6 +1196,7 @@ def run_scanners() -> dict:
             "liq_500cr": liq_500cr,
             "fno_strong": fno_strong,
             "wk_mover": wk_mover,
+            "recent_ipo": recent_ipo,
         },
     }
     return payload
@@ -852,7 +1321,7 @@ def main() -> None:
         f"verdict='{payload['verdict']['verdict']}' | "
         f"bull_mb={c['bull_mb']}, bull_ant={c['bull_ant']}, ep={c['ep_shock']}, "
         f"bear_bd={c['bear_bd']}, bear_ant={c['bear_ant']}, "
-        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']}, wk_mover={c['wk_mover']} | saved {sz_kb:.1f} KB"
+        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']}, wk_mover={c['wk_mover']}, recent_ipo={c['recent_ipo']} | saved {sz_kb:.1f} KB"
     )
 
 
