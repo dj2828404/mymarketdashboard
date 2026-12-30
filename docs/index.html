@@ -1693,6 +1693,15 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="liq_500cr">5Cr+ Vol &amp; &gt;500Cr MCap</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="fno_strong">F&amp;O Strong Close (&gt;=70%)</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="wk_mover">Weekly Movers (&gt;=10%)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="recent_ipo">Mainboard IPO / Demerged (90D)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-sbscan="recent_sme">SME IPOs (90D)</button>
+  </div>
+  <div class="pill-bar" id="sb-ipo-filters" hidden role="tablist" aria-label="Filter Mainboard listings by type" style="margin-bottom:10px;flex-wrap:wrap">
+    <button type="button" class="pill-btn active" data-ipotype="all">All</button>
+    <button type="button" class="pill-btn" data-ipotype="IPO">IPO</button>
+    <button type="button" class="pill-btn" data-ipotype="demerger">Demerger</button>
+    <button type="button" class="pill-btn" data-ipotype="SME Migration">SME → Main</button>
+    <button type="button" class="pill-btn" data-ipotype="New Listing">New Listing</button>
   </div>
   <div class="fii-scroll" style="max-height:540px">
     <table class="fii-table" id="sb-table">
@@ -1778,7 +1787,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   </div>
 
   <div class="guide-section">
-    <h3>4. All 9 Scanner Tabs (What Each List Finds)</h3>
+    <h3>4. All 11 Scanner Tabs (What Each List Finds)</h3>
     <div class="guide-table-wrap">
       <table class="guide-table">
         <thead><tr><th>Scanner Tab</th><th>What It Screens For</th><th>Best Use</th></tr></thead>
@@ -1792,6 +1801,8 @@ details.fii-mood-help summary:hover{color:var(--fg)}
           <tr><td>5Cr+ Vol &amp; &gt;500Cr MCap</td><td>All liquid NSE stocks with 20D average turnover <code>&gt;= Rs 5 Cr</code> and NSE Market Cap <code>&gt; Rs 500 Cr</code>.</td><td>Broad institutional universe view sorted by 1D move.</td></tr>
           <tr><td>F&amp;O Strong Close (&gt;=70%)</td><td>F&amp;O stocks finishing in the top 30% of today’s High–Low range (<code>Cls Pos % &gt;= 70%</code>).</td><td>Find institutional accumulation / strong closing demand among F&amp;O names.</td></tr>
           <tr><td>Weekly Movers (&gt;=10%)</td><td>Stocks with 20D avg turnover <code>&gt;= Rs 5 Cr</code> and <b>5-session return (1W %) &gt;= +10%</b>.</td><td>Track strongest weekly momentum leaders for pullback/flag setups.</td></tr>
+          <tr><td>Mainboard IPO / Demerged (90D)</td><td>Mainboard NSE EQ/BE stocks listed in the last ~3 months via <code>EQUITY_L.csv</code>, auto-tagged from NSE Listing circulars (<b>IPO</b>, <b>Demerger</b>, <b>SME Migration</b>, <b>New Listing</b>) plus ex-demerger parents (<b>Demerger (Ex)</b>). Shows <b>From List %</b> and <b>Off High %</b>.</td><td>Spot fresh Mainboard IPO bases and spin-off special situations.</td></tr>
+          <tr><td>SME IPOs (90D)</td><td>Separate list of NSE Emerge <b>SM / ST</b> IPOs listed in the last ~3 months via <code>SME_EQUITY_L.csv</code>, with daily OHLC, Turnover, <b>From List %</b>, <b>Off High %</b>, and 5-point base score (note: lower liquidity / lot-size trading).</td><td>Track newly listed SME IPOs separately from Mainboard stocks.</td></tr>
         </tbody>
       </table>
     </div>
@@ -5844,10 +5855,10 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   function getSbFilteredRows() {
     if (!sbState.data || !sbState.data.scans) return [];
     var rows = (sbState.data.scans[sbState.scan] || []).slice();
-    var isIpo = sbState.scan === 'recent_ipo';
+    var isMainIpo = sbState.scan === 'recent_ipo';
     var q = sbState.query.trim().toLowerCase();
     rows = rows.filter(function (r) {
-      if (isIpo && sbState.ipoType !== 'all') {
+      if (isMainIpo && sbState.ipoType !== 'all') {
         var lt = String(r.list_type || '');
         if (sbState.ipoType === 'demerger') {
           if (lt !== 'Demerger' && lt !== 'Demerger (Ex)') return false;
@@ -5959,7 +5970,8 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       liq_500cr: '5Cr+ Vol & >500Cr MCap',
       fno_strong: 'F&O Strong Close (>=70%)',
       wk_mover: 'Weekly Movers (>=10%)',
-      recent_ipo: 'Recent IPO / Demerged (90D)'
+      recent_ipo: 'Mainboard IPO / Demerged (90D)',
+      recent_sme: 'SME IPOs (90D)'
     };
     var btns = $('sb-subtabs').querySelectorAll('button[data-sbscan]');
     for (var i = 0; i < btns.length; i++) {
@@ -5970,10 +5982,10 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     renderSbIpoTypeCounts();
   }
   function isBroadSbScan(scan) {
-    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong' || scan === 'wk_mover' || scan === 'recent_ipo';
+    return scan === 'fno_list' || scan === 'liq_500cr' || scan === 'fno_strong' || scan === 'wk_mover' || scan === 'recent_ipo' || scan === 'recent_sme';
   }
   function defaultBroadSbSort(scan) {
-    if (scan === 'recent_ipo') return 'list_date';
+    if (scan === 'recent_ipo' || scan === 'recent_sme') return 'list_date';
     if (scan === 'wk_mover') return 'w5_pct';
     if (scan === 'fno_strong') return 'rpos';
     return 'pct';
@@ -5997,7 +6009,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     var box = $('sb-inspector');
     if (!row) { box.hidden = true; return; }
     box.hidden = false;
-    var isIpo = sbState.scan === 'recent_ipo';
+    var isIpo = sbState.scan === 'recent_ipo' || sbState.scan === 'recent_sme';
     var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
     var hasPrice = row.c != null;
     var pos = hasPrice ? sbCalcPos(row) : {qty: 0, val: 0, allocPct: 0};
@@ -6006,6 +6018,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       + (row.fno ? ' · F&O' : '');
     if (isIpo) {
       $('sb-ins-sub').textContent = (row.company || row.sym) + ' · ' + (row.list_type || 'New Listing')
+        + (row.series ? (' [' + row.series + ']') : '')
         + ' · Listed ' + (row.list_date ? day(row.list_date, true) : '—')
         + (row.days_listed != null ? (' (' + row.days_listed + 'd ago)') : '')
         + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '')
@@ -6013,7 +6026,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     } else {
       $('sb-ins-sub').textContent = (row.sec || 'NSE Equity') + (row.mcap_cr ? (' · MCap Rs ' + num(row.mcap_cr, 0) + ' Cr') : '') + ' · Cls Pos ' + num(row.rpos, 1) + '% · 20D Avg Turn Rs ' + num(row.avg_turn_cr, 1) + ' Cr · ATR ' + num(row.atr_pct, 1) + '%';
     }
-    $('sb-ins-nse').href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(row.sym + '-EQ') + '&interval=1D';
+    $('sb-ins-nse').href = 'https://charting.nseindia.in/?symbol=' + encodeURIComponent(row.sym + '-' + (row.series || 'EQ')) + '&interval=1D';
     $('sb-ins-tv').href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + row.sym);
     $('sb-ins-scr').href = 'https://www.screener.in/company/' + encodeURIComponent(row.sym) + '/';
 
@@ -6044,17 +6057,21 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   }
   function renderSbTable() {
     var rows = getSbFilteredRows();
-    var isIpo = sbState.scan === 'recent_ipo';
+    var isMainIpo = sbState.scan === 'recent_ipo';
+    var isSme = sbState.scan === 'recent_sme';
+    var isIpo = isMainIpo || isSme;
     var isShort = sbState.scan === 'bear_bd' || sbState.scan === 'bear_ant';
     var isAnt = sbState.scan === 'bull_ant' || sbState.scan === 'bear_ant';
     var ipoBar = $('sb-ipo-filters');
     if (ipoBar) {
-      ipoBar.hidden = !isIpo;
-      if (isIpo) renderSbIpoTypeCounts();
+      ipoBar.hidden = !isMainIpo;
+      if (isMainIpo) renderSbIpoTypeCounts();
     }
-    $('sb-scan-count').textContent = isIpo
-      ? ('Showing ' + rows.length + ' recent 3-month listings / demergers (click a row for checklist & chart links)')
-      : ('Showing ' + rows.length + ' matching setups (click a row for checklist & chart links)');
+    $('sb-scan-count').textContent = isSme
+      ? ('Showing ' + rows.length + ' recent 3-month NSE Emerge SME IPOs (click a row for checklist & chart links)')
+      : isMainIpo
+        ? ('Showing ' + rows.length + ' recent 3-month Mainboard listings / demergers (click a row for checklist & chart links)')
+        : ('Showing ' + rows.length + ' matching setups (click a row for checklist & chart links)');
 
     var cols = isIpo ? [
       ['sym', 'Symbol / Company'],
@@ -6311,7 +6328,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     var rows = getSbFilteredRows();
     if (!rows.length) return;
     var lines;
-    if (sbState.scan === 'recent_ipo') {
+    if (sbState.scan === 'recent_ipo' || sbState.scan === 'recent_sme') {
       lines = ['Symbol,Company,List_Type,List_Date,Days_Listed,Sector,FnO,MCap_Cr,Close,Pct_1D,From_List_Pct,Off_High_Pct,Post_List_High,Cls_Pos_Pct,Turn_Cr,Avg_Turn_Cr,Base_Score,Tags'];
       rows.forEach(function (r) {
         lines.push([
@@ -6680,6 +6697,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     scans.fno_strong.sort(function (a, b) { return (b.rpos - a.rpos) || (b.pct - a.pct); });
     scans.wk_mover.sort(function (a, b) { return ((b.w5_pct || 0) - (a.w5_pct || 0)) || (b.avg_turn_cr - a.avg_turn_cr); });
     scans.recent_ipo = (eod.scans && eod.scans.recent_ipo) ? eod.scans.recent_ipo.slice() : [];
+    scans.recent_sme = (eod.scans && eod.scans.recent_sme) ? eod.scans.recent_sme.slice() : [];
 
     var verdictCopy = JSON.parse(JSON.stringify(eod.verdict || {}));
     if (verdictCopy.metrics) {
@@ -7184,7 +7202,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     sbState.initialized = true;
     $('sb-error').hidden = true;
     var params = readParams();
-    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong', 'wk_mover', 'recent_ipo'].indexOf(params.sbscan) !== -1) {
+    if (params.sbscan && ['bull_mb', 'bull_ant', 'ep_shock', 'bear_bd', 'bear_ant', 'fno_list', 'liq_500cr', 'fno_strong', 'wk_mover', 'recent_ipo', 'recent_sme'].indexOf(params.sbscan) !== -1) {
       sbState.scan = params.sbscan;
       if (isBroadSbScan(sbState.scan)) applySbTabFilterDefaults(sbState.scan);
     }

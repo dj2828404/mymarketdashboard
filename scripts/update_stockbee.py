@@ -1,6 +1,7 @@
 """Generate Stockbee EOD Scanners & Situational Awareness Verdict from monitor_state.npz."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import datetime as dt
 import io
@@ -20,12 +21,16 @@ FNO_CACHE_PATH = CACHE_DIR / "fno_symbols.json"
 MCAP_CACHE_PATH = CACHE_DIR / "nse_mcap.json"
 LISTING_TYPES_CACHE_PATH = CACHE_DIR / "listing_types.json"
 EQUITY_L_CACHE_PATH = CACHE_DIR / "equity_l_recent.json"
+SME_EQUITY_L_CACHE_PATH = CACHE_DIR / "sme_equity_l_recent.json"
+SME_HISTORY_CACHE_PATH = CACHE_DIR / "sme_history.json"
 MONITOR_DAILY_PATH = ROOT / "docs" / "data" / "monitor" / "daily.json"
 OUT_DIR = ROOT / "docs" / "data" / "stockbee"
 
 FNO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 PR_ZIP_URL = "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip"
 EQUITY_L_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+SME_EQUITY_L_URL = "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv"
+BHAV_FULL_URL = "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
 NSE_HOME_URL = "https://www.nseindia.com"
 NSE_CIRCULARS_URL = "https://www.nseindia.com/api/circulars"
 NSE_CORP_ACTIONS_URL = "https://www.nseindia.com/api/corporates-corporateActions"
@@ -354,7 +359,7 @@ def _norm_company_name(name: str) -> str:
 
 def _parse_nse_date(raw: str) -> dt.date | None:
     s = str(raw or "").strip()
-    for fmt in ("%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y", "%Y%m%d"):
+    for fmt in ("%d-%b-%Y", "%d-%b-%y", "%Y-%m-%d", "%d-%m-%Y", "%Y%m%d"):
         try:
             return dt.datetime.strptime(s, fmt).date()
         except ValueError:
@@ -802,6 +807,335 @@ def build_recent_ipo_demerged(
     return out
 
 
+def load_recent_sme_equity_l(cutoff: dt.date) -> list[dict]:
+    """Fetch official NSE SME_EQUITY_L.csv and return SM/ST/SZ listings with DATE_OF_LISTING >= cutoff."""
+    rows: list[dict] = []
+    try:
+        r = requests.get(SME_EQUITY_L_URL, headers={"User-Agent": UA}, timeout=15)
+        if r.status_code == 200 and "DATE_OF_LISTING" in r.text:
+            rdr = csv.DictReader(io.StringIO(r.text))
+            for raw in rdr:
+                item = {str(k).strip(): str(v or "").strip() for k, v in raw.items() if k}
+                sym = item.get("SYMBOL", "").upper()
+                ser = item.get("SERIES", "").upper()
+                comp = item.get("NAME_OF_COMPANY", "")
+                if not sym or re.search(r"-RE\d*$", sym) or comp.endswith("-RE"):
+                    continue
+                dol = _parse_nse_date(item.get("DATE_OF_LISTING", ""))
+                if dol is None or dol < cutoff:
+                    continue
+                rows.append({
+                    "sym": sym,
+                    "company": comp,
+                    "series": ser or "SM",
+                    "list_date": dol.isoformat(),
+                })
+            if rows:
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                SME_EQUITY_L_CACHE_PATH.write_text(json.dumps(rows, separators=(",", ":")), encoding="utf-8")
+                return rows
+    except Exception as exc:
+        log(f"  SME_EQUITY_L.csv fetch skipped (using cache): {exc}")
+    if SME_EQUITY_L_CACHE_PATH.exists():
+        try:
+            cached = json.loads(SME_EQUITY_L_CACHE_PATH.read_text(encoding="utf-8"))
+            return [x for x in cached if str(x.get("list_date", "")) >= cutoff.isoformat()]
+        except Exception:
+            pass
+    return rows
+
+
+def _fetch_sme_bhav_day(day_obj: dt.date, target_syms: set[str]) -> tuple[str, dict[str, list]] | None:
+    """Fetch one day's sec_bhavdata_full CSV, verify DATE1, and extract SM/ST/SZ rows for target_syms."""
+    url = BHAV_FULL_URL.format(ddmmyyyy=day_obj.strftime("%d%m%Y"))
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=15)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200 or "SYMBOL" not in r.text[:200]:
+        return None
+    lines = r.text.splitlines()
+    if len(lines) < 2:
+        return None
+    rdr = csv.reader(lines)
+    try:
+        header = [h.strip().upper() for h in next(rdr)]
+        ix = {k: header.index(k) for k in ("SYMBOL", "SERIES", "DATE1", "OPEN_PRICE", "HIGH_PRICE", "LOW_PRICE", "CLOSE_PRICE", "TURNOVER_LACS")}
+    except (StopIteration, ValueError):
+        return None
+    max_ix = max(ix.values())
+    date_ok = False
+    found: dict[str, list] = {}
+    for row in rdr:
+        if len(row) <= max_ix:
+            continue
+        if not date_ok:
+            fdt = _parse_nse_date(row[ix["DATE1"]])
+            if fdt is None:
+                continue
+            if fdt != day_obj:
+                return None
+            date_ok = True
+        ser = row[ix["SERIES"]].strip().upper()
+        if ser not in {"SM", "ST", "SZ"}:
+            continue
+        sym = row[ix["SYMBOL"]].strip().upper()
+        if sym not in target_syms:
+            continue
+        try:
+            op = float(row[ix["OPEN_PRICE"]].strip())
+            hi = float(row[ix["HIGH_PRICE"]].strip())
+            lo = float(row[ix["LOW_PRICE"]].strip())
+            cl = float(row[ix["CLOSE_PRICE"]].strip())
+            tv = float(row[ix["TURNOVER_LACS"]].strip())
+        except ValueError:
+            continue
+        if cl <= 0:
+            continue
+        found[sym] = [day_obj.isoformat(), round(op, 2), round(hi, 2), round(lo, 2), round(cl, 2), round(tv, 2)]
+    return (day_obj.isoformat(), found) if date_ok else None
+
+
+def sync_sme_history(sme_items: list[dict], dates: list[str], cutoff: dt.date, ref_today: dt.date) -> dict[str, list[list]]:
+    """Incrementally cache daily OHLC/Turnover bars for recent SME IPO symbols in data_cache/sme_history.json."""
+    target_syms = {x["sym"] for x in sme_items}
+    bars_by_sym: dict[str, dict[str, list]] = {}
+    last_date_str = ""
+    if SME_HISTORY_CACHE_PATH.exists():
+        try:
+            cached = json.loads(SME_HISTORY_CACHE_PATH.read_text(encoding="utf-8"))
+            last_date_str = str(cached.get("last_date") or "")
+            raw_syms = cached.get("bars") or {}
+            for sym, rows in raw_syms.items():
+                if sym in target_syms and isinstance(rows, list):
+                    bars_by_sym[sym] = {str(b[0]): b for b in rows if isinstance(b, list) and len(b) >= 6}
+        except Exception:
+            pass
+
+    missing_syms = [s for s in target_syms if s not in bars_by_sym]
+    end_dt = min(dt.date.fromisoformat(dates[-1]), ref_today)
+    last_dt = _parse_nse_date(last_date_str) if last_date_str else None
+    if last_dt is None or missing_syms or (end_dt - last_dt).days > 45:
+        start_dt = cutoff
+    else:
+        start_dt = last_dt + dt.timedelta(days=1)
+
+    scan_days: list[dt.date] = []
+    cur = start_dt
+    while cur <= end_dt:
+        if cur.weekday() < 5:
+            scan_days.append(cur)
+        cur += dt.timedelta(days=1)
+
+    if scan_days and target_syms:
+        max_dt_seen = last_date_str
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            futs = [pool.submit(_fetch_sme_bhav_day, d, target_syms) for d in scan_days]
+            for fut in as_completed(futs):
+                res = fut.result()
+                if not res:
+                    continue
+                d_iso, found = res
+                if d_iso > max_dt_seen:
+                    max_dt_seen = d_iso
+                for sym, bar in found.items():
+                    bars_by_sym.setdefault(sym, {})[d_iso] = bar
+        last_date_str = max_dt_seen
+
+    out_bars: dict[str, list[list]] = {}
+    for sym in sorted(target_syms):
+        dmap = bars_by_sym.get(sym)
+        if not dmap:
+            continue
+        out_bars[sym] = [dmap[d] for d in sorted(dmap) if d >= cutoff.isoformat()]
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    SME_HISTORY_CACHE_PATH.write_text(
+        json.dumps({"last_date": last_date_str, "bars": out_bars}, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return out_bars
+
+
+def build_recent_sme_ipos(
+    dates: list[str],
+    sector_map: dict[str, str],
+    mcap_map: dict[str, float],
+) -> list[dict]:
+    """Build recent 3-month (~92 calendar day) NSE Emerge SME IPO list with real SM/ST daily OHLC metrics."""
+    as_of_dt = dt.date.fromisoformat(dates[-1])
+    ist_today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
+    ref_today = max(as_of_dt, ist_today)
+    cutoff = ref_today - dt.timedelta(days=92)
+
+    sme_items = load_recent_sme_equity_l(cutoff)
+    sme_bars = sync_sme_history(sme_items, dates, cutoff, ref_today)
+
+    out: list[dict] = []
+    for ent in sme_items:
+        sym = ent["sym"]
+        ld_iso = ent["list_date"]
+        ld_dt = dt.date.fromisoformat(ld_iso)
+        days_listed = max((ref_today - ld_dt).days, 0)
+        ser = ent.get("series") or "SM"
+        bars = sme_bars.get(sym) or []
+        mcap_cr = mcap_map.get(sym)
+        sec = sector_map.get(sym, "NSE Emerge")
+
+        if not bars:
+            tags = ["SME IPO", ser, "Awaiting EOD"]
+            out.append({
+                "sym": sym,
+                "company": ent["company"],
+                "series": ser,
+                "list_date": ld_iso,
+                "days_listed": days_listed,
+                "list_type": "SME IPO",
+                "sec": sec,
+                "fno": False,
+                "mcap_cr": mcap_cr,
+                "c": None,
+                "o": None,
+                "h": None,
+                "l": None,
+                "pct": None,
+                "w5_pct": None,
+                "oc_pct": None,
+                "gap_pct": None,
+                "rpos": None,
+                "turn_cr": 0.0,
+                "avg_turn_cr": 0.0,
+                "vx20": None,
+                "vx50": None,
+                "ti65": None,
+                "dt": None,
+                "atr_pct": None,
+                "from_list_pct": None,
+                "from_high_pct": None,
+                "post_high": None,
+                "bars": 0,
+                "trig": None,
+                "stop": None,
+                "risk_pct": 0.0,
+                "score": 0,
+                "max_score": 5,
+                "tags": tags,
+                "checks": [
+                    {"k": "Above listing close", "ok": False},
+                    {"k": "Near post-list high (within 10%)", "ok": False},
+                    {"k": "Strong close (>=70% of range)", "ok": False},
+                    {"k": "Liquid (>= Rs 1 Cr avg turn)", "ok": False},
+                    {"k": "Up today (1D % > 0)", "ok": False},
+                ],
+                "spark": [],
+            })
+            continue
+
+        _, o_now, h_now, l_now, c_now, t_now = bars[-1]
+        pct = None
+        gap_pct = None
+        if len(bars) >= 2:
+            c_prev = float(bars[-2][4])
+            if c_prev > 0:
+                pct = round((c_now / c_prev - 1.0) * 100.0, 2)
+                gap_pct = round((o_now / c_prev - 1.0) * 100.0, 2)
+        oc_pct = round(((c_now - o_now) / o_now * 100.0), 2) if o_now > 0 else 0.0
+        hl_span = h_now - l_now
+        rpos = round(((c_now - l_now) / hl_span * 100.0), 1) if hl_span > 0 else 50.0
+
+        w5_pct = None
+        if len(bars) >= 6 and float(bars[-6][4]) > 0:
+            w5_pct = round((c_now / float(bars[-6][4]) - 1.0) * 100.0, 2)
+
+        first_c = float(bars[0][4])
+        from_list_pct = round((c_now / first_c - 1.0) * 100.0, 2) if first_c > 0 else 0.0
+        post_high = max(float(b[2]) for b in bars)
+        post_high = max(post_high, h_now, c_now)
+        from_high_pct = round((c_now / post_high - 1.0) * 100.0, 2) if post_high > 0 else 0.0
+
+        turn_cr = round(float(t_now) / 100.0, 2)
+        t_win = [float(b[5]) for b in bars[-20:]]
+        avg_turn_cr = round((sum(t_win) / len(t_win)) / 100.0, 2) if t_win else 0.0
+
+        vx20 = None
+        if len(bars) >= 2:
+            prev_t_win = [float(b[5]) for b in bars[-21:-1]]
+            avg_prev_t = (sum(prev_t_win) / len(prev_t_win)) if prev_t_win else 0.0
+            if avg_prev_t > 0:
+                vx20 = round(float(t_now) / avg_prev_t, 2)
+
+        stop = l_now
+        risk_per_sh = c_now - stop
+        if risk_per_sh <= 0:
+            risk_per_sh = max(c_now * 0.01, 0.05)
+            stop = round(c_now - risk_per_sh, 2)
+        risk_pct = round((risk_per_sh / c_now * 100.0), 2) if c_now > 0 else 0.0
+        spark = [round(float(b[4]), 2) for b in bars[-15:]]
+
+        checks = [
+            ("Above listing close", from_list_pct >= 0.0),
+            ("Near post-list high (within 10%)", from_high_pct >= -10.0),
+            ("Strong close (>=70% of range)", rpos >= 70.0),
+            ("Liquid (>= Rs 1 Cr avg turn)", avg_turn_cr >= 1.0),
+            ("Up today (1D % > 0)", pct is not None and pct > 0.0),
+        ]
+        score = sum(1 for _, ok in checks if ok)
+        tags = ["SME IPO", ser]
+        if days_listed <= 7:
+            tags.append("New <=7D")
+        if from_high_pct >= -5.0 and len(bars) >= 3:
+            tags.append("Near High")
+        if from_list_pct >= 20.0:
+            tags.append(f"List +{from_list_pct:.0f}%")
+        elif from_list_pct <= -15.0:
+            tags.append(f"List {from_list_pct:.0f}%")
+        if vx20 is not None and vx20 >= 1.5:
+            tags.append("Vol >=1.5x")
+
+        out.append({
+            "sym": sym,
+            "company": ent["company"],
+            "series": ser,
+            "list_date": ld_iso,
+            "days_listed": days_listed,
+            "list_type": "SME IPO",
+            "sec": sec,
+            "fno": False,
+            "mcap_cr": mcap_cr,
+            "c": round(float(c_now), 2),
+            "o": round(float(o_now), 2),
+            "h": round(float(h_now), 2),
+            "l": round(float(l_now), 2),
+            "pct": pct,
+            "w5_pct": w5_pct,
+            "oc_pct": oc_pct,
+            "gap_pct": gap_pct,
+            "rpos": rpos,
+            "turn_cr": turn_cr,
+            "avg_turn_cr": avg_turn_cr,
+            "vx20": vx20,
+            "vx50": None,
+            "ti65": None,
+            "dt": None,
+            "atr_pct": None,
+            "from_list_pct": from_list_pct,
+            "from_high_pct": from_high_pct,
+            "post_high": round(float(post_high), 2),
+            "bars": len(bars),
+            "trig": round(float(c_now), 2),
+            "stop": round(float(stop), 2),
+            "risk_pct": risk_pct,
+            "score": score,
+            "max_score": len(checks),
+            "tags": tags,
+            "checks": [{"k": k, "ok": ok} for k, ok in checks],
+            "spark": spark,
+        })
+
+    out.sort(key=lambda r: (r["list_date"], r["turn_cr"]), reverse=True)
+    return out
+
+
 def run_scanners() -> dict:
     if not STATE_PATH.exists():
         raise FileNotFoundError(f"Missing {STATE_PATH}. Run scripts/update_monitor.py first.")
@@ -1165,8 +1499,9 @@ def run_scanners() -> dict:
     recent_ipo = build_recent_ipo_demerged(
         symbols, dates, O, H, L, C, T, V, sector_map, fno_syms, mcap_map
     )
+    recent_sme = build_recent_sme_ipos(dates, sector_map, mcap_map)
 
-    # Cap signal-burst lists at 120 rows; keep full broad lists (F&O, >=5Cr/>500Cr MCap, F&O Strong Close, Recent IPO/Demerged)
+    # Cap signal-burst lists at 120 rows; keep full broad lists (F&O, >=5Cr/>500Cr MCap, F&O Strong Close, Mainboard IPO/Demerged, SME IPOs)
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "date": dates[-1],
@@ -1185,6 +1520,7 @@ def run_scanners() -> dict:
             "fno_strong": len(fno_strong),
             "wk_mover": len(wk_mover),
             "recent_ipo": len(recent_ipo),
+            "recent_sme": len(recent_sme),
         },
         "scans": {
             "bull_mb": bull_mb[:120],
@@ -1197,6 +1533,7 @@ def run_scanners() -> dict:
             "fno_strong": fno_strong,
             "wk_mover": wk_mover,
             "recent_ipo": recent_ipo,
+            "recent_sme": recent_sme,
         },
     }
     return payload
@@ -1321,7 +1658,7 @@ def main() -> None:
         f"verdict='{payload['verdict']['verdict']}' | "
         f"bull_mb={c['bull_mb']}, bull_ant={c['bull_ant']}, ep={c['ep_shock']}, "
         f"bear_bd={c['bear_bd']}, bear_ant={c['bear_ant']}, "
-        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']}, wk_mover={c['wk_mover']}, recent_ipo={c['recent_ipo']} | saved {sz_kb:.1f} KB"
+        f"fno={c['fno_list']}, liq_500cr={c['liq_500cr']}, fno_strong={c['fno_strong']}, wk_mover={c['wk_mover']}, recent_ipo={c['recent_ipo']}, recent_sme={c['recent_sme']} | saved {sz_kb:.1f} KB"
     )
 
 
