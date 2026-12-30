@@ -778,6 +778,13 @@ def run_daily_update() -> None:
     write_index(years_meta)
     log(f"FII/DII daily update complete: +{new_or_refreshed} OI day(s), +{len(vol_map)} vol, +{len(fs_map)} fs, active year={active_year} ({len(updated_days)} days).")
 
+    try:
+        from update_bse_oi import update_bse_sensex_opt
+
+        update_bse_sensex_opt(backfill_days=0, lookback_weekdays=6)
+    except Exception as exc:  # noqa: BLE001 - keep BSE isolated from NSE updates
+        log(f"Warning: standalone BSE Sensex Options update failed (NSE unaffected): {exc}")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update FII/DII Derivatives OI, Volume, FII Stats, and Flow JSONs")

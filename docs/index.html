@@ -432,13 +432,74 @@ details.fii-mood-help summary:hover{color:var(--fg)}
 .fii-mood-help-item strong{display:block;color:var(--fg);font-size:12.3px;margin-bottom:2px}
 .fii-mood-disclaimer{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
 
+/* ---- Standalone BSE Sensex Options Panel (separate from NSE Z60) ---- */
+.bse-panel{display:flex;flex-direction:column;gap:14px;border-top:2px solid var(--accent-2)}
+.bse-head-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bse-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+  background:var(--chip);color:var(--fg);border:1px solid var(--line);
+}
+.bse-badge.is-sep{background:var(--accent-soft);color:var(--accent);border-color:rgba(37,99,235,.22)}
+.bse-badge.is-exp{background:var(--warn-bg);color:var(--warn);border-color:rgba(217,119,6,.32)}
+.bse-badge.is-ok{background:var(--pos-bg);color:var(--ok);border-color:rgba(5,150,105,.28)}
+.bse-badge.is-neg{background:var(--neg-bg);color:var(--neg);border-color:rgba(225,29,72,.28)}
+.bse-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bse-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bse-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bse-kpi{
+  background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--line);
+  border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.bse-kpi.is-ok{border-top-color:var(--ok)}
+.bse-kpi.is-warn{border-top-color:var(--warn)}
+.bse-kpi.is-neg{border-top-color:var(--neg)}
+.bse-kpi.is-acc{border-top-color:var(--accent-2)}
+.bse-kpi-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.bse-kpi-v{font-size:19px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--fg)}
+.bse-kpi-v.pos{color:var(--ok)}
+.bse-kpi-v.neg{color:var(--neg)}
+.bse-kpi-v.warn{color:var(--warn)}
+.bse-kpi-sub{font-size:11.8px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
+.bse-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.bse-subcard{
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px 13px;
+  display:flex;flex-direction:column;gap:9px;min-width:0;
+}
+.bse-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bse-subhead h3{font-size:14.2px;font-weight:700;margin:0}
+.bse-tbl{width:100%;border-collapse:collapse;font-size:12.6px;font-variant-numeric:tabular-nums}
+.bse-tbl th,.bse-tbl td{padding:6px 7px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.bse-tbl th:first-child,.bse-tbl td:first-child{text-align:left;font-weight:600}
+.bse-tbl thead th{
+  font-size:10.8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+  border-bottom:1px solid var(--line);font-weight:700;background:transparent;position:static;
+}
+.bse-tbl tbody tr:hover{background:var(--accent-soft)}
+.bse-tbl tbody tr.on{background:var(--accent-soft);font-weight:600}
+.bse-tbl tbody tr.is-click{cursor:pointer}
+.bse-tbl tfoot td{border-top:1px solid var(--line);border-bottom:none;font-weight:700;color:var(--fg)}
+.bse-tbl td.pos{color:var(--ok);font-weight:600}
+.bse-tbl td.neg{color:var(--neg);font-weight:600}
+.bse-fut-note{font-size:11.6px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bse-spark-box{border-top:1px dashed var(--line);padding-top:9px;display:flex;flex-direction:column;gap:4px}
+.bse-spark-box svg{width:100%;height:88px;display:block}
+.bse-recent-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.bse-recent-wrap .bse-tbl thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+.bse-exp-tag{
+  display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.2px;font-weight:700;
+  background:var(--warn-bg);color:var(--warn);margin-left:4px;
+}
+
 @media (max-width: 1120px){
   .fii-mood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bse-grid{grid-template-columns:1fr}
 }
 @media (max-width: 780px){
   th,td{padding:9px 7px}
   .vol-grid-charts{grid-template-columns:1fr}
   .fii-mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bse-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 640px){
   main{padding:20px 14px 48px;gap:22px}
@@ -1071,6 +1132,131 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       </thead>
       <tbody id="fii-matrix-rows"></tbody>
     </table>
+  </div>
+</section>
+
+<section class="card bse-panel" id="bse-sensex-panel" aria-labelledby="h-bse-sensex">
+  <div class="section-head">
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <h2 id="h-bse-sensex">Sensex Options (BSE)</h2>
+      <div class="bse-head-badges">
+        <span class="bse-badge is-sep">Separate Panel · Not in NSE Z60</span>
+        <span class="bse-badge" id="bse-exp-badge" hidden>Thursday Expiry</span>
+        <span class="note" id="bse-subtitle">Loading BSE participant OI &amp; volume…</span>
+      </div>
+    </div>
+    <div class="bse-nav">
+      <button type="button" class="btn" id="bse-prev-day" aria-label="Previous BSE session">← Prev</button>
+      <select id="bse-day-pick" aria-label="Select BSE session"></select>
+      <button type="button" class="btn" id="bse-next-day" aria-label="Next BSE session">Next →</button>
+    </div>
+  </div>
+
+  <div id="bse-empty" class="note" hidden>BSE Sensex Options data is not available yet.</div>
+
+  <div id="bse-body" style="display:flex;flex-direction:column;gap:14px">
+    <div class="bse-kpi-grid" id="bse-kpis"></div>
+
+    <div class="bse-grid">
+      <div class="bse-subcard">
+        <div class="bse-subhead">
+          <h3>Overnight Index Options OI</h3>
+          <span class="note">Contracts · 1D Δ vs prior BSE day</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="bse-tbl">
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>Call L</th>
+                <th>Call S</th>
+                <th>Call Net</th>
+                <th>Put L</th>
+                <th>Put S</th>
+                <th>Put Net</th>
+                <th>1D Call Δ</th>
+                <th>1D Put Δ</th>
+              </tr>
+            </thead>
+            <tbody id="bse-oi-tbody"></tbody>
+            <tfoot id="bse-oi-tfoot"></tfoot>
+          </table>
+        </div>
+        <div class="bse-fut-note" id="bse-fut-note"></div>
+      </div>
+
+      <div class="bse-subcard">
+        <div class="bse-subhead">
+          <h3>Intraday Trading Volume</h3>
+          <span class="note">Single-side contracts (Call+Put Long = Short)</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="bse-tbl">
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>Call Vol</th>
+                <th>Put Vol</th>
+                <th>Total Vol</th>
+                <th>Share %</th>
+              </tr>
+            </thead>
+            <tbody id="bse-vol-tbody"></tbody>
+            <tfoot id="bse-vol-tfoot"></tfoot>
+          </table>
+        </div>
+        <div class="bse-spark-box">
+          <div class="bse-subhead">
+            <span class="note" style="font-weight:600">Total Opt Volume Trend (click bar to inspect)</span>
+            <span class="note" id="bse-spark-legend">Amber = Thu Expiry · Blue = Selected</span>
+          </div>
+          <svg id="bse-vol-spark" viewBox="0 0 460 88" preserveAspectRatio="none" role="img" aria-label="BSE Index Options daily volume bars"></svg>
+        </div>
+      </div>
+    </div>
+
+    <details class="fii-mood-help" open>
+      <summary>Recent BSE Sensex Options Sessions (click a row to inspect)</summary>
+      <div class="bse-recent-wrap" style="margin-top:8px">
+        <table class="bse-tbl">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Day</th>
+              <th>FII Call Net</th>
+              <th>FII Put Net</th>
+              <th>PRO Gamma %</th>
+              <th>FII Opt Vol</th>
+              <th>Total Opt Vol</th>
+            </tr>
+          </thead>
+          <tbody id="bse-recent-tbody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="fii-mood-help">
+      <summary>How to read Sensex Options (BSE) — and why it stays separate from NSE</summary>
+      <div class="fii-mood-help-grid">
+        <div class="fii-mood-help-item">
+          <strong>Why Separate from NSE Z60?</strong>
+          BSE Sensex runs a Thursday weekly expiry vs NSE Nifty’s Tuesday cycle. Mixing them would distort our 2020–2026 NSE Z60 backtest signals and hedge-ratio thresholds.
+        </div>
+        <div class="fii-mood-help-item">
+          <strong>Contract Notional Parity</strong>
+          1 Sensex contract (lot 20 × ~82k) has roughly the same rupee value (~₹16.4 L) as 1 Nifty contract (lot 65 × ~25k), so contract counts are directly comparable in size.
+        </div>
+        <div class="fii-mood-help-item">
+          <strong>Overnight OI vs Intraday Volume</strong>
+          On non-expiry days, BSE overnight OI is ~20–25% of NSE. On Thursday Sensex expiries, HFT/algo turnover routinely spikes intraday volume far above NSE even when overnight OI stays modest.
+        </div>
+        <div class="fii-mood-help-item">
+          <strong>PRO Net Gamma %</strong>
+          <code>(Call L + Put L − Call S − Put S) ÷ Total OI</code>. Negative % means proprietary desks are net option sellers (collecting theta / pinning); positive % means net buyers.
+        </div>
+      </div>
+      <p class="fii-mood-disclaimer">Source: BSE Derivatives Market Disclosures (beta.bseindia.com). Cash FII/DII flows elsewhere on this page already combine NSE + BSE + MSEI. Index Futures OI on BSE is shown below the OI table only for context (~2.5k contracts).</p>
+    </details>
   </div>
 </section>
 
@@ -4364,6 +4550,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       return;
     }
     renderFiiMoodCard(r, selIdx);
+    syncBseToNseDate(r.d);
 
     $('fii-day-pick').replaceChildren.apply($('fii-day-pick'), all.slice().reverse().map(function (item) {
       return new Option(day(item.d, true) + ' (' + item.day + ') · ' + item.regime, item.d);
@@ -4557,9 +4744,393 @@ details.fii-mood-help summary:hover{color:var(--fg)}
   $('va-asset').onchange = function () { fiiState.vaAsset = $('va-asset').value; renderVolAnalyticsPanel(); };
   $('va-period').onchange = function () { fiiState.vaPeriod = $('va-period').value; renderVolAnalyticsPanel(); };
 
+  /* ---- Standalone BSE Sensex Options Panel (strictly separate from NSE Z60) ---- */
+  var bseState = {
+    loading: false,
+    loaded: false,
+    failed: false,
+    days: [],
+    map: {},
+    selDate: null,
+    lastNseDate: null,
+    latestDate: null
+  };
+
+  function compactContracts(v) {
+    if (v == null || isNaN(v)) return '—';
+    var abs = Math.abs(v);
+    var sign = v < 0 ? '−' : '';
+    if (abs >= 1e7) return sign + (abs / 1e7).toFixed(2) + ' Cr';
+    if (abs >= 1e5) return sign + (abs / 1e5).toFixed(2) + ' L';
+    return sign + num(abs, 0);
+  }
+
+  function bseProGammaPct(rec) {
+    if (!rec || !rec.oi || !rec.oi.Pro) return null;
+    var p = rec.oi.Pro;
+    var tot = (p[0] || 0) + (p[1] || 0) + (p[2] || 0) + (p[3] || 0);
+    if (!tot) return null;
+    return (((p[0] || 0) + (p[1] || 0) - (p[2] || 0) - (p[3] || 0)) / tot) * 100;
+  }
+
+  function bseNonExpMedianVol(days) {
+    var vals = [];
+    for (var i = 0; i < days.length; i++) {
+      var d = days[i];
+      if (!d.exp && d.vol && d.vol.Total) {
+        vals.push((d.vol.Total[0] || 0) + (d.vol.Total[1] || 0));
+      }
+    }
+    if (!vals.length) {
+      for (var j = 0; j < days.length; j++) {
+        if (days[j].vol && days[j].vol.Total) {
+          vals.push((days[j].vol.Total[0] || 0) + (days[j].vol.Total[1] || 0));
+        }
+      }
+    }
+    if (!vals.length) return 0;
+    vals.sort(function (a, b) { return a - b; });
+    var mid = Math.floor(vals.length / 2);
+    return vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+  }
+
+  function loadBseData() {
+    if (bseState.loading || bseState.loaded) return;
+    bseState.loading = true;
+    getJSON('data/fii_dii/bse_sensex_opt.json').then(function (data) {
+      bseState.loading = false;
+      bseState.loaded = true;
+      bseState.days = (data && Array.isArray(data.days)) ? data.days : [];
+      bseState.map = {};
+      for (var i = 0; i < bseState.days.length; i++) {
+        bseState.map[bseState.days[i].d] = i;
+      }
+      bseState.latestDate = bseState.days.length ? bseState.days[bseState.days.length - 1].d : null;
+      if (bseState.lastNseDate && Object.prototype.hasOwnProperty.call(bseState.map, bseState.lastNseDate)) {
+        bseState.selDate = bseState.lastNseDate;
+      } else {
+        bseState.selDate = bseState.latestDate;
+      }
+      renderBsePanel();
+    }).catch(function () {
+      bseState.loading = false;
+      bseState.failed = true;
+      renderBsePanel();
+    });
+  }
+
+  function syncBseToNseDate(nseDate) {
+    if (!nseDate || nseDate === bseState.lastNseDate) return;
+    bseState.lastNseDate = nseDate;
+    if (!bseState.loaded) {
+      if (!bseState.loading && !bseState.failed) loadBseData();
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(bseState.map, nseDate)) {
+      bseState.selDate = nseDate;
+    } else if (bseState.latestDate) {
+      bseState.selDate = bseState.latestDate;
+    }
+    renderBsePanel();
+  }
+
+  function renderBseSpark(days, selDate, medVol) {
+    var svg = $('bse-vol-spark');
+    if (!svg) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var slice = days.slice(Math.max(0, days.length - 30));
+    if (!slice.length) return;
+    var W = 460, H = 88, padT = 8, padB = 14, gap = 2;
+    var maxV = 0;
+    for (var i = 0; i < slice.length; i++) {
+      var vt = slice[i].vol && slice[i].vol.Total ? (slice[i].vol.Total[0] + slice[i].vol.Total[1]) : 0;
+      if (vt > maxV) maxV = vt;
+    }
+    if (!maxV) maxV = 1;
+    var barW = Math.max(3, (W - gap * (slice.length - 1)) / slice.length);
+    for (var j = 0; j < slice.length; j++) {
+      (function (rec, idx) {
+        var tv = rec.vol && rec.vol.Total ? (rec.vol.Total[0] + rec.vol.Total[1]) : 0;
+        var fv = rec.vol && rec.vol.FII ? (rec.vol.FII[0] + rec.vol.FII[1]) : 0;
+        var h = Math.max(2, Math.round((tv / maxV) * (H - padT - padB)));
+        var x = idx * (barW + gap);
+        var y = H - padB - h;
+        var isSel = rec.d === selDate;
+        var isSpike = medVol > 0 && tv >= medVol * 2.2;
+        var fill = isSel ? 'var(--accent)' : ((rec.exp || isSpike) ? 'var(--warn)' : 'var(--vol-hi)');
+        var rect = svgEl('rect', {
+          x: x.toFixed(1),
+          y: y.toFixed(1),
+          width: barW.toFixed(1),
+          height: h.toFixed(1),
+          rx: '2',
+          fill: fill,
+          'fill-opacity': isSel ? '1' : '0.82',
+          stroke: isSel ? 'var(--fg)' : 'none',
+          'stroke-width': isSel ? '1.2' : '0',
+          style: 'cursor:pointer'
+        });
+        var t = svgEl('title', {});
+        t.textContent = day(rec.d, true) + ' (' + rec.day + (rec.exp ? ' · EXP' : '') + ') · Total: ' + compactContracts(tv) + ' · FII: ' + compactContracts(fv);
+        rect.appendChild(t);
+        rect.addEventListener('click', function () {
+          bseState.selDate = rec.d;
+          renderBsePanel();
+        });
+        svg.appendChild(rect);
+      })(slice[j], j);
+    }
+    var lblL = svgEl('text', {x: '2', y: String(H - 2), fill: 'var(--muted)', 'font-size': '9'});
+    lblL.textContent = day(slice[0].d, false);
+    var lblR = svgEl('text', {x: String(W - 2), y: String(H - 2), fill: 'var(--muted)', 'font-size': '9', 'text-anchor': 'end'});
+    lblR.textContent = day(slice[slice.length - 1].d, false);
+    svg.appendChild(lblL);
+    svg.appendChild(lblR);
+  }
+
+  function renderBsePanel() {
+    var emptyEl = $('bse-empty');
+    var bodyEl = $('bse-body');
+    var subEl = $('bse-subtitle');
+    var expBadge = $('bse-exp-badge');
+    if (!emptyEl || !bodyEl) return;
+
+    if (bseState.failed || (bseState.loaded && !bseState.days.length)) {
+      emptyEl.hidden = false;
+      emptyEl.textContent = bseState.failed
+        ? 'Could not load data/fii_dii/bse_sensex_opt.json.'
+        : 'No BSE Sensex Options sessions recorded yet.';
+      bodyEl.hidden = true;
+      subEl.textContent = 'Unavailable';
+      expBadge.hidden = true;
+      return;
+    }
+    if (!bseState.loaded) {
+      emptyEl.hidden = true;
+      bodyEl.hidden = true;
+      return;
+    }
+
+    emptyEl.hidden = true;
+    bodyEl.hidden = false;
+
+    var days = bseState.days;
+    var idx = Object.prototype.hasOwnProperty.call(bseState.map, bseState.selDate)
+      ? bseState.map[bseState.selDate]
+      : days.length - 1;
+    var cur = days[idx];
+    var prev = idx > 0 ? days[idx - 1] : null;
+    bseState.selDate = cur.d;
+
+    $('bse-day-pick').replaceChildren.apply($('bse-day-pick'), days.slice().reverse().map(function (item) {
+      var tag = item.exp ? ' · Thu EXP' : '';
+      return new Option(day(item.d, true) + ' (' + item.day + ')' + tag, item.d);
+    }));
+    $('bse-day-pick').value = cur.d;
+    $('bse-prev-day').disabled = idx <= 0;
+    $('bse-next-day').disabled = idx >= days.length - 1;
+
+    var medVol = bseNonExpMedianVol(days);
+    var totVol = cur.vol && cur.vol.Total ? (cur.vol.Total[0] + cur.vol.Total[1]) : 0;
+    var volRatio = medVol > 0 ? (totVol / medVol) : 0;
+    var isSpike = medVol > 0 && volRatio >= 2.2;
+
+    if (cur.exp) {
+      expBadge.hidden = false;
+      expBadge.className = 'bse-badge is-exp';
+      expBadge.textContent = 'Thursday Expiry Day';
+    } else if (isSpike) {
+      expBadge.hidden = false;
+      expBadge.className = 'bse-badge is-exp';
+      expBadge.textContent = 'Expiry-Level Vol Spike';
+    } else {
+      expBadge.hidden = true;
+    }
+
+    var syncNote = (bseState.lastNseDate && !Object.prototype.hasOwnProperty.call(bseState.map, bseState.lastNseDate))
+      ? ' · selected NSE date (' + day(bseState.lastNseDate, true) + ') outside BSE window, showing latest BSE session'
+      : '';
+    subEl.textContent = 'As of ' + day(cur.d, true) + ' (' + cur.day + ') · ' + days.length + ' sessions stored' + syncNote;
+
+    // 4 KPI Cards
+    var fiiOI = cur.oi.FII || [0, 0, 0, 0];
+    var fiiPrev = prev && prev.oi && prev.oi.FII ? prev.oi.FII : null;
+    var fiiCallNet = fiiOI[0] - fiiOI[2];
+    var fiiPutNet = fiiOI[1] - fiiOI[3];
+    var fiiCallChg = fiiPrev ? (fiiCallNet - (fiiPrev[0] - fiiPrev[2])) : null;
+    var fiiPutChg = fiiPrev ? (fiiPutNet - (fiiPrev[1] - fiiPrev[3])) : null;
+    var gamma = bseProGammaPct(cur);
+
+    var kpis = [
+      {
+        k: 'FII Call Net OI',
+        v: snum(fiiCallNet, 0),
+        vCls: fiiCallNet >= 0 ? 'pos' : 'neg',
+        cardCls: fiiCallNet >= 0 ? 'is-ok' : 'is-neg',
+        sub: (fiiCallChg != null ? ('1D Δ ' + snum(fiiCallChg, 0) + ' · ') : '') + 'L ' + num(fiiOI[0], 0) + ' / S ' + num(fiiOI[2], 0)
+      },
+      {
+        k: 'FII Put Net OI',
+        v: snum(fiiPutNet, 0),
+        vCls: fiiPutNet >= 0 ? 'neg' : 'pos',
+        cardCls: fiiPutNet >= 0 ? 'is-neg' : 'is-ok',
+        sub: (fiiPutChg != null ? ('1D Δ ' + snum(fiiPutChg, 0) + ' · ') : '') + 'L ' + num(fiiOI[1], 0) + ' / S ' + num(fiiOI[3], 0)
+      },
+      {
+        k: 'PRO Net Gamma %',
+        v: gamma != null ? ((gamma > 0 ? '+' : '') + gamma.toFixed(1) + '%') : '—',
+        vCls: gamma != null ? (gamma < 0 ? 'warn' : 'pos') : '',
+        cardCls: gamma != null && gamma < 0 ? 'is-warn' : 'is-acc',
+        sub: gamma != null ? (gamma < 0 ? 'Net option writer (pin / theta)' : 'Net option buyer (gamma long)') : 'No Pro OI'
+      },
+      {
+        k: 'Total Opt Vol (Single-Side)',
+        v: compactContracts(totVol),
+        vCls: isSpike || cur.exp ? 'warn' : '',
+        cardCls: isSpike || cur.exp ? 'is-warn' : 'is-acc',
+        sub: (medVol > 0 ? (volRatio.toFixed(1) + '× non-exp median') : '') + ' · FII ' + compactContracts((cur.vol.FII[0] || 0) + (cur.vol.FII[1] || 0))
+      }
+    ];
+    $('bse-kpis').replaceChildren.apply($('bse-kpis'), kpis.map(function (c) {
+      var box = el('div', 'bse-kpi ' + c.cardCls);
+      box.append(el('div', 'bse-kpi-k', c.k));
+      box.append(el('div', 'bse-kpi-v ' + c.vCls, c.v));
+      box.append(el('div', 'bse-kpi-sub', c.sub));
+      return box;
+    }));
+
+    // Left table: Overnight Index Options OI
+    var parts = ['FII', 'Pro', 'Client', 'DII'];
+    var oiRows = parts.map(function (p) {
+      var o = cur.oi[p] || [0, 0, 0, 0];
+      var po = prev && prev.oi ? (prev.oi[p] || null) : null;
+      var cn = o[0] - o[2];
+      var pn = o[1] - o[3];
+      var dc = po ? (cn - (po[0] - po[2])) : null;
+      var dp = po ? (pn - (po[1] - po[3])) : null;
+      var tr = el('tr');
+      tr.append(
+        el('td', null, p === 'Pro' ? 'PRO' : p),
+        el('td', null, num(o[0], 0)),
+        el('td', null, num(o[2], 0)),
+        el('td', cn >= 0 ? 'pos' : 'neg', snum(cn, 0)),
+        el('td', null, num(o[1], 0)),
+        el('td', null, num(o[3], 0)),
+        el('td', pn >= 0 ? 'pos' : 'neg', snum(pn, 0)),
+        el('td', dc == null ? '' : (dc >= 0 ? 'pos' : 'neg'), dc == null ? '—' : snum(dc, 0)),
+        el('td', dp == null ? '' : (dp >= 0 ? 'pos' : 'neg'), dp == null ? '—' : snum(dp, 0))
+      );
+      return tr;
+    });
+    $('bse-oi-tbody').replaceChildren.apply($('bse-oi-tbody'), oiRows);
+    var totO = cur.oi.Total || [0, 0, 0, 0];
+    var oiFoot = el('tr');
+    oiFoot.append(
+      el('td', null, 'Total'),
+      el('td', null, num(totO[0], 0)),
+      el('td', null, num(totO[2], 0)),
+      el('td', null, '0'),
+      el('td', null, num(totO[1], 0)),
+      el('td', null, num(totO[3], 0)),
+      el('td', null, '0'),
+      el('td', null, '—'),
+      el('td', null, '—')
+    );
+    $('bse-oi-tfoot').replaceChildren(oiFoot);
+
+    if (cur.fut_oi && cur.fut_oi.Total) {
+      var fF = cur.fut_oi.FII || [0, 0];
+      var fP = cur.fut_oi.Pro || [0, 0];
+      var fC = cur.fut_oi.Client || [0, 0];
+      var fT = cur.fut_oi.Total || [0, 0];
+      $('bse-fut-note').textContent = 'BSE Index Futures OI context (tiny vs options): FII ' + num(fF[0], 0) + ' L / ' + num(fF[1], 0) + ' S · PRO ' + num(fP[0], 0) + ' L / ' + num(fP[1], 0) + ' S · Client ' + num(fC[0], 0) + ' L / ' + num(fC[1], 0) + ' S · Total ' + num(fT[0], 0) + ' contracts.';
+    } else {
+      $('bse-fut-note').textContent = '';
+    }
+
+    // Right table: Intraday Trading Volume
+    var volRows = parts.map(function (p) {
+      var v = cur.vol[p] || [0, 0, 0, 0];
+      var pv = (v[0] || 0) + (v[1] || 0);
+      var sh = totVol > 0 ? ((pv / totVol) * 100) : 0;
+      var tr = el('tr');
+      var cCall = el('td', null, compactContracts(v[0])); cCall.title = num(v[0], 0) + ' contracts';
+      var cPut = el('td', null, compactContracts(v[1])); cPut.title = num(v[1], 0) + ' contracts';
+      var cTot = el('td', null, compactContracts(pv)); cTot.title = num(pv, 0) + ' contracts';
+      tr.append(
+        el('td', null, p === 'Pro' ? 'PRO' : p),
+        cCall, cPut, cTot,
+        el('td', null, sh.toFixed(1) + '%')
+      );
+      return tr;
+    });
+    $('bse-vol-tbody').replaceChildren.apply($('bse-vol-tbody'), volRows);
+    var totV = cur.vol.Total || [0, 0, 0, 0];
+    var vFoot = el('tr');
+    var tfC = el('td', null, compactContracts(totV[0])); tfC.title = num(totV[0], 0) + ' contracts';
+    var tfP = el('td', null, compactContracts(totV[1])); tfP.title = num(totV[1], 0) + ' contracts';
+    var tfT = el('td', null, compactContracts(totVol)); tfT.title = num(totVol, 0) + ' contracts';
+    vFoot.append(el('td', null, 'Total'), tfC, tfP, tfT, el('td', null, '100.0%'));
+    $('bse-vol-tfoot').replaceChildren(vFoot);
+
+    renderBseSpark(days, cur.d, medVol);
+
+    // Recent sessions table (newest first, up to 35 rows)
+    var recSlice = days.slice(Math.max(0, days.length - 35)).reverse();
+    var recRows = recSlice.map(function (rec) {
+      var tr = el('tr', 'is-click' + (rec.d === cur.d ? ' on' : ''));
+      var fCNet = rec.oi.FII[0] - rec.oi.FII[2];
+      var fPNet = rec.oi.FII[1] - rec.oi.FII[3];
+      var rg = bseProGammaPct(rec);
+      var fVol = (rec.vol.FII[0] || 0) + (rec.vol.FII[1] || 0);
+      var tVol = (rec.vol.Total[0] || 0) + (rec.vol.Total[1] || 0);
+      var recSpike = medVol > 0 && tVol >= medVol * 2.2;
+      var tdDay = el('td', null, rec.day);
+      if (rec.exp) tdDay.append(el('span', 'bse-exp-tag', 'EXP'));
+      else if (recSpike) tdDay.append(el('span', 'bse-exp-tag', 'SPIKE'));
+      var tdFv = el('td', null, compactContracts(fVol)); tdFv.title = num(fVol, 0);
+      var tdTv = el('td', null, compactContracts(tVol)); tdTv.title = num(tVol, 0);
+      tr.append(
+        el('td', null, day(rec.d, true)),
+        tdDay,
+        el('td', fCNet >= 0 ? 'pos' : 'neg', snum(fCNet, 0)),
+        el('td', fPNet >= 0 ? 'pos' : 'neg', snum(fPNet, 0)),
+        el('td', rg != null && rg < 0 ? 'neg' : 'pos', rg != null ? ((rg > 0 ? '+' : '') + rg.toFixed(1) + '%') : '—'),
+        tdFv,
+        tdTv
+      );
+      tr.addEventListener('click', function () {
+        bseState.selDate = rec.d;
+        renderBsePanel();
+      });
+      return tr;
+    });
+    $('bse-recent-tbody').replaceChildren.apply($('bse-recent-tbody'), recRows);
+  }
+
+  $('bse-day-pick').onchange = function () {
+    bseState.selDate = $('bse-day-pick').value;
+    renderBsePanel();
+  };
+  $('bse-prev-day').onclick = function () {
+    var i = bseState.map[bseState.selDate];
+    if (i > 0) {
+      bseState.selDate = bseState.days[i - 1].d;
+      renderBsePanel();
+    }
+  };
+  $('bse-next-day').onclick = function () {
+    var i = bseState.map[bseState.selDate];
+    if (i != null && i < bseState.days.length - 1) {
+      bseState.selDate = bseState.days[i + 1].d;
+      renderBsePanel();
+    }
+  };
+
   function initFii() {
     fiiState.initialized = true;
     $('fii-error').hidden = true;
+    loadBseData();
     var params = readParams();
     if (params.range && ['20', '60', '125', 'all'].indexOf(params.range) !== -1) {
       fiiState.range = params.range;
