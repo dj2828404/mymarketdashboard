@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 .env
 data_cache/.dhan_auth.json
+data_cache/dhan_token.json
+data_cache/dhan_fno_map.json
+data_cache/circuit_alerts_state.json
 cloudflare-worker/.dev.vars
 cloudflare-worker/.wrangler/
 cloudflare-worker/node_modules/

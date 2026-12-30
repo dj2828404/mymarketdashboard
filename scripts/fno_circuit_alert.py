@@ -46,9 +46,11 @@ FNO_CACHE_PATH = CACHE_DIR / "fno_symbols.json"
 DHAN_EQ_CACHE_PATH = CACHE_DIR / "dhan_eq_ids.json"
 SCRIP_CACHE_PATH = CACHE_DIR / "dhan_fno_map.json"
 STATE_PATH = CACHE_DIR / "circuit_alerts_state.json"
+DHAN_TOKEN_PATH = CACHE_DIR / "dhan_token.json"
 
 DHAN_SCRIP_MASTER_URL = "https://images.dhan.co/api-data/api-scrip-master.csv"
 DHAN_QUOTE_URL = "https://api.dhan.co/v2/marketfeed/quote"
+DHAN_RENEW_URL = "https://api.dhan.co/v2/RenewToken"
 NSE_HOME_URL = "https://www.nseindia.com"
 NSE_PREOPEN_FO_URL = "https://www.nseindia.com/api/market-data-pre-open?key=FO"
 NSE_MCP_URL = "https://mcp.nseindia.in/cmmkt/mcp"
@@ -541,6 +543,65 @@ def fetch_nse_mcp_fo_cash(fno_syms: set[str]) -> dict[str, dict[str, Any]]:
     return out
 
 
+def load_dhan_creds() -> tuple[str, str]:
+    """Load DhanHQ Client ID & token, preferring saved renewed token over env vars."""
+    env_cid = os.environ.get("DHAN_CLIENT_ID", "").strip()
+    env_tok = os.environ.get("DHAN_ACCESS_TOKEN", "").strip().replace("Bearer ", "")
+    if DHAN_TOKEN_PATH.exists():
+        try:
+            saved = json.loads(DHAN_TOKEN_PATH.read_text(encoding="utf-8"))
+            s_cid = str(saved.get("client_id") or "").strip()
+            s_tok = str(saved.get("access_token") or "").strip().replace("Bearer ", "")
+            if s_cid and s_tok:
+                return s_cid, s_tok
+        except Exception:
+            pass
+    return env_cid, env_tok
+
+
+def save_dhan_creds(cid: str, tok: str, expiry: str = "") -> None:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    DHAN_TOKEN_PATH.write_text(
+        json.dumps(
+            {
+                "client_id": cid,
+                "access_token": tok,
+                "expiry": expiry,
+                "updated_at": dt.datetime.now(IST).isoformat(),
+            },
+            separators=(",", ":"),
+        ),
+        encoding="utf-8",
+    )
+    try:
+        os.chmod(DHAN_TOKEN_PATH, 0o600)
+    except OSError:
+        pass
+
+
+def renew_dhan_token(cid: str, tok: str) -> tuple[str | None, str]:
+    """Extend DhanHQ 24h access token via /v2/RenewToken. Returns (new_tok, info_or_error)."""
+    if not cid or not tok:
+        return None, "Missing Dhan client ID or token"
+    try:
+        r = requests.get(
+            DHAN_RENEW_URL,
+            headers={"Accept": "application/json", "access-token": tok, "dhanClientId": cid},
+            timeout=15,
+        )
+        if r.status_code != 200:
+            return None, f"HTTP {r.status_code}: {r.text[:160]}"
+        out = r.json() or {}
+        new_tok = str(out.get("accessToken") or "").strip().replace("Bearer ", "")
+        if not new_tok:
+            return None, "No accessToken returned by RenewToken"
+        expiry = str(out.get("expiryTime") or "")
+        save_dhan_creds(cid, new_tok, expiry)
+        return new_tok, expiry
+    except Exception as exc:
+        return None, str(exc)
+
+
 def run_once(
     fno_syms: list[str],
     eq_map: dict[str, str],
@@ -549,8 +610,7 @@ def run_once(
     base_thr: float,
     min_turn_cr: float,
 ) -> None:
-    cid = os.environ.get("DHAN_CLIENT_ID", "").strip()
-    tok = os.environ.get("DHAN_ACCESS_TOKEN", "").strip().replace("Bearer ", "")
+    cid, tok = load_dhan_creds()
     now_ist = dt.datetime.now(IST)
     mins = now_ist.hour * 60 + now_ist.minute
 
@@ -605,11 +665,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Immediate F&O Circuit & ±9% Alert Watcher")
     parser.add_argument("--once", action="store_true", help="Run a single check right now and exit")
     parser.add_argument("--test-alert", action="store_true", help="Send a test alert and exit")
+    parser.add_argument("--renew-now", action="store_true", help="Renew DhanHQ token via /v2/RenewToken, save to data_cache/dhan_token.json, and exit")
+    parser.add_argument("--auto-renew", action="store_true", help="Auto-renew DhanHQ token daily at ~08:45 IST (enable via DHAN_AUTO_RENEW=1 too)")
+    parser.add_argument("--daemon", action="store_true", help="Stay alive 24/7 (sleep overnight/weekends instead of exiting at 15:30 IST)")
     parser.add_argument("--no-futures", action="store_true", help="Monitor NSE_EQ cash only (skip FUTSTK)")
-    parser.add_argument("--threshold", type=float, default=float(os.environ.get("ALERT_THRESHOLD_PCT", "9.0")), help="Early warning % threshold (default 9.0)")
+    parser.add_argument("--threshold", type=float, default=float(os.environ.get("ALERT_THRESHOLD_PCT", "9.0")), help="Early warning %% threshold (default 9.0)")
     parser.add_argument("--min-turn-cr", type=float, default=float(os.environ.get("ALERT_MIN_TURN_CR", "0.0")), help="Min intraday turnover Rs Cr (default 0.0)")
     parser.add_argument("--poll-sec", type=float, default=1.2, help="DhanHQ polling interval in seconds (min 1.1s for 1 req/s limit)")
     args = parser.parse_args()
+
+    auto_renew = args.auto_renew or os.environ.get("DHAN_AUTO_RENEW", "").strip() in {"1", "true", "yes"}
 
     if args.test_alert:
         send_notifications(
@@ -620,25 +685,37 @@ def main() -> None:
         )
         return
 
+    cid, tok = load_dhan_creds()
+    if args.renew_now:
+        new_tok, info = renew_dhan_token(cid, tok)
+        if new_tok:
+            log(f"DhanHQ token renewed & saved to {DHAN_TOKEN_PATH} (expiry: {info or '24h'}).")
+        else:
+            log(f"DhanHQ token renewal FAILED: {info}")
+            raise SystemExit(1)
+        return
+
     fno_list = load_fno_symbols()
     fno_set = set(fno_list)
     if not fno_list:
         raise RuntimeError(f"No F&O symbols found at {FNO_CACHE_PATH}")
 
-    cid = os.environ.get("DHAN_CLIENT_ID", "").strip()
-    tok = os.environ.get("DHAN_ACCESS_TOKEN", "").strip().replace("Bearer ", "")
     today_ist = dt.datetime.now(IST).date()
     dedup = AlertDeduper(today_ist.isoformat())
 
     eq_map: dict[str, str] = {}
     fut_map: dict[str, dict[str, str]] = {}
+    last_map_date = ""
+    last_renew_date = ""
+    auth_alert_date = ""
     if cid and tok:
         eq_map, fut_map = refresh_dhan_instruments(fno_set, today_ist)
+        last_map_date = today_ist.isoformat()
         if args.no_futures:
             fut_map = {}
-        log(f"Mode: DhanHQ v2 (~{max(args.poll_sec, 1.1):.1f}s) | {len(eq_map)} cash + {len(fut_map)} futures | thr=±{args.threshold:.1f}%")
+        log(f"Mode: DhanHQ v2 (~{max(args.poll_sec, 1.1):.1f}s) | {len(eq_map)} cash + {len(fut_map)} futures | thr=±{args.threshold:.1f}% | daemon={args.daemon} | auto_renew={auto_renew}")
     else:
-        log(f"Mode: NO DHAN TOKEN — Pre-open NSE (5s) + Intraday NSE MCP cash fallback (30s) | thr=±{args.threshold:.1f}%")
+        log(f"Mode: NO DHAN TOKEN — Pre-open NSE (5s) + Intraday NSE MCP cash fallback (30s) | thr=±{args.threshold:.1f}% | daemon={args.daemon}")
 
     if not os.environ.get("TELEGRAM_BOT_TOKEN") and not os.environ.get("NTFY_TOPIC"):
         log("Note: Neither TELEGRAM_BOT_TOKEN nor NTFY_TOPIC is set — alerts will print to console only.")
@@ -655,14 +732,36 @@ def main() -> None:
 
     while True:
         now_ist = dt.datetime.now(IST)
-        dedup.reset_if_new_day(now_ist.date().isoformat())
+        today_str = now_ist.date().isoformat()
+        dedup.reset_if_new_day(today_str)
+        sec_of_day = now_ist.hour * 3600 + now_ist.minute * 60 + now_ist.second
+
+        # Daily 08:45 IST DhanHQ token auto-renewal (runs every day including weekends so 24h token never lapses!)
+        if auto_renew and cid and tok and sec_of_day >= (8 * 3600 + 45 * 60) and last_renew_date != today_str:
+            last_renew_date = today_str
+            new_tok, info = renew_dhan_token(cid, tok)
+            if new_tok:
+                tok = new_tok
+                log(f"Auto-renewed DhanHQ token for 24h (expiry: {info or 'ok'}).")
+            else:
+                log(f"Auto-renew FAILED: {info}")
+                send_notifications(
+                    "⚠️ DHAN TOKEN RENEW FAILED",
+                    [f"Error: {info}", "Please update DHAN_ACCESS_TOKEN on your VM before 09:15 IST."],
+                    urgent=True,
+                )
 
         if now_ist.weekday() >= 5:
-            log("Weekend — sleeping 300s.")
             time.sleep(300)
             continue
 
-        sec_of_day = now_ist.hour * 3600 + now_ist.minute * 60 + now_ist.second
+        # Refresh instrument mapping once each weekday morning from 08:50 IST onward
+        if cid and tok and sec_of_day >= (8 * 3600 + 50 * 60) and last_map_date != today_str:
+            eq_map, fut_map = refresh_dhan_instruments(fno_set, now_ist.date())
+            if args.no_futures:
+                fut_map = {}
+            last_map_date = today_str
+
         # Phase 1: 09:07:30 -> 09:14:55 IST (Pre-Open Cash Auction)
         if (9 * 3600 + 7 * 60 + 30) <= sec_of_day < (9 * 3600 + 14 * 60 + 55):
             if not nse_warmed:
@@ -688,6 +787,7 @@ def main() -> None:
                     eq_map, fut_map = refresh_dhan_instruments(fno_set, now_ist.date())
                     if args.no_futures:
                         fut_map = {}
+                    last_map_date = today_str
                 t0 = time.monotonic()
                 try:
                     eq_q, fut_q = fetch_dhan_quotes(dhan_sess, cid, tok, eq_map, fut_map)
@@ -703,7 +803,15 @@ def main() -> None:
                                 send_notifications(title, lines, sym=sym)
                                 dedup.mark_sent(key)
                 except Exception as exc:
-                    log(f"DhanHQ poll error: {exc}")
+                    err_txt = str(exc)
+                    log(f"DhanHQ poll error: {err_txt}")
+                    if ("401" in err_txt or "403" in err_txt) and auth_alert_date != today_str:
+                        auth_alert_date = today_str
+                        send_notifications(
+                            "⚠️ DHAN TOKEN EXPIRED / REJECTED",
+                            [err_txt[:180], "Renew token on VM (python3 scripts/fno_circuit_alert.py --renew-now or update env)."],
+                            urgent=True,
+                        )
                     time.sleep(3)
                 elapsed = time.monotonic() - t0
                 time.sleep(max(0.2, poll_sleep - elapsed))
@@ -719,11 +827,15 @@ def main() -> None:
 
         # Outside market window
         nse_warmed = False
-        if sec_of_day < (9 * 3600 + 7 * 60):
-            wait = min(60, (9 * 3600 + 7 * 60 + 30) - sec_of_day)
-            if sec_of_day % 300 < 60:
-                log(f"Waiting for 09:07:30 IST pre-open window ({wait}s sleep)...")
-            time.sleep(max(5, wait))
+        if sec_of_day < (9 * 3600 + 7 * 60 + 30):
+            if args.daemon and sec_of_day < (8 * 3600 + 44 * 60):
+                time.sleep(60)
+            else:
+                wait = min(60, max(5, (9 * 3600 + 7 * 60 + 30) - sec_of_day))
+                time.sleep(wait)
+        elif args.daemon:
+            # Market closed for today; sleep quietly until midnight/next morning
+            time.sleep(300)
         else:
             log("Market closed for today — exiting cleanly.")
             return
