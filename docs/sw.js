@@ -1,9 +1,9 @@
-const CACHE = 'marketdash-v27';
+const CACHE = 'marketdash-v28';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(['./', './index.html', './manifest.json', './icon.png']))
+    caches.open(CACHE).then((cache) => cache.addAll(['./', './index.html', './backtest.html', './manifest.json', './icon.png']))
   );
 });
 

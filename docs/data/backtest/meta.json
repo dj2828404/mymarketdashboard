@@ -1,0 +1,27 @@
+{
+  "generated_at": "2027-01-02T10:24:13+00:00",
+  "source": "xxparthparekhxx/indian-stock-market-minute-data (MIT)",
+  "breadth_range": [
+    "2022-01-03",
+    "2026-11-13"
+  ],
+  "intraday_start": "2026-08-13",
+  "intraday_end": "2026-11-13",
+  "min_vp_non_fno_cr": 20.0,
+  "total_setups": 16045,
+  "total_replay_days": 12954,
+  "symbols": 1421,
+  "fno_count": 224,
+  "counts": {
+    "mb_bear": 5400,
+    "mb_bull": 6136,
+    "rev_bull": 1518,
+    "epv_bear": 318,
+    "epv_bull": 1433,
+    "fade_short": 1078,
+    "bb": 162
+  },
+  "chunk_mode": "per_day",
+  "chunks_count": 64,
+  "max_chunk_bytes": 2535352
+}
