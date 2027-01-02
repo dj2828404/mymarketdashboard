@@ -894,9 +894,10 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     <div class="controls-top">
       <select id="fii-year" aria-label="Archive year"></select>
       <select id="fii-range" aria-label="Date range">
-        <option value="20">Last 1M (20D)</option>
-        <option value="60" selected>Last 3M (60D)</option>
-        <option value="125">Last 6M (125D)</option>
+        <option value="20">Last 20D (~1M)</option>
+        <option value="30">Last 30D</option>
+        <option value="60" selected>Last 60D (~3M)</option>
+        <option value="125">Last 125D (~6M)</option>
         <option value="all">Full Year</option>
       </select>
     </div>
@@ -3337,26 +3338,70 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     });
   }
 
+  function hasFiiYear(y) {
+    return !!(fiiState.index && Array.isArray(fiiState.index.years) && fiiState.index.years.some(function (m) {
+      return Number(m && m.year) === Number(y);
+    }));
+  }
+
+  function rebuildFiiRows() {
+    var y = Number(fiiState.year);
+    var curRows = fiiState.yearCache[y] || [];
+    if (fiiState.range !== 'all') {
+      var need = Number(fiiState.range) || 60;
+      var prevY = y - 1;
+      if (curRows.length < need && fiiState.yearCache[prevY]) {
+        var prevRows = fiiState.yearCache[prevY];
+        var take = need - curRows.length;
+        var tail = prevRows.slice(Math.max(0, prevRows.length - take));
+        fiiState.rows = tail.concat(curRows);
+      } else {
+        fiiState.rows = curRows;
+      }
+    } else {
+      fiiState.rows = curRows;
+    }
+    if (!fiiState.rows.some(function (r) { return r.d === fiiState.selDate; })) {
+      fiiState.selDate = fiiState.rows.length ? fiiState.rows[fiiState.rows.length - 1].d : null;
+    }
+  }
+
+  function ensurePrevYearAndRender(y) {
+    var curRows = fiiState.yearCache[y] || [];
+    var need = fiiState.range === 'all' ? 0 : (Number(fiiState.range) || 60);
+    var prevY = y - 1;
+    rebuildFiiRows();
+    renderFii();
+    writeParams();
+    if (need > curRows.length && hasFiiYear(prevY) && !fiiState.yearCache[prevY] && !fiiState.prevYearPending[prevY]) {
+      fiiState.prevYearPending[prevY] = true;
+      getJSON('data/fii_dii/' + prevY + '.json').then(function (prevPayload) {
+        fiiState.yearCache[prevY] = computeFiiRows(prevPayload);
+        fiiState.prevYearPending[prevY] = false;
+        if (Number(fiiState.year) === y) {
+          rebuildFiiRows();
+          renderFii();
+        }
+      }).catch(function () {
+        fiiState.prevYearPending[prevY] = false;
+      });
+    }
+  }
+
   function loadFiiYear(y) {
     fiiState.year = y;
     $('fii-error').hidden = true;
     if (fiiState.yearCache[y]) {
-      fiiState.rows = fiiState.yearCache[y];
-      if (!fiiState.rows.some(function (r) { return r.d === fiiState.selDate; })) {
-        fiiState.selDate = fiiState.rows.length ? fiiState.rows[fiiState.rows.length - 1].d : null;
-      }
-      renderFii();
-      writeParams();
+      ensurePrevYearAndRender(y);
       return;
     }
     $('fii-takeaway').textContent = 'Loading ' + y + ' FII / DII & Participant OI archive…';
     getJSON('data/fii_dii/' + y + '.json').then(function (payload) {
+      if (Number(fiiState.year) !== y) return;
       var computed = computeFiiRows(payload);
       fiiState.yearCache[y] = computed;
-      fiiState.rows = computed;
       fiiState.selDate = computed.length ? computed[computed.length - 1].d : null;
-      renderFii();
-      writeParams();
+      ensurePrevYearAndRender(y);
     }).catch(function () {
       $('fii-error').hidden = false;
     });
@@ -3378,7 +3423,11 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     }
     $('fii-takeaway').textContent = partsText.join(' ');
     var cashNote = Number(fiiState.year) >= 2026 ? ' Cash FII/DII covers Oct 23, 2026 onward.' : ' Cash FII/DII not included for pre-Oct 2026 archives.';
-    $('fii-period').textContent = 'Showing ' + vis.length + ' of ' + all.length + ' trading days in ' + fiiState.year + ' (' + day(vis[0].d, true) + ' → ' + day(vis[vis.length - 1].d, true) + ').' + cashNote;
+    var spansPrev = vis[0].d.slice(0, 4) !== String(fiiState.year);
+    var periodText = spansPrev
+      ? 'Showing ' + vis.length + ' rolling trading days (' + day(vis[0].d, true) + ' → ' + day(vis[vis.length - 1].d, true) + ', incl. late ' + (Number(fiiState.year) - 1) + ').'
+      : 'Showing ' + vis.length + ' of ' + all.length + ' trading days in ' + fiiState.year + ' (' + day(vis[0].d, true) + ' → ' + day(vis[vis.length - 1].d, true) + ').';
+    $('fii-period').textContent = periodText + cashNote;
     if (fiiState.index && fiiState.index.generated_at) {
       $('fii-generated').textContent = 'Last updated ' + String(fiiState.index.generated_at).slice(0, 10) + '.';
     }
@@ -4274,14 +4323,18 @@ details.fii-mood-help summary:hover{color:var(--fg)}
 
     // 2. Lazy-load prior year if fewer than 60 sessions precede selIdx (for accurate Jan-Mar Z60)
     var prevY = Number(fiiState.year) - 1;
-    var hasPrevY = fiiState.index && Array.isArray(fiiState.index.years) && fiiState.index.years.indexOf(prevY) !== -1;
-    if (selIdx < 59 && hasPrevY && !fiiState.yearCache[prevY] && !fiiState.prevYearPending[prevY]) {
+    if (selIdx < 59 && hasFiiYear(prevY) && !fiiState.yearCache[prevY] && !fiiState.prevYearPending[prevY]) {
       fiiState.prevYearPending[prevY] = true;
       getJSON('data/fii_dii/' + prevY + '.json').then(function (payload) {
         fiiState.yearCache[prevY] = computeFiiRows(payload);
         fiiState.prevYearPending[prevY] = false;
-        var cur = getSelectedFiiRow();
-        if (cur.r) renderFiiMoodCard(cur.r, cur.idx);
+        if (Number(fiiState.year) === prevY + 1) {
+          rebuildFiiRows();
+          renderFii();
+        } else {
+          var cur = getSelectedFiiRow();
+          if (cur.r) renderFiiMoodCard(cur.r, cur.idx);
+        }
       }).catch(function () {
         fiiState.prevYearPending[prevY] = false;
       });
@@ -4325,12 +4378,16 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     var all = fiiState.rows || [];
     var series = all.slice(0, selIdx + 1);
     var prevY = Number(fiiState.year) - 1;
-    var usedPrev = false;
-    if (series.length < 60 && fiiState.yearCache[prevY]) {
+    var usedPrev = series.length > 0 && series[0].d.slice(0, 4) === String(prevY);
+    if (series.length < 60 && fiiState.yearCache[prevY] && series.length > 0) {
       var prevRows = fiiState.yearCache[prevY];
-      var need = 60 - series.length;
-      series = prevRows.slice(Math.max(0, prevRows.length - need)).concat(series);
-      usedPrev = true;
+      var firstD = series[0].d;
+      var earlier = prevRows.filter(function (x) { return x.d < firstD; });
+      if (earlier.length) {
+        var need = 60 - series.length;
+        series = earlier.slice(Math.max(0, earlier.length - need)).concat(series);
+        usedPrev = true;
+      }
     }
 
     var stk = fiiRollingZ60(series, function (x) { return fiiLongPctOf(x.parts && x.parts.FII && x.parts.FII.stkFut); });
@@ -4665,7 +4722,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     }
   };
   $('fii-year').onchange = function () { loadFiiYear(Number($('fii-year').value)); };
-  $('fii-range').onchange = function () { fiiState.range = $('fii-range').value; renderFii(); writeParams(); };
+  $('fii-range').onchange = function () { fiiState.range = $('fii-range').value; ensurePrevYearAndRender(Number(fiiState.year)); };
   $('fii-search').addEventListener('input', function () { fiiState.query = $('fii-search').value; renderFiiTable(); });
   $('fii-search-clear').onclick = function () { fiiState.query = ''; $('fii-search').value = ''; renderFiiTable(); $('fii-search').focus(); };
   $('fii-export-csv').onclick = exportFiiCsv;
@@ -5153,7 +5210,7 @@ details.fii-mood-help summary:hover{color:var(--fg)}
     $('fii-error').hidden = true;
     loadBseData();
     var params = readParams();
-    if (params.range && ['20', '60', '125', 'all'].indexOf(params.range) !== -1) {
+    if (params.range && ['20', '30', '60', '125', 'all'].indexOf(params.range) !== -1) {
       fiiState.range = params.range;
       $('fii-range').value = params.range;
     }
@@ -8744,24 +8801,6 @@ details.fii-mood-help summary:hover{color:var(--fg)}
       fetchLiveQuotes();
       startLiveTimer();
     }).catch(function () {
-      $('live-error').hidden = false;
-    });
-  }
-
-  function init() {
-    var params = readParams();
-    if (params.view === 'fii-dii') setView('fii', true);
-    else if (params.view === 'monitor') setView('monitor', true);
-    else if (params.view === 'stockbee') setView('stockbee', true);
-    else if (params.view === 'live') setView('live', true);
-    else initGainers();
-  }
-  init();
-})();
-</script>
-</body>
-</html>
-catch(function () {
       $('live-error').hidden = false;
     });
   }
